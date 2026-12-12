@@ -70,7 +70,7 @@
     Auch eine heruntergeladene crowth.html zeigt aktuelle Daten, sobald
     DATA_URL eine https-Adresse ist und das Gerät online ist.
 
-  C) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 475)
+  C) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 478)
     Im Script unter diesem Kommentar, Abschnitt "KONFIGURATION", steht die
     Zeile, die mit  const DATA_URL =  beginnt (die Beispiele hier im
     Kommentar wirken nicht). Nur den Text zwischen den Hochkommas ändern:
@@ -113,7 +113,7 @@
     Allianzen. crowth.html enthält die Profilbilder der Mitglieder, mit den
     Namen verknüpft. Jeder mit dem Link sieht alle Werte und Bilder.
     Im Browser gespeichert (nur lokal): Zeitraum, Anzeige, gewählter
-    Spieler, Sprache, "Das bin ich" und die zuletzt geladenen Daten.
+    Spieler, Sprache und die zuletzt geladenen Daten.
 
   G) PROFILBILDER
     Die Bilder stecken in crowth.html im Block "crowthAvatars" (eine sehr
@@ -203,6 +203,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .gw-seg{display:flex;flex-wrap:wrap;gap:6px}
 .es-pill{flex:0 0 auto;min-height:32px;padding:3px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px/1.2 var(--sans);color:var(--text);white-space:nowrap;cursor:pointer}
 .es-pill:hover{border-color:var(--gold-bar)}
+.gw-sel{appearance:none;-webkit-appearance:none;min-height:38px;min-width:170px;max-width:100%;padding:6px 36px 6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b4c6f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center/16px;font:600 13px/1.2 var(--sans);color:var(--text);cursor:pointer;text-overflow:ellipsis}
+.gw-sel:hover{border-color:var(--gold-bar)}
+.gw-sel:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+@media (max-width:640px){.gw-sel{font-size:16px}}
 .es-pill.on{background:var(--gold);border-color:#a3843f}
 .lang button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #a3843f}
 .gw-dates{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
@@ -232,11 +236,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .gw-sw{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600}
 .gw-sw svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gw-cp{font-size:12.5px;font-weight:600}
-.me-btn{display:inline-flex;align-items:center;gap:6px;flex:none;align-self:flex-start;min-height:34px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px/1.2 var(--sans);color:var(--text);cursor:pointer;white-space:nowrap}
-.me-btn:hover{border-color:var(--gold-bar)}
-.me-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-.me-btn[aria-pressed=true]{background:var(--sel);color:var(--sel-ink);border-color:#a3843f}
-.me-btn[aria-pressed=true] svg{fill:currentColor}
 .gw-av{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--track);box-shadow:0 0 0 1px rgba(43,76,111,.18);object-fit:cover;-webkit-user-drag:none;user-select:none}
 .gw-av.ini{background:var(--ini);color:#fff;font-weight:700;line-height:1}
 .gw-av.xl{border-radius:16px;box-shadow:0 0 0 2px var(--gold),0 8px 20px -10px rgba(20,35,58,.55)}
@@ -284,15 +283,21 @@ button,input,select,textarea{font:inherit;color:inherit}
 .gw-rl{margin:0;font-size:12px;line-height:1.4}
 
 /* top list */
-.gw-row{position:relative;display:flex;align-items:center;gap:9px;width:100%;min-height:46px;padding:6px 8px 8px;border:0;border-radius:10px;background:none;font-size:13.5px;font-weight:500;color:var(--text);cursor:pointer;text-align:left}
+.gw-row{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 8px 9px;border:0;border-radius:10px;background:none;font-size:13.5px;font-weight:500;color:var(--text);cursor:pointer;text-align:left}
 .gw-row:hover{background:var(--soft)}
 .gw-row.on{background:var(--sel);color:var(--sel-ink)}
 .gw-rk{width:22px;flex:none;font-size:11.5px;text-align:right}
 .gw-rn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:isolate}
 .gw-nm b,.pick .gw-pt{unicode-bidi:isolate}
 .gw-rv{flex:none;font-size:13px;font-weight:600}
-.gw-bar{position:absolute;left:39px;bottom:2px;height:3px;border-radius:2px;background:currentColor;opacity:.45;pointer-events:none}
+.gw-bar{position:absolute;left:40px;bottom:2px;height:3px;border-radius:2px;background:currentColor;opacity:.45;pointer-events:none}
 .gw-gap{height:1px;margin:6px 8px;background:var(--line)}
+.gw-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;margin-top:10px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12.5px/1.2 var(--sans);color:var(--text);cursor:pointer}
+.gw-more:hover{border-color:var(--gold-bar)}
+.gw-more svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.gw-more[aria-expanded=true] svg{transform:rotate(180deg)}
+.gw-inc{margin:16px 8px 4px;font:800 11.5px/1.3 var(--disp);letter-spacing:.05em;text-transform:uppercase}
+.gw-row .gw-rv.na{opacity:.6}
 
 /* player picker */
 dialog.wdlg{border:1px solid var(--line);border-radius:18px;padding:0;width:min(420px,calc(100vw - 28px));max-height:min(680px,calc(100vh - 40px));background:#fff var(--swirl) no-repeat 25% 20%/820px auto;color:var(--text);box-shadow:0 24px 60px -20px rgba(43,76,111,.45)}
@@ -375,15 +380,13 @@ dialog:not([open]){display:none}
   .gw-big b{font-size:28px;line-height:32px}
   .gw-rdg{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gw-rdg>div:first-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-  .me-btn .mt{display:none}
-  .me-btn{padding:5px 10px}
 }
 @media (min-width:641px){.gw-nm b wbr{display:none}}
 @media (max-width:400px){.gw-nm b{font-size:16px}}
 @media (max-width:349px){.brand{width:84px;height:84px;margin:-4px 0}}
 @media (prefers-reduced-motion:reduce){.brand img,.dt-m,.pill.loading i{animation:none}}
-@media print{.dt-m,.gw-big b{background:none!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;animation:none!important}.brand img{animation:none}.tools,.notice button,.adm,#meBtn,.gw-sw svg,.gw-info svg{display:none!important}.es-pill.on,.gw-row.on,.pick.is-cur,.gw-rt,.gw-rt i,.gw-bar,.gw-def,.gw-res,.gw-av,.gw-nm small,.gw-row small{-webkit-print-color-adjust:exact;print-color-adjust:exact}.topbar{margin-bottom:34px}.lbl::before,.pk-head h2::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:auto}.lbl{break-after:avoid}.bar,.gw-res,.gw-sp,.gw-spx,.gw-rd,.gw-row,.gw-rt{break-inside:avoid}}
-@media (forced-colors:active){.dt-m,.gw-big b{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}.es-pill.on,.gw-row.on,.pick.is-cur,.me-btn[aria-pressed=true],.lang button[aria-pressed=true]{outline:2px solid CanvasText;outline-offset:-2px}.gw-rb,.gw-rp,.gw-rm{forced-color-adjust:none}.gw-sp path,.gw-sp line.gw-mk,.gw-sp .gw-hlg line{stroke:CanvasText}.gw-sp path.all{opacity:.7}.gw-sp circle{fill:Canvas;stroke:CanvasText}.gw-sp circle.on,.gw-sp .gw-hlg circle{fill:Highlight;stroke:CanvasText}.gw-sp rect.gw-band{fill:Highlight;opacity:.35}.gw-bar,.pill i,.pill.live i,.pill.off i,.pill.prev i{forced-color-adjust:none;background:CanvasText}.gw-rt{border:1px solid CanvasText}.gw-rm{background:CanvasText}.gw-rp{background:Highlight;border-color:Canvas}}
+@media print{.dt-m,.gw-big b{background:none!important;color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;animation:none!important}.brand img{animation:none}.tools,.notice button,.adm,.gw-sw svg,.gw-info svg{display:none!important}.es-pill.on,.gw-row.on,.pick.is-cur,.gw-rt,.gw-rt i,.gw-bar,.gw-def,.gw-res,.gw-av,.gw-nm small,.gw-row small{-webkit-print-color-adjust:exact;print-color-adjust:exact}.topbar{margin-bottom:34px}.lbl::before,.pk-head h2::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:auto}.lbl{break-after:avoid}.bar,.gw-res,.gw-sp,.gw-spx,.gw-rd,.gw-row,.gw-rt{break-inside:avoid}}
+@media (forced-colors:active){.dt-m,.gw-big b{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}.es-pill.on,.gw-row.on,.pick.is-cur,.lang button[aria-pressed=true]{outline:2px solid CanvasText;outline-offset:-2px}.gw-rb,.gw-rp,.gw-rm{forced-color-adjust:none}.gw-sp path,.gw-sp line.gw-mk,.gw-sp .gw-hlg line{stroke:CanvasText}.gw-sp path.all{opacity:.7}.gw-sp circle{fill:Canvas;stroke:CanvasText}.gw-sp circle.on,.gw-sp .gw-hlg circle{fill:Highlight;stroke:CanvasText}.gw-sp rect.gw-band{fill:Highlight;opacity:.35}.gw-bar,.pill i,.pill.live i,.pill.off i,.pill.prev i{forced-color-adjust:none;background:CanvasText}.gw-rt{border:1px solid CanvasText}.gw-rm{background:CanvasText}.gw-rp{background:Highlight;border-color:Canvas}}
 </style>
 <script>
 /* Start-Wächter: Startet das Hauptscript nicht, erscheint eine Meldung statt einer leeren Seite. */
@@ -418,14 +421,14 @@ window.addEventListener('error', function () {
   <div class="fatal" id="fatal" hidden></div>
   <noscript><div class="fatal"><b>Crowth braucht JavaScript.</b> Bitte JavaScript im Browser erlauben.</div></noscript>
   <section class="bar" id="bar" aria-label="Zeitraum und Anzeige">
-    <div class="ctl"><span class="ctl-l" id="lPer">Zeitraum</span><div class="gw-seg" id="gwPer" role="group" aria-labelledby="lPer"></div></div>
+    <div class="ctl"><span class="ctl-l" id="lPer">Zeitraum</span><div class="gw-seg" id="gwPer"><select class="gw-sel" id="gwPerSel" aria-labelledby="lPer"></select></div></div>
     <div class="ctl"><span class="ctl-l" id="lMode">Anzeige</span><div class="gw-seg" id="gwMode" role="group" aria-labelledby="lMode"></div></div>
     <div class="gw-dates" id="gwDates" hidden><label><span id="lFrom">Von</span><input type="date" id="gwFrom"></label><label><span id="lTo">Bis</span><input type="date" id="gwTo"></label></div>
   </section>
   <div class="grid">
     <section class="card" id="pCard" aria-labelledby="pHead">
       <h2 class="lbl" id="pHead"><span id="pHeadT">Wachstum</span></h2>
-      <div class="phero"><button type="button" class="gw-ent" id="gwEnt" hidden></button><div class="gw-kn" id="gwKName" hidden></div><button type="button" class="me-btn" id="meBtn" aria-pressed="false" hidden></button></div>
+      <div class="phero"><button type="button" class="gw-ent" id="gwEnt" hidden></button><div class="gw-kn" id="gwKName" hidden></div></div>
       <button type="button" class="gw-info" id="gwInfo" hidden aria-expanded="false" aria-controls="gwDef"><span id="gwInfoT">Combat Power</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg></button>
       <p class="gw-def" id="gwDef" hidden></p>
       <div id="gwBody"><p class="boot" id="boot">Crowth wird geladen …</p></div><p class="sr" id="gwLive" role="status"></p>
@@ -664,7 +667,7 @@ var CROWTH_CFG = (function () {
       eFile: 'Lokal geöffnet: Der Browser lädt „{u}“ nicht direkt von der Festplatte.', eNet: 'Keine Verbindung zur Datenquelle.',
       now: 'gerade eben', agoM: 'vor {n} Min.', agoH: 'vor {n} Std.', agoD1: 'vor 1 Tag', agoD: 'vor {n} Tagen',
       ally: 'By [{tag}] Momentum', barAria: 'Zeitraum und Anzeige', per: 'Zeitraum', show: 'Anzeige', from: 'Von', to: 'Bis',
-      p1d: '1 Tag', p7d: '7 Tage', p30d: '30 Tage', pkvk: 'Seit KvK-Vorbereitung', pall: 'Gesamt', pcustom: 'Eigener Zeitraum', mAbs: 'Zuwachs', mPct: '% Zuwachs',
+      p1d: '1 Tag', p7d: '7 Tage', p30d: '30 Tage', pkvk: 'Seit KvK-Vorbereitung', pprep: 'Nur Prep (Mo–Fr)', pall: 'Gesamt', pcustom: 'Eigener Zeitraum', mAbs: 'Zuwachs', mPct: '% Zuwachs',
       growth: 'Wachstum', switchP: 'Spieler wechseln', you: 'du', youP: ' (du)', me: 'Das bin ich', meOn: '{n} ist als dein Spieler gemerkt. Klicken zum Aufheben.', meOff: '{n} als deinen Spieler merken',
       meAria: 'Das bin ich: {n}', hits: '{n} Treffer', hit1: '1 Treffer', chartRole: 'Diagramm-Schieberegler', topAbs: 'Zuwachs', topPct: '% Zuwachs', pickTitle: 'Spieler aus {tag} wählen', search: 'Name suchen', noMatch: 'Kein Treffer.', more: '{n} weitere, tippe, um die Liste einzugrenzen.', close: 'Schließen',
       def: '{m} = Gesamtpower minus Truppenpower, also alles außer Truppen: Helden und ihre Ausrüstung, Governor-Ausrüstung, Charms, Pets, Gebäude, Forschung. Truppen zählen nicht, weil viele niedrigstufige Truppen die Gesamtpower aufblähen, ohne stärker zu machen.',
@@ -679,7 +682,7 @@ var CROWTH_CFG = (function () {
       above: 'Über dem {tag}-Median · {d}', below: 'Unter dem {tag}-Median · {d}', at: 'Genau im {tag}-Median',
       medLine: '{tag}-Median {m} · mittlere Hälfte {a} bis {b}', stripAria: '{n} {v}, {tag}-Median {m}, mittlere Hälfte {a} bis {b}',
       topH: 'Top {n} {tag}', topSub: 'nach {m} · {r}', topNone: 'Eine Top-Liste erscheint, sobald mindestens drei {tag}-Spieler Messungen über {w} haben.',
-      topWRange: 'den ganzen Datumsbereich', topWFull: 'den vollen Zeitraum', rankOf: 'Platz {r} von {n}',
+      topWRange: 'den ganzen Datumsbereich', topWFull: 'den vollen Zeitraum', rankOf: 'Platz {r} von {n}', showAll: 'Alle {n} anzeigen', showTop: 'Nur Top 10 anzeigen', rankH: 'Rangliste {tag}', incH: 'Ohne vollständige Messung im Zeitraum ({n})',
       latest: 'neueste', rdHint: 'Für Details auf einen Punkt im Diagramm tippen oder mit der Maus darüberfahren.', change: 'Änderung', changeSpan: 'Änderung · {s}', median: '{tag}-Median',
       chartAria: '{m} je Messung, {a} bis {b}{h}{k}. Klicke auf eine Messung oder nutze die Pfeiltasten links und rechts, um ihre Werte zu sehen.',
       chartH: ', Zeitraum {a} bis {b} hervorgehoben', chartK: ', markiert: {d}',
@@ -689,12 +692,12 @@ var CROWTH_CFG = (function () {
       how: ''  +
         '<div class="how-key"><h3>Warum {m}?</h3><p><b>{m} ist die ideale Kennzahl, um echtes Wachstum zu messen.</b> Sie ist die Gesamtpower ohne Truppen: Helden und ihre Ausrüstung, Governor-Ausrüstung, Charms, Pets, Gebäude und Forschung.</p><ul><li><b>Echter Fortschritt:</b> Sie steigt, wenn ein Account wirklich stärker wird, durch Helden, Ausrüstung, Forschung und Gebäude.</li><li><b>Nicht aufzublähen:</b> Massen niedrigstufiger Truppen treiben die Gesamtpower hoch, ohne dass jemand stärker wird. {m} lässt sich so nicht schönrechnen.</li><li><b>Kaum abhängig von Kämpfen:</b> Truppenverluste im KvK oder bei Angriffen drücken die Gesamtpower, obwohl der Account nicht schwächer geworden ist. {m} bleibt davon weitgehend unberührt.</li><li><b>Fair vergleichbar:</b> Mit „% Zuwachs“ lassen sich große und kleine Accounts direkt vergleichen.</li></ul></div>' +
         '<h3>Was zeigt Crowth?</h3><p>Crowth zeigt, wie stark die Mitglieder von {tag} wachsen, gemessen an der {m}. Die Werte stammen aus regelmäßigen Messungen, die der Admin meist einmal täglich einspielt. Du musst nichts tun: Lade die Seite einfach neu, dann siehst du den neuesten Stand.</p>' +
-                '<h3>Spieler wählen</h3><ul><li>Tippe auf Bild und Namen („Spieler wechseln“), um einen anderen Spieler zu suchen.</li><li><b>Das bin ich</b> merkt sich deinen Spieler auf diesem Gerät. Beim nächsten Öffnen siehst du sofort dich selbst, und in Listen stehst du mit „du“ markiert.</li><li>Ein Tipp auf einen Namen in der Top 10 zeigt dessen Wachstum.</li></ul>' +
-        '<h3>Zeitraum</h3><ul><li><b>1 Tag, 7 Tage, 30 Tage:</b> Zuwachs von der Messung, die dem Beginn des Zeitraums am nächsten liegt, bis zur neuesten Messung. Passen die Messungen nicht genau, steht ein Hinweis darunter.</li><li><b>Seit KvK-Vorbereitung:</b> Zuwachs seit Beginn der laufenden KvK-Vorbereitung (nur wenn ein KvK eingetragen ist).</li><li><b>Gesamt:</b> Zuwachs von der ersten bis zur neuesten Messung des Spielers.</li><li><b>Eigener Zeitraum:</b> Wähle zwei Tage. Gezählt wird von der ersten bis zur letzten Messung in diesem Bereich.</li></ul>' +
+                '<h3>Spieler wählen</h3><ul><li>Tippe auf Bild und Namen („Spieler wechseln“), um einen anderen Spieler zu suchen.</li><li>Ein Tipp auf einen Namen in der Top 10 zeigt dessen Wachstum.</li></ul>' +
+        '<h3>Zeitraum</h3><ul><li><b>1 Tag, 7 Tage, 30 Tage:</b> Zuwachs von der Messung, die dem Beginn des Zeitraums am nächsten liegt, bis zur neuesten Messung. Passen die Messungen nicht genau, steht ein Hinweis darunter.</li><li><b>Seit KvK-Vorbereitung:</b> Zuwachs seit Beginn der laufenden KvK-Vorbereitung (nur wenn ein KvK eingetragen ist).</li><li><b>Nur Prep (Mo–Fr):</b> Zuwachs nur während der fünf Prep-Tage, vom Beginn bis zur letzten Messung vor dem Ende der Prep (samstags 10:00 UTC). Die Kampftage mit Truppenverlusten zählen nicht mit.</li><li><b>Gesamt:</b> Zuwachs von der ersten bis zur neuesten Messung des Spielers.</li><li><b>Eigener Zeitraum:</b> Wähle zwei Tage. Gezählt wird von der ersten bis zur letzten Messung in diesem Bereich.</li></ul>' +
         '<h3>Zuwachs oder % Zuwachs</h3><p><b>Zuwachs</b> zeigt, um wie viel die Power gestiegen ist (z. B. +11,8M). <b>% Zuwachs</b> zeigt das im Verhältnis zur Ausgangspower. So lassen sich kleine und große Accounts fair vergleichen. Die jeweils andere Zahl steht klein daneben.</p>' +
         '<h3>Das Diagramm</h3><ul><li>Die Linie zeigt die {m} bei jeder Messung. Der goldene Bereich ist der gewählte Zeitraum.</li><li>Senkrechte Linien markieren besondere Tage (z. B. KvK-Termine).</li><li>Fahr mit der Maus über das Diagramm oder tippe auf einen Punkt: Dann erscheinen Datum und Uhrzeit der Messung, der Wert, die Änderung seit der vorigen Messung und der {tag}-Median dieser Änderung. Nochmal tippen blendet die Details aus. Mit der Tastatur: Pfeiltasten links und rechts.</li></ul>' +
         '<h3>Vergleich mit {tag}</h3><p>Der Balken unter dem Diagramm zeigt, wo der Spieler im Vergleich zu allen Mitgliedern steht: Der Strich ist der Median (die Hälfte der Mitglieder liegt darüber, die Hälfte darunter), der goldene Bereich die mittlere Hälfte der Mitglieder, der Punkt der gewählte Spieler.</p>' +
-        '<h3>Top 10</h3><p>Die zehn Mitglieder mit dem größten Zuwachs im gewählten Zeitraum. Es zählen nur Spieler, die noch im Roster sind und für den ganzen Zeitraum Messungen haben. So ist niemand durch fehlende Daten im Vor- oder Nachteil.</p>',
+        '<h3>Top 10</h3><p>Die zehn Mitglieder mit dem größten Zuwachs im gewählten Zeitraum. Es zählen nur Spieler, die noch im Roster sind und für den ganzen Zeitraum Messungen haben. So ist niemand durch fehlende Daten im Vor- oder Nachteil. Über „Alle anzeigen“ siehst du die komplette Rangliste. Wer im Zeitraum Messungen verpasst hat, steht ohne Platz gesondert darunter.</p>',
       fatal: 'Crowth konnte die Daten nicht anzeigen. Bitte die Seite neu laden.', booting: 'Crowth wird geladen …', langAria: 'Sprache'
     },
     en: {
@@ -705,7 +708,7 @@ var CROWTH_CFG = (function () {
       eFile: 'Opened from disk: the browser does not load “{u}” straight from the disk.', eNet: 'No connection to the data source.',
       now: 'just now', agoM: '{n} min ago', agoH: '{n} h ago', agoD1: '1 day ago', agoD: '{n} days ago',
       ally: 'By [{tag}] Momentum', barAria: 'Period and display', per: 'Period', show: 'Show', from: 'From', to: 'To',
-      p1d: '1 day', p7d: '7 days', p30d: '30 days', pkvk: 'Since KvK Prep', pall: 'All', pcustom: 'Custom', mAbs: 'Gain', mPct: '% gain',
+      p1d: '1 day', p7d: '7 days', p30d: '30 days', pkvk: 'Since KvK Prep', pprep: 'Prep only (Mon–Fri)', pall: 'All', pcustom: 'Custom', mAbs: 'Gain', mPct: '% gain',
       growth: 'Growth', switchP: 'Change player', you: 'you', youP: ' (you)', me: 'This is me', meOn: '{n} is saved as your player. Click to undo.', meOff: 'Save {n} as your player',
       meAria: 'This is me: {n}', hits: '{n} matches', hit1: '1 match', chartRole: 'chart slider', topAbs: 'gain', topPct: '% gain', pickTitle: 'Choose a player of {tag}', search: 'Search by name', noMatch: 'No match.', more: '{n} more, type to narrow the list.', close: 'Close',
       def: '{m} = total power minus troop power, so everything that isn’t troops: heroes and their gear, governor gear, charms, pets, buildings, tech. Troops are left out because stacking a lot of low-tier ones inflates the total without making you stronger.',
@@ -720,7 +723,7 @@ var CROWTH_CFG = (function () {
       above: 'Above the {tag} median · {d}', below: 'Below the {tag} median · {d}', at: 'At the {tag} median',
       medLine: '{tag} median {m} · middle half {a} to {b}', stripAria: '{n} {v}, {tag} median {m}, middle half {a} to {b}',
       topH: 'Top {n} {tag}', topSub: 'by {m} · {r}', topNone: 'A top list shows once three or more {tag} players have readings over {w}.',
-      topWRange: 'the whole date range', topWFull: 'the full period', rankOf: 'Rank {r} of {n}',
+      topWRange: 'the whole date range', topWFull: 'the full period', rankOf: 'Rank {r} of {n}', showAll: 'Show all {n}', showTop: 'Show top 10 only', rankH: '{tag} ranking', incH: 'Without complete readings for the period ({n})',
       latest: 'latest', rdHint: 'Tap a point in the chart or hover over it for details.', change: 'Change', changeSpan: 'Change · {s}', median: '{tag} median',
       chartAria: '{m} at each reading, {a} to {b}{h}{k}. Click a reading or use the left and right arrow keys to see its figures.',
       chartH: ', the period {a} to {b} highlighted', chartK: ', marked: {d}',
@@ -730,12 +733,12 @@ var CROWTH_CFG = (function () {
       how: ''  +
         '<div class="how-key"><h3>Why {m}?</h3><p><b>{m} is the ideal figure for measuring real growth.</b> It is total power without troops: heroes and their gear, governor gear, charms, pets, buildings and tech.</p><ul><li><b>Real progress:</b> it goes up when an account really gets stronger, through heroes, gear, tech and buildings.</li><li><b>Can’t be inflated:</b> masses of low-tier troops push total power up without making anyone stronger. {m} can’t be padded that way.</li><li><b>Hardly affected by fights:</b> troop losses in KvK or attacks pull total power down although the account is no weaker. {m} is largely unaffected.</li><li><b>Fair to compare:</b> with “% gain”, large and small accounts can be compared directly.</li></ul></div>' +
         '<h3>What does Crowth show?</h3><p>Crowth shows how fast the members of {tag} grow, measured in {m}. The values come from regular readings that the admin usually adds once a day. You don’t need to do anything: just reload the page to see the latest data.</p>' +
-                '<h3>Choosing a player</h3><ul><li>Tap the picture and name (“Change player”) to search for another player.</li><li><b>This is me</b> remembers your player on this device. Next time you open the page you see yourself right away, and you are marked “you” in lists.</li><li>Tap a name in the Top 10 to see that player’s growth.</li></ul>' +
-        '<h3>Period</h3><ul><li><b>1 day, 7 days, 30 days:</b> gain from the reading closest to the start of the period to the latest reading. If the readings don’t fit exactly, a note says so.</li><li><b>Since KvK Prep:</b> gain since the current KvK prep began (only when a KvK is set).</li><li><b>All:</b> gain from the player’s first to their latest reading.</li><li><b>Custom:</b> pick two days; the gain runs from the first to the last reading in that range.</li></ul>' +
+                '<h3>Choosing a player</h3><ul><li>Tap the picture and name (“Change player”) to search for another player.</li><li>Tap a name in the Top 10 to see that player’s growth.</li></ul>' +
+        '<h3>Period</h3><ul><li><b>1 day, 7 days, 30 days:</b> gain from the reading closest to the start of the period to the latest reading. If the readings don’t fit exactly, a note says so.</li><li><b>Since KvK Prep:</b> gain since the current KvK prep began (only when a KvK is set).</li><li><b>Prep only (Mon–Fri):</b> gain during the five prep days only, from the start to the last reading before the prep ends (Saturday 10:00 UTC). The battle days with troop losses are not counted.</li><li><b>All:</b> gain from the player’s first to their latest reading.</li><li><b>Custom:</b> pick two days; the gain runs from the first to the last reading in that range.</li></ul>' +
         '<h3>Gain or % gain</h3><p><b>Gain</b> shows how much the power went up (e.g. +11.8M). <b>% gain</b> shows it relative to the starting power, so small and large accounts can be compared fairly. The other figure is shown small next to it.</p>' +
         '<h3>The chart</h3><ul><li>The line shows {m} at every reading. The golden area is the chosen period.</li><li>Vertical lines mark special days (e.g. KvK dates).</li><li>Hover over the chart or tap a point to see the date and time of the reading, the value, the change since the previous reading and the {tag} median of that change. Tap again to hide them. With a keyboard: left and right arrow keys.</li></ul>' +
         '<h3>Compared with {tag}</h3><p>The bar under the chart shows where the player stands among all members: the line is the median (half the members are above, half below), the golden area is the middle half of the members, the dot is the chosen player.</p>' +
-        '<h3>Top 10</h3><p>The ten members with the biggest gain over the chosen period. Only players still on the roster with readings for the whole period count, so nobody gains or loses a place because of missing data.</p>',
+        '<h3>Top 10</h3><p>The ten members with the biggest gain over the chosen period. Only players still on the roster with readings for the whole period count, so nobody gains or loses a place because of missing data. “Show all” opens the complete ranking. Players who missed readings in the period are listed apart below it, without a rank.</p>',
       fatal: 'Crowth could not show the data. Please reload the page.', booting: 'Loading Crowth …', langAria: 'Language'
     }
     ,
@@ -747,7 +750,7 @@ var CROWTH_CFG = (function () {
       eFile: 'Ouvert depuis le disque : le navigateur ne charge pas « {u} » directement depuis le disque.', eNet: 'Pas de connexion à la source de données.',
       now: 'à l’instant', agoM: 'il y a {n} min', agoH: 'il y a {n} h', agoD1: 'il y a 1 jour', agoD: 'il y a {n} jours',
       ally: 'By [{tag}] Momentum', barAria: 'Période et affichage', per: 'Période', show: 'Affichage', from: 'Du', to: 'Au',
-      p1d: '1 jour', p7d: '7 jours', p30d: '30 jours', pkvk: 'Depuis la prépa KvK', pall: 'Tout', pcustom: 'Personnalisé', mAbs: 'Gain', mPct: 'Gain en %',
+      p1d: '1 jour', p7d: '7 jours', p30d: '30 jours', pkvk: 'Depuis la prépa KvK', pprep: 'Prépa seule (lun–ven)', pall: 'Tout', pcustom: 'Personnalisé', mAbs: 'Gain', mPct: 'Gain en %',
       growth: 'Croissance', switchP: 'Changer de joueur', you: 'toi', youP: ' (toi)', me: 'C’est moi', meOn: '{n} est enregistré comme ton joueur. Clique pour annuler.', meOff: 'Enregistrer {n} comme ton joueur',
       meAria: 'C’est moi : {n}', hits: '{n} résultats', hit1: '1 résultat', chartRole: 'curseur du graphique', topAbs: 'gain', topPct: 'gain en %', pickTitle: 'Choisir un joueur de {tag}', search: 'Rechercher un nom', noMatch: 'Aucun résultat.', more: '{n} de plus, tape pour affiner la liste.', close: 'Fermer',
       def: '{m} = puissance totale moins puissance des troupes, donc tout sauf les troupes : héros et leur équipement, équipement du gouverneur, charmes, familiers, bâtiments, recherche. Les troupes ne comptent pas, car beaucoup de troupes de bas niveau gonflent le total sans rendre plus fort.',
@@ -762,7 +765,7 @@ var CROWTH_CFG = (function () {
       above: 'Au-dessus de la médiane {tag} · {d}', below: 'En dessous de la médiane {tag} · {d}', at: 'Pile sur la médiane {tag}',
       medLine: 'Médiane {tag} {m} · moitié centrale {a} à {b}', stripAria: '{n} {v}, médiane {tag} {m}, moitié centrale {a} à {b}',
       topH: 'Top {n} {tag}', topSub: 'par {m} · {r}', topNone: 'Un classement apparaît dès que trois joueurs {tag} ou plus ont des mesures sur {w}.',
-      topWRange: 'toute la plage de dates', topWFull: 'toute la période', rankOf: 'Rang {r} sur {n}',
+      topWRange: 'toute la plage de dates', topWFull: 'toute la période', rankOf: 'Rang {r} sur {n}', showAll: 'Afficher les {n}', showTop: 'Afficher seulement le top 10', rankH: 'Classement {tag}', incH: 'Sans mesures complètes sur la période ({n})',
       latest: 'la plus récente', rdHint: 'Touche un point du graphique ou survole-le pour voir les détails.', change: 'Variation', changeSpan: 'Variation · {s}', median: 'Médiane {tag}',
       chartAria: '{m} à chaque mesure, du {a} au {b}{h}{k}. Clique sur une mesure ou utilise les flèches gauche et droite pour voir ses valeurs.',
       chartH: ', période du {a} au {b} mise en évidence', chartK: ', marqué : {d}',
@@ -773,12 +776,12 @@ var CROWTH_CFG = (function () {
       how: ''  +
         '<div class="how-key"><h3>Pourquoi {m} ?</h3><p><b>{m} est l’indicateur idéal pour mesurer la vraie croissance.</b> C’est la puissance totale sans les troupes : héros et leur équipement, équipement du gouverneur, charmes, familiers, bâtiments et recherche.</p><ul><li><b>Un vrai progrès :</b> elle augmente quand un compte devient vraiment plus fort, grâce aux héros, à l’équipement, à la recherche et aux bâtiments.</li><li><b>Impossible à gonfler :</b> des masses de troupes de bas niveau font monter la puissance totale sans rendre personne plus fort. {m} ne se laisse pas embellir ainsi.</li><li><b>Peu sensible aux combats :</b> les pertes de troupes en KvK ou lors d’attaques font baisser la puissance totale alors que le compte n’est pas plus faible. {m} n’en est presque pas affecté.</li><li><b>Comparaison équitable :</b> avec « Gain en % », grands et petits comptes se comparent directement.</li></ul></div>' +
         '<h3>Que montre Crowth ?</h3><p>Crowth montre la croissance des membres de {tag}, mesurée en {m}. Les valeurs proviennent de mesures régulières que l’admin ajoute en général une fois par jour. Tu n’as rien à faire : recharge simplement la page pour voir les données les plus récentes.</p>' +
-                '<h3>Choisir un joueur</h3><ul><li>Touche la photo et le nom (« Changer de joueur ») pour chercher un autre joueur.</li><li><b>C’est moi</b> mémorise ton joueur sur cet appareil. À la prochaine ouverture, tu te vois directement, et tu es marqué « toi » dans les listes.</li><li>Touche un nom dans le Top 10 pour voir sa croissance.</li></ul>' +
-        '<h3>Période</h3><ul><li><b>1 jour, 7 jours, 30 jours :</b> gain entre la mesure la plus proche du début de la période et la mesure la plus récente. Si les mesures ne tombent pas pile, une note l’indique.</li><li><b>Depuis la prépa KvK :</b> gain depuis le début de la préparation KvK en cours (seulement si un KvK est enregistré).</li><li><b>Tout :</b> gain entre la première et la dernière mesure du joueur.</li><li><b>Personnalisé :</b> choisis deux jours ; le calcul va de la première à la dernière mesure dans cette plage.</li></ul>' +
+                '<h3>Choisir un joueur</h3><ul><li>Touche la photo et le nom (« Changer de joueur ») pour chercher un autre joueur.</li><li>Touche un nom dans le Top 10 pour voir sa croissance.</li></ul>' +
+        '<h3>Période</h3><ul><li><b>1 jour, 7 jours, 30 jours :</b> gain entre la mesure la plus proche du début de la période et la mesure la plus récente. Si les mesures ne tombent pas pile, une note l’indique.</li><li><b>Depuis la prépa KvK :</b> gain depuis le début de la préparation KvK en cours (seulement si un KvK est enregistré).</li><li><b>Prépa seule (lun–ven) :</b> gain pendant les cinq jours de préparation seulement, du début à la dernière mesure avant la fin de la prépa (samedi 10:00 UTC). Les jours de bataille avec pertes de troupes ne comptent pas.</li><li><b>Tout :</b> gain entre la première et la dernière mesure du joueur.</li><li><b>Personnalisé :</b> choisis deux jours ; le calcul va de la première à la dernière mesure dans cette plage.</li></ul>' +
         '<h3>Gain ou gain en %</h3><p><b>Gain</b> montre de combien la puissance a augmenté (p. ex. +11,8M). <b>Gain en %</b> le montre par rapport à la puissance de départ, ce qui permet de comparer équitablement petits et grands comptes. L’autre valeur est affichée en petit à côté.</p>' +
         '<h3>Le graphique</h3><ul><li>La ligne montre {m} à chaque mesure. La zone dorée est la période choisie.</li><li>Les lignes verticales marquent des jours particuliers (p. ex. dates KvK).</li><li>Survole le graphique ou touche un point : la date et l’heure de la mesure, la valeur, la variation depuis la mesure précédente et la médiane {tag} de cette variation apparaissent. Touche à nouveau pour masquer. Au clavier : flèches gauche et droite.</li></ul>' +
         '<h3>Comparaison avec {tag}</h3><p>La barre sous le graphique montre où se situe le joueur par rapport à tous les membres : le trait est la médiane (la moitié des membres est au-dessus, l’autre moitié en dessous), la zone dorée la moitié centrale des membres, le point le joueur choisi.</p>' +
-        '<h3>Top 10</h3><p>Les dix membres avec le plus gros gain sur la période choisie. Seuls comptent les joueurs encore dans le roster et mesurés sur toute la période, pour que personne ne soit avantagé ou désavantagé par des données manquantes.</p>'
+        '<h3>Top 10</h3><p>Les dix membres avec le plus gros gain sur la période choisie. Seuls comptent les joueurs encore dans le roster et mesurés sur toute la période, pour que personne ne soit avantagé ou désavantagé par des données manquantes. « Afficher les … » ouvre le classement complet. Les joueurs à qui il manque des mesures sur la période sont listés à part en dessous, sans rang.</p>'
     },
     es: {
       loading: 'Cargando datos …', live: 'En directo', offline: 'Modo sin conexión', preview: 'Vista previa, no publicada', embedded: 'Datos integrados',
@@ -788,7 +791,7 @@ var CROWTH_CFG = (function () {
       eFile: 'Abierto desde el disco: el navegador no carga «{u}» directamente desde el disco.', eNet: 'Sin conexión con la fuente de datos.',
       now: 'ahora mismo', agoM: 'hace {n} min', agoH: 'hace {n} h', agoD1: 'hace 1 día', agoD: 'hace {n} días',
       ally: 'By [{tag}] Momentum', barAria: 'Periodo y visualización', per: 'Periodo', show: 'Mostrar', from: 'Desde', to: 'Hasta',
-      p1d: '1 día', p7d: '7 días', p30d: '30 días', pkvk: 'Desde la prep. KvK', pall: 'Todo', pcustom: 'Personalizado', mAbs: 'Aumento', mPct: '% aumento',
+      p1d: '1 día', p7d: '7 días', p30d: '30 días', pkvk: 'Desde la prep. KvK', pprep: 'Solo prep. (lun–vie)', pall: 'Todo', pcustom: 'Personalizado', mAbs: 'Aumento', mPct: '% aumento',
       growth: 'Crecimiento', switchP: 'Cambiar jugador', you: 'tú', youP: ' (tú)', me: 'Este soy yo', meOn: '{n} está guardado como tu jugador. Haz clic para quitarlo.', meOff: 'Guardar {n} como tu jugador',
       meAria: 'Este soy yo: {n}', hits: '{n} resultados', hit1: '1 resultado', chartRole: 'control deslizante del gráfico', topAbs: 'aumento', topPct: '% aumento', pickTitle: 'Elegir un jugador de {tag}', search: 'Buscar por nombre', noMatch: 'Sin resultados.', more: '{n} más, escribe para acotar la lista.', close: 'Cerrar',
       def: '{m} = poder total menos poder de tropas, es decir, todo lo que no son tropas: héroes y su equipo, equipo del gobernador, amuletos, mascotas, edificios, investigación. Las tropas no cuentan porque muchas tropas de nivel bajo inflan el total sin hacerte más fuerte.',
@@ -803,7 +806,7 @@ var CROWTH_CFG = (function () {
       above: 'Por encima de la mediana de {tag} · {d}', below: 'Por debajo de la mediana de {tag} · {d}', at: 'Justo en la mediana de {tag}',
       medLine: 'Mediana de {tag} {m} · mitad central {a} a {b}', stripAria: '{n} {v}, mediana de {tag} {m}, mitad central {a} a {b}',
       topH: 'Top {n} {tag}', topSub: 'por {m} · {r}', topNone: 'La clasificación aparece cuando tres o más jugadores de {tag} tienen mediciones durante {w}.',
-      topWRange: 'todo el rango de fechas', topWFull: 'todo el periodo', rankOf: 'Puesto {r} de {n}',
+      topWRange: 'todo el rango de fechas', topWFull: 'todo el periodo', rankOf: 'Puesto {r} de {n}', showAll: 'Mostrar los {n}', showTop: 'Mostrar solo el top 10', rankH: 'Clasificación {tag}', incH: 'Sin mediciones completas en el periodo ({n})',
       latest: 'más reciente', rdHint: 'Toca un punto del gráfico o pasa el ratón por encima para ver los detalles.', change: 'Cambio', changeSpan: 'Cambio · {s}', median: 'Mediana de {tag}',
       chartAria: '{m} en cada medición, {a} a {b}{h}{k}. Haz clic en una medición o usa las flechas izquierda y derecha para ver sus valores.',
       chartH: ', periodo {a} a {b} resaltado', chartK: ', marcado: {d}',
@@ -814,12 +817,12 @@ var CROWTH_CFG = (function () {
       how: ''  +
         '<div class="how-key"><h3>¿Por qué {m}?</h3><p><b>{m} es la cifra ideal para medir el crecimiento real.</b> Es el poder total sin tropas: héroes y su equipo, equipo del gobernador, amuletos, mascotas, edificios e investigación.</p><ul><li><b>Progreso real:</b> sube cuando una cuenta se hace de verdad más fuerte, gracias a héroes, equipo, investigación y edificios.</li><li><b>No se puede inflar:</b> montones de tropas de nivel bajo suben el poder total sin hacer a nadie más fuerte. {m} no se puede maquillar así.</li><li><b>Apenas depende de los combates:</b> las pérdidas de tropas en el KvK o en ataques bajan el poder total aunque la cuenta no sea más débil. A {m} casi no le afecta.</li><li><b>Comparación justa:</b> con «% aumento» se comparan directamente cuentas grandes y pequeñas.</li></ul></div>' +
         '<h3>¿Qué muestra Crowth?</h3><p>Crowth muestra cuánto crecen los miembros de {tag}, medido en {m}. Los valores vienen de mediciones periódicas que el admin añade normalmente una vez al día. No tienes que hacer nada: solo vuelve a cargar la página para ver los datos más recientes.</p>' +
-                '<h3>Elegir jugador</h3><ul><li>Toca la foto y el nombre («Cambiar jugador») para buscar a otro jugador.</li><li><b>Este soy yo</b> guarda tu jugador en este dispositivo. La próxima vez te verás directamente y aparecerás marcado con «tú» en las listas.</li><li>Toca un nombre del Top 10 para ver su crecimiento.</li></ul>' +
-        '<h3>Periodo</h3><ul><li><b>1 día, 7 días, 30 días:</b> aumento desde la medición más cercana al inicio del periodo hasta la más reciente. Si las mediciones no encajan exactamente, una nota lo indica.</li><li><b>Desde la prep. KvK:</b> aumento desde el inicio de la preparación del KvK actual (solo si hay un KvK registrado).</li><li><b>Todo:</b> aumento desde la primera hasta la última medición del jugador.</li><li><b>Personalizado:</b> elige dos días; se cuenta desde la primera hasta la última medición de ese rango.</li></ul>' +
+                '<h3>Elegir jugador</h3><ul><li>Toca la foto y el nombre («Cambiar jugador») para buscar a otro jugador.</li><li>Toca un nombre del Top 10 para ver su crecimiento.</li></ul>' +
+        '<h3>Periodo</h3><ul><li><b>1 día, 7 días, 30 días:</b> aumento desde la medición más cercana al inicio del periodo hasta la más reciente. Si las mediciones no encajan exactamente, una nota lo indica.</li><li><b>Desde la prep. KvK:</b> aumento desde el inicio de la preparación del KvK actual (solo si hay un KvK registrado).</li><li><b>Solo prep. (lun–vie):</b> aumento solo durante los cinco días de preparación, desde el inicio hasta la última medición antes del final de la prep. (sábado 10:00 UTC). Los días de batalla con pérdidas de tropas no cuentan.</li><li><b>Todo:</b> aumento desde la primera hasta la última medición del jugador.</li><li><b>Personalizado:</b> elige dos días; se cuenta desde la primera hasta la última medición de ese rango.</li></ul>' +
         '<h3>Aumento o % aumento</h3><p><b>Aumento</b> muestra cuánto ha subido el poder (p. ej. +11,8M). <b>% aumento</b> lo muestra en relación con el poder inicial, así se pueden comparar con justicia cuentas pequeñas y grandes. El otro valor aparece en pequeño al lado.</p>' +
         '<h3>El gráfico</h3><ul><li>La línea muestra {m} en cada medición. La zona dorada es el periodo elegido.</li><li>Las líneas verticales marcan días especiales (p. ej. fechas de KvK).</li><li>Pasa el ratón por el gráfico o toca un punto: aparecen la fecha y hora de la medición, el valor, el cambio desde la medición anterior y la mediana de {tag} de ese cambio. Toca otra vez para ocultarlo. Con teclado: flechas izquierda y derecha.</li></ul>' +
         '<h3>Comparación con {tag}</h3><p>La barra bajo el gráfico muestra dónde está el jugador frente a todos los miembros: la raya es la mediana (la mitad de los miembros está por encima y la otra mitad por debajo), la zona dorada la mitad central de los miembros y el punto el jugador elegido.</p>' +
-        '<h3>Top 10</h3><p>Los diez miembros con mayor aumento en el periodo elegido. Solo cuentan los jugadores que siguen en el roster y tienen mediciones de todo el periodo, para que nadie salga ganando o perdiendo por falta de datos.</p>'
+        '<h3>Top 10</h3><p>Los diez miembros con mayor aumento en el periodo elegido. Solo cuentan los jugadores que siguen en el roster y tienen mediciones de todo el periodo, para que nadie salga ganando o perdiendo por falta de datos. «Mostrar los …» abre la clasificación completa. Los jugadores a los que les faltan mediciones en el periodo aparecen aparte debajo, sin puesto.</p>'
     }
   };
   let LANG = (() => { const s = lsGet('crowth:lang'); if (I18N[s]) return s; const m = /^(de|fr|es)\b/i.exec(navigator.language || ''); return m ? m[1].toLowerCase() : 'en'; })();
@@ -1180,16 +1183,16 @@ var CROWTH_CFG = (function () {
   }
 
   /* ======== Growth (aus dem Momentum Dashboard, Widget v178) ======== */
-  const VIEW_KEY = 'crowth:view:v1', ME_KEY = 'crowth:me:v1';
+  const VIEW_KEY = 'crowth:view:v1';
+  try { window.localStorage.removeItem('crowth:me:v1'); } catch (e) { /* kein Speicher: egal */ }   // the old "this is me" choice is dropped
   let D = null, T = [], PL = [], TAG = 'EVO', MN = 'Combat Power', DMIN = '', DMAX = '', refT = 0, refT0 = 0, KVK = null, MARK_DAYS = [];
-  let ME = lsGet(ME_KEY) || '', CH = null, PIN = null, HOV = null;
+  let ALLR = false, CH = null, PIN = null, HOV = null;
   let ST = { k: null, per: '7d', mode: 'abs', from: '', to: '' };
   const PSEC = { '1d': DAY, '7d': 7 * DAY, '30d': 30 * DAY };
-  const PER_KEYS = ['1d', '7d', '30d', 'kvk', 'all', 'custom'];
-  const periods = () => PER_KEYS.filter((p) => p !== 'kvk' || KVK).map((p) => [p, t('p' + p)]);
+  const PER_KEYS = ['1d', '7d', '30d', 'kvk', 'prep', 'all', 'custom'];
+  const periods = () => PER_KEYS.filter((p) => (p !== 'kvk' && p !== 'prep') || KVK).map((p) => [p, t('p' + p)]);
   const ekey = (e) => 'p|' + e.n;
   const lastIdx = (s) => { for (let i = s.length - 1; i >= 0; i--) if (s[i] != null) return i; return -1; };
-  const isMe = (e) => !!ME && e.n === ME;
   try { const v = JSON.parse(lsGet(VIEW_KEY) || 'null');
     if (v && PER_KEYS.indexOf(v.per) >= 0 && (v.mode === 'abs' || v.mode === 'pct'))
       ST = { k: typeof v.k === 'string' && v.k.startsWith('p|') ? v.k : null, per: v.per, mode: v.mode, from: isDay(v.from) ? v.from : '', to: isDay(v.to) ? v.to : '' }; } catch (e) { /* alter Zustand: egal */ }
@@ -1203,18 +1206,29 @@ var CROWTH_CFG = (function () {
     // the newest reading that at least half of the members have: a member whose last reading is older has left the roster
     refT = 0; T.forEach((x, i) => { if (x > refT && PL.filter((e) => e.cp[i] != null).length * 2 >= PL.length) refT = x; });
     refT0 = 0; for (let i = 0; i < T.length; i++) if (PL.filter((e) => e.cp[i] != null).length * 2 >= PL.length) { refT0 = T[i]; break; }   // the first reading of most members
-    if (ST.per === 'kvk' && !KVK) ST.per = '7d';
+    if ((ST.per === 'kvk' || ST.per === 'prep') && !KVK) ST.per = '7d';
     const pi = pt != null ? T.indexOf(pt) : -1;
     PIN = pi >= 0 ? { k: pk, i: pi } : null; HOV = null;
   }
 
   // gain of one series over a period: baseline = the reading closest to the wanted start (within a tolerance), for
   // "Since KvK Prep" the last one before the prep started or else the first one after it
+  const PREP_LEN = 5 * DAY + 10 * 3600;
+  const prepWin = (end) => { const start = KVK.start + Math.floor((end - KVK.start) / KVK.cyc) * KVK.cyc; return { start: start, end: start + PREP_LEN }; };
+  // the end reading most members have inside the prep (a member whose own end reading is older is not a full period)
+  const prepRef = () => { const w = prepWin(T[T.length - 1]); let r = 0; T.forEach((x, i) => { if (x <= w.end && x > w.start && PL.filter((e) => e.cp[i] != null).length * 2 >= PL.length) r = x; }); return r; };
   function gainOf(e, per) {
     const s = e.cp, li = lastIdx(s); if (li < 0) return { none: 'nodata' };
     if (per === 'custom') return gainRange(s);
     if (per === 'all') { let bi = -1; for (let i = 0; i < li; i++) if (s[i] != null) { bi = i; break; } return bi < 0 ? { none: 'history', li: li, end: T[li] } : fin(s, bi, li, false, false); }
     const end = T[li];
+    if (per === 'prep') {   // Mon 00:00 to Sat 10:00 UTC: the last reading before the start to the last one before the end of the prep
+      const w = prepWin(end); let bi = -1, ei = -1;
+      for (let i = 0; i < li; i++) if (s[i] != null && T[i] <= w.start + H3 && T[i] >= w.start - 2 * DAY) bi = i;
+      if (bi < 0) for (let i = 0; i < li; i++) if (s[i] != null && T[i] > w.start) { bi = i; break; }
+      if (bi >= 0) for (let i = bi + 1; i <= li; i++) if (s[i] != null && T[i] <= w.end) ei = i;
+      return bi < 0 || ei < 0 ? { none: 'history', li: li, end: end, start: w.start } : fin(s, bi, ei, T[bi] > w.start + H3, false);
+    }
     if (per === 'kvk') {
       const start = KVK.start + Math.floor((end - KVK.start) / KVK.cyc) * KVK.cyc; let bi = -1;
       for (let i = 0; i < li; i++) if (s[i] != null && T[i] <= start + H3 && T[i] >= start - 2 * DAY) bi = i;
@@ -1267,7 +1281,7 @@ var CROWTH_CFG = (function () {
     ST.from = a; ST.to = b;
   }
   const val = (e) => { const i = lastIdx(e.cp); return i < 0 ? -1 : e.cp[i]; };
-  const first = () => PL.find(isMe) || PL.slice().sort((a, b) => val(b) - val(a))[0];
+  const first = () => PL.slice().sort((a, b) => val(b) - val(a))[0];
   const cur = () => PL.find((e) => ekey(e) === ST.k) || first();
   const initial = (e) => (Array.from(e.n).find((c) => /[\p{L}\p{N}]/u.test(c)) || '?').toUpperCase();
   const ini = (ch, sz, xl) => '<span class="gw-av ini' + (xl ? ' xl' : '') + '" style="width:' + sz + 'px;height:' + sz + 'px;font-size:' + Math.round(sz * 0.42) + 'px" aria-hidden="true">' + esc(ch) + '</span>';
@@ -1342,32 +1356,30 @@ var CROWTH_CFG = (function () {
   }
   function renderControls() {
     const ps = periods();
-    $('gwPer').innerHTML = ps.map((x) => '<button type="button" class="es-pill' + (x[0] === ST.per ? ' on' : '') + '" data-p="' + x[0] + '" aria-pressed="' + (x[0] === ST.per) + '">' + esc(x[1]) + '</button>').join('');
+    const fillSel = (id, opts, val) => { const n = $(id), sig = JSON.stringify(opts); if (n.dataset.sig !== sig) { n.innerHTML = opts.map((o) => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join(''); n.dataset.sig = sig; } n.value = val; };
+    fillSel('gwPerSel', ps, ST.per);
     $('gwDates').hidden = ST.per !== 'custom' || !DMIN;
     if (ST.per === 'custom') { fixRange(); [['gwFrom', ST.from], ['gwTo', ST.to]].forEach((a) => { const n = $(a[0]); n.min = DMIN; n.max = DMAX; if (n.value !== a[1] && document.activeElement !== n) n.value = a[1]; }); }
     $('gwMode').innerHTML = [['abs', t('mAbs')], ['pct', t('mPct')]].map((x) => '<button type="button" class="es-pill' + (x[0] === ST.mode ? ' on' : '') + '" data-md="' + x[0] + '" aria-pressed="' + (x[0] === ST.mode) + '">' + esc(x[1]) + '</button>').join('');
   }
   function renderPlayer() {
     const e = cur(), host = $('gwBody'); HOV = null;
-    const ent = $('gwEnt'), me = $('meBtn'), kn = $('gwKName');
-    if (!e) { ent.hidden = true; me.hidden = true; kn.hidden = true; host.innerHTML = '<p class="gw-msg">' + esc(t('noData')) + '</p>'; CH = null; return; }
+    const ent = $('gwEnt'), kn = $('gwKName');
+    if (!e) { ent.hidden = true; kn.hidden = true; host.innerHTML = '<p class="gw-msg">' + esc(t('noData')) + '</p>'; CH = null; return; }
     ST.k = ekey(e);
     const many = PL.length > 1, big = host.clientWidth >= 480, pn = periods().find((x) => x[0] === ST.per)[1];
     ent.hidden = !many; kn.hidden = many;
-    const hs = big ? 120 : host.clientWidth >= 300 ? 88 : 72, nm = '<span class="gw-nm"><b>' + heroName(e.n) + '</b>' + (isMe(e) ? '<small>' + t('you') + '</small>' : '') + '</span>';
+    const hs = big ? 88 : host.clientWidth >= 300 ? 72 : 64, nm = '<span class="gw-nm"><b>' + heroName(e.n) + '</b>' + '</span>';
     ent.innerHTML = av(e, hs, true) + '<span class="gw-en">' + nm + '<span class="gw-sw">' + esc(t('switchP')) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span>';
     ent.removeAttribute('aria-label'); ent.setAttribute('aria-haspopup', 'dialog');
     kn.innerHTML = many ? '' : av(e, hs, true) + '<span class="gw-en">' + nm + '</span>';
-    me.hidden = false; me.setAttribute('aria-pressed', String(isMe(e)));
-    me.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg><span class="mt">' + esc(t('me')) + '</span>';
-    me.setAttribute('aria-label', t('meAria', { n: e.n })); me.title = isMe(e) ? t('meOn', { n: e.n }) : t('meOff', { n: e.n });
     const r = gainOf(e, ST.per);
     let html = '';
     if (r.none) {
       const lg = longest(e);
       const msg = r.none === 'nodata' ? t('noCp', { m: esc(MN), n: esc(e.n) })
         : r.none === 'range' ? t(r.n ? 'rangeOne' : 'rangeNone', { n: esc(e.n), a: esc(dShort(dayT(ST.from))), b: esc(dShort(dayT(ST.to))) })
-        : t('hist', { p: ST.per === 'kvk' ? t('histKvk') : esc(pn) }) + ' ' + (lg ? t('firstFrom', { d: esc(dShort(lg.t0)) }) : t('firstNext'));
+        : t('hist', { p: ST.per === 'kvk' || ST.per === 'prep' ? t('histKvk') : esc(pn) }) + ' ' + (lg ? t('firstFrom', { d: esc(dShort(lg.t0)) }) : t('firstNext'));
       html = '<div class="gw-res"><p class="gw-msg">' + msg + '</p>' +
         (lg ? '<p class="gw-alt">' + t('longest', { g: '<b class="mono">' + sgn(lg.g) + fmtC(lg.g) + '</b>', p: lg.pct == null ? '—' : sgn(lg.g) + fmtP(lg.pct), s: fmtSpan(lg.span), a: esc(dShort(lg.t0)), b: esc(dShort(lg.t1)) }) + '</p>' : '') + spark(e) + rdBox(e) + '</div>';
     } else {
@@ -1378,7 +1390,7 @@ var CROWTH_CFG = (function () {
         '<div class="gw-sub">' + t('subLine', { m: esc(MN), a: esc(dShort(r.t0)), b: esc(dShort(r.t1)), s: esc(fmtSpan(r.span)) }) + '</div>' +
         spark(e, r) + rdBox(e) +
         '<div class="gw-ft mono" id="gwFt"' + (pinI(e) == null ? ' hidden' : '') + '>' + fmtF(r.a) + ' → ' + fmtF(r.b) + '</div>' + standing(e, r) +
-        (r.short ? '<p class="gw-note">' + (ST.per === 'kvk' ? t('noteKvk') : t('noteShort', { s: esc(fmtSpan(r.span)), p: esc(pn) })) + '</p>'
+        (r.short ? '<p class="gw-note">' + (ST.per === 'kvk' || ST.per === 'prep' ? t('noteKvk') : t('noteShort', { s: esc(fmtSpan(r.span)), p: esc(pn) })) + '</p>'
           : r.long ? '<p class="gw-note">' + t('noteLong', { s: esc(fmtSpan(r.span)), p: esc(pn) }) + '</p>' : '') + '</div>';
     }
     host.innerHTML = html; syncChart();
@@ -1390,20 +1402,26 @@ var CROWTH_CFG = (function () {
     if (!e) { host.innerHTML = ''; return; }
     const ra = dayT(ST.from), rb = dayT(ST.to) + DAY - 1;
     const rc = ST.per === 'custom' ? T.map((x, i) => i).filter((i) => T[i] >= ra && T[i] <= rb && PL.filter((x) => x.cp[i] != null).length * 2 >= PL.length) : null;
-    const full = (o) => (rc ? rc.length >= 2 && o.x.cp[rc[0]] != null && o.x.cp[rc[rc.length - 1]] != null : ST.per === 'all' ? o.r.t1 >= refT && o.r.t0 <= refT0 : o.r.t1 >= refT && !o.r.short && !o.r.long);
+    const full = (o) => (rc ? rc.length >= 2 && o.x.cp[rc[0]] != null && o.x.cp[rc[rc.length - 1]] != null : ST.per === 'all' ? o.r.t1 >= refT && o.r.t0 <= refT0 : ST.per === 'prep' ? o.r.t1 >= prepRef() - DAY && !o.r.short : o.r.t1 >= refT && !o.r.short && !o.r.long);
     const rows = PL.map((x) => ({ x: x, r: gainOf(x, ST.per) })).filter((o) => !o.r.none && o.r.pct != null && full(o))
       .sort((a, b) => (ST.mode === 'abs' ? b.r.g - a.r.g : b.r.pct - a.r.pct) || a.x.n.localeCompare(b.x.n));
     if (rows.length < 3) { host.innerHTML = '<p class="gw-note">' + t('topNone', { tag: tg, w: t(rc ? 'topWRange' : 'topWFull') }) + '</p>'; return; }
     const top = rows.slice(0, 10), vv = (o) => (ST.mode === 'abs' ? o.r.g : o.r.pct);
-    const mx = Math.max.apply(null, top.map((o) => Math.abs(vv(o)))) || 1, w = (v) => Math.max(1, Math.round(Math.abs(v) / mx * 100));
-    $('tHeadT').textContent = t('topH', { n: top.length, tag: TAG });
+    const mx = Math.max.apply(null, top.map((o) => Math.abs(vv(o)))) || 1, w = (v) => Math.min(100, Math.max(1, Math.round(Math.abs(v) / mx * 100)));
+    $('tHeadT').textContent = ALLR && rows.length > 10 ? t('rankH', { tag: TAG }) : t('topH', { n: top.length, tag: TAG });
     $('tSub').textContent = t('topSub', { m: ST.mode === 'abs' ? t('topAbs') : t('topPct'), r: rng(rc ? Math.min.apply(null, rows.map((o) => o.r.t0)) : rows.map((o) => o.r.t0).sort((a, b) => a - b)[rows.length >> 1], Math.max.apply(null, rows.map((o) => o.r.t1))) });
-    const row = (o, i, bar) => '<button type="button" class="gw-row' + (ekey(o.x) === ST.k ? ' on" aria-current="true' : '') + '" title="' + esc(o.x.n) + '" data-k="' + esc(ekey(o.x)) + '"><span class="gw-rk mono">' + (i + 1) + '</span>' + av(o.x, 32) + '<span class="gw-rn">' + esc(o.x.n) + '</span>' + (isMe(o.x) ? '<small>' + t('you') + '</small>' : '') + '<span class="mono gw-rv">' + txtV(vv(o)) + '</span>' +
+    const row = (o, i, bar) => '<button type="button" class="gw-row' + (ekey(o.x) === ST.k ? ' on" aria-current="true' : '') + '" title="' + esc(o.x.n) + '" data-k="' + esc(ekey(o.x)) + '"><span class="gw-rk mono">' + (i + 1) + '</span>' + av(o.x, 40) + '<span class="gw-rn">' + esc(o.x.n) + '</span>' + '<span class="mono gw-rv">' + txtV(vv(o)) + '</span>' +
       (bar ? '<i class="gw-bar" style="width:calc((100% - 46px) * ' + (w(vv(o)) / 100).toFixed(3) + ')" aria-hidden="true"></i>' : '') + '</button>';
-    let html = top.map((o, i) => row(o, i, true)).join('');
+    const all = ALLR && rows.length > 10;
+    let html = (all ? rows : top).map((o, i) => row(o, i, true)).join('');
     // the chosen player below the list with the rank, when outside the top 10
     const ci = rows.findIndex((o) => ekey(o.x) === ST.k);
-    if (ci >= 10) html += '<div class="gw-gap" aria-hidden="true"></div>' + row(rows[ci], ci, false).replace('<button ', '<button title="' + esc(t('rankOf', { r: ci + 1, n: rows.length })) + '" ');
+    if (all) {   // members without a full period: listed apart, without a rank
+      const inR = new Set(rows.map((o) => ekey(o.x))), rest = PL.filter((x) => !inR.has(ekey(x))).sort((a, b) => a.n.localeCompare(b.n));
+      if (rest.length) html += '<h3 class="gw-inc">' + esc(t('incH', { n: rest.length })) + '</h3>' + rest.map((x) => '<button type="button" class="gw-row' + (ekey(x) === ST.k ? ' on" aria-current="true' : '') + '" title="' + esc(x.n) + '" data-k="' + esc(ekey(x)) + '"><span class="gw-rk mono">–</span>' + av(x, 40) + '<span class="gw-rn">' + esc(x.n) + '</span>' + '<span class="mono gw-rv na">—</span></button>').join('');
+    }
+    if (rows.length > 10) html += '<button type="button" class="gw-more" id="gwMore" aria-expanded="' + all + '">' + esc(all ? t('showTop') : t('showAll', { n: PL.length })) + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>';
+    if (!all && ci >= 10) html += '<div class="gw-gap" aria-hidden="true"></div>' + row(rows[ci], ci, false).replace('<button ', '<button title="' + esc(t('rankOf', { r: ci + 1, n: rows.length })) + '" ');
     host.innerHTML = html;
   }
   function renderAll() { if (!D) return; renderControls(); renderPlayer(); renderTop(); }
@@ -1423,9 +1441,9 @@ var CROWTH_CFG = (function () {
   const dlg = $('growthPick'), list = $('gpList'), q = $('gpQ');
   function fill() {
     const term = flat(q.value);
-    const rows = PL.filter((e) => !term || flat(e.n).indexOf(term) >= 0).sort((a, b) => (isMe(b) ? 1 : 0) - (isMe(a) ? 1 : 0) || val(b) - val(a));
+    const rows = PL.filter((e) => !term || flat(e.n).indexOf(term) >= 0).sort((a, b) => val(b) - val(a));
     list.innerHTML = rows.slice(0, 120).map((e) => { const v = val(e);
-      return '<button type="button" class="pick' + (ekey(e) === ST.k ? ' is-cur" aria-current="true' : '') + '" title="' + esc(e.n) + '" data-k="' + esc(ekey(e)) + '"><span class="pn">' + av(e, 36) + '<span class="gw-pt">' + esc(e.n) + '</span>' + (isMe(e) ? '<small>' + t('you') + '</small>' : '') + '</span><span class="pv mono">' + (v < 0 ? '—' : fmtC(v)) + '</span></button>'; }).join('') || '<p class="pk-hint">' + esc(t('noMatch')) + '</p>';
+      return '<button type="button" class="pick' + (ekey(e) === ST.k ? ' is-cur" aria-current="true' : '') + '" title="' + esc(e.n) + '" data-k="' + esc(ekey(e)) + '"><span class="pn">' + av(e, 36) + '<span class="gw-pt">' + esc(e.n) + '</span>' + '</span><span class="pv mono">' + (v < 0 ? '—' : fmtC(v)) + '</span></button>'; }).join('') || '<p class="pk-hint">' + esc(t('noMatch')) + '</p>';
     if (rows.length > 120) list.insertAdjacentHTML('beforeend', '<p class="pk-hint">' + esc(t('more', { n: rows.length - 120 })) + '</p>');
     clearTimeout(fill.t); fill.t = setTimeout(() => { $('gpCount').textContent = term ? (rows.length === 1 ? t('hit1') : rows.length ? t('hits', { n: rows.length }) : t('noMatch')) : ''; }, 400);
   }
@@ -1445,7 +1463,7 @@ var CROWTH_CFG = (function () {
       const b = ev.target.closest('.pick'); if (b) { pickK(b.dataset.k); save(); shutPick(); renderPlayer(); renderTop(); $('gwEnt').focus(); announce(); } });
     document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !dlg.showModal && dlg.hasAttribute('open')) shutPick(); });
     $('gwEnt').addEventListener('click', openPick);
-    $('meBtn').addEventListener('click', () => { const e = cur(); if (!e) return; ME = isMe(e) ? '' : e.n; lsSet(ME_KEY, ME); renderPlayer(); renderTop(); $('meBtn').focus(); });
+    $('gwPerSel').addEventListener('change', (ev) => { if (!D) return; ST.per = ev.target.value; save(); renderAll(); announce(); });
     const info = $('gwInfo'), def = $('gwDef');
     info.addEventListener('click', () => { const on = info.getAttribute('aria-expanded') !== 'true'; info.setAttribute('aria-expanded', String(on)); def.hidden = !on; });
     $('bar').addEventListener('click', (ev) => {
@@ -1456,6 +1474,7 @@ var CROWTH_CFG = (function () {
       const n = $('bar').querySelector('button' + again); if (n) n.focus();
     });
     $('gwTop').addEventListener('click', (ev) => {
+      if (ev.target.closest('#gwMore')) { const was = ALLR; ALLR = !ALLR; renderTop(); const m = $('gwMore'); if (m) m.focus({ preventScroll: true }); if (was) $('tCard').scrollIntoView({ block: 'nearest' }); return; }
       const b = ev.target.closest('button.gw-row'); if (!b) return;
       pickK(b.dataset.k); save(); renderPlayer(); renderTop(); announce();
       const n = $('gwTop').querySelector('.gw-row.on'); if (n) n.focus({ preventScroll: true });
