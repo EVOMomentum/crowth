@@ -70,7 +70,7 @@
     Auch eine heruntergeladene crowth.html zeigt aktuelle Daten, sobald
     DATA_URL eine https-Adresse ist und das Gerät online ist.
 
-  C) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 461)
+  C) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 462)
     Im Script unter diesem Kommentar, Abschnitt "KONFIGURATION", steht die
     Zeile, die mit  const DATA_URL =  beginnt (die Beispiele hier im
     Kommentar wirken nicht). Nur den Text zwischen den Hochkommas ändern:
@@ -272,6 +272,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .gw-rdg b{display:block;font-size:13px;line-height:1.35;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gw-rdg small{display:block;font-size:11px;line-height:1.3}
 .gw-ft{margin-top:8px;font-size:12px}
+.gw-hint{margin:6px 0 0;font-size:11.5px;line-height:1.35;opacity:.75}
 .gw-msg,.gw-alt,.gw-note{margin:0;font-size:12.5px;line-height:1.45}
 .gw-alt,.gw-note{margin-top:8px}
 .gw-rng{margin-top:12px;padding-top:8px;border-top:1px solid var(--line)}
@@ -666,7 +667,7 @@ var CROWTH_CFG = (function () {
       medLine: '{tag}-Median {m} · mittlere Hälfte {a} bis {b}', stripAria: '{n} {v}, {tag}-Median {m}, mittlere Hälfte {a} bis {b}',
       topH: 'Top {n} {tag}', topSub: 'nach {m} · {r}', topNone: 'Eine Top-Liste erscheint, sobald mindestens drei {tag}-Spieler Messungen über {w} haben.',
       topWRange: 'den ganzen Datumsbereich', topWFull: 'den vollen Zeitraum', rankOf: 'Platz {r} von {n}',
-      latest: 'neueste', change: 'Änderung', changeSpan: 'Änderung · {s}', median: '{tag}-Median',
+      latest: 'neueste', rdHint: 'Für Details auf einen Punkt im Diagramm tippen oder mit der Maus darüberfahren.', change: 'Änderung', changeSpan: 'Änderung · {s}', median: '{tag}-Median',
       chartAria: '{m} je Messung, {a} bis {b}{h}{k}. Klicke auf eine Messung oder nutze die Pfeiltasten links und rechts, um ihre Werte zu sehen.',
       chartH: ', Zeitraum {a} bis {b} hervorgehoben', chartK: ', markiert: {d}',
       days: '{n} Tage', day1: '1 Tag', hours: '{n} Std.',
@@ -697,7 +698,7 @@ var CROWTH_CFG = (function () {
       medLine: '{tag} median {m} · middle half {a} to {b}', stripAria: '{n} {v}, {tag} median {m}, middle half {a} to {b}',
       topH: 'Top {n} {tag}', topSub: 'by {m} · {r}', topNone: 'A top list shows once three or more {tag} players have readings over {w}.',
       topWRange: 'the whole date range', topWFull: 'the full period', rankOf: 'Rank {r} of {n}',
-      latest: 'latest', change: 'Change', changeSpan: 'Change · {s}', median: '{tag} median',
+      latest: 'latest', rdHint: 'Tap a point in the chart or hover over it for details.', change: 'Change', changeSpan: 'Change · {s}', median: '{tag} median',
       chartAria: '{m} at each reading, {a} to {b}{h}{k}. Click a reading or use the left and right arrow keys to see its figures.',
       chartH: ', the period {a} to {b} highlighted', chartK: ', marked: {d}',
       days: '{n} days', day1: '1 day', hours: '{n} h',
@@ -1177,11 +1178,12 @@ var CROWTH_CFG = (function () {
     return '<p class="gw-rdh">' + esc(dTime(T[i])) + (i === lastIdx(e.cp) ? ' <small>' + t('latest') + '</small>' : '') + '</p>' +
       '<div class="gw-rdg"><div><span>' + esc(MN) + '</span><b class="mono">' + fmtF(v) + '</b></div><div><span>' + esc(lab) + '</span><b class="mono">' + chg + '</b>' + (sub ? '<small class="mono">' + sub + '</small>' : '') + '</div><div><span>' + esc(t('median', { tag: TAG })) + '</span><b class="mono">' + med + '</b></div></div>';
   }
-  const rdBox = (e) => { if (!CH) return ''; const i = pinI(e); return '<div class="gw-rd" id="gwRd">' + readout(e, i != null ? i : lastIdx(e.cp)) + '</div>'; };
+  const rdBox = (e) => { if (!CH) return ''; const i = pinI(e); return '<p class="gw-hint" id="gwHint"' + (i != null ? ' hidden' : '') + '>' + esc(t('rdHint')) + '</p><div class="gw-rd" id="gwRd"' + (i == null ? ' hidden' : '') + '>' + readout(e, i != null ? i : lastIdx(e.cp)) + '</div>'; };
   function showRd(live) {
     const e = cur(), rd = $('gwRd'); if (!e || !rd || !CH) return;
     const m = HOV != null ? HOV : pinI(e);
-    rd.innerHTML = readout(e, m != null ? m : lastIdx(e.cp)); syncChart();
+    rd.innerHTML = readout(e, m != null ? m : lastIdx(e.cp)); rd.hidden = m == null;
+    const ft = $('gwFt'), hn = $('gwHint'); if (ft) ft.hidden = m == null; if (hn) hn.hidden = m != null; syncChart();
     const g = document.querySelector('#gwBody .gw-sp'); if (g) { const o = g.querySelector('.gw-hlg'); if (o) o.remove(); if (m != null) g.insertAdjacentHTML('beforeend', hlg(m)); }
   }
 
@@ -1237,7 +1239,7 @@ var CROWTH_CFG = (function () {
         '<div class="gw-big">' + arrow(r.g) + '<b class="mono" title="' + sgn(r.g) + fmtF(Math.abs(r.g)) + '">' + bigTxt + '</b><span class="gw-p mono">' + sub + '</span></div>' +
         '<div class="gw-sub">' + t('subLine', { m: esc(MN), a: esc(dShort(r.t0)), b: esc(dShort(r.t1)), s: esc(fmtSpan(r.span)) }) + '</div>' +
         spark(e, r) + rdBox(e) +
-        '<div class="gw-ft mono">' + fmtF(r.a) + ' → ' + fmtF(r.b) + '</div>' + standing(e, r) +
+        '<div class="gw-ft mono" id="gwFt"' + (pinI(e) == null ? ' hidden' : '') + '>' + fmtF(r.a) + ' → ' + fmtF(r.b) + '</div>' + standing(e, r) +
         (r.short ? '<p class="gw-note">' + (ST.per === 'kvk' ? t('noteKvk') : t('noteShort', { s: esc(fmtSpan(r.span)), p: esc(pn) })) + '</p>'
           : r.long ? '<p class="gw-note">' + t('noteLong', { s: esc(fmtSpan(r.span)), p: esc(pn) }) + '</p>' : '') + '</div>';
     }
