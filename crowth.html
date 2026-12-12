@@ -70,7 +70,7 @@
     Auch eine heruntergeladene crowth.html zeigt aktuelle Daten, sobald
     DATA_URL eine https-Adresse ist und das Gerät online ist.
 
-  C) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 467)
+  C) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 473)
     Im Script unter diesem Kommentar, Abschnitt "KONFIGURATION", steht die
     Zeile, die mit  const DATA_URL =  beginnt (die Beispiele hier im
     Kommentar wirken nicht). Nur den Text zwischen den Hochkommas ändern:
@@ -317,7 +317,15 @@ dialog:not([open]){display:none}
 /* footer and admin tools */
 .foot{margin-top:24px;padding-bottom:36px;font-size:12.5px}
 .foot p{margin:4px 0}
-.how{margin-top:0}
+.tools{justify-content:space-between}
+#langG{margin-left:auto}
+.how{margin-top:12px}
+.how .adm{margin-top:0;padding-top:6px}
+.how-btn .chev{transition:transform .2s;transform-box:fill-box;transform-origin:center}
+@media (min-width:641px){.tools{padding-top:44px}}
+.how-btn[aria-expanded=true]{border-color:#a3843f;background:var(--gold)}
+.how-btn[aria-expanded=true] .chev{transform:rotate(180deg)}
+@media print{.how{display:none!important}}
 .how .adm-in p{margin:6px 0;line-height:1.5}
 .how .adm-in li{margin:4px 0;line-height:1.5}
 .adm{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:#fff var(--swirl) no-repeat 70% 80%/560px auto;box-shadow:var(--shadow)}
@@ -393,11 +401,13 @@ window.addEventListener('error', function () {
     </div>
   </div>
   <div class="tools">
+    <button class="hbtn how-btn" id="howBtn" type="button" aria-expanded="false" aria-controls="how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg><span id="howT">So funktioniert’s</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="pill loading" id="pill" hidden><i></i><span id="pillT">Lade Daten …</span></div><span class="sr" id="srLive" role="status" aria-live="polite"></span>
     <button class="hbtn" id="reload" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span id="reloadT">Aktualisieren</span></button>
     <div class="lang" role="group" id="langG" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button><button type="button" data-lang="de" aria-pressed="true" lang="de">DE</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button><button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   </div>
 </header>
+<section class="wrap how" id="how" hidden aria-labelledby="howT"><div class="adm"><div class="adm-in" id="howB"></div></div></section>
 <div class="notice" id="notice" hidden>
   <div class="notice-in"><b id="noticeT">Offline-Modus</b><span id="noticeR"></span><button id="retry" type="button">Erneut versuchen</button></div>
 </div>
@@ -426,10 +436,6 @@ window.addEventListener('error', function () {
 </main>
 <footer class="wrap foot">
   <p hidden><span id="fText"></span></p><p id="fStamp" hidden></p>
-  <details class="adm how" id="how">
-    <summary id="howT">So funktioniert’s</summary>
-    <div class="adm-in" id="howB"></div>
-  </details>
   <details class="adm" id="adm" lang="de">
     <summary>Für Admins <span id="aCount"></span></summary>
     <div class="adm-in">
@@ -1779,6 +1785,7 @@ var CROWTH_CFG = (function () {
       load(true);
     });
     $('retry').addEventListener('click', () => { if (!S.busy) load(true); });
+    $('howBtn').addEventListener('click', () => { const o = $('how').hidden; $('how').hidden = !o; $('howBtn').setAttribute('aria-expanded', String(o)); });
     $('langG').addEventListener('click', (ev) => {
       const b = ev.target.closest('button[data-lang]'); if (!b || b.dataset.lang === LANG) return;
       LANG = b.dataset.lang; lsSet('crowth:lang', LANG); applyLang();
