@@ -37,10 +37,20 @@
     Spieler mit Status "Left" bleiben mit ihren Punkten in den Seasons, in
     denen sie dabei waren (sie zählen in Summe, Median und Platz mit) und
     stehen mit dem Hinweis "ausgetreten" in den Listen. Wer ausgetreten ist,
-    sagt die Datei der neuesten Season. Während der Prep-Woche geht es auch:
-    Tage, die noch nicht gespielt sind, bleiben leer.
+    sagt die Datei der neuesten Season.
+    Die Spalte "Preparation state" trennt: "Joined later" = noch nicht in der
+    Allianz (wird in der Season nicht aufgeführt), "No score on record" =
+    dabei, aber ohne Punkte (steht unter "Ohne Punkte"). Während der
+    Prep-Woche geht es auch: Tage, die noch nicht gespielt sind, bleiben leer.
 
-  B) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 553)
+    KÖNIGREICH-VERGLEICH: Die Karte "Königreich-Vergleich" (z. B. K447 gegen
+    K542) zeigt Summe und Tageswerte. Die Zahlen trägt der Admin im Bereich
+    "Königreich-Vergleich eintragen" von Hand ein (der API-Zugang hat keine
+    KvK-Daten). Sie stehen im Feld "kvk" der prepweek.json. "basis": "top200" heisst: die
+    Zahlen sind Summen der Top-200-Rangliste (CSV-Export), nicht des ganzen
+    Koenigreichs; die Karte erklaert das dann.
+
+  B) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 608)
     const DATA_URL = 'prepweek.json';
     Eine andere Adresse (https) oder '' (dann gelten nur die eingebetteten
     Daten) ist möglich. FETCH_TIMEOUT_MS und AUTO_REFRESH_MIN stehen darunter.
@@ -398,7 +408,6 @@ dialog:not([open]){display:none}
 @media (forced-colors:active){.dt-m,.gw-big b{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}.es-pill.on,.gw-row.on,.pick.is-cur,.lang button[aria-pressed=true]{outline:2px solid CanvasText;outline-offset:-2px}.gw-rb,.gw-rp,.gw-rm{forced-color-adjust:none}.gw-sp path,.gw-sp line.gw-mk,.gw-sp .gw-hlg line{stroke:CanvasText}.gw-sp path.all{opacity:.7}.gw-sp circle{fill:Canvas;stroke:CanvasText}.gw-sp circle.on,.gw-sp .gw-hlg circle{fill:Highlight;stroke:CanvasText}.gw-sp rect.gw-band{fill:Highlight;opacity:.35}.gw-bar,.pill i,.pill.live i,.pill.off i,.pill.prev i{forced-color-adjust:none;background:CanvasText}.gw-rt{border:1px solid CanvasText}.gw-rm{background:CanvasText}.gw-rp{background:Highlight;border-color:Canvas}}
 
 /* ---- Prep Week: additions to the Growth design (day bars, season rows, key figures) ---- */
-a.hbtn{text-decoration:none}
 .pw-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0 0}
 .pw-d{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;min-height:44px;padding:7px 2px 7px;border:1px solid transparent;border-radius:12px;background:none;font:inherit;color:var(--text);cursor:pointer}
 button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
@@ -441,6 +450,42 @@ button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
 @media (forced-colors:active){.pw-d[aria-pressed=true],.pw-d.on{outline:2px solid CanvasText;outline-offset:-2px}.pw-bar{background:CanvasText;opacity:1;forced-color-adjust:none}.pw-md,.pw-leg i{background:Highlight;forced-color-adjust:none}.pw-sr[aria-current=true]{outline:2px solid CanvasText;outline-offset:-2px}}
 @media print{.pw-bar,.pw-md,.pw-sb,.pw-leg i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .how-ex .pw-d{cursor:default}.how-ex .pw-bar{opacity:1}.how-ex .pw-days{margin-top:0}
+
+.pw-medal{font-size:17px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-style:normal;font-weight:400}
+.gw-rk .pw-medal{display:block;margin-right:-2px}
+.pw-sk .pw-medal{font-size:16px}
+.gw-sub b .pw-medal{font-size:15px;margin-right:3px;vertical-align:-1px}
+
+/* Königreich gegen Königreich */
+.grid>#kCard{grid-column:1/-1}
+.kv-in{display:grid;gap:22px;grid-template-columns:1fr}
+@media (min-width:860px){.kv-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px;align-items:start}}
+.kv-sum{padding:16px 18px 18px;border-radius:14px;background:var(--soft)}
+.kv-top{display:flex;justify-content:space-between;gap:12px;font:800 15px/1.2 var(--disp);letter-spacing:.03em}
+.kv-top span:last-child,.kv-vals b:last-child,.kv-dv>span:last-child{text-align:right}
+.kv-bar{position:relative;height:10px;border-radius:6px;background:var(--track);margin:9px 0 8px;overflow:hidden}
+.kv-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--text)}
+.kv-vals{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.kv-vals b{flex:none;font:700 21px/1.1 var(--mono)}
+.kv-lead{flex:1;min-width:0;text-align:center;font-size:12.5px;line-height:1.3}
+.kv-days{margin-top:4px}
+.kv-d{padding:11px 2px 12px;border-top:1px solid var(--line)}
+.kv-d:first-child{border-top:0}
+.kv-dh{display:flex;justify-content:space-between;gap:10px;font:700 13px/1.2 var(--sans)}
+.kv-win{font-weight:800}
+.kv-win.me{color:#0b6b4d}.kv-win.opp{color:#b3261e}
+.kv-win.kv-no{font-weight:600;color:#5b6677}
+.kv-dv{display:flex;align-items:center;gap:12px;margin-top:7px;font:600 13px/1 var(--mono)}
+.kv-dv>span{flex:none;min-width:58px}
+.kv-dv .kv-bar{flex:1;margin:0}
+.kv-form{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;margin:8px 0 10px}
+.kv-form input{width:100%;min-width:0}
+.adm .kv-chk{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}
+.kv-chk input{flex:none;width:20px;height:20px;margin:0}
+.kv-rl{font-weight:700}
+@media (forced-colors:active){.kv-bar i{background:CanvasText;forced-color-adjust:none}}
+@media (max-width:420px){.kv-vals b{font-size:18px}.kv-dv>span{min-width:50px}}
+@media print{.kv-bar{border:1px solid #000}}
 </style>
 <script>
 /* Start-Wächter: Startet das Hauptscript nicht, erscheint eine Meldung statt einer leeren Seite. */
@@ -463,7 +508,6 @@ window.addEventListener('error', function () {
     <button class="hbtn how-btn" id="howBtn" type="button" aria-expanded="false" aria-controls="how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg><span id="howT">So funktioniert’s</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="pill loading" id="pill" hidden><i></i><span id="pillT">Lade Daten …</span></div><span class="sr" id="srLive" role="status" aria-live="polite"></span>
     <button class="hbtn" id="reload" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span id="reloadT">Aktualisieren</span></button>
-    <a class="hbtn" id="toGrowth" href="crowth.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg><span id="toGrowthT">Growth</span></a>
     <div class="lang" role="group" id="langG" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button><button type="button" data-lang="de" aria-pressed="true" lang="de">DE</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button><button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   </div>
 </header>
@@ -500,6 +544,10 @@ window.addEventListener('error', function () {
       <h2 class="lbl" id="aHead"><span id="aHeadT">Allianz</span><small id="aSub"></small></h2>
       <div id="aBody"></div>
     </section>
+    <section class="card" id="kCard" aria-labelledby="kHead" hidden>
+      <h2 class="lbl" id="kHead"><span id="kHeadT">Königreich-Vergleich</span><small id="kSub"></small></h2>
+      <div id="kBody"></div>
+    </section>
   </div>
   <div class="thx-w">
     <button type="button" class="thx-b" id="thxB" aria-expanded="false" aria-controls="thx"><svg class="hh" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span id="thxBT">Besonderer Dank</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -530,12 +578,19 @@ window.addEventListener('error', function () {
         <li id="aUp">Die Datei dort hochladen, wo prepweek.html liegt, und die alte ersetzen.</li>
       </ol>
       <p><b>Wichtig:</b> Die Datei muss genau „prepweek.json“ heißen. Hat das iPhone sie umbenannt (z.&nbsp;B. „prepweek-1.json“ oder „prepweek (1).json“), vorher in der Dateien-App umbenennen. Nach ein bis zwei Minuten sehen alle die neuen Daten, wenn sie die Seite neu laden.</p>
-      <p class="adm-more">Mehrmals importieren schadet nicht: Dieselbe Season wird ersetzt, die anderen bleiben. Spieler mit Status „Left“ bleiben mit ihren Punkten in den Seasons, in denen sie dabei waren, und stehen mit dem Hinweis „ausgetreten“ in den Listen. Wer ausgetreten ist, entscheidet die Datei der neuesten Season. Die Spalte mit der Spieler-ID wird nicht gelesen und nirgends gespeichert.</p>
+      <p class="adm-more">Mehrmals importieren schadet nicht: Dieselbe Season wird ersetzt, die anderen bleiben. Spieler mit Status „Left“ bleiben mit ihren Punkten in den Seasons, in denen sie dabei waren, und stehen mit dem Hinweis „ausgetreten“ in den Listen. Wer ausgetreten ist, entscheidet die Datei der neuesten Season. Wer in der Season „Joined later“ ist (noch nicht in der Allianz), taucht dort nicht auf. „No score on record“ steht als Spieler ohne Punkte. Die Spalte mit der Spieler-ID wird nicht gelesen und nirgends gespeichert.</p>
       <label>Datei <input type="file" id="aFile" accept=".csv,.txt,text/csv,text/plain"></label>
       <label for="aIn">oder Inhalt einfügen</label>
       <textarea id="aIn" rows="6" spellcheck="false" placeholder="Name,Status,Preparation day 1,Preparation day 2,…&#10;Sparty,In alliance,1200000,3400000,…"></textarea>
       <div class="row"><label>Season <input type="number" id="aSea" min="1" max="999" step="1" inputmode="numeric"></label><label>Beginn der Prep (montags, UTC) <input type="date" id="aStart"></label></div>
       <div class="row"><button class="abtn pri" id="aApply" type="button">Übernehmen (Vorschau)</button><button class="abtn" id="aExit" type="button">Vorschau beenden</button></div>
+      <h3>Königreich-Vergleich eintragen</h3>
+      <p>Für die Karte „Königreich-Vergleich“. Die Zahlen so eintragen, wie sie im Dashboard stehen (z.&nbsp;B. 15.73B oder 891M). Was es noch nicht gibt, bleibt leer. Stammen die Zahlen aus der Top-200-Rangliste (CSV-Export des Dashboards), das Häkchen setzen, dann erklärt die Karte das. Danach „Eintragen (Vorschau)“ und wie oben „prepweek.json herunterladen“. Die Zeiten sind deine Ortszeit.</p>
+      <div class="row"><label>Season <input type="number" id="kSea" min="1" max="999" step="1" inputmode="numeric"></label><label>Königreich <input type="text" id="kK" maxlength="16" placeholder="K447" autocomplete="off"></label><label>Gegner <input type="text" id="kO" maxlength="16" placeholder="K542" autocomplete="off"></label></div>
+      <div class="kv-form" id="kGrid"></div>
+      <div class="row"><label>Stand der Summe <input type="datetime-local" id="kTotAt"></label><label>Stand der Tageswerte <input type="datetime-local" id="kDayAt"></label><label>Vorsprung laut Dashboard (leer = aus der Summe) <input type="text" id="kLead" inputmode="decimal" placeholder="214.5M" autocomplete="off"></label></div>
+      <div class="row"><label class="kv-chk"><input type="checkbox" id="kTop"> Zahlen aus der Top-200-Rangliste (nicht das ganze Königreich)</label></div>
+      <div class="row"><button class="abtn pri" id="kApply" type="button">Eintragen (Vorschau)</button><button class="abtn" id="kDel" type="button">Eintrag der Season entfernen</button></div>
       <h3>Veröffentlichen</h3>
       <div class="row"><button class="abtn pri" id="aDl" type="button">prepweek.json herunterladen</button><button class="abtn" id="aJson" type="button">JSON kopieren</button></div>
       <p class="msg" id="aMsg" role="status"></p>
@@ -570,6 +625,11 @@ const FALLBACK_DATA = /* FALLBACK_DATA:START */
     {"n": 23, "start": "2026-11-02", "updated": "2026-11-08T00:49Z"},
     {"n": 24, "start": "2026-11-30", "updated": "2026-12-05T22:20Z"}
   ],
+  "kvk": [
+    {"season": 22, "kingdom": "K447", "opponent": "K570", "total": [9000000000, 7600000000], "days": [[1800000000, 1600000000], [1800000000, 1600000000], [1300000000, 1100000000], [2500000000, 1800000000], [1400000000, 1200000000]]},
+    {"season": 23, "kingdom": "K447", "opponent": "K530", "total": [7300000000, 3600000000], "days": [[1700000000, 862000000], [1000000000, 566400000], [1200000000, 514000000], [1700000000, 658600000], [1400000000, 872600000]]},
+    {"season": 24, "kingdom": "K447", "opponent": "K542", "total": [15730000000, 15520000000], "totalAt": "2026-12-05T10:42Z", "lead": 214500000, "days": [[2280000000, 891000000], [2510000000, 3260000000], [1940000000, 2060000000], [4980000000, 5170000000], [3420000000, 3440000000]], "daysAt": "2026-12-05T10:03Z"}
+  ],
   "players": [
     {"name": "2512", "s": {"24": [1272850, 12868355, 5147010, 11603694, 5506546]}},
     {"name": "@Carole", "s": {"22": [654730, 880740, 430240, 490160, 1341200], "23": [519640, 381980, 460000, 466560, 1076770], "24": [414780, 1256039, 468000, 516160, 2762260]}},
@@ -580,6 +640,7 @@ const FALLBACK_DATA = /* FALLBACK_DATA:START */
     {"name": "BANDOLERO", "s": {"24": [1353120, 4332465, 9345444, 5714630, 31151404]}},
     {"name": "Ben Benson", "s": {"22": [1137550, 1258856, 1707600, 7248368, 1525341], "23": [2953920, 1711455, 545800, 3944335, 1374000], "24": [3987060, 2195685, 1164150, 1677176, 2594000]}},
     {"name": "Boardytaz", "s": {"22": [1190000, 764414, 740000, 2985330, 281894], "23": [2038370, 385200, 304000, 1030277, 157200], "24": [0, 1162367, 2639760, 551868, 788694]}},
+    {"name": "Bobbi", "s": {"22": [0, 0, 0, 0, 0], "23": [0, 0, 0, 0, 0], "24": [0, 0, 0, 0, 0]}},
     {"name": "BuMeR", "s": {"22": [7776020, 3404670, 2893200, 7110000, 3700240], "23": [2823010, 6431649, 4804200, 8055780, 6065863], "24": [2869400, 7784185, 2937654, 10092816, 6062285]}},
     {"name": "CC Rendaman", "s": {"22": [5663970, 4935730, 4409800, 11904264, 8534093], "23": [4082990, 8361066, 2784000, 5917708, 2861135], "24": [5639302, 16635898, 4836110, 19939335, 17667107]}},
     {"name": "Cheese", "s": {"22": [20931700, 13412737, 15134430, 9611251, 9409981], "23": [1241530, 689604, 512000, 381295, 755144], "24": [5120319, 9710016, 1165080, 3965406, 2606518]}},
@@ -783,11 +844,11 @@ var PW_CFG = (function () {
       mAbs: "Punkte",
       mPct: "% Anteil",
       pts: "Prep-Punkte",
-      toGrowth: "Growth",
       noData: "Noch keine Prep-Daten.",
       subWeek: "Season {s} · Prep Week {r}",
       subDay: "Season {s} · Tag {n} · {d}",
-      noEntry: "{n} hat in Season {s} keine Prep-Punkte (noch nicht dabei oder nichts gesammelt).",
+      noEntry: "{n} hat in Season {s} keine Prep-Punkte gesammelt.",
+      notIn: "{n} war in Season {s} nicht dabei (noch nicht in der Allianz).",
       noDay: "{n} hat an Tag {d} von Season {s} keine Prep-Punkte.",
       notYet: "noch nicht gespielt",
       daysH: "Punkte je Tag",
@@ -811,6 +872,17 @@ var PW_CFG = (function () {
       aSeaAria: "Season {n}: Summe {v}, {p} Spieler",
       playersN: "{n} Spieler",
       aNote: "Es zählt jeder, der in der Season Punkte hatte, auch wer inzwischen ausgetreten ist.",
+      kvH: "Königreich-Vergleich",
+      kvSub: "Season {s} · {k} gegen {o}",
+      kvLead: "{w} liegt vorn mit {d}",
+      kvTie: "Gleichstand",
+      kvDays: "Tag für Tag",
+      kvWin: "{w} gewinnt",
+      kvDraw: "Unentschieden",
+      kvStand: "Stand der Summe: {a} · der Tageswerte: {b}",
+      kvDiff: "Die Werte sind gerundet und können zu verschiedenen Zeiten erfasst worden sein, deshalb ergeben die fünf Tage nicht genau die Summe.",
+      kvTop: "Gezählt werden die Punkte der Top-200-Rangliste beider Königreiche, nicht aller Gouverneure. Summe und jeder Tag sind eigene Listen, deshalb ergeben die Tage nicht genau die Summe.",
+      kvMiss: "nicht erfasst",
       gone: "ausgetreten",
       goneNote: "Dieser Spieler ist inzwischen ausgetreten. Seine Punkte zählen in der Season trotzdem mit.",
       cmpSub: "Punkte über die Tage, aufsummiert · {r}",
@@ -821,7 +893,7 @@ var PW_CFG = (function () {
       foot: "Prep-Punkte der {tag}-Mitglieder · Quelle: {src}",
       fatal: "Prep Week konnte die Daten nicht anzeigen. Bitte die Seite neu laden.",
       booting: "Prep Week wird geladen …",
-      how: "<h3>Was zeigt Prep Week?</h3><p>Prep Week zeigt, wie viele Punkte jedes Mitglied von {tag} in der Prep-Woche gesammelt hat: an den fünf Tagen von Montag bis Freitag, getrennt nach Season. Die Werte stammen aus den Scorecards der Allianz, die der Admin nach jeder Prep-Woche einspielt. Du musst nichts tun: Lade die Seite einfach neu, dann siehst du den neuesten Stand.</p><h3>Season und Tag</h3><ul><li><b>Season:</b> Jede Season hat eine Prep-Woche, alle vier Wochen. Hier wählst du, welche du sehen willst.</li><li><b>Tag:</b> Die ganze Woche oder ein einzelner Tag. Du kannst einen Tag auch unter den Balken antippen. Nochmal tippen geht zurück zur ganzen Woche.</li></ul><h3>Punkte oder % Anteil</h3><p><b>Punkte</b> zeigt die gesammelten Punkte (z.&nbsp;B. 12,4M). <b>% Anteil</b> zeigt, wie viel das vom Gesamtergebnis der Allianz im gleichen Zeitraum ist. So lassen sich verschiedene Tage und Seasons fair vergleichen. Die jeweils andere Zahl steht klein daneben.</p><h3>Die Balken</h3><p>Jeder Balken sind die Punkte des Spielers an einem Tag. Der kurze goldene Strich ist der Median der Allianz an diesem Tag: Die Hälfte der Spieler mit Punkten hat mehr, die andere Hälfte weniger. Ein Balken über dem Strich heißt: besser als die Mitte. Ein Beispiel (der mittlere Tag ist gewählt):</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"pw-days\"><span class=\"pw-d\"><span class=\"pw-dv mono\">8.2M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:70%\"></i><i class=\"pw-md\" style=\"bottom:55%\"></i></span><span class=\"pw-dn\">Tag 1</span></span><span class=\"pw-d on\"><span class=\"pw-dv mono\">12.4M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:100%\"></i><i class=\"pw-md\" style=\"bottom:62%\"></i></span><span class=\"pw-dn\">Tag 2</span></span><span class=\"pw-d\"><span class=\"pw-dv mono\">3.1M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:27%\"></i><i class=\"pw-md\" style=\"bottom:48%\"></i></span><span class=\"pw-dn\">Tag 3</span></span></div></div><h3>Lage zum Allianz-Median</h3><p>Unter den Balken siehst du, wo der Spieler im Vergleich zu allen Spielern mit Punkten steht, im gewählten Zeitraum. Ein Beispiel:</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"gw-rt\"><i class=\"gw-rb\" style=\"left:32%;width:30%\"></i><i class=\"gw-rm\" style=\"left:44%\"></i><i class=\"gw-rp\" style=\"left:82%\"></i></div></div><ul><li><b>Der Balken</b> ist die Skala: links wenig Punkte, rechts viele. Die extremsten 5&nbsp;% an jedem Ende lässt er weg.</li><li><b>Der Strich ist der Median,</b> die Mitte der Allianz.</li><li><b>Der goldene Bereich ist die mittlere Hälfte:</b> Dort liegt die Hälfte aller Spieler.</li><li><b>Der Kreis ist der gewählte Spieler.</b> Rechts vom Strich hat er mehr Punkte als der Median, links davon weniger.</li></ul><h3>Seasons im Vergleich</h3><p>Die Zeilen unter dem Spieler zeigen seine Punkte in jeder Season im gleichen Zeitraum (ganze Woche oder derselbe Tag), mit Platz. Ein Tipp wechselt die Season.</p><h3>Top 10</h3><p>Die Spieler mit den meisten Punkten im gewählten Zeitraum. Gleich viele Punkte bedeuten denselben Platz. Über „Alle … anzeigen“ siehst du die ganze Rangliste, am Ende stehen die Spieler ohne Punkte.</p><h3>Allianz</h3><p>Der Kasten unten fasst {tag} zusammen: Summe, Durchschnitt und Median, die Summe je Tag und alle Seasons nebeneinander. Es zählt jeder, der in der Season Punkte hatte, auch wer inzwischen ausgetreten ist. Solche Spieler stehen mit dem Hinweis „ausgetreten“ in den Listen.</p><h3>Vergleichen</h3><p>Unter „Spieler“ schaltest du von „Einzeln“ auf „Vergleich“ und wählst bis zu fünf Spieler. Das Diagramm zeigt für jeden die aufsummierten Punkte von Tag 1 bis 5. Der gewählte Tag ist golden hinterlegt. Die Auswahl bleibt nur auf deinem Gerät gespeichert.</p><h3>Läuft die Prep-Woche noch?</h3><p>Wurde eine Season mitten in der Woche eingespielt, sind spätere Tage noch leer und der letzte Tag ist noch nicht vollständig. Das steht dann als Hinweis unter den Balken. Stand der Daten: {stand}.</p>"
+      how: "<h3>Was zeigt Prep Week?</h3><p>Prep Week zeigt, wie viele Punkte jedes Mitglied von {tag} in der Prep-Woche gesammelt hat: an den fünf Tagen von Montag bis Freitag, getrennt nach Season. Die Werte stammen aus den Scorecards der Allianz, die der Admin nach jeder Prep-Woche einspielt. Du musst nichts tun: Lade die Seite einfach neu, dann siehst du den neuesten Stand.</p><h3>Season und Tag</h3><ul><li><b>Season:</b> Jede Season hat eine Prep-Woche, alle vier Wochen. Hier wählst du, welche du sehen willst.</li><li><b>Tag:</b> Die ganze Woche oder ein einzelner Tag. Du kannst einen Tag auch unter den Balken antippen. Nochmal tippen geht zurück zur ganzen Woche.</li></ul><h3>Punkte oder % Anteil</h3><p><b>Punkte</b> zeigt die gesammelten Punkte (z.&nbsp;B. 12,4M). <b>% Anteil</b> zeigt, wie viel das vom Gesamtergebnis der Allianz im gleichen Zeitraum ist. So lassen sich verschiedene Tage und Seasons fair vergleichen. Die jeweils andere Zahl steht klein daneben.</p><h3>Die Balken</h3><p>Jeder Balken sind die Punkte des Spielers an einem Tag. Der kurze goldene Strich ist der Median der Allianz an diesem Tag: Die Hälfte der Spieler mit Punkten hat mehr, die andere Hälfte weniger. Ein Balken über dem Strich heißt: besser als die Mitte. Ein Beispiel (der mittlere Tag ist gewählt):</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"pw-days\"><span class=\"pw-d\"><span class=\"pw-dv mono\">8.2M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:70%\"></i><i class=\"pw-md\" style=\"bottom:55%\"></i></span><span class=\"pw-dn\">Tag 1</span></span><span class=\"pw-d on\"><span class=\"pw-dv mono\">12.4M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:100%\"></i><i class=\"pw-md\" style=\"bottom:62%\"></i></span><span class=\"pw-dn\">Tag 2</span></span><span class=\"pw-d\"><span class=\"pw-dv mono\">3.1M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:27%\"></i><i class=\"pw-md\" style=\"bottom:48%\"></i></span><span class=\"pw-dn\">Tag 3</span></span></div></div><h3>Lage zum Allianz-Median</h3><p>Unter den Balken siehst du, wo der Spieler im Vergleich zu allen Spielern mit Punkten steht, im gewählten Zeitraum. Ein Beispiel:</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"gw-rt\"><i class=\"gw-rb\" style=\"left:32%;width:30%\"></i><i class=\"gw-rm\" style=\"left:44%\"></i><i class=\"gw-rp\" style=\"left:82%\"></i></div></div><ul><li><b>Der Balken</b> ist die Skala: links wenig Punkte, rechts viele. Die extremsten 5&nbsp;% an jedem Ende lässt er weg.</li><li><b>Der Strich ist der Median,</b> die Mitte der Allianz.</li><li><b>Der goldene Bereich ist die mittlere Hälfte:</b> Dort liegt die Hälfte aller Spieler.</li><li><b>Der Kreis ist der gewählte Spieler.</b> Rechts vom Strich hat er mehr Punkte als der Median, links davon weniger.</li></ul><h3>Seasons im Vergleich</h3><p>Die Zeilen unter dem Spieler zeigen seine Punkte in jeder Season im gleichen Zeitraum (ganze Woche oder derselbe Tag), mit Platz. Ein Tipp wechselt die Season.</p><h3>Top 10</h3><p>Die Spieler mit den meisten Punkten im gewählten Zeitraum. Gleich viele Punkte bedeuten denselben Platz. Über „Alle … anzeigen“ siehst du die ganze Rangliste, am Ende stehen die Spieler ohne Punkte. Wer in der Season noch nicht in der Allianz war, wird dort nicht aufgeführt.</p><h3>Allianz</h3><p>Der Kasten unten fasst {tag} zusammen: Summe, Durchschnitt und Median, die Summe je Tag und alle Seasons nebeneinander. Es zählt jeder, der in der Season Punkte hatte, auch wer inzwischen ausgetreten ist. Solche Spieler stehen mit dem Hinweis „ausgetreten“ in den Listen.</p><h3>Königreich-Vergleich</h3><p>Liegen Daten vor, zeigt eine eigene Karte, wie unser Königreich in der Prep gegen das gegnerische abgeschnitten hat: die Summe und Tag für Tag, wer den Tag gewonnen hat. Die Werte trägt der Admin von Hand ein; die Karte nennt den Stand.</p><h3>Vergleichen</h3><p>Unter „Spieler“ schaltest du von „Einzeln“ auf „Vergleich“ und wählst bis zu fünf Spieler. Das Diagramm zeigt für jeden die aufsummierten Punkte von Tag 1 bis 5. Der gewählte Tag ist golden hinterlegt. Die Auswahl bleibt nur auf deinem Gerät gespeichert.</p><h3>Läuft die Prep-Woche noch?</h3><p>Wurde eine Season mitten in der Woche eingespielt, sind spätere Tage noch leer und der letzte Tag ist noch nicht vollständig. Das steht dann als Hinweis unter den Balken. Stand der Daten: {stand}.</p>"
     },
     en: {
       loading: "Loading data …",
@@ -901,11 +973,11 @@ var PW_CFG = (function () {
       mAbs: "Points",
       mPct: "% share",
       pts: "Prep points",
-      toGrowth: "Growth",
       noData: "No prep data yet.",
       subWeek: "Season {s} · Prep Week {r}",
       subDay: "Season {s} · Day {n} · {d}",
-      noEntry: "{n} has no prep points in Season {s} (not in the alliance yet, or collected nothing).",
+      noEntry: "{n} collected no prep points in Season {s}.",
+      notIn: "{n} was not in the alliance in Season {s} (not there yet).",
       noDay: "{n} has no prep points on day {d} of Season {s}.",
       notYet: "not played yet",
       daysH: "Points per day",
@@ -929,6 +1001,17 @@ var PW_CFG = (function () {
       aSeaAria: "Season {n}: total {v}, {p} players",
       playersN: "{n} players",
       aNote: "Everyone who had points in the Season counts, including players who have left since.",
+      kvH: "Kingdom comparison",
+      kvSub: "Season {s} · {k} vs {o}",
+      kvLead: "{w} leads by {d}",
+      kvTie: "Tied",
+      kvDays: "Day by day",
+      kvWin: "{w} wins",
+      kvDraw: "Draw",
+      kvStand: "Total as of: {a} · daily values: {b}",
+      kvDiff: "The values are rounded and may have been captured at different times, so the five days do not add up exactly to the total.",
+      kvTop: "Counts the points of the top-200 ranking of both kingdoms, not every governor. The total and each day are separate lists, so the days do not add up exactly to the total.",
+      kvMiss: "not recorded",
       gone: "left",
       goneNote: "This player has left the alliance since. Their points still count in the Season.",
       cmpSub: "Points over the days, running total · {r}",
@@ -939,7 +1022,7 @@ var PW_CFG = (function () {
       foot: "Prep points of the {tag} members · Source: {src}",
       fatal: "Prep Week could not show the data. Please reload the page.",
       booting: "Loading Prep Week …",
-      how: "<h3>What does Prep Week show?</h3><p>Prep Week shows how many points each member of {tag} collected in Prep Week: on the five days from Monday to Friday, by Season. The figures come from the alliance scorecards, which the admin adds after each Prep Week. You do not have to do anything: just reload the page to see the latest.</p><h3>Season and day</h3><ul><li><b>Season:</b> Each Season has one Prep Week, every four weeks. Choose which one you want to see.</li><li><b>Day:</b> The whole week or a single day. You can also tap a day below the bars. Tap again to go back to the whole week.</li></ul><h3>Points or % share</h3><p><b>Points</b> shows the points collected (e.g. 12.4M). <b>% share</b> shows how much that is of the alliance total in the same period, so different days and Seasons can be compared fairly. The other figure sits beside it, smaller.</p><h3>The bars</h3><p>Each bar is the player’s points on one day. The short gold line is the alliance median on that day: half of the players with points have more, the other half fewer. A bar above the line means better than the middle. An example (the middle day is selected):</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"pw-days\"><span class=\"pw-d\"><span class=\"pw-dv mono\">8.2M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:70%\"></i><i class=\"pw-md\" style=\"bottom:55%\"></i></span><span class=\"pw-dn\">Day 1</span></span><span class=\"pw-d on\"><span class=\"pw-dv mono\">12.4M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:100%\"></i><i class=\"pw-md\" style=\"bottom:62%\"></i></span><span class=\"pw-dn\">Day 2</span></span><span class=\"pw-d\"><span class=\"pw-dv mono\">3.1M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:27%\"></i><i class=\"pw-md\" style=\"bottom:48%\"></i></span><span class=\"pw-dn\">Day 3</span></span></div></div><h3>Position against the alliance median</h3><p>Below the bars you can see where the player stands among all players with points in the chosen period. An example:</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"gw-rt\"><i class=\"gw-rb\" style=\"left:32%;width:30%\"></i><i class=\"gw-rm\" style=\"left:44%\"></i><i class=\"gw-rp\" style=\"left:82%\"></i></div></div><ul><li><b>The bar</b> is the scale: few points on the left, many on the right. It leaves out the most extreme 5% at each end.</li><li><b>The line is the median,</b> the middle of the alliance.</li><li><b>The gold area is the middle half:</b> half of all players are in it.</li><li><b>The circle is the chosen player.</b> Right of the line they have more points than the median, left of it fewer.</li></ul><h3>Seasons compared</h3><p>The rows below the player show their points in every Season for the same period (whole week or the same day), with rank. A tap switches the Season.</p><h3>Top 10</h3><p>The players with the most points in the chosen period. The same number of points means the same rank. “Show all …” gives the full ranking, with the players without points at the end.</p><h3>Alliance</h3><p>The box at the bottom sums up {tag}: total, average and median, the total per day and all Seasons side by side. Everyone who had points in the Season counts, including players who have left since. They appear in the lists marked “left”.</p><h3>Comparing</h3><p>Under “Players”, switch from “Single” to “Compare” and choose up to five players. The chart shows each one’s running total of points from day 1 to 5. The chosen day has a gold background. Your selection is only kept on your device.</p><h3>Is Prep Week still running?</h3><p>If a Season was added in the middle of the week, later days are still empty and the latest day is not complete. A note below the bars says so. Data as of: {stand}.</p>"
+      how: "<h3>What does Prep Week show?</h3><p>Prep Week shows how many points each member of {tag} collected in Prep Week: on the five days from Monday to Friday, by Season. The figures come from the alliance scorecards, which the admin adds after each Prep Week. You do not have to do anything: just reload the page to see the latest.</p><h3>Season and day</h3><ul><li><b>Season:</b> Each Season has one Prep Week, every four weeks. Choose which one you want to see.</li><li><b>Day:</b> The whole week or a single day. You can also tap a day below the bars. Tap again to go back to the whole week.</li></ul><h3>Points or % share</h3><p><b>Points</b> shows the points collected (e.g. 12.4M). <b>% share</b> shows how much that is of the alliance total in the same period, so different days and Seasons can be compared fairly. The other figure sits beside it, smaller.</p><h3>The bars</h3><p>Each bar is the player’s points on one day. The short gold line is the alliance median on that day: half of the players with points have more, the other half fewer. A bar above the line means better than the middle. An example (the middle day is selected):</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"pw-days\"><span class=\"pw-d\"><span class=\"pw-dv mono\">8.2M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:70%\"></i><i class=\"pw-md\" style=\"bottom:55%\"></i></span><span class=\"pw-dn\">Day 1</span></span><span class=\"pw-d on\"><span class=\"pw-dv mono\">12.4M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:100%\"></i><i class=\"pw-md\" style=\"bottom:62%\"></i></span><span class=\"pw-dn\">Day 2</span></span><span class=\"pw-d\"><span class=\"pw-dv mono\">3.1M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:27%\"></i><i class=\"pw-md\" style=\"bottom:48%\"></i></span><span class=\"pw-dn\">Day 3</span></span></div></div><h3>Position against the alliance median</h3><p>Below the bars you can see where the player stands among all players with points in the chosen period. An example:</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"gw-rt\"><i class=\"gw-rb\" style=\"left:32%;width:30%\"></i><i class=\"gw-rm\" style=\"left:44%\"></i><i class=\"gw-rp\" style=\"left:82%\"></i></div></div><ul><li><b>The bar</b> is the scale: few points on the left, many on the right. It leaves out the most extreme 5% at each end.</li><li><b>The line is the median,</b> the middle of the alliance.</li><li><b>The gold area is the middle half:</b> half of all players are in it.</li><li><b>The circle is the chosen player.</b> Right of the line they have more points than the median, left of it fewer.</li></ul><h3>Seasons compared</h3><p>The rows below the player show their points in every Season for the same period (whole week or the same day), with rank. A tap switches the Season.</p><h3>Top 10</h3><p>The players with the most points in the chosen period. The same number of points means the same rank. “Show all …” gives the full ranking, with the players without points at the end. Anyone who was not yet in the alliance in that Season is not listed.</p><h3>Alliance</h3><p>The box at the bottom sums up {tag}: total, average and median, the total per day and all Seasons side by side. Everyone who had points in the Season counts, including players who have left since. They appear in the lists marked “left”.</p><h3>Kingdom comparison</h3><p>When data is available, a separate card shows how our kingdom did against the opposing one in the prep: the total and day by day, who won each day. The admin enters the values by hand; the card states the time of the data.</p><h3>Comparing</h3><p>Under “Players”, switch from “Single” to “Compare” and choose up to five players. The chart shows each one’s running total of points from day 1 to 5. The chosen day has a gold background. Your selection is only kept on your device.</p><h3>Is Prep Week still running?</h3><p>If a Season was added in the middle of the week, later days are still empty and the latest day is not complete. A note below the bars says so. Data as of: {stand}.</p>"
     },
     fr: {
       loading: "Chargement des données …",
@@ -1019,11 +1102,11 @@ var PW_CFG = (function () {
       mAbs: "Points",
       mPct: "% part",
       pts: "Points de prépa",
-      toGrowth: "Growth",
       noData: "Pas encore de données de prépa.",
       subWeek: "Season {s} · Prep Week {r}",
       subDay: "Season {s} · Jour {n} · {d}",
-      noEntry: "{n} n’a aucun point de prépa en Season {s} (pas encore dans l’alliance ou rien récolté).",
+      noEntry: "{n} n’a récolté aucun point de prépa en Season {s}.",
+      notIn: "{n} n’était pas dans l’alliance en Season {s} (pas encore là).",
       noDay: "{n} n’a aucun point de prépa au jour {d} de la Season {s}.",
       notYet: "pas encore joué",
       daysH: "Points par jour",
@@ -1047,6 +1130,17 @@ var PW_CFG = (function () {
       aSeaAria: "Season {n} : total {v}, {p} joueurs",
       playersN: "{n} joueurs",
       aNote: "Tous ceux qui ont des points dans la Season comptent, y compris ceux qui sont partis depuis.",
+      kvH: "Duel de royaumes",
+      kvSub: "Season {s} · {k} contre {o}",
+      kvLead: "{w} mène de {d}",
+      kvTie: "Égalité",
+      kvDays: "Jour par jour",
+      kvWin: "{w} gagne",
+      kvDraw: "Égalité",
+      kvStand: "Total au : {a} · valeurs par jour : {b}",
+      kvDiff: "Les valeurs sont arrondies et ont pu être relevées à des moments différents ; les cinq jours ne donnent donc pas exactement le total.",
+      kvTop: "Ce sont les points du classement top 200 des deux royaumes qui comptent, pas ceux de tous les gouverneurs. Le total et chaque jour sont des listes distinctes ; les jours ne donnent donc pas exactement le total.",
+      kvMiss: "non relevé",
       gone: "parti",
       goneNote: "Ce joueur a quitté l’alliance depuis. Ses points comptent quand même dans la Season.",
       cmpSub: "Points au fil des jours, cumulés · {r}",
@@ -1057,7 +1151,7 @@ var PW_CFG = (function () {
       foot: "Points de prépa des membres de {tag} · Source : {src}",
       fatal: "Prep Week n’a pas pu afficher les données. Veuillez recharger la page.",
       booting: "Chargement de Prep Week …",
-      how: "<h3>Que montre Prep Week ?</h3><p>Prep Week montre combien de points chaque membre de {tag} a récoltés pendant la semaine de préparation : sur les cinq jours, du lundi au vendredi, par Season. Les valeurs viennent des scorecards de l’alliance, que l’admin ajoute après chaque semaine de préparation. Rien à faire de ton côté : recharge simplement la page pour voir l’état le plus récent.</p><h3>Season et jour</h3><ul><li><b>Season :</b> chaque Season a une semaine de préparation, toutes les quatre semaines. Choisis celle que tu veux voir.</li><li><b>Jour :</b> la semaine entière ou un seul jour. Tu peux aussi toucher un jour sous les barres. Touche à nouveau pour revenir à la semaine entière.</li></ul><h3>Points ou % part</h3><p><b>Points</b> montre les points récoltés (p.&nbsp;ex. 12,4M). <b>% part</b> montre ce que cela représente du total de l’alliance sur la même période, pour comparer équitablement différents jours et Seasons. L’autre valeur figure à côté, en plus petit.</p><h3>Les barres</h3><p>Chaque barre représente les points du joueur sur un jour. Le trait doré court est la médiane de l’alliance ce jour-là : la moitié des joueurs avec des points en ont plus, l’autre moitié moins. Une barre au-dessus du trait signifie mieux que le milieu. Un exemple (le jour du milieu est choisi) :</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"pw-days\"><span class=\"pw-d\"><span class=\"pw-dv mono\">8.2M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:70%\"></i><i class=\"pw-md\" style=\"bottom:55%\"></i></span><span class=\"pw-dn\">Jour 1</span></span><span class=\"pw-d on\"><span class=\"pw-dv mono\">12.4M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:100%\"></i><i class=\"pw-md\" style=\"bottom:62%\"></i></span><span class=\"pw-dn\">Jour 2</span></span><span class=\"pw-d\"><span class=\"pw-dv mono\">3.1M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:27%\"></i><i class=\"pw-md\" style=\"bottom:48%\"></i></span><span class=\"pw-dn\">Jour 3</span></span></div></div><h3>Position par rapport à la médiane de l’alliance</h3><p>Sous les barres, tu vois où se situe le joueur parmi tous les joueurs avec des points sur la période choisie. Un exemple :</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"gw-rt\"><i class=\"gw-rb\" style=\"left:32%;width:30%\"></i><i class=\"gw-rm\" style=\"left:44%\"></i><i class=\"gw-rp\" style=\"left:82%\"></i></div></div><ul><li><b>La barre</b> est l’échelle : peu de points à gauche, beaucoup à droite. Elle laisse de côté les 5&nbsp;% les plus extrêmes à chaque bout.</li><li><b>Le trait est la médiane,</b> le milieu de l’alliance.</li><li><b>La zone dorée est la moitié centrale :</b> la moitié des joueurs s’y trouve.</li><li><b>Le cercle est le joueur choisi.</b> À droite du trait, il a plus de points que la médiane, à gauche moins.</li></ul><h3>Comparaison des Seasons</h3><p>Les lignes sous le joueur montrent ses points dans chaque Season sur la même période (semaine entière ou même jour), avec le rang. Un appui change de Season.</p><h3>Top 10</h3><p>Les joueurs avec le plus de points sur la période choisie. Le même nombre de points donne le même rang. « Afficher les … » donne le classement complet, avec les joueurs sans points à la fin.</p><h3>Alliance</h3><p>Le cadre du bas résume {tag} : total, moyenne et médiane, le total par jour et toutes les Seasons côte à côte. Tous ceux qui ont des points dans la Season comptent, y compris ceux qui sont partis depuis. Ils apparaissent dans les listes avec la mention « parti ».</p><h3>Comparer</h3><p>Sous « Joueurs », passe de « Un seul » à « Comparer » et choisis jusqu’à cinq joueurs. Le graphique montre pour chacun les points cumulés du jour 1 au jour 5. Le jour choisi a un fond doré. Ta sélection reste uniquement sur ton appareil.</p><h3>La semaine de préparation est-elle en cours ?</h3><p>Si une Season a été ajoutée en milieu de semaine, les jours suivants sont encore vides et le dernier jour n’est pas complet. Une remarque sous les barres l’indique. Données à jour au : {stand}.</p>"
+      how: "<h3>Que montre Prep Week ?</h3><p>Prep Week montre combien de points chaque membre de {tag} a récoltés pendant la semaine de préparation : sur les cinq jours, du lundi au vendredi, par Season. Les valeurs viennent des scorecards de l’alliance, que l’admin ajoute après chaque semaine de préparation. Rien à faire de ton côté : recharge simplement la page pour voir l’état le plus récent.</p><h3>Season et jour</h3><ul><li><b>Season :</b> chaque Season a une semaine de préparation, toutes les quatre semaines. Choisis celle que tu veux voir.</li><li><b>Jour :</b> la semaine entière ou un seul jour. Tu peux aussi toucher un jour sous les barres. Touche à nouveau pour revenir à la semaine entière.</li></ul><h3>Points ou % part</h3><p><b>Points</b> montre les points récoltés (p.&nbsp;ex. 12,4M). <b>% part</b> montre ce que cela représente du total de l’alliance sur la même période, pour comparer équitablement différents jours et Seasons. L’autre valeur figure à côté, en plus petit.</p><h3>Les barres</h3><p>Chaque barre représente les points du joueur sur un jour. Le trait doré court est la médiane de l’alliance ce jour-là : la moitié des joueurs avec des points en ont plus, l’autre moitié moins. Une barre au-dessus du trait signifie mieux que le milieu. Un exemple (le jour du milieu est choisi) :</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"pw-days\"><span class=\"pw-d\"><span class=\"pw-dv mono\">8.2M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:70%\"></i><i class=\"pw-md\" style=\"bottom:55%\"></i></span><span class=\"pw-dn\">Jour 1</span></span><span class=\"pw-d on\"><span class=\"pw-dv mono\">12.4M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:100%\"></i><i class=\"pw-md\" style=\"bottom:62%\"></i></span><span class=\"pw-dn\">Jour 2</span></span><span class=\"pw-d\"><span class=\"pw-dv mono\">3.1M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:27%\"></i><i class=\"pw-md\" style=\"bottom:48%\"></i></span><span class=\"pw-dn\">Jour 3</span></span></div></div><h3>Position par rapport à la médiane de l’alliance</h3><p>Sous les barres, tu vois où se situe le joueur parmi tous les joueurs avec des points sur la période choisie. Un exemple :</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"gw-rt\"><i class=\"gw-rb\" style=\"left:32%;width:30%\"></i><i class=\"gw-rm\" style=\"left:44%\"></i><i class=\"gw-rp\" style=\"left:82%\"></i></div></div><ul><li><b>La barre</b> est l’échelle : peu de points à gauche, beaucoup à droite. Elle laisse de côté les 5&nbsp;% les plus extrêmes à chaque bout.</li><li><b>Le trait est la médiane,</b> le milieu de l’alliance.</li><li><b>La zone dorée est la moitié centrale :</b> la moitié des joueurs s’y trouve.</li><li><b>Le cercle est le joueur choisi.</b> À droite du trait, il a plus de points que la médiane, à gauche moins.</li></ul><h3>Comparaison des Seasons</h3><p>Les lignes sous le joueur montrent ses points dans chaque Season sur la même période (semaine entière ou même jour), avec le rang. Un appui change de Season.</p><h3>Top 10</h3><p>Les joueurs avec le plus de points sur la période choisie. Le même nombre de points donne le même rang. « Afficher les … » donne le classement complet, avec les joueurs sans points à la fin. Ceux qui n’étaient pas encore dans l’alliance cette Season n’y figurent pas.</p><h3>Alliance</h3><p>Le cadre du bas résume {tag} : total, moyenne et médiane, le total par jour et toutes les Seasons côte à côte. Tous ceux qui ont des points dans la Season comptent, y compris ceux qui sont partis depuis. Ils apparaissent dans les listes avec la mention « parti ».</p><h3>Duel de royaumes</h3><p>Quand des données existent, une carte à part montre comment notre royaume s’est comporté face au royaume adverse pendant la prépa : le total et jour par jour, qui a gagné chaque jour. L’admin saisit les valeurs à la main ; la carte indique l’heure des données.</p><h3>Comparer</h3><p>Sous « Joueurs », passe de « Un seul » à « Comparer » et choisis jusqu’à cinq joueurs. Le graphique montre pour chacun les points cumulés du jour 1 au jour 5. Le jour choisi a un fond doré. Ta sélection reste uniquement sur ton appareil.</p><h3>La semaine de préparation est-elle en cours ?</h3><p>Si une Season a été ajoutée en milieu de semaine, les jours suivants sont encore vides et le dernier jour n’est pas complet. Une remarque sous les barres l’indique. Données à jour au : {stand}.</p>"
     },
     es: {
       loading: "Cargando datos …",
@@ -1137,11 +1231,11 @@ var PW_CFG = (function () {
       mAbs: "Puntos",
       mPct: "% cuota",
       pts: "Puntos de prep",
-      toGrowth: "Growth",
       noData: "Aún no hay datos de prep.",
       subWeek: "Season {s} · Prep Week {r}",
       subDay: "Season {s} · Día {n} · {d}",
-      noEntry: "{n} no tiene puntos de prep en la Season {s} (aún no estaba en la alianza o no consiguió nada).",
+      noEntry: "{n} no consiguió puntos de prep en la Season {s}.",
+      notIn: "{n} no estaba en la alianza en la Season {s} (aún no estaba).",
       noDay: "{n} no tiene puntos de prep el día {d} de la Season {s}.",
       notYet: "aún no jugado",
       daysH: "Puntos por día",
@@ -1165,6 +1259,17 @@ var PW_CFG = (function () {
       aSeaAria: "Season {n}: total {v}, {p} jugadores",
       playersN: "{n} jugadores",
       aNote: "Cuenta todo el que tuvo puntos en la Season, también quien se ha ido después.",
+      kvH: "Duelo de reinos",
+      kvSub: "Season {s} · {k} contra {o}",
+      kvLead: "{w} va por delante por {d}",
+      kvTie: "Empate",
+      kvDays: "Día a día",
+      kvWin: "Gana {w}",
+      kvDraw: "Empate",
+      kvStand: "Total a fecha: {a} · valores diarios: {b}",
+      kvDiff: "Los valores están redondeados y pueden haberse registrado en momentos distintos, por eso los cinco días no suman exactamente el total.",
+      kvTop: "Se cuentan los puntos del ranking top 200 de ambos reinos, no los de todos los gobernadores. El total y cada día son listas distintas, por eso los días no suman exactamente el total.",
+      kvMiss: "no registrado",
       gone: "ha salido",
       goneNote: "Este jugador ha salido de la alianza desde entonces. Sus puntos siguen contando en la Season.",
       cmpSub: "Puntos a lo largo de los días, acumulados · {r}",
@@ -1175,7 +1280,7 @@ var PW_CFG = (function () {
       foot: "Puntos de prep de los miembros de {tag} · Fuente: {src}",
       fatal: "Prep Week no pudo mostrar los datos. Vuelve a cargar la página.",
       booting: "Cargando Prep Week …",
-      how: "<h3>¿Qué muestra Prep Week?</h3><p>Prep Week muestra cuántos puntos consiguió cada miembro de {tag} en la semana de preparación: en los cinco días, de lunes a viernes, por Season. Los valores proceden de las scorecards de la alianza, que el admin añade después de cada semana de preparación. No tienes que hacer nada: solo recarga la página para ver lo más reciente.</p><h3>Season y día</h3><ul><li><b>Season:</b> cada Season tiene una semana de preparación, cada cuatro semanas. Elige cuál quieres ver.</li><li><b>Día:</b> la semana completa o un solo día. También puedes tocar un día debajo de las barras. Toca de nuevo para volver a la semana completa.</li></ul><h3>Puntos o % cuota</h3><p><b>Puntos</b> muestra los puntos conseguidos (p.&nbsp;ej. 12,4M). <b>% cuota</b> muestra cuánto es eso del total de la alianza en el mismo periodo, para comparar con justicia distintos días y Seasons. La otra cifra aparece al lado, más pequeña.</p><h3>Las barras</h3><p>Cada barra son los puntos del jugador en un día. La línea dorada corta es la mediana de la alianza ese día: la mitad de los jugadores con puntos tiene más, la otra mitad menos. Una barra por encima de la línea significa mejor que el medio. Un ejemplo (el día del medio está elegido):</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"pw-days\"><span class=\"pw-d\"><span class=\"pw-dv mono\">8.2M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:70%\"></i><i class=\"pw-md\" style=\"bottom:55%\"></i></span><span class=\"pw-dn\">Día 1</span></span><span class=\"pw-d on\"><span class=\"pw-dv mono\">12.4M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:100%\"></i><i class=\"pw-md\" style=\"bottom:62%\"></i></span><span class=\"pw-dn\">Día 2</span></span><span class=\"pw-d\"><span class=\"pw-dv mono\">3.1M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:27%\"></i><i class=\"pw-md\" style=\"bottom:48%\"></i></span><span class=\"pw-dn\">Día 3</span></span></div></div><h3>Posición respecto a la mediana de la alianza</h3><p>Debajo de las barras ves dónde está el jugador entre todos los jugadores con puntos en el periodo elegido. Un ejemplo:</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"gw-rt\"><i class=\"gw-rb\" style=\"left:32%;width:30%\"></i><i class=\"gw-rm\" style=\"left:44%\"></i><i class=\"gw-rp\" style=\"left:82%\"></i></div></div><ul><li><b>La barra</b> es la escala: pocos puntos a la izquierda, muchos a la derecha. Deja fuera el 5&nbsp;% más extremo de cada lado.</li><li><b>La línea es la mediana,</b> el medio de la alianza.</li><li><b>La zona dorada es la mitad central:</b> ahí está la mitad de los jugadores.</li><li><b>El círculo es el jugador elegido.</b> A la derecha de la línea tiene más puntos que la mediana, a la izquierda menos.</li></ul><h3>Comparación de Seasons</h3><p>Las filas debajo del jugador muestran sus puntos en cada Season en el mismo periodo (semana completa o el mismo día), con el puesto. Un toque cambia de Season.</p><h3>Top 10</h3><p>Los jugadores con más puntos en el periodo elegido. Los mismos puntos significan el mismo puesto. «Mostrar los …» da la clasificación completa, con los jugadores sin puntos al final.</p><h3>Alianza</h3><p>El recuadro de abajo resume {tag}: total, promedio y mediana, el total por día y todas las Seasons lado a lado. Cuenta todo el que tuvo puntos en la Season, también quien se ha ido después. Aparece en las listas con la marca «ha salido».</p><h3>Comparar</h3><p>En «Jugadores», cambia de «Uno» a «Comparar» y elige hasta cinco jugadores. El gráfico muestra de cada uno los puntos acumulados del día 1 al 5. El día elegido tiene fondo dorado. Tu selección solo se guarda en tu dispositivo.</p><h3>¿Sigue en curso la semana de preparación?</h3><p>Si se añadió una Season a mitad de semana, los días siguientes siguen vacíos y el último día no está completo. Una nota bajo las barras lo indica. Datos del: {stand}.</p>"
+      how: "<h3>¿Qué muestra Prep Week?</h3><p>Prep Week muestra cuántos puntos consiguió cada miembro de {tag} en la semana de preparación: en los cinco días, de lunes a viernes, por Season. Los valores proceden de las scorecards de la alianza, que el admin añade después de cada semana de preparación. No tienes que hacer nada: solo recarga la página para ver lo más reciente.</p><h3>Season y día</h3><ul><li><b>Season:</b> cada Season tiene una semana de preparación, cada cuatro semanas. Elige cuál quieres ver.</li><li><b>Día:</b> la semana completa o un solo día. También puedes tocar un día debajo de las barras. Toca de nuevo para volver a la semana completa.</li></ul><h3>Puntos o % cuota</h3><p><b>Puntos</b> muestra los puntos conseguidos (p.&nbsp;ej. 12,4M). <b>% cuota</b> muestra cuánto es eso del total de la alianza en el mismo periodo, para comparar con justicia distintos días y Seasons. La otra cifra aparece al lado, más pequeña.</p><h3>Las barras</h3><p>Cada barra son los puntos del jugador en un día. La línea dorada corta es la mediana de la alianza ese día: la mitad de los jugadores con puntos tiene más, la otra mitad menos. Una barra por encima de la línea significa mejor que el medio. Un ejemplo (el día del medio está elegido):</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"pw-days\"><span class=\"pw-d\"><span class=\"pw-dv mono\">8.2M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:70%\"></i><i class=\"pw-md\" style=\"bottom:55%\"></i></span><span class=\"pw-dn\">Día 1</span></span><span class=\"pw-d on\"><span class=\"pw-dv mono\">12.4M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:100%\"></i><i class=\"pw-md\" style=\"bottom:62%\"></i></span><span class=\"pw-dn\">Día 2</span></span><span class=\"pw-d\"><span class=\"pw-dv mono\">3.1M</span><span class=\"pw-col\"><i class=\"pw-bar\" style=\"height:27%\"></i><i class=\"pw-md\" style=\"bottom:48%\"></i></span><span class=\"pw-dn\">Día 3</span></span></div></div><h3>Posición respecto a la mediana de la alianza</h3><p>Debajo de las barras ves dónde está el jugador entre todos los jugadores con puntos en el periodo elegido. Un ejemplo:</p><div class=\"how-ex\" aria-hidden=\"true\"><div class=\"gw-rt\"><i class=\"gw-rb\" style=\"left:32%;width:30%\"></i><i class=\"gw-rm\" style=\"left:44%\"></i><i class=\"gw-rp\" style=\"left:82%\"></i></div></div><ul><li><b>La barra</b> es la escala: pocos puntos a la izquierda, muchos a la derecha. Deja fuera el 5&nbsp;% más extremo de cada lado.</li><li><b>La línea es la mediana,</b> el medio de la alianza.</li><li><b>La zona dorada es la mitad central:</b> ahí está la mitad de los jugadores.</li><li><b>El círculo es el jugador elegido.</b> A la derecha de la línea tiene más puntos que la mediana, a la izquierda menos.</li></ul><h3>Comparación de Seasons</h3><p>Las filas debajo del jugador muestran sus puntos en cada Season en el mismo periodo (semana completa o el mismo día), con el puesto. Un toque cambia de Season.</p><h3>Top 10</h3><p>Los jugadores con más puntos en el periodo elegido. Los mismos puntos significan el mismo puesto. «Mostrar los …» da la clasificación completa, con los jugadores sin puntos al final. Quien aún no estaba en la alianza en esa Season no aparece.</p><h3>Alianza</h3><p>El recuadro de abajo resume {tag}: total, promedio y mediana, el total por día y todas las Seasons lado a lado. Cuenta todo el que tuvo puntos en la Season, también quien se ha ido después. Aparece en las listas con la marca «ha salido».</p><h3>Duelo de reinos</h3><p>Cuando hay datos, una tarjeta aparte muestra cómo le fue a nuestro reino frente al contrario en la prep: el total y día a día, quién ganó cada día. El admin introduce los valores a mano; la tarjeta indica la hora de los datos.</p><h3>Comparar</h3><p>En «Jugadores», cambia de «Uno» a «Comparar» y elige hasta cinco jugadores. El gráfico muestra de cada uno los puntos acumulados del día 1 al 5. El día elegido tiene fondo dorado. Tu selección solo se guarda en tu dispositivo.</p><h3>¿Sigue en curso la semana de preparación?</h3><p>Si se añadió una Season a mitad de semana, los días siguientes siguen vacíos y el último día no está completo. Una nota bajo las barras lo indica. Datos del: {stand}.</p>"
     }
   };
   let LANG = (() => { const s = lsGet('crowth:lang'); if (s && Object.prototype.hasOwnProperty.call(I18N, s)) return s; const m = /^(de|fr|es)\b/i.exec(navigator.language || ''); return m ? m[1].toLowerCase() : 'en'; })();
@@ -1186,6 +1291,9 @@ var PW_CFG = (function () {
   const NLOC = { de: 'de-DE', en: 'en-US', fr: 'fr-FR', es: 'es-ES' }, DLOC = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES' };
   const fmtC = (n) => { const a = Math.abs(n), r = (v, u) => dec(v >= 99.95 ? v.toFixed(0) : v >= 9.995 ? v.toFixed(1) : v.toFixed(2)) + u;
     return a >= 999.5e6 ? r(a / 1e9, 'B') : a >= 999.5e3 ? r(a / 1e6, 'M') : a >= 999.5 ? r(a / 1e3, 'K') : String(Math.round(a)); };
+  // amounts of the kingdom card: 15.73B, 891M, 214.5M (trailing zeros dropped); plain = with a dot, for the admin form
+  const fmtK = (n, plain) => { const a = Math.abs(n), f = (v, d, u) => { const x = String(+v.toFixed(d)); return (plain ? x : dec(x)) + u; };
+    return a >= 999.5e6 ? f(a / 1e9, 2, 'B') : a >= 999.5e3 ? f(a / 1e6, a >= 99.95e6 ? 1 : 2, 'M') : a >= 999.5 ? f(a / 1e3, 1, 'K') : String(Math.round(a)); };
   const fmtF = (n) => Math.round(n).toLocaleString(NLOC[LANG], { useGrouping: 'always' }).replace(/ /g, ' ');
   const fmtP = (p) => { const a = Math.abs(p); return dec(a >= 10 ? a.toFixed(1) : a >= 0.01 || a === 0 ? a.toFixed(2) : '<0.01') + (LANG === 'en' ? '%' : ' %'); };
   const sgn = (n) => (n > 0 ? '+' : n < 0 ? '−' : '±');
@@ -1263,8 +1371,18 @@ var PW_CFG = (function () {
       names.add(k); E.push({ n: name, s: s, x: p.left === true || p.left === 1 });
     });
     if (!SE.length || !E.length) throw new Error('Die Datei enthält keine Season mit Spielern.');
+    // kingdom against kingdom (optional): one entry per season, entered by hand
+    const pair = (x) => (Array.isArray(x) && x.length >= 2 && [x[0], x[1]].every((v) => v != null && v !== '' && Number.isFinite(Number(v)) && Number(v) >= 0) ? [Math.round(Number(x[0])), Math.round(Number(x[1]))] : null);
+    const KV = [];
+    (Array.isArray(raw.kvk) ? raw.kvk : []).forEach((k) => {
+      const n = Math.round(Number(k && k.season)), kn = cleanName(k && k.kingdom).slice(0, 16), on = cleanName(k && k.opponent).slice(0, 16), tot = pair(k && k.total);
+      if (!seen.has(n) || KV.some((x) => x.n === n) || !kn || !on || !tot) { W.push('Ein Königreich-Vergleich wurde übersprungen (Season unbekannt oder doppelt, Namen oder Summe fehlen).'); return; }
+      const ta = k.totalAt ? parseIso(k.totalAt) : NaN, da = k.daysAt ? parseIso(k.daysAt) : NaN, ld = Number(k.lead);
+      KV.push({ n: n, k: kn, o: on, tot: tot, totAt: Number.isFinite(ta) ? ta : 0, lead: Number.isFinite(ld) && ld > 0 ? Math.round(ld) : 0,
+        days: [0, 1, 2, 3, 4].map((i) => pair(Array.isArray(k.days) ? k.days[i] : null)), dayAt: Number.isFinite(da) ? da : 0, bs: k.basis === 'top200' ? 'top200' : '' });
+    });
     const lu = parseIso(raw.lastUpdated), last = Math.max.apply(null, SE.map((s) => s.updated));
-    return { data: { lastUpdated: (Number.isFinite(lu) ? lu : last) * 1000, alliance: str(raw.alliance) || 'EVO', metric: str(raw.metric) || 'Prep points', source: str(raw.source), note: str(raw.note).slice(0, 300), SE: SE, E: E }, warnings: W };
+    return { data: { lastUpdated: (Number.isFinite(lu) ? lu : last) * 1000, alliance: str(raw.alliance) || 'EVO', metric: str(raw.metric) || 'Prep points', source: str(raw.source), note: str(raw.note).slice(0, 300), SE: SE, E: E, kvk: KV }, warnings: W };
   }
   function toJSON(d) {
     const q = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
@@ -1272,7 +1390,9 @@ var PW_CFG = (function () {
     const lines = ['{', '  "prepweek": 1,', '  "lastUpdated": ' + q(isoT(Math.round(d.lastUpdated / 1000))) + ',', '  "alliance": ' + q(d.alliance) + ',', '  "metric": ' + q(d.metric) + ',',
       '  "source": ' + q(d.source) + ',', '  "note": ' + q(d.note) + ',', '  "seasons": ['];
     lines.push(d.SE.map((s) => '    {"n": ' + s.n + ', "start": ' + q(dayOf(s.start)) + ', "updated": ' + q(isoT(s.updated)) + '}').join(',\n'));
-    lines.push('  ],', '  "players": [');
+    const kvOut = (x) => ({ season: x.n, kingdom: x.k, opponent: x.o, total: x.tot, totalAt: x.totAt ? isoT(x.totAt) : undefined, lead: x.lead || undefined, days: x.days, daysAt: x.dayAt ? isoT(x.dayAt) : undefined, basis: x.bs || undefined });
+    if (d.kvk && d.kvk.length) lines.push('  ],', '  "kvk": [', d.kvk.map((x) => '    ' + q(kvOut(x))).join(',\n'), '  ],', '  "players": [');
+    else lines.push('  ],', '  "players": [');
     lines.push(ps.map((e) => '    {"name": ' + q(e.n) + (e.x ? ', "left": true' : '') + ', "s": {' + Object.keys(e.s).sort((a, b) => a - b).map((k) => '"' + k + '": [' + e.s[k].join(', ') + ']').join(', ') + '}}').join(',\n'));
     lines.push('  ]', '}');
     return lines.join('\n') + '\n';
@@ -1315,8 +1435,13 @@ var PW_CFG = (function () {
   const disp = (v, sc) => (ST.mode === 'abs' ? v : share(v, sc));
   const txtD = (x) => (ST.mode === 'abs' ? fmtC(x) : fmtP(x));
   const cur = () => PL.find((e) => ekey(e) === ST.k) || (scope(curSe().n, ST.dy).pos[0] || { e: PL[0] }).e;
-  // players who have left the alliance stay in the seasons in which they scored: they were part of the alliance then
-  const inSe = (e, n) => !e.x || !!e.s[n];
+  // a player is listed in a season only if the data has an entry for it: points, or all zero = was in the alliance but collected nothing.
+  // No entry = not (yet) in the alliance then. Players who have left since stay in the seasons they played.
+  const inSe = (e, n) => !!e.s[n];
+  // places 1 to 3 get a medal (ties share the place, so they share the medal); the number stays for screen readers
+  const MEDAL = ['🥇', '🥈', '🥉'];
+  const medal = (r) => (r >= 1 && r <= 3 ? '<span class="pw-medal" aria-hidden="true">' + MEDAL[r - 1] + '</span>' : '');
+  const rkHtml = (r) => (r >= 1 && r <= 3 ? medal(r) + '<span class="sr">' + r + '</span>' : String(r));
   const goneTag = (e) => (e.x ? '<small class="pw-gone">' + esc(t('gone')) + '</small>' : '');
   const myVal = (e) => { const o = scope(curSe().n, ST.dy).by.get(ekey(e)); return o ? o.v : -1; };
   const scopeShort = (se) => (ST.dy ? t('dayN', { n: ST.dy }) + ' · ' + dShort(dayStart(se, ST.dy)) : rng(se.start, dayStart(se, ND)));
@@ -1374,7 +1499,7 @@ var PW_CFG = (function () {
     const mx = Math.max.apply(null, rows.map((r) => r.v).concat([1e-9]));
     return '<div class="pw-ss"><h3 class="gw-inc">' + esc(t('ssH')) + '</h3>' + rows.map((r) => '<button type="button" class="pw-sr" data-s="' + r.s.n + '"' + (r.s.n === ST.se ? ' aria-current="true"' : '') + '>' +
       '<span class="pw-sn">' + esc(t('ssN', { n: r.s.n })) + '</span><span class="pw-sv mono">' + (r.has ? txtD(r.v) : '–') + '</span>' +
-      (r.has ? '<span class="pw-sk mono">#' + r.o.rank + '</span><span class="sr">' + esc(t('rankOf', { r: r.o.rank, n: r.sc.cnt })) + '</span>' : '<span class="pw-sk"></span><span class="sr">' + esc(t('ssNone')) + '</span>') +
+      (r.has ? '<span class="pw-sk mono">' + (r.o.rank <= 3 ? medal(r.o.rank) : '#' + r.o.rank) + '</span><span class="sr">' + esc(t('rankOf', { r: r.o.rank, n: r.sc.cnt })) + '</span>' : '<span class="pw-sk"></span><span class="sr">' + esc(t('ssNone')) + '</span>') +
       (r.has ? '<i class="pw-sb" style="width:calc((100% - 122px) * ' + (r.v / mx).toFixed(3) + ')" aria-hidden="true"></i>' : '') + '</button>').join('') + '</div>';
   }
   function renderPlayer() {
@@ -1390,7 +1515,7 @@ var PW_CFG = (function () {
     ent.removeAttribute('aria-label'); ent.setAttribute('aria-haspopup', 'dialog');
     kn.innerHTML = many ? '' : av(e, hs, true) + '<span class="gw-en">' + nm + '</span>';
     let html;
-    if (!o) html = '<div class="gw-res"><p class="gw-msg">' + t('noEntry', { n: esc(e.n), s: se.n }) + '</p></div>';
+    if (!o) html = '<div class="gw-res"><p class="gw-msg">' + t('notIn', { n: esc(e.n), s: se.n }) + '</p></div>';
     else {
       const v = o.v, arr = e.s[se.n];
       const medOf = (k) => { const q = scope(se.n, k); return disp(q.med, q); };
@@ -1399,7 +1524,7 @@ var PW_CFG = (function () {
       const sub = ST.dy ? t('subDay', { s: se.n, n: ST.dy, d: esc(dShort(dayStart(se, ST.dy))) }) : t('subWeek', { s: se.n, r: esc(rng(se.start, dayStart(se, ND))) });
       const head = v > 0
         ? '<div class="gw-big"><b class="mono" title="' + fmtF(v) + '">' + (ST.mode === 'abs' ? fmtC(v) : fmtP(share(v, sc))) + '</b><span class="gw-p mono">' + (ST.mode === 'abs' ? fmtP(share(v, sc)) : fmtC(v)) + '</span></div>' +
-          '<div class="gw-sub">' + sub + '</div><div class="gw-sub"><b>' + t('rankOf', { r: o.rank, n: sc.cnt }) + '</b></div>'
+          '<div class="gw-sub">' + sub + '</div><div class="gw-sub"><b>' + medal(o.rank) + t('rankOf', { r: o.rank, n: sc.cnt }) + '</b></div>'
         : '<p class="gw-msg">' + (ST.dy ? t('noDay', { n: esc(e.n), d: ST.dy, s: se.n }) : t('noEntry', { n: esc(e.n), s: se.n })) + '</p><div class="gw-sub">' + sub + '</div>';
       html = '<div class="gw-res">' + head + days + (v > 0 ? standing(e, sc, v) : '') + (e.x ? '<p class="gw-note">' + esc(t('goneNote')) + '</p>' : '') + (se.complete ? '' : '<p class="gw-note">' + t('noteLive', { d: esc(fmtStamp(se.updated * 1000)) }) + '</p>') + '</div>';
     }
@@ -1415,7 +1540,7 @@ var PW_CFG = (function () {
     const rest = PL.filter((x) => { const o = sc.by.get(ekey(x)); return inSe(x, se.n) && (!o || !(o.v > 0)); }).sort((a, b) => a.n.localeCompare(b.n));
     $('tHeadT').textContent = ALLR && rows.length > 10 ? t('rankH', { tag: TAG }) : t('topH', { n: top.length, tag: TAG });
     $('tSub').textContent = t('topSub', { s: se.n, r: scopeShort(se) });
-    const row = (o, bar) => '<button type="button" class="gw-row' + (ekey(o.e) === ST.k ? ' on" aria-current="true' : '') + '" title="' + esc(o.e.n) + (o.e.x ? ' · ' + esc(t('gone')) : '') + '" data-k="' + esc(ekey(o.e)) + '"><span class="gw-rk mono">' + o.rank + '</span>' + av(o.e, 40) + '<span class="gw-rn">' + esc(o.e.n) + goneTag(o.e) + '</span><span class="mono gw-rv">' + txtD(disp(o.v, sc)) + '</span>' +
+    const row = (o, bar) => '<button type="button" class="gw-row' + (ekey(o.e) === ST.k ? ' on" aria-current="true' : '') + '" title="' + esc(o.e.n) + (o.e.x ? ' · ' + esc(t('gone')) : '') + '" data-k="' + esc(ekey(o.e)) + '"><span class="gw-rk mono">' + rkHtml(o.rank) + '</span>' + av(o.e, 40) + '<span class="gw-rn">' + esc(o.e.n) + goneTag(o.e) + '</span><span class="mono gw-rv">' + txtD(disp(o.v, sc)) + '</span>' +
       (bar ? '<i class="gw-bar" style="width:calc((100% - 46px) * ' + (o.v / mx).toFixed(3) + ')" aria-hidden="true"></i>' : '') + '</button>';
     const all = ALLR && (rows.length > 10 || rest.length);
     let html = (all ? rows : top).map((o) => row(o, true)).join('');
@@ -1460,7 +1585,32 @@ var PW_CFG = (function () {
     $('thxN').innerHTML = THX.map((n, i) => { const e = PL.find((x) => nk(x.n) === nk(n)), nm = (e ? e.n : n).replace(/ /g, ' ');
       return '<li style="--i:' + i + '">' + (e ? av(e, 32) : '') + '<span>' + esc(nm) + '</span><i class="sh" aria-hidden="true"></i></li>'; }).join('');
   }
-  function renderAll() { if (!D) return; renderControls(); renderPlayer(); renderTop(); renderCompare(); renderAlliance(); renderThanks(); }
+  /* ---------- Königreich gegen Königreich ---------- */
+  const kvOf = (n) => (D && D.kvk ? D.kvk.find((x) => x.n === n) || null : null);
+  function renderKvk() {
+    const se = curSe(), k = kvOf(se.n), card = $('kCard');
+    card.hidden = !k; if (!k) return;
+    $('kHeadT').textContent = t('kvH'); $('kSub').textContent = t('kvSub', { s: se.n, k: k.k, o: k.o });
+    const a = k.tot[0], b = k.tot[1], diff = a - b, ld = k.lead > 0 ? k.lead : Math.abs(diff), kn = esc(k.k), on = esc(k.o);
+    const pct = (x, y) => (x + y > 0 ? (x / (x + y) * 100).toFixed(1) : '50.0');
+    const lead = diff === 0 ? t('kvTie') : t('kvLead', { w: diff > 0 ? kn : on, d: fmtK(ld) });
+    const sum = '<div class="kv-sum"><div class="kv-top"><span>' + kn + '</span><span>' + on + '</span></div><div class="kv-bar" aria-hidden="true"><i style="width:' + pct(a, b) + '%"></i></div>' +
+      '<div class="kv-vals"><b class="mono">' + fmtK(a) + '</b><span class="kv-lead">' + lead + '</span><b class="mono">' + fmtK(b) + '</b></div></div>';
+    let dsum = 0;
+    const days = k.days.map((p, i) => {
+      const dl = t('dayN', { n: i + 1 }) + ' · ' + dShort(dayStart(se, i + 1));
+      if (!p) { const miss = k.days.slice(i + 1).some(Boolean);
+        return '<div class="kv-d" role="group" aria-label="' + esc(dl) + '"><div class="kv-dh"><span>' + esc(dl) + '</span>' + (miss ? '<span class="kv-win kv-no">' + esc(t('kvMiss')) + '</span>' : '') + '</div><div class="kv-dv"><span class="mono">–</span>' + (miss ? '' : '<span class="sr">' + esc(t('notYet')) + '</span>') + '</div></div>'; }
+      dsum += p[0] + p[1];
+      const w = p[0] === p[1] ? 0 : p[0] > p[1] ? 1 : 2, res = w === 0 ? t('kvDraw') : t('kvWin', { w: w === 1 ? kn : on });
+      return '<div class="kv-d" role="group" aria-label="' + esc(dl) + '"><div class="kv-dh"><span>' + esc(dl) + '</span><span class="kv-win' + (w === 1 ? ' me' : w === 2 ? ' opp' : '') + '">' + res + '</span></div>' +
+        '<div class="kv-dv"><span class="mono">' + fmtK(p[0]) + '</span><div class="kv-bar" aria-hidden="true"><i style="width:' + pct(p[0], p[1]) + '%"></i></div><span class="mono">' + fmtK(p[1]) + '</span></div></div>';
+    }).join('');
+    const note = (k.totAt || k.dayAt ? '<p class="gw-note">' + esc(t('kvStand', { a: k.totAt ? fmtStamp(k.totAt * 1000) : '–', b: k.dayAt ? fmtStamp(k.dayAt * 1000) : '–' })) + '</p>' : '') +
+      (k.bs ? '<p class="gw-note">' + esc(t('kvTop')) + '</p>' : dsum && Math.abs(dsum - (a + b)) > (a + b) * 0.005 ? '<p class="gw-note">' + esc(t('kvDiff')) + '</p>' : '');
+    $('kBody').innerHTML = '<div class="kv-in"><div>' + sum + '</div><div><h3 class="gw-inc">' + esc(t('kvDays')) + '</h3><div class="kv-days">' + days + '</div></div></div>' + note;
+  }
+  function renderAll() { if (!D) return; renderControls(); renderPlayer(); renderTop(); renderCompare(); renderAlliance(); renderKvk(); renderThanks(); }
   function keepFocus(fn) {
     const a = document.activeElement, ds = (a && a.dataset) || {}, cx = (v) => (window.CSS && CSS.escape ? CSS.escape(v) : v);
     const inn = (id) => a && a.closest && a.closest(id);
@@ -1651,7 +1801,7 @@ var PW_CFG = (function () {
     catch (e) { FB = { data: null, warnings: ['FALLBACK_DATA ist fehlerhaft: ' + e.message] }; }
     return FB;
   }
-  const sigOf = (d) => hash(JSON.stringify([d.lastUpdated, d.alliance, d.metric, d.source, d.note, d.SE, d.E]));
+  const sigOf = (d) => hash(JSON.stringify([d.lastUpdated, d.alliance, d.metric, d.source, d.note, d.SE, d.E, d.kvk]));
   function applyLang() {
     document.documentElement.lang = LANG;
     document.querySelectorAll('#langG button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
@@ -1659,7 +1809,7 @@ var PW_CFG = (function () {
     $('reloadT').textContent = t('refresh'); $('retry').textContent = t('retry');
     $('lSea').textContent = t('lSea'); $('lDay').textContent = t('lDay'); $('lMode').textContent = t('show'); $('lView').textContent = t('view');
     $('bar').setAttribute('aria-label', t('barAria'));
-    $('pHeadT').textContent = t('pts'); $('toGrowthT').textContent = t('toGrowth');
+    $('pHeadT').textContent = t('pts');
     $('gpQ').placeholder = t('search'); $('gpQ').setAttribute('aria-label', t('search')); $('gpClose').setAttribute('aria-label', t('close'));
     $('howT').textContent = t('howT');
     const b = $('boot'); if (b) b.textContent = t('booting');
@@ -1845,10 +1995,10 @@ var PW_CFG = (function () {
     let rows; try { rows = parseCSV(text); } catch (e) { rows = []; }
     if (rows.length < 2) { msg('In der Datei stehen keine Zeilen. Bitte den Scorecard-Export als CSV nehmen.', true); return; }
     const H = rows[0].map(fold), iN = H.findIndex((h) => NAME_H.indexOf(h) >= 0), iS = H.findIndex((h) => STAT_H.indexOf(h) >= 0);
-    const iD = [1, 2, 3, 4, 5].map((k) => H.findIndex((h) => h === 'preparationday' + k || h === 'prepday' + k || h === 'vorbereitungtag' + k || h === 'preptag' + k)), iT = H.findIndex((h) => h === 'preparationtotal' || h === 'preptotal');
+    const iD = [1, 2, 3, 4, 5].map((k) => H.findIndex((h) => h === 'preparationday' + k || h === 'prepday' + k || h === 'vorbereitungtag' + k || h === 'preptag' + k)), iT = H.findIndex((h) => h === 'preparationtotal' || h === 'preptotal'), iP = H.indexOf('preparationstate');
     if (iN < 0) { msg('Die Spalte „Name“ fehlt. Bitte den Scorecard-Export als CSV nehmen.', true); return; }
     if (iD.some((i) => i < 0)) { msg('Die Spalten „Preparation day 1“ bis „Preparation day 5“ fehlen. Bitte den Scorecard-Export der Season nehmen.', true); return; }
-    const base = S.data, imp = new Map(), stat = new Map(), dup = [], bad = [], mism = [];
+    const base = S.data, imp = new Map(), zero = new Map(), stat = new Map(), dup = [], bad = [], mism = [];
     // Everybody with points counts in that season, also players who have left since: they were in the alliance then. The Status column only says who is
     // in the alliance NOW, so it is taken from the newest season's file (this one or a later one); an older file does not change who is marked as left.
     const fresh = n >= Math.max.apply(null, base.SE.map((s) => s.n));
@@ -1856,7 +2006,8 @@ var PW_CFG = (function () {
       const name = cleanName(r[iN]); if (!name) return;
       const cells = iD.map((i) => str(r[i])), any = cells.some((c) => c !== '');   // no entry: later joined or nothing collected
       const key = flat(name), lf = iS >= 0 ? leftOf(r[iS]) : null; if (lf !== null && !stat.has(key)) stat.set(key, lf);
-      if (!any) return;
+      // no points: "Preparation state" tells "Joined later" (not in the alliance yet: no entry) from "No score on record" (there, but collected nothing: an entry with zeros)
+      if (!any) { if (iP >= 0 && lf !== true && fold(r[iP]) !== 'joinedlater' && !zero.has(key)) zero.set(key, name); return; }
       if (imp.has(key)) { dup.push(name); return; }
       const vals = cells.map((c) => { if (c === '') return 0; const v = numOf(c); if (v == null) { bad.push(name); return 0; } return v; });
       if (iT >= 0 && str(r[iT]) !== '') { const tt = numOf(r[iT]); if (tt != null && tt !== sum(vals)) mism.push(name); }
@@ -1868,6 +2019,9 @@ var PW_CFG = (function () {
     const E2 = base.E.map((e) => { const s = Object.assign({}, e.s); delete s[n]; return { n: e.n, s: s, x: !!e.x }; });
     const by = new Map(E2.map((e) => [flat(e.n), e])), added = [], addedGone = [], nowLeft = [], back = [];
     imp.forEach((o, key) => { let e = by.get(key); if (!e) { e = { n: o.name, s: {}, x: stat.get(key) === true }; E2.push(e); by.set(key, e); added.push(o.name); if (e.x) addedGone.push(o.name); } e.s[n] = o.vals; });
+    const nz = []; zero.forEach((name, key) => { if (imp.has(key)) return; let e = by.get(key);
+      if (!e) { if (!fresh) return; e = { n: name, s: {}, x: false }; E2.push(e); by.set(key, e); added.push(name); }   // an older file has older names: only the newest file may add players without points
+      e.s[n] = [0, 0, 0, 0, 0]; nz.push(name); });
     if (fresh) stat.forEach((lf, key) => { const e = by.get(key); if (e && e.x !== lf) { e.x = lf; (lf ? nowLeft : back).push(e.n); } });
     const E3 = E2.filter((e) => Object.keys(e.s).length);
     const d2 = { lastUpdated: Math.max.apply(null, SE2.map((s) => s.updated)) * 1000, alliance: base.alliance, metric: base.metric, source: base.source, note: base.note, SE: SE2, E: E3 };
@@ -1886,7 +2040,52 @@ var PW_CFG = (function () {
     if (!S.preview) { S.pFrom = S.mode; }
     S.preview = true; S.error = '';
     show(d2, 'preview', warn);
-    msg('Season ' + n + ' übernommen: ' + imp.size + ' Spieler mit Punkten' + (added.length ? ', davon ' + added.length + ' neu' : '') + '. Das ist nur eine Vorschau. Zum Veröffentlichen „prepweek.json herunterladen“ und hochladen.' + (warn.length ? ' Bitte die Hinweise oben prüfen.' : ''));
+    msg('Season ' + n + ' übernommen: ' + imp.size + ' Spieler mit Punkten' + (nz.length ? ' und ' + nz.length + ' ohne Punkte' : '') + (added.length ? ', davon ' + added.length + ' neu' : '') + '. Das ist nur eine Vorschau. Zum Veröffentlichen „prepweek.json herunterladen“ und hochladen.' + (warn.length ? ' Bitte die Hinweise oben prüfen.' : ''));
+  }
+  /* ---------- Admin: Königreich-Vergleich von Hand eintragen ---------- */
+  const KV_ROWS = ['Summe', 'Tag 1', 'Tag 2', 'Tag 3', 'Tag 4', 'Tag 5'];
+  function buildKvForm() {
+    const host = $('kGrid'); if (!host || host.firstChild) return;
+    host.innerHTML = '<span></span><b id="kKh">Königreich</b><b id="kOh">Gegner</b>' + KV_ROWS.map((r, i) => '<span class="kv-rl">' + r + '</span><input type="text" id="kv' + i + 'a" inputmode="decimal" autocomplete="off" aria-label="' + r + ', Königreich"><input type="text" id="kv' + i + 'b" inputmode="decimal" autocomplete="off" aria-label="' + r + ', Gegner">').join('');
+  }
+  // amounts as the dashboard shows them: 15.73B, 891M, 2,28 Mrd, or the whole number
+  const amtOf = (v) => { const x = str(v).replace(/[\s\u00a0']/g, '').toLowerCase(); if (!x) return null;
+    let m = /^(\d+(?:[.,]\d+)?)(k|m|mio|b|mrd|bn)$/.exec(x); if (m) return Math.round(parseFloat(m[1].replace(',', '.')) * { k: 1e3, m: 1e6, mio: 1e6, b: 1e9, mrd: 1e9, bn: 1e9 }[m[2]]);
+    m = /^\d{1,3}(?:[.,]\d{3})+$/.test(x) ? x.replace(/[.,]/g, '') : x; return /^\d+$/.test(m) ? parseInt(m, 10) : NaN; };
+  const toLocalIn = (sec) => { if (!sec) return ''; const d = new Date(sec * 1000), p2 = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + 'T' + p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+  const fromLocalIn = (v) => { if (!v) return 0; const ms = new Date(v).getTime(); return Number.isFinite(ms) ? Math.floor(ms / 1000) : 0; };
+  function kvFill() {
+    buildKvForm(); const d = S.data; if (!d) return;
+    const n = parseInt($('kSea').value, 10), e = (d.kvk || []).find((x) => x.n === n), last = (d.kvk || []).slice(-1)[0];
+    $('kK').value = e ? e.k : last ? last.k : ''; $('kO').value = e ? e.o : last ? last.o : '';
+    for (let i = 0; i < 6; i++) { const pr = e ? (i === 0 ? e.tot : e.days[i - 1]) : null; $('kv' + i + 'a').value = pr ? fmtK(pr[0], true) : ''; $('kv' + i + 'b').value = pr ? fmtK(pr[1], true) : ''; }
+    $('kTop').checked = e ? !!e.bs : !!(last && last.bs); $('kTotAt').value = e ? toLocalIn(e.totAt) : ''; $('kDayAt').value = e ? toLocalIn(e.dayAt) : ''; $('kLead').value = e && e.lead ? fmtK(e.lead, true) : '';
+    $('kKh').textContent = $('kK').value || 'Königreich'; $('kOh').textContent = $('kO').value || 'Gegner';
+  }
+  function kvPreview(list, text) {
+    const base = S.data; if (!S.preview) { S.pFrom = S.mode; }
+    S.preview = true; S.error = '';
+    show(Object.assign({}, base, { kvk: list }), 'preview', []); msg(text);
+  }
+  function applyKvk() {
+    const d = S.data; if (!d) { msg('Es sind noch keine Daten geladen. Bitte kurz warten oder die Seite neu laden.', true); return; }
+    const n = parseInt($('kSea').value, 10);
+    if (!(n >= 1 && n <= 999) || !d.SE.some((x) => x.n === n)) { msg('Bitte eine Season eintragen, die es schon gibt (z. B. ' + d.SE[d.SE.length - 1].n + ').', true); return; }
+    const kn = cleanName($('kK').value).slice(0, 16), on = cleanName($('kO').value).slice(0, 16);
+    if (!kn || !on) { msg('Bitte beide Namen eintragen (z. B. K447 und K542).', true); return; }
+    const get = (i) => { const a = amtOf($('kv' + i + 'a').value), b = amtOf($('kv' + i + 'b').value), ea = str($('kv' + i + 'a').value) === '', eb = str($('kv' + i + 'b').value) === '';
+      if (ea && eb) return null; if (a == null || b == null || Number.isNaN(a) || Number.isNaN(b)) return false; return [a, b]; };
+    const tot = get(0); if (!tot) { msg(tot === false ? 'Die Summe: bitte beide Zahlen eintragen, z. B. 15.73B und 15.52B.' : 'Bitte die Summe beider Königreiche eintragen.', true); return; }
+    const days = []; for (let i = 1; i <= 5; i++) { const v = get(i); if (v === false) { msg(KV_ROWS[i] + ': Bitte beide Zahlen eintragen (z. B. 2.28B und 891M) oder beide leer lassen.', true); return; } days.push(v); }
+    const ld = str($('kLead').value) ? amtOf($('kLead').value) : 0; if (Number.isNaN(ld)) { msg('Der Vorsprung ist keine Zahl (z. B. 214.5M). Oder das Feld leer lassen.', true); return; }
+    const entry = { n: n, k: kn, o: on, tot: tot, totAt: fromLocalIn($('kTotAt').value), lead: ld > 0 ? ld : 0, days: days, dayAt: fromLocalIn($('kDayAt').value), bs: $('kTop').checked ? 'top200' : '' };
+    const list = (d.kvk || []).filter((x) => x.n !== n).concat([entry]).sort((a, b) => a.n - b.n);
+    kvPreview(list, 'Königreich-Vergleich für Season ' + n + ' übernommen. Das ist nur eine Vorschau. Zum Veröffentlichen „prepweek.json herunterladen“ und hochladen.');
+  }
+  function delKvk() {
+    const d = S.data, n = parseInt($('kSea').value, 10); if (!d) return;
+    if (!(d.kvk || []).some((x) => x.n === n)) { msg('Für Season ' + (n || '?') + ' gibt es keinen Königreich-Vergleich.', true); return; }
+    kvPreview(d.kvk.filter((x) => x.n !== n), 'Königreich-Vergleich von Season ' + n + ' entfernt (Vorschau). Zum Veröffentlichen „prepweek.json herunterladen“ und hochladen.');
   }
   function bindShell() {
     $('reload').addEventListener('click', () => {
@@ -1928,6 +2127,10 @@ var PW_CFG = (function () {
     const admVis = () => { const on = /^#admin$/i.test(location.hash); $('adm').hidden = !on; if (on) $('adm').scrollIntoView({ block: 'nearest' }); };
     admVis(); window.addEventListener('hashchange', admVis);
     $('adm').addEventListener('toggle', () => { if ($('adm').open && !$('aSea').value && SE.length) setSeason(SE[SE.length - 1].n + 1); });
+    buildKvForm();
+    $('kSea').addEventListener('input', kvFill); $('kApply').addEventListener('click', applyKvk); $('kDel').addEventListener('click', delKvk);
+    $('kK').addEventListener('input', () => { $('kKh').textContent = $('kK').value || 'Königreich'; }); $('kO').addEventListener('input', () => { $('kOh').textContent = $('kO').value || 'Gegner'; });
+    $('adm').addEventListener('toggle', () => { if ($('adm').open && !$('kSea').value && S.data) { $('kSea').value = S.data.SE[S.data.SE.length - 1].n; kvFill(); } });
     $('aExit').addEventListener('click', () => msg(exitPreview() ? 'Vorschau beendet.' : 'Keine Vorschau aktiv.'));
     $('aDl').addEventListener('click', () => { if (!S.data) return; download(toJSON(S.data), 'prepweek.json'); const nb = S.preview && S.pFrom && S.pFrom !== 'live' && S.pFrom !== 'embedded' && S.pFrom !== 'file'; msg((nb ? 'Achtung: Grundlage waren nicht die Live-Daten (siehe Hinweise). ' : '') + 'prepweek.json heruntergeladen (' + S.data.SE.length + ' Seasons, Stand ' + fmtDe(S.data.lastUpdated) + '). Jetzt hochladen. Heißt die Datei im Download-Ordner „prepweek (1).json“ o. ä., vorher in prepweek.json umbenennen.', nb); });
     $('aJson').addEventListener('click', () => { if (S.data) copyText(toJSON(S.data), 'JSON'); });
