@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Kingshot Wiki · EVO</title>
+<title>Momentum Wiki · EVO</title>
 <!--
   ==================================================================
-  KINGSHOT WIKI · Admin-Anleitung (Mitglieder sehen diesen Text nicht)
+  MOMENTUM WIKI · Admin-Anleitung (Mitglieder sehen diesen Text nicht)
   ==================================================================
 
   WAS IST DAS?
@@ -25,7 +25,7 @@
     Spielbegriffe und Inhalte bleiben englisch, wie im Spiel).
 
   AUFBAU
-    kingshot-wiki.html = App UND Daten, alles eingebettet (Schrift, Grafik,
+    momentum-wiki.html = App UND Daten, alles eingebettet (Schrift, Grafik,
                          Inhalte). Läuft auch per Doppelklick offline.
     Die Daten stehen im Block <script id="kb" type="application/json">
     weiter unten (eine sehr lange Zeile; nicht von Hand ändern).
@@ -206,7 +206,7 @@ table.simple th,table.simple td{padding:7px 10px;border-bottom:1px solid var(--s
 <body>
 <header class="band"><div class="band-in">
   <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-  <a class="brand" href="#/"><img src="@@SWIRL@@" alt=""><span><b>Kingshot Wiki</b><small id="tagline"></small></span></a>
+  <a class="brand" href="#/"><img src="@@SWIRL@@" alt=""><span><b>Momentum Wiki</b><small id="tagline"></small></span></a>
   <div class="sbox">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search">
@@ -232,7 +232,7 @@ for (const e of ENT) BY[e.id] = e;
 /* ---------- i18n ---------- */
 const UI = {
   de: {
-    tag:'Wissensdatenbank · EVO', search:'Suchen: Held, Gebäude, Forschung, Event …', home:'Start', all:'Alle', results:'Treffer', noRes:'Nichts gefunden.', tryOther:'Anderen Suchbegriff oder weniger Wörter probieren.',
+    tag:'Kingshot-Wissensdatenbank · EVO', search:'Suchen: Held, Gebäude, Forschung, Event …', home:'Start', all:'Alle', results:'Treffer', noRes:'Nichts gefunden.', tryOther:'Anderen Suchbegriff oder weniger Wörter probieren.',
     pages:'Seiten', tables:'Tabellen', sources:'Quellen', cats:'Kategorien', filter:'Filtern …', filterRows:'Zeilen filtern …', show:'anzeigen', of:'von',
     overview:'Übersicht', facts:'Eckdaten', toc:'Auf dieser Seite', srcs:'Quellen', backlinks:'Verweisen hierher', related:'Siehe auch',
     note_info:'Hinweis', note_warn:'Achtung', note_conflict:'Quellen widersprechen sich', latest:'Neueste Meldungen', quick:'Schnellzugriff',
@@ -245,7 +245,7 @@ const UI = {
     grpSpiel:'Spielwelt', grpPlay:'Spielen', grpMeta:'Mehr', cat_empty:'Noch keine Einträge'
   },
   en: {
-    tag:'Knowledge base · EVO', search:'Search: hero, building, research, event …', home:'Home', all:'All', results:'results', noRes:'Nothing found.', tryOther:'Try another term or fewer words.',
+    tag:'Kingshot knowledge base · EVO', search:'Search: hero, building, research, event …', home:'Home', all:'All', results:'results', noRes:'Nothing found.', tryOther:'Try another term or fewer words.',
     pages:'pages', tables:'tables', sources:'sources', cats:'Categories', filter:'Filter …', filterRows:'Filter rows …', show:'show', of:'of',
     overview:'Overview', facts:'Key facts', toc:'On this page', srcs:'Sources', backlinks:'Linked from', related:'See also',
     note_info:'Note', note_warn:'Caution', note_conflict:'Sources disagree', latest:'Latest news', quick:'Quick links',
@@ -361,7 +361,7 @@ function search(q, limit) {
 
 /* ---------- views ---------- */
 const main = $('#main');
-function setTitle(s) { document.title = (s ? s + ' · ' : '') + 'Kingshot Wiki · EVO'; }
+function setTitle(s) { document.title = (s ? s + ' · ' : '') + 'Momentum Wiki · EVO'; }
 function entryRow(e) { return `<a href="#/e/${e.id}"><b>${esc(e.name)}</b><span>${md(e.summary || '')}</span></a>`; }
 function tagChips(e, n) { return (e.tags || []).slice(0, n || 4).map(x => `<span class="chip t">${esc(x)}</span>`).join(''); }
 
@@ -382,7 +382,7 @@ function viewHome() {
   const quickIds = ['heroes-overview', 'events-overview', 'deals-overview', 'shops-overview', 'buildings-overview'].filter(i => BY[i]);
   const news = (BYCAT.news || []).filter(e => !isOverview(e)).slice().sort((a, b) => (b.sort || 0) - (a.sort || 0)).slice(0, 6);
   main.innerHTML = `
-  <section class="hero"><h1>Kingshot Wiki</h1><p>${t('welcome')}</p>
+  <section class="hero"><h1>Momentum Wiki</h1><p>${t('welcome')}</p>
     <div class="stats"><div><b>${total.toLocaleString(LOC())}</b><span>${t('pages')}</span></div><div><b>${tables.toLocaleString(LOC())}</b><span>${t('tables')}</span></div><div><b>${KB.meta.sources.length}</b><span>${t('sources')}</span></div><div><b>${esc(KB.meta.built)}</b><span>${t('snap')}</span></div></div>
     ${quickIds.length ? `<div class="quick">${quickIds.map(i => `<a href="#/e/${i}">${esc(BY[i].name)}</a>`).join('')}</div>` : ''}
   </section>

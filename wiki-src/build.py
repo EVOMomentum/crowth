@@ -5,7 +5,7 @@ if os.path.isdir(HERE+'/data'):
     REPO=os.path.dirname(HERE); DATA=HERE+'/data'; TPL=HERE+'/wiki_template.html'; TOOLS=HERE
 else:
     SP='/tmp/claude-0/s/623841300178/scratchpad'; REPO='/home/user/crowth'; DATA=SP+'/out'; TPL=SP+'/tools/wiki_template.html'; TOOLS=SP+'/tools'
-OUT=sys.argv[1] if len(sys.argv)>1 else REPO+'/kingshot-wiki.html'
+OUT=sys.argv[1] if len(sys.argv)>1 else REPO+'/momentum-wiki.html'
 crowth=open(REPO+'/crowth.html',encoding='utf-8').read()
 fonts=[]
 for m in re.finditer(r'@font-face\{[^}]*\}',crowth):
