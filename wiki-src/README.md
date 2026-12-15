@@ -1,6 +1,6 @@
-# Kingshot-Wiki: Quelldaten und Build
+# Momentum Wiki: Quelldaten und Build
 
-`kingshot-wiki.html` (eine Ebene höher) wird aus diesem Ordner gebaut. Die Seite selbst braucht
+`momentum-wiki.html` (eine Ebene höher) wird aus diesem Ordner gebaut. Die Seite selbst braucht
 diesen Ordner nicht; er ist nur zum Pflegen und Neu-Bauen da.
 
 - `data/*.json`: die zusammengeführten Einträge je Bereich (Helden, Gebäude, Forschung, Events, Deals ...).
@@ -16,4 +16,4 @@ Neu bauen (im Repo-Hauptordner):
     python3 wiki-src/build.py
     python3 wiki-src/validate.py wiki-src/data/*.json
 
-Inhalte ändern: den Eintrag in `data/*.json` anpassen, dann neu bauen und `kingshot-wiki.html` committen.
+Inhalte ändern: den Eintrag in `data/*.json` anpassen, dann neu bauen und `momentum-wiki.html` committen.
