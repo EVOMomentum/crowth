@@ -31,7 +31,8 @@ COSM = re.compile(r'skin|frame|nameplate|cosmetic', re.I)
 BP_NOTE = ("Items are grouped like the tabs of the in-game Backpack: Resources, Speedups, Bonuses, Gear and Other (screenshot 2026-12-15). "
            "Only the Resources tab was seen: gems, two gold-coloured materials (read as Truegold and Truegold Dust), Hero XP, resource chests, bread, wood, stone and iron. "
            "Items of the other tabs are assigned by their type and may sit in a different tab in the game. Cosmetics are not Backpack items.")
-GRP_ORDER = {'oasis': ['Overview', 'Island basics', 'Fountain and Reservoir', 'Clearing', 'Decorations', 'Bonuses', 'Wonders', 'Island events']}
+GRP_ORDER = {'systems': ['Overview', 'Economy & progression', 'Heroes, masters & pets', 'Combat & world', 'Alliance & kingdom', 'Mystic Trial'],
+             'oasis': ['Overview', 'Island basics', 'Fountain and Reservoir', 'Clearing', 'Decorations', 'Bonuses', 'Wonders', 'Island events']}
 LINK = re.compile(r'\[\[([a-z0-9-]+)(?:\|([^\]]*))?\]\]')
 
 def _map(x, fn):
@@ -212,14 +213,30 @@ def assemble(entries):
             ('Value analysis: how deals and packs are valued', 'Value analysis: how deals and shop lines are valued'),
             ('are listed in the shop pages of the deals section; the three post-purchase packs are covered under Hall of Heroes packs.', 'are listed in [[shops-hall-of-heroes]].'),
             (', while its packs do not (see the Hall of Heroes packs)', ''),
+            ('Unclassified = unclear', 'Other = unclear'),
+            ('; Deal-like? = Hall of Heroes, Imperial Consortium and Arcane Trove, which are handled with the deals', '; Hall of Heroes, Imperial Consortium and Arcane Trove are deals, not events'),
+            (' Ladder contents and prices are not reproduced here: see Imperial Consortium packs.', ' Ladder contents and prices are not reproduced here.'),
+            ('Events labelled Deal-like? are driven by purchases; the pack ladder is the whole event.', 'The ladder of paid steps is the whole programme, which is why it counts as a deal.'),
+            (' Pack and prize quantities are covered in Arcane Trove packs.', ''),
+            ('treats purchase-driven offers as deals/packs: [[deals-overview]]', 'treats purchase-driven offers as deals: [[deals-overview]]'),
+            (' and Hall of Heroes (Sun-Tue).', '; the Hall of Heroes deal runs Sun-Tue ([[deals-hall-of-heroes]]).'),
+            ('with links to the pack/shop sections', 'with links to the shops'),
+            (', and use the Server Age Timeline for your kingdom number', ''),
+            (' (update notice)', ''),
+            ("KS Toolkit's planner takes your current passes, finds the cheapest paid order and uses only the shop passes needed; the in-game store shows", 'The in-game store shows'),
+            (', so a planner has to take the current countdown separately from the five-minute interval.', ', so count the current countdown separately from the five-minute interval.'),
+            ('**Deals and packs**: Daily Deals, Packs and the Deals menu are in [[deals-overview|Deals overview]].', '**Deals and shops**: the programmes of the Deals menu are in [[deals-overview|Deals overview]], shops in [[shops-overview|Shops overview]].'),
             ('This entry belongs to the deals side: it explains how the value of a purchase is measured, which is what separates a deal from an event, where activity earns the rewards.',
              'Value is the question behind every deal and every shop line: what does a purchase return for what it costs?')]
     DROPTXT = re.compile(r'^Calculator:|Monte Carlo optimizer|Use the calculators and trackers|Redeem gift codes|directory of calculators')
+    SEE_PACKS = re.compile(r": see [A-Z][A-Za-z' ]{2,50} packs\.")
     def clean_txt(x):
         for a, b in REPL: x = x.replace(a, b)
-        return x
+        x = x.replace('Searcher Packs (extra pickaxes) are covered in Treasure Raiders packs.', 'Paid Searcher Packs give extra pickaxes.')
+        return SEE_PACKS.sub('.', x)
     for e in out:
         e['name'] = clean_txt(e['name']); e['summary'] = clean_txt(e.get('summary', ''))
+        if e.get('facts'): e['facts'] = _map(e['facts'], clean_txt)
         if e['id'] == 'deals-value-analysis':
             e['tags'] = [t for t in e.get('tags', []) if t != 'Deal']; e['grp'] = 'Method'
         nb = []
