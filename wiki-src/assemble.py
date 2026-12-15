@@ -31,6 +31,7 @@ COSM = re.compile(r'skin|frame|nameplate|cosmetic', re.I)
 BP_NOTE = ("Items are grouped like the tabs of the in-game Backpack: Resources, Speedups, Bonuses, Gear and Other (screenshot 2026-12-15). "
            "Only the Resources tab was seen: gems, two gold-coloured materials (read as Truegold and Truegold Dust), Hero XP, resource chests, bread, wood, stone and iron. "
            "Items of the other tabs are assigned by their type and may sit in a different tab in the game. Cosmetics are not Backpack items.")
+GRP_ORDER = {'oasis': ['Overview', 'Island basics', 'Fountain and Reservoir', 'Clearing', 'Decorations', 'Bonuses', 'Wonders', 'Island events']}
 LINK = re.compile(r'\[\[([a-z0-9-]+)(?:\|([^\]]*))?\]\]')
 
 def _map(x, fn):
@@ -86,6 +87,10 @@ def assemble(entries):
         if not any(t.lower() == g.lower() for t in e.get('tags', [])): e['tags'] = [g] + e.get('tags', [])
         e['sort'] = (tab + 1) * 100000 + order.index(g) * 1000 + (e.get('sort') or 0) % 1000
         e['grp'] = BP[tab]
+    # fixed group order where the files give equal sort values
+    for e in entries:
+        go = GRP_ORDER.get(e.get('cat'))
+        if go and e.get('grp') in go: e['sort'] = go.index(e['grp']) * 1000 + (e.get('sort') or 0) % 1000
     def res(i):
         seen = set()
         while i in alias and i not in seen: seen.add(i); i = alias[i]
@@ -180,6 +185,15 @@ def assemble(entries):
                       {'t': 'ul', 'x': ["**Event shops** open together with their event (or deal) and take only that event's currency; leftover currency rules differ per shop.",
                                         "**Regular shops** are permanent and restock on a daily, weekly or seasonal reset.",
                                         "What to buy first: [[shops-best-lines]] lists the best-valued line of every surveyed shop; the method behind the gem values is in [[deals-value-analysis]]."]}]
+            # shops written directly with cat shops (by other files) are appended to the matching table
+            listed = json.dumps(shop_tables)
+            for t, grp in zip(shop_tables, ('Event shops', 'Regular shops')):
+                for e in sorted(shops, key=lambda e: (e.get('sort') or 0, e['id'])):
+                    if e.get('grp') == grp and ('[[%s' % e['id']) not in listed:
+                        f = dict((k, v) for k, v in e.get('facts', []))
+                        n = next((len(b['rows']) for b in e.get('blocks', []) if b['t'] == 'table'), '')
+                        t['rows'].append(['[[%s|%s]]' % (e['id'], e['name']), f.get('Currency', ''), n,
+                                          f.get('Survey window', '') if grp == 'Event shops' else f.get('Type', f.get('Reset', 'permanent'))])
             blocks += shop_tables
             out.append({'id': 'shops-overview', 'cat': 'shops', 'name': 'Shops overview: event shops and permanent shops',
                         'summary': 'What a shop is (a fixed-price exchange for a currency you earned), how it differs from events and deals, and tables of every event shop and permanent shop with currency and number of lines.',
