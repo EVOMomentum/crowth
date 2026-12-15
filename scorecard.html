@@ -508,7 +508,11 @@ button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
 .sc-kpi{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:13px 14px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card) var(--swirl) no-repeat 85% 15%/460px auto;box-shadow:var(--shadow);color:var(--text);text-align:left;cursor:pointer}
 .sc-kpi:hover{border-color:var(--gold-bar)}
 .sc-kpi[aria-pressed=true]{background-color:var(--sel);border-color:#a3843f}
-.sc-kl{font:800 12px/1.2 var(--disp);letter-spacing:.07em;text-transform:uppercase}
+.sc-kl{display:flex;align-items:flex-start;gap:7px;font:800 12px/1.2 var(--disp);letter-spacing:.07em;text-transform:uppercase}
+.sc-ic{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sc-kl .sc-ic{margin-top:-3px}
+.lbl .ev{display:inline-flex;align-items:center;gap:8px}
+.lbl .ev .sc-ic{width:24px;height:24px}
 .sc-kv{display:block;max-width:100%;font:600 26px/1.15 var(--mono);font-variant-numeric:tabular-nums;color:var(--deep)}
 .sc-kd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;min-height:34px;font-size:11.5px;line-height:1.35}
 .sc-ks{font-size:11.5px;line-height:1.35}
@@ -571,6 +575,7 @@ button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
 .sc-pr[data-on="1"] .sc-pn1{font-weight:800}
 .sc-prh{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.3}
 .sc-prh b{font-weight:600}
+.sc-pn1{display:inline-flex;align-items:center;gap:7px}
 .sc-prb{position:relative;height:8px;margin-top:6px;border-radius:5px;background:var(--track);overflow:hidden}
 .sc-prb i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--text);opacity:.55}
 .sc-pr[data-on="1"] .sc-prb i{opacity:1}
@@ -582,7 +587,7 @@ button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
 .sc-q{flex:1 1 220px;max-width:320px;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 14px/1.2 var(--sans);color:var(--text)}
 .sc-cnt{font-size:12.5px}
 .sc-tw{overflow-x:auto;margin:0 -6px;padding:0 6px 4px;-webkit-overflow-scrolling:touch}
-.sc-t{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;font-size:13px}
+.sc-t{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;font-size:13px}
 .sc-t th,.sc-t td{padding:6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:middle;background:#fff}
 .sc-t thead th{position:sticky;top:0;z-index:2;border-top:0;border-bottom:2px solid var(--text);padding:0;font:800 11px/1.2 var(--disp);letter-spacing:.05em;text-transform:uppercase}
 .sc-t th:first-child,.sc-t td:first-child{position:sticky;left:0;z-index:1;text-align:left;max-width:200px;box-shadow:1px 0 0 var(--line)}
@@ -591,6 +596,8 @@ button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
 .sc-t thead th:first-child button{justify-content:flex-start}
 .sc-t thead button:hover{background:var(--soft)}
 .sc-t thead button .ar{width:10px;flex:none;font-size:11px}
+.sc-t thead .lb{display:inline-flex;align-items:center;gap:6px}
+.sc-t thead .lb .sc-ic{width:18px;height:18px}
 .sc-t td.sel,.sc-t th.sel{background:#fbf6ea}
 .sc-t td.na{opacity:.55}
 .sc-t td small{display:block;margin-top:1px}
@@ -605,7 +612,7 @@ dialog.sc-dlg{width:min(580px,calc(100vw - 28px));max-height:min(760px,calc(100v
 .sc-ph .sc-gone{margin:6px 6px 0 0;display:inline-block}
 .sc-pm{padding:14px 0 10px;border-top:1px solid var(--line)}
 .sc-pm:first-of-type{border-top:0}
-.sc-pm h4{margin:0 0 6px;font:800 13px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.sc-pm h4{display:flex;align-items:center;gap:7px;margin:0 0 6px;font:800 13px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
 .sc-pm .gw-big b{font-size:26px;line-height:32px}
 .sc-pm .pw-days{margin-top:10px}
 /* Seasons im Vergleich (card) and the same member across seasons (player card) */
@@ -1105,6 +1112,14 @@ var SC_CFG = (function () {
     { k: 'gov', nd: 0, c: { t: 'strongestgovernor', l: 'strongestgovernorlastcycle' }, n: 'Strongest Governor' }
   ];
 
+  /* Ein Icon je Event (eigene Linien-Icons, 24×24, Farbe wie der Text): Brawl = gekreuzte Schwerter, Alliance Mobilization = Banner, Strongest Governor = Krone. */
+  const IC = {
+    brawl: '<path d="M4.5 4.5 15 15"/><path d="M12.5 17.5 17.5 12.5"/><path d="M16 16 19.5 19.5"/><path d="M19.5 4.5 9 15"/><path d="M11.5 17.5 6.5 12.5"/><path d="M8 16 4.5 19.5"/>',
+    mob: '<path d="M5 21V4"/><path d="M5 4.5h12.5l-3 4 3 4H5"/>',
+    gov: '<path d="M4 17.5 3 8l5 4.2L12 5l4 7.2L21 8l-1 9.5z"/><path d="M4.5 21h15"/>'
+  };
+  const ic = (k) => '<svg class="sc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (IC[k] || '') + '</svg>';
+
   /* ---------- Sprache (gleicher Schlüssel wie Crowth und Prep Week: die Wahl gilt für alle Seiten) ---------- */
   const I18N = {
     de: {
@@ -1121,7 +1136,7 @@ var SC_CFG = (function () {
       sea: "Season {n}", stand: "Stand {d}",
       interim: "Zwischenstand", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season und Anzeige", rankS: "Platz {r}", hiT: "Seasons im Vergleich", hiCap: "Summe der Allianz je Season in der gewählten Disziplin und Ansicht. Tippen wechselt die Season.",
       noneSea: "In dieser Season gibt es für diese Disziplin noch keine Punkte (noch nicht gespielt oder nicht im Export).", dlgNoYet: "In dieser Season noch keine Punkte in dieser Disziplin.",
-      m_brawl: "Brawl", m_mob: "Mobilization", m_gov: "Governor",
+      m_brawl: "Brawl", m_mob: "Alliance Mobilization", m_gov: "Strongest Governor",
       kN: "{n} mit Punkten", kVs: "ggü. Zyklus davor", kPrev: "davor {v}", kNoCmp: "kein Vergleich möglich", kNone: "keine Punkte",
       stSum: "Summe", stN: "Mit Punkten", stMed: "Median", stAvg: "Durchschnitt", stTop: "Top-10-Anteil", stBest: "Bestwert",
       stPrev: "davor {v}", stOf: "von {n} Mitgliedern", stTopS: "der Summe", noneAll: "In dieser Ansicht hat niemand Punkte in dieser Disziplin.",
@@ -1156,7 +1171,7 @@ var SC_CFG = (function () {
       sea: "Season {n}", stand: "As of {d}",
       interim: "interim figures", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season and display", rankS: "Rank {r}", hiT: "Seasons compared", hiCap: "Alliance total per season for the chosen discipline and view. Tap to switch season.",
       noneSea: "This discipline has no points in this season yet (not played yet, or not in the export).", dlgNoYet: "No points in this discipline in this season yet.",
-      m_brawl: "Brawl", m_mob: "Mobilization", m_gov: "Governor",
+      m_brawl: "Brawl", m_mob: "Alliance Mobilization", m_gov: "Strongest Governor",
       kN: "{n} with points", kVs: "vs. previous cycle", kPrev: "before {v}", kNoCmp: "no comparison possible", kNone: "no points",
       stSum: "Total", stN: "With points", stMed: "Median", stAvg: "Average", stTop: "Top 10 share", stBest: "Best",
       stPrev: "before {v}", stOf: "of {n} members", stTopS: "of the total", noneAll: "Nobody has points in this discipline in this view.",
@@ -1191,7 +1206,7 @@ var SC_CFG = (function () {
       sea: "Season {n}", stand: "Au {d}",
       interim: "valeurs intermédiaires", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season et affichage", rankS: "Rang {r}", hiT: "Comparaison des Seasons", hiCap: "Total de l’alliance par Season pour la discipline et la vue choisies. Touche pour changer de Season.",
       noneSea: "Cette discipline n’a pas encore de points dans cette Season (pas encore jouée ou absente de l’export).", dlgNoYet: "Pas encore de points dans cette discipline pour cette Season.",
-      m_brawl: "Brawl", m_mob: "Mobilization", m_gov: "Governor",
+      m_brawl: "Brawl", m_mob: "Alliance Mobilization", m_gov: "Strongest Governor",
       kN: "{n} avec des points", kVs: "vs cycle précédent", kPrev: "avant {v}", kNoCmp: "comparaison impossible", kNone: "aucun point",
       stSum: "Total", stN: "Avec des points", stMed: "Médiane", stAvg: "Moyenne", stTop: "Part du top 10", stBest: "Meilleur",
       stPrev: "avant {v}", stOf: "sur {n} membres", stTopS: "du total", noneAll: "Personne n’a de points dans cette discipline avec cette vue.",
@@ -1226,7 +1241,7 @@ var SC_CFG = (function () {
       sea: "Season {n}", stand: "A {d}",
       interim: "valores parciales", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season y vista", rankS: "Puesto {r}", hiT: "Seasons en comparación", hiCap: "Total de la alianza por Season en la disciplina y la vista elegidas. Toca para cambiar de Season.",
       noneSea: "Esta disciplina aún no tiene puntos en esta Season (todavía no se jugó o no está en la exportación).", dlgNoYet: "Aún no hay puntos en esta disciplina en esta Season.",
-      m_brawl: "Brawl", m_mob: "Mobilization", m_gov: "Governor",
+      m_brawl: "Brawl", m_mob: "Alliance Mobilization", m_gov: "Strongest Governor",
       kN: "{n} con puntos", kVs: "vs ciclo anterior", kPrev: "antes {v}", kNoCmp: "sin comparación posible", kNone: "sin puntos",
       stSum: "Total", stN: "Con puntos", stMed: "Mediana", stAvg: "Promedio", stTop: "Cuota del top 10", stBest: "Mejor",
       stPrev: "antes {v}", stOf: "de {n} miembros", stTopS: "del total", noneAll: "Nadie tiene puntos en esta disciplina en esta vista.",
@@ -1453,7 +1468,7 @@ var SC_CFG = (function () {
     $('kpis').innerHTML = MET.map((M) => {
       const c = C[M.k];
       const d = !c.n ? '<small>' + esc(t('kNone')) + '</small>' : c.delta == null ? '<small>' + esc(t('kNoCmp')) + '</small>' : dl(c.sum, c.lastSum) + '<small>' + esc(t('kVs')) + '</small>';
-      return '<button type="button" class="sc-kpi" data-m="' + M.k + '" aria-pressed="' + (S.metric === M.k) + '"><span class="sc-kl">' + esc(t('m_' + M.k)) + '</span>' +
+      return '<button type="button" class="sc-kpi" data-m="' + M.k + '" aria-pressed="' + (S.metric === M.k) + '"><span class="sc-kl">' + ic(M.k) + '<span>' + esc(t('m_' + M.k)) + '</span></span>' +
         '<b class="sc-kv mono"' + (c.n ? ' title="' + fmtF(c.sum) + '"' : '') + '>' + (c.n ? fmtC(c.sum) : '–') + '</b><span class="sc-kd">' + d + '</span><span class="sc-ks">' + esc(t('kN', { n: c.n })) + '</span></button>';
     }).join('');
   }
@@ -1499,7 +1514,7 @@ var SC_CFG = (function () {
 
   function renderDetail() {
     const c = C[S.metric];
-    $('dHdT').textContent = c.M.n; $('dHdS').textContent = D.season ? t('sea', { n: D.season }) : '';
+    $('dHdT').innerHTML = '<span class="ev">' + ic(c.M.k) + esc(c.M.n) + '</span>'; $('dHdS').textContent = D.season ? t('sea', { n: D.season }) : '';
     if (!c.n) { $('dBody').innerHTML = noneMsg(c); PL = null; return; }
     const prev = (v) => (v != null && c.lastN ? t('stPrev', { v: fmtC(v) }) : '');
     const st = [[t('stSum'), fmtC(c.sum), prev(c.lastN ? c.lastSum : null)], [t('stN'), String(c.n), t('stOf', { n: ROSTER.length })], [t('stMed'), fmtC(c.med), prev(c.lmed)],
@@ -1550,7 +1565,7 @@ var SC_CFG = (function () {
   function renderPart() {
     const c = C[S.metric], N = ROSTER.length;
     $('pHdS').textContent = N + ' ' + t('view');
-    let h = MET.map((M) => { const k = C[M.k]; return '<div class="sc-pr" data-on="' + (M.k === S.metric ? 1 : 0) + '"><div class="sc-prh"><span class="sc-pn1">' + esc(t('m_' + M.k)) + '</span><b class="mono">' + (k.zero ? esc(t('kNone')) : esc(t('paOf', { n: k.n, m: N })) + ' · ' + pct0(N ? k.n / N : 0)) + '</b></div><div class="sc-prb" aria-hidden="true"><i style="width:' + (N ? (k.n / N * 100).toFixed(1) : 0) + '%"></i></div></div>'; }).join('');
+    let h = MET.map((M) => { const k = C[M.k]; return '<div class="sc-pr" data-on="' + (M.k === S.metric ? 1 : 0) + '"><div class="sc-prh"><span class="sc-pn1">' + ic(M.k) + '<span>' + esc(t('m_' + M.k)) + '</span></span><b class="mono">' + (k.zero ? esc(t('kNone')) : esc(t('paOf', { n: k.n, m: N })) + ' · ' + pct0(N ? k.n / N : 0)) + '</b></div><div class="sc-prb" aria-hidden="true"><i style="width:' + (N ? (k.n / N * 100).toFixed(1) : 0) + '%"></i></div></div>'; }).join('');
     const non = ROSTER.filter((p) => !(p.m[S.metric] && p.m[S.metric].t > 0)).sort(byName);
     if (c.zero) { $('pBody').innerHTML = h + noneMsg(c); return; }
     h += '<h3 class="sc-h3">' + esc(t('paNone', { m: c.M.n })) + '<small>' + non.length + '</small></h3>' +
@@ -1571,7 +1586,7 @@ var SC_CFG = (function () {
     list.sort((a, b) => { if (s === 'name') return dir * byName(a, b); const va = val(a, s), vb = val(b, s); if (va < 0 && vb < 0) return byName(a, b); if (va < 0) return 1; if (vb < 0) return -1; return dir * (va - vb) || byName(a, b); });
     const LIM = 25, show = S.tAll || q ? list : list.slice(0, LIM);
     $('tCnt').textContent = t('tbCount', { a: list.length, b: ROSTER.length });
-    const th = (k, label) => '<th scope="col" class="' + (k === S.metric ? 'sel' : '') + '" aria-sort="' + (s === k ? (dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-s="' + k + '"><span>' + esc(label) + '</span><span class="ar" aria-hidden="true">' + (s === k ? (dir > 0 ? '↑' : '↓') : '') + '</span></button></th>';
+    const th = (k, label) => '<th scope="col" class="' + (k === S.metric ? 'sel' : '') + '" aria-sort="' + (s === k ? (dir > 0 ? 'ascending' : 'descending') : 'none') + '"><button type="button" data-s="' + k + '"><span class="lb">' + (k === 'name' ? '' : ic(k)) + '<span>' + esc(label) + '</span></span><span class="ar" aria-hidden="true">' + (s === k ? (dir > 0 ? '↑' : '↓') : '') + '</span></button></th>';
     let h = '<div class="sc-tw"><table class="sc-t"><thead><tr>' + th('name', t('tbName')) + MET.map((M) => th(M.k, t('m_' + M.k))).join('') + '</tr></thead><tbody>';
     show.forEach((p) => {
       const x = rk.get(p.key);
@@ -1595,7 +1610,7 @@ var SC_CFG = (function () {
     return '<h5 class="sc-h3">' + esc(t('hiT')) + '</h5><div class="sc-hs">' + cells.join('') + '</div>';
   }
   function metricBlock(p, M) {
-    const c = C[M.k], x = c.map.get(p.key), m = p.m[M.k], h = '<section class="sc-pm"><h4>' + esc(M.n) + '</h4>';
+    const c = C[M.k], x = c.map.get(p.key), m = p.m[M.k], h = '<section class="sc-pm"><h4>' + ic(M.k) + '<span>' + esc(M.n) + '</span></h4>';
     if (!x) return h + '<p class="gw-msg">' + (c.zero ? esc(t('dlgNoYet')) : esc(t('dlgNo')) + (m && m.l > 0 ? ' ' + esc(t('dlgWas', { v: fmtC(m.l) })) : '')) + '</p>' + histStrip(p, M) + '</section>';
     const pos = (v) => (c.p95 > c.p5 ? Math.max(0, Math.min(100, (v - c.p5) / (c.p95 - c.p5) * 100)) : 50);
     const q1 = pos(c.q1), q3 = pos(c.q3);
