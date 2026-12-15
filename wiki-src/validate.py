@@ -1,6 +1,6 @@
 import json,sys,re,glob
 SP='/tmp/claude-0/s/623841300178/scratchpad'
-CATS={'heroes','masters','pets','buildings','research','alliance-tech','items','events','packs','deals','gear','alliance','guides','codes','news','tools','oasis','troops','systems'}
+CATS={'heroes','masters','pets','buildings','research','alliance-tech','items','events','packs','deals','gear','alliance','guides','codes','news','tools','oasis','troops','systems','shops'}
 BT={'h','p','ul','ol','table','note'}
 def check(files):
     ids={}; errs=[]; links=[]

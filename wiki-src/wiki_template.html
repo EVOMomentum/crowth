@@ -236,7 +236,7 @@ const UI = {
     pages:'Seiten', tables:'Tabellen', sources:'Quellen', cats:'Kategorien', filter:'Filtern …', filterRows:'Zeilen filtern …', show:'anzeigen', of:'von',
     overview:'Übersicht', facts:'Eckdaten', toc:'Auf dieser Seite', srcs:'Quellen', backlinks:'Verweisen hierher', related:'Siehe auch',
     note_info:'Hinweis', note_warn:'Achtung', note_conflict:'Quellen widersprechen sich', latest:'Neueste Meldungen', quick:'Schnellzugriff',
-    welcome:'Alles Wichtige zu Kingshot an einem Ort: Helden, Gebäude, Forschung, Events, Deals und Guides, aus sechs Quellen zusammengeführt und mit Quellenlinks.',
+    welcome:'Alles Wichtige zu Kingshot an einem Ort: Helden, Gebäude, Forschung, Events, Deals, Shops und Guides, aus sechs Quellen zusammengeführt und mit Quellenlinks.',
     snap:'Stand', notFound:'Diese Seite gibt es nicht.', back:'Zur Startseite', about:'Quellen & Hinweise', aboutIntro:'Diese Wissensdatenbank fasst öffentlich verfügbare Kingshot-Seiten zusammen. Sie ist eine inoffizielle Fan-Zusammenstellung für den Eigengebrauch; Spielinhalte und Marken gehören Century Games.',
     srcTbl:'Verwendete Quellen', site:'Seite', usedBy:'Einträge', conf:'Abweichungen zwischen Quellen', confIntro:'Auf diesen Seiten sind sich die Quellen nicht einig oder eine Zahl wurde korrigiert. Die Seite nennt, was genau abweicht.', rules:'Wie diese Seite entstanden ist', linked:'Weitere Seiten (nur verlinkt)', linkedNote:'Diese Seiten untersagen in ihrer robots.txt das automatische Auslesen durch KI-Dienste (u. a. Anthropic). Deshalb sind ihre Inhalte hier nicht eingearbeitet; bitte direkt dort nachlesen.',
     rulesTxt:['Je Held, Gebäude, Forschung, Item oder Event gibt es genau eine Seite, auf der die Angaben aller Quellen zusammenlaufen.','Zahlen stammen möglichst aus der genauesten Quelle (exakte statt gerundete Werte); offensichtliche Tippfehler wurden nur korrigiert, wenn eine zweite Quelle sie bestätigt.','Texte sind eigene, verdichtete Zusammenfassungen. Story- und Lore-Texte sowie Bilder wurden bewusst nicht übernommen.','Die Spielinhalte ändern sich mit Updates: Geschenkcodes und Event-Angaben immer im Spiel gegenprüfen.'],
@@ -249,7 +249,7 @@ const UI = {
     pages:'pages', tables:'tables', sources:'sources', cats:'Categories', filter:'Filter …', filterRows:'Filter rows …', show:'show', of:'of',
     overview:'Overview', facts:'Key facts', toc:'On this page', srcs:'Sources', backlinks:'Linked from', related:'See also',
     note_info:'Note', note_warn:'Caution', note_conflict:'Sources disagree', latest:'Latest news', quick:'Quick links',
-    welcome:'Everything about Kingshot in one place: heroes, buildings, research, events, deals and guides, merged from six sources with source links.',
+    welcome:'Everything about Kingshot in one place: heroes, buildings, research, events, deals, shops and guides, merged from six sources with source links.',
     snap:'As of', notFound:'This page does not exist.', back:'Back to start', about:'Sources & notes', aboutIntro:'This knowledge base condenses publicly available Kingshot sites. It is an unofficial fan compilation for personal use; game content and trademarks belong to Century Games.',
     srcTbl:'Sources used', site:'Site', usedBy:'Entries', conf:'Differences between sources', confIntro:'On these pages the sources disagree or a figure was corrected. Each page states exactly what differs.', rules:'How this was built', linked:'More sites (links only)', linkedNote:'These sites forbid automated reading by AI services (including Anthropic) in their robots.txt. Their content is therefore not merged here; please read it there directly.',
     rulesTxt:['Each hero, building, research, item or event has exactly one page where all sources are merged.','Numbers come from the most precise source (exact rather than rounded values); obvious typos were fixed only when a second source confirms them.','Texts are condensed summaries in our own words. Story/lore text and images were deliberately not copied.','Game content changes with updates: always double-check gift codes and event details in game.'],
@@ -270,8 +270,9 @@ const CATS = [
   {id:'items',g:'S',b:'It',de:'Items',en:'Items',dd:'Gegenstände, Boosts, Truhen und Skins',dden:'Items, boosts, chests and skins'},
   {id:'gear',g:'S',b:'Au',de:'Ausrüstung',en:'Gear',dd:'Gouverneur-, Helden- und Chief-Ausrüstung, Charms',dden:'Governor, hero and chief gear, charms'},
   {id:'events',g:'P',b:'Ev',de:'Events',en:'Events',dd:'Alles, was im Spiel unter Events läuft: Ablauf, Zeitplan, Belohnungen, Tipps',dden:'Everything that runs under Events in the game: flow, schedule, rewards, tips'},
-  {id:'deals',g:'P',b:'De',de:'Deals',en:'Deals',dd:'Alles aus dem Deals-Menü (Hero Rally, Voyage, Champagne Fair, Treasure Cove …): Ablauf, Preise, lohnt sich das?',dden:'Everything from the in-game Deals menu (Hero Rally, Voyage, Champagne Fair, Treasure Cove …): flow, prices, worth it?'},
-  {id:'systems',g:'P',b:'Sy',de:'Spielsysteme',en:'Game systems',dd:'Shops, Währungen, Königreich-Zeitplan und Spielmechaniken',dden:'Shops, currencies, kingdom timeline and game mechanics'},
+  {id:'deals',g:'P',b:'De',de:'Deals',en:'Deals',dd:'Nur Deal-Programme aus dem Deals-Menü (Hero Rally, Voyage, Champagne Fair, Treasure Cove …): Ablauf, Preise, lohnt sich das?',dden:'Deal programmes of the in-game Deals menu only (Hero Rally, Voyage, Champagne Fair, Treasure Cove …): flow, prices, worth it?'},
+  {id:'shops',g:'P',b:'Sh',de:'Shops',en:'Shops',dd:'Event-Shops und feste Shops: Währung, Preise, Limits, beste Käufe',dden:'Event shops and permanent shops: currency, prices, limits, best buys'},
+  {id:'systems',g:'P',b:'Sy',de:'Spielsysteme',en:'Game systems',dd:'Währungen, Königreich-Zeitplan und Spielmechaniken',dden:'Currencies, kingdom timeline and game mechanics'},
   {id:'guides',g:'P',b:'Gu',de:'Guides',en:'Guides',dd:'Strategie: beste Helden, Forschungsreihenfolge, KvK',dden:'Strategy: best heroes, research order, KvK'},
   {id:'alliance',g:'P',b:'Al',de:'Allianz',en:'Alliance',dd:'Territorium, Ruinen und Außenposten',dden:'Territory, ruins and outposts'}
 ];
@@ -378,7 +379,7 @@ function renderNav(cur) {
 function viewHome() {
   setTitle('');
   const total = ENT.length, tables = ENT.reduce((n, e) => n + (e.blocks || []).filter(b => b.t === 'table').length, 0);
-  const quickIds = ['heroes-overview', 'events-overview', 'deals-overview', 'buildings-overview'].filter(i => BY[i]);
+  const quickIds = ['heroes-overview', 'events-overview', 'deals-overview', 'shops-overview', 'buildings-overview'].filter(i => BY[i]);
   const news = (BYCAT.news || []).filter(e => !isOverview(e)).slice().sort((a, b) => (b.sort || 0) - (a.sort || 0)).slice(0, 6);
   main.innerHTML = `
   <section class="hero"><h1>Kingshot Wiki</h1><p>${t('welcome')}</p>

@@ -14,10 +14,10 @@ for m in re.finditer(r'@font-face\{[^}]*\}',crowth):
 assert len(fonts)==3,len(fonts)
 sw=re.search(r'--swirl-icon:url\((data:image/webp;base64,[A-Za-z0-9+/=]+)\)',crowth).group(1)
 LABEL={'heroes.json':'Heroes','masters_pets.json':'Masters & pets','buildings.json':'Buildings','research.json':'Research & alliance tech',
- 'items_gear.json':'Items & gear','events.json':'Events','packs_deals.json':'Deals','oasis.json':'Oasis Island','systems.json':'Systems & troops',
+ 'items_gear.json':'Items & gear','events.json':'Events','packs_deals.json':'Deals & shops','oasis.json':'Oasis Island','systems.json':'Systems & troops',
  'kstk_guides.json':'Guides','kstk_items.json':'Items'}
 GENERAL=[
- "**Scope:** by decision of the alliance this knowledge base has no packs, no calculators or tools, no gift codes and no news. Events and deals are separated by one rule: what sits in the in-game Deals menu (or under Deals in the kingshot.net calendar) is a deal, everything else is an event.",
+ "**Scope:** by decision of the alliance this knowledge base has no packs, no calculators or tools, no gift codes and no news. Events and deals are separated by one rule: what sits in the in-game Deals menu (or under Deals in the kingshot.net calendar) is a deal, everything else is an event. Deals are not shops: currency shops (event shops and permanent shops) have their own section.",
  "**Events, open points:** an entry called 'Grand Defe...' in a third-party timeline (screenshot 2026-12-15) could not be matched to any source and has no page. Hall of Honor belongs to the Swordland Summit League; Championship Prediction, Searing Path and Dragon's Caravan belong to Flamedragon Tyrant; Treasure Notes are the daily missions of Treasure Raiders (in-game calendar, 2026-12-15).",
  "**Deals, open points:** Imperial Consortium and Arcane Trove are filed under Deals because the official wiki and KingShot Toolkit describe them as deal events; this was not yet confirmed from the in-game Deals menu.",
 ]
