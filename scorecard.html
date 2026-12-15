@@ -9,7 +9,8 @@
 
   WAS IST DIE SCORECARD?
     Die dritte Schwesterseite von Crowth und Prep Week, im selben Momentum-
-    Design. Sie zeigt den Scorecard-Export einer Season auf einen Blick:
+    Design. Sie zeigt die Scorecard-Exporte der Seasons auf einen Blick
+    (Season oben wählbar, „Seasons im Vergleich“ zeigt den Verlauf):
     Brawl (6 Tage), Alliance Mobilization und Strongest Governor, jeweils
     mit dem Vergleich zum Zyklus davor. Kingdom of Power (Preparation und
     Battle) zeigt diese Seite bewusst NICHT; die Prep-Punkte zeigt Prep Week.
@@ -19,16 +20,17 @@
     Mitglied antippen (Platz, Lage zum Median, Tage).
     Deutsch, Englisch, Französisch und Spanisch (Umschalter oben rechts;
     die Wahl gilt auch für Crowth und Prep Week). Alle Zeiten in UTC.
-    Combat Power steht in diesem Export nicht drin (die Spalten sind leer);
-    die Entwicklung der Combat Power zeigt Crowth. Die Spalten zu Preparation
+    Combat Power zeigt diese Seite nicht (die Spalten stehen erst in den
+    neueren Exporten); die Entwicklung der Combat Power zeigt Crowth. Die Spalten zu Preparation
     und Battle werden beim Einlesen übersprungen und nirgends gespeichert.
 
   AUFBAU
     scorecard.html = die App. Für neue Scorecards muss sie NICHT geändert
                      werden. Enthält Schrift, Momentum-Grafiken und die
                      Profilbilder (alles eingebettet, nichts wird nachgeladen).
-    scorecard.json = die Daten: je Spieler die Punkte der drei Disziplinen
-                     (Tage, Gesamt, Zyklus davor). Enthält keine Spieler-IDs.
+    scorecard.json = die Daten: je Season und Spieler die Punkte der drei
+                     Disziplinen (Tage, Gesamt, Zyklus davor). Alle Seasons
+                     stehen in einer Datei. Enthält keine Spieler-IDs.
     Beide Dateien liegen am besten neben crowth.html (gleicher Ordner).
 
   A) EINE NEUE SCORECARD EINSPIELEN (nach jeder Season oder zwischendurch)
@@ -41,9 +43,12 @@
     4. "scorecard.json herunterladen" und die Datei hochladen, wo
        scorecard.html liegt (alte ersetzen). Sie muss genau
        "scorecard.json" heißen.
-    Die Datei ersetzt den bisherigen Stand ganz: Die Seite zeigt immer eine
-    Scorecard (die aktuelle Season mit dem Zyklus davor).
-    Spieler mit Status "Left" sind ausgetreten. Sie zählen nur, wenn oben
+    Dieselbe Season erneut einspielen ersetzt sie, alle anderen Seasons
+    bleiben (so lassen sich auch ältere Seasons nachtragen). Die Seite zeigt
+    beim Öffnen die jüngste Season. Steht im Dateinamen kein Stand
+    ("…-updated-JJJJ-MM-TT-HHMM-utc"), den Stand bitte selbst eintragen.
+    Spieler mit Status "Left" sind ausgetreten (ebenso, wer in der jüngsten
+    Season fehlt, in jeder Season). Sie zählen nur, wenn oben
     "Mit Ausgetretenen" gewählt ist. "Joined later" = noch nicht in der
     Allianz (wird nicht als "ohne Punkte" gezählt), "No score on record" =
     dabei, aber ohne Punkte. Leere Zellen heißen: keine Punkte.
@@ -511,9 +516,10 @@ button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
 .sc-dl.up{color:var(--up)}.sc-dl.dn{color:var(--dn)}.sc-dl.eq{color:var(--text)}
 .sc-kpi[aria-pressed=true] .sc-dl.up{color:#064e36}
 .sc-kpi[aria-pressed=true] .sc-dl.dn{color:#8c1b15}
-.sc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;grid-template-areas:"d" "t" "c" "p" "m"}
-@media (min-width:900px){.sc-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"d t" "p c" "m m"}}
-#dCard{grid-area:d}#tCard2{grid-area:t}#cCard2{grid-area:c}#pCard2{grid-area:p}#mCard{grid-area:m}
+.sc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;grid-template-areas:"d" "t" "c" "p" "h" "m"}
+@media (min-width:900px){.sc-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"d t" "p c" "h h" "m m"}}
+#dCard{grid-area:d}#tCard2{grid-area:t}#cCard2{grid-area:c}#pCard2{grid-area:p}#hCard{grid-area:h}#mCard{grid-area:m}
+.card[hidden]{display:none}
 .sc-sub{margin:-6px 0 8px;font-size:12.5px;line-height:1.4}
 .sc-h3{margin:18px 0 4px;font:800 12px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
 .sc-h3 small{margin-left:6px;font:500 11.5px/1.3 var(--sans);letter-spacing:0;text-transform:none}
@@ -602,6 +608,26 @@ dialog.sc-dlg{width:min(580px,calc(100vw - 28px));max-height:min(760px,calc(100v
 .sc-pm h4{margin:0 0 6px;font:800 13px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
 .sc-pm .gw-big b{font-size:26px;line-height:32px}
 .sc-pm .pw-days{margin-top:10px}
+/* Seasons im Vergleich (card) and the same member across seasons (player card) */
+.sc-hl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:700px){.sc-hl{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+.sc-hr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n v d" "b b b";align-items:center;gap:8px 12px;width:100%;padding:11px 14px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--text);text-align:left;font:inherit;cursor:pointer}
+.sc-hr:hover{border-color:var(--gold-bar)}
+.sc-hr.on{border-color:#a3843f;background:var(--sel)}
+.sc-hr .hn{grid-area:n;display:flex;flex-direction:column;min-width:0}
+.sc-hr .hn b{font:800 13px/1.25 var(--disp);letter-spacing:.05em;text-transform:uppercase}
+.sc-hr .hn small{font-size:11.5px;line-height:1.35}
+.sc-hr .hv{grid-area:v;font:600 18px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:var(--deep)}
+.sc-hr .hd{grid-area:d;min-width:60px;text-align:right}
+.sc-hr .hb{grid-area:b;display:block;height:8px;border-radius:5px;background:var(--track);overflow:hidden}
+.sc-hr .hb i{display:block;height:100%;border-radius:5px;background:var(--text);opacity:.55}
+.sc-hr.on .hb i{opacity:1}
+.sc-hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:6px 0 0}
+.sc-hc{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:8px 4px 7px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center}
+.sc-hc.on{border-color:#a3843f;background:var(--sel)}
+.sc-hc b{font:800 11px/1.2 var(--disp);letter-spacing:.06em}
+.sc-hc .mono{font:600 14px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.sc-hc small{font-size:11px;line-height:1.3;white-space:nowrap}
 @media (max-width:640px){.sc-kv{font-size:22px}.sc-t{font-size:12.5px}.sc-ph h3{font-size:19px}}
 @media (forced-colors:active){.sc-kpi[aria-pressed=true]{outline:2px solid CanvasText;outline-offset:-2px}.sc-sv .dc{fill:CanvasText}.sc-kv{color:CanvasText}}
 @media print{.sc-tw{overflow:visible}.sc-tools2,.sc-chips button{display:none}}
@@ -639,8 +665,9 @@ window.addEventListener('error', function () {
   <noscript><div class="fatal"><b>Die Scorecard braucht JavaScript.</b> Bitte JavaScript im Browser erlauben. <span lang="en">(The scorecard needs JavaScript.)</span></div></noscript>
   <p class="boot" id="boot">Die Scorecard wird geladen …</p>
   <div id="content" hidden>
-    <section class="bar" id="bar" aria-label="Anzeige">
-      <div class="ctl"><span class="ctl-l" id="lView">Mitglieder</span><div class="gw-seg" id="viewSeg" role="group" aria-labelledby="lView"></div></div>
+    <section class="bar" id="bar" aria-label="Season und Anzeige">
+      <div class="ctl" id="ctlSea" hidden><span class="ctl-l" id="lSea">Season</span><div class="gw-seg"><span class="gw-ps"><span class="gw-pv" id="seaV" aria-hidden="true"></span><select class="gw-sel" id="seaSel" aria-labelledby="lSea"></select></span></div></div>
+      <div class="ctl" id="ctlView"><span class="ctl-l" id="lView">Mitglieder</span><div class="gw-seg" id="viewSeg" role="group" aria-labelledby="lView"></div></div>
     </section>
     <section aria-labelledby="kHdT">
       <h2 class="lbl" id="kHd"><span id="kHdT">Season</span><small id="kHdS"></small></h2>
@@ -663,6 +690,10 @@ window.addEventListener('error', function () {
         <h2 class="lbl"><span id="pHdT">Teilnahme</span><small id="pHdS"></small></h2>
         <div id="pBody"></div>
       </section>
+      <section class="card" id="hCard" aria-labelledby="hHdT" hidden>
+        <h2 class="lbl"><span id="hHdT">Seasons im Vergleich</span><small id="hHdS"></small></h2>
+        <div id="hBody"></div>
+      </section>
       <section class="card" id="mCard" aria-labelledby="mHdT">
         <h2 class="lbl"><span id="mHdT">Mitglieder</span><small id="mHdS"></small></h2>
         <div id="mBody"></div>
@@ -682,16 +713,16 @@ window.addEventListener('error', function () {
         <dt>Letzter Fehler</dt><dd id="aErr">–</dd>
         <dt>Hinweise zu den Daten</dt><dd><ul id="aWarn"><li>Keine</li></ul></dd>
       </dl>
-      <h3>Neue Scorecard einspielen</h3>
+      <h3>Neue Season einspielen</h3>
       <ol class="adm-steps">
-        <li>Den Scorecard-Export als CSV herunterladen (Dateiname z.&nbsp;B. „scorecard-EVO-season-25-updated-2027-01-02-2210-utc.csv“). Er darf mitten in der Season sein: Was noch nicht gespielt ist, bleibt leer.</li>
-        <li>Unten bei „Datei“ die CSV wählen. Season und Stand füllen sich aus dem Dateinamen. Bitte kurz prüfen.</li>
-        <li>„Übernehmen (Vorschau)“ tippen. Unter „Hinweise zu den Daten“ steht, was auffällt: leere Disziplinen, Summen, die nicht stimmen, neue oder fehlende Namen.</li>
+        <li>Den Scorecard-Export der Season als CSV herunterladen (Dateiname z.&nbsp;B. „scorecard-EVO-season-25-updated-2027-01-02-2210-utc.csv“). Er darf mitten in der Season sein: Was noch nicht gespielt ist, bleibt leer.</li>
+        <li>Unten bei „Datei“ die CSV wählen. Season und Stand füllen sich aus dem Dateinamen. Steht dort kein Stand („…-updated-JJJJ-MM-TT-HHMM-utc“), bitte Datum und Uhrzeit (UTC) selbst eintragen. Bitte kurz prüfen.</li>
+        <li>„Übernehmen (Vorschau)“ tippen. Unter „Hinweise zu den Daten“ steht, was auffällt: ob die Season neu ist oder eine vorhandene ersetzt, leere Disziplinen, Summen, die nicht stimmen, neue oder fehlende Namen. Weitere Seasons lassen sich gleich danach einspielen; sie sammeln sich in der Vorschau.</li>
         <li>„scorecard.json herunterladen“ tippen.</li>
         <li id="aUp">Die Datei dort hochladen, wo scorecard.html liegt, und die alte ersetzen.</li>
       </ol>
       <p><b>Wichtig:</b> Die Datei muss genau „scorecard.json“ heißen. Hat das iPhone sie umbenannt (z.&nbsp;B. „scorecard-1.json“ oder „scorecard (1).json“), vorher in der Dateien-App umbenennen. Nach ein bis zwei Minuten sehen alle die neuen Daten, wenn sie die Seite neu laden.</p>
-      <p class="adm-more">Die Datei ersetzt den bisherigen Stand ganz. Spieler mit Status „Left“ stehen als „ausgetreten“ in den Listen und zählen nur in der Ansicht „Mit Ausgetretenen“. Wer „Joined later“ ist (noch nicht in der Allianz), wird nicht als „ohne Punkte“ gezählt. Die Spalte mit der Spieler-ID und die Spalten zu Combat Power, Preparation und Battle (Kingdom of Power) werden nicht gelesen und nirgends gespeichert. Von „Preparation state“ wird nur „Joined later“ genutzt: Wer noch nicht in der Allianz war, zählt nicht als „ohne Punkte“.</p>
+      <p class="adm-more">Dieselbe Season erneut einspielen ersetzt sie; alle anderen Seasons bleiben. So lassen sich auch ältere Seasons nachtragen. Die Datei enthält danach alle Seasons. Spieler mit Status „Left“ (oder die in der jüngsten Season fehlen) stehen als „ausgetreten“ in den Listen und zählen nur in der Ansicht „Mit Ausgetretenen“, in jeder Season. Wer „Joined later“ ist (noch nicht in der Allianz), wird nicht als „ohne Punkte“ gezählt. Die Spalte mit der Spieler-ID und die Spalten zu Combat Power, Preparation und Battle (Kingdom of Power) werden nicht gelesen und nirgends gespeichert. Von „Preparation state“ wird nur „Joined later“ genutzt: Wer noch nicht in der Allianz war, zählt nicht als „ohne Punkte“.</p>
       <label>Datei <input type="file" id="aFile" accept=".csv,.txt,text/csv,text/plain"></label>
       <label for="aIn">oder Inhalt einfügen</label>
       <textarea id="aIn" rows="6" spellcheck="false" placeholder="Name,FID,Status,Brawl day 1,…&#10;Sparty,…,Left,1729835,…"></textarea>
@@ -718,117 +749,325 @@ const AUTO_REFRESH_MIN = 15;      // offene Seiten laden alle X Minuten neu (0 =
    den beiden Markierungen durch "Für Admins" → "JSON kopieren" ersetzen. */
 const FALLBACK_DATA = /* FALLBACK_DATA:START */
 {
-  "scorecard": 1,
-  "lastUpdated": "2026-12-05T22:20Z",
+  "scorecard": 2,
+  "lastUpdated": "2026-12-15T21:20Z",
   "alliance": "EVO",
-  "season": 24,
   "source": "Scorecard export",
   "note": "",
-  "players": [
-    {"name":"2512","mob":{"t":15582}},
-    {"name":"@Carole","brawl":{"d":[807968,210340,192095,280968,1170064,3061560],"t":5722995,"l":2267784},"mob":{"t":5406,"l":6718}},
-    {"name":"Aggg","brawl":{"d":[602659,3513034,374691,940214,580621,2488121],"t":8499340,"l":1568323},"mob":{"t":17422,"l":10358}},
-    {"name":"Aku Akuᵛᵛˢ","left":true,"brawl":{"d":[329040,333368,426687,729355,494820,508823],"t":2822093,"l":4055412},"mob":{"t":13152,"l":16498},"gov":{"t":7482101}},
-    {"name":"Artimus","brawl":{"d":[457100,215000,184500,394977,444750,214625],"t":1910952,"l":2044097},"mob":{"t":7489,"l":6311}},
-    {"name":"Atreides","brawl":{"d":[732658,530611,1081878,395040,892215,503003],"t":4135405,"l":3968640},"mob":{"t":13825,"l":13340},"gov":{"t":4442779}},
-    {"name":"BANDOLERO","left":true,"mob":{"t":13321},"gov":{"t":31893760}},
-    {"name":"Ben Benson","brawl":{"d":[2570109,1705597,1268789,1350884,1411143,3395638],"t":11702160,"l":12276550},"mob":{"t":10219,"l":6588},"gov":{"t":6251568}},
-    {"name":"Blanta","left":true,"brawl":{"d":[691729,423160,635147,444311,1551955,1083429],"t":4829731,"l":4993688},"mob":{"t":6698,"l":8193},"gov":{"t":4442159}},
-    {"name":"Boardytaz","brawl":{"d":[516669,615650,104125,627316,414573,633250],"t":2911583,"l":5775296},"mob":{"t":5040,"l":5451}},
-    {"name":"Bobbi","ps":"none","brawl":{"d":[0,0,0,0,319758,0],"t":319758}},
-    {"name":"BuMeR","brawl":{"d":[179958,190000,232077,298162,425894,431213],"t":1757304,"l":2092921},"mob":{"t":2347,"l":4148}},
-    {"name":"CC Rendaman","left":true,"brawl":{"d":[690128,848047,597738,771034,7506662,13729005],"t":24142614,"l":14188597},"mob":{"t":37992,"l":30499}},
-    {"name":"Cheese","brawl":{"d":[220110,144119,201755,450631,260100,318600],"t":1595315},"mob":{"t":4873,"l":8512}},
-    {"name":"CheeseToastie","mob":{"t":3999}},
-    {"name":"Chrome","brawl":{"d":[395880,867606,671005,363379,435000,1023455],"t":3756325,"l":5034838},"mob":{"t":5697,"l":5000},"gov":{"t":4904281}},
-    {"name":"ChunkyMonkey","mob":{"t":20554}},
-    {"name":"Churro","brawl":{"d":[520865,272608,174977,586059,973556,1233816],"t":3761881,"l":4945295},"mob":{"t":6009,"l":8052}},
-    {"name":"Ciotka_sknerus","brawl":{"d":[374375,172600,162520,388808,874165,671675],"t":2644143,"l":2339022},"mob":{"t":22960,"l":29736},"gov":{"t":5917034}},
-    {"name":"cja951ᵛᵛˢ","brawl":{"d":[800242,465904,519579,818693,650737,459314],"t":3714469,"l":4204220},"mob":{"t":10645,"l":9982}},
-    {"name":"Clash","brawl":{"d":[0,0,0,20000,0,0],"t":20000,"l":515325},"mob":{"l":245}},
-    {"name":"ComicSansLight","brawl":{"d":[802705,691857,256490,531692,758989,947944],"t":3989677,"l":4377137},"mob":{"t":12029,"l":6104},"gov":{"t":6096772}},
-    {"name":"CoriFox","brawl":{"d":[2653212,418559,582076,1030188,573312,2068201],"t":7325548,"l":6417056},"mob":{"t":6537,"l":13895},"gov":{"t":3204830}},
-    {"name":"DABOO","mob":{"t":19928}},
-    {"name":"Danii","brawl":{"d":[700026,371918,49287,179220,509160,0],"t":1809611,"l":1403554},"mob":{"l":2032}},
-    {"name":"Darkbone","brawl":{"d":[668614,425982,300283,443530,1011664,577149],"t":3427222,"l":3770439},"mob":{"t":19928,"l":17224}},
-    {"name":"DarkKnight","brawl":{"d":[3360458,1816588,437607,1393802,1548253,5094240],"t":13650948,"l":12872183},"mob":{"t":16524,"l":21240},"gov":{"t":5258100}},
-    {"name":"Daroy King","left":true,"brawl":{"d":[1421642,247576,613250,1802654,903955,1877408],"t":6866485,"l":7254096},"mob":{"t":15871},"gov":{"t":7003636}},
-    {"name":"Dartanian ᚼ","left":true,"brawl":{"d":[468420,321839,427682,433755,915706,527774],"t":3095176,"l":3615736},"mob":{"t":17498,"l":3879}},
-    {"name":"Dein","brawl":{"d":[268414,488551,299764,386887,332930,281702],"t":2058248,"l":3026108},"mob":{"t":19061,"l":13986}},
-    {"name":"Deniz","brawl":{"d":[961314,149150,812950,265200,601000,845125],"t":3634739,"l":3502137},"mob":{"t":8852,"l":6198}},
-    {"name":"Desperat","brawl":{"d":[237820,249000,217500,482620,350300,1285720],"t":2822960,"l":3006306},"mob":{"t":18358,"l":18216}},
-    {"name":"DusanTheMighty","brawl":{"d":[2091322,919385,771891,1254631,3383827,3079414],"t":11500470,"l":5489511},"mob":{"t":26270,"l":32185}},
-    {"name":"EASY","left":true,"ps":"none","brawl":{"d":[824307,286375,0,266080,0,0],"t":1373762}},
-    {"name":"Echsekutter","brawl":{"d":[1074272,817668,893671,1299895,1601317,1768873],"t":7455696,"l":7170782},"mob":{"t":8844,"l":11340},"gov":{"t":5455209}},
-    {"name":"Ege","brawl":{"d":[266991,20400,10000,168008,99100,1782],"t":566281,"l":2716813},"mob":{"t":1368,"l":5315}},
-    {"name":"Einar","mob":{"t":821}},
-    {"name":"ferencka","left":true,"ps":"none","brawl":{"d":[265484,608873,591192,283436,884251,0],"t":2633236,"l":5592945},"mob":{"t":1859,"l":9285},"gov":{"t":5379942}},
-    {"name":"Govna Bluejeans","brawl":{"d":[217386,127225,226901,247746,336590,250850],"t":1406698,"l":1620308},"mob":{"t":2950,"l":3270}},
-    {"name":"Gregor","brawl":{"d":[355182,1320184,421856,2608812,1830533,5260330],"t":11796897,"l":4303050},"mob":{"t":36694,"l":3853}},
-    {"name":"Harry the Herald","brawl":{"d":[151863,191560,144472,178184,253370,478056],"t":1397505},"mob":{"t":6910,"l":4080}},
-    {"name":"HazeTheMightier","brawl":{"d":[309750,236250,168392,177750,296750,295015],"t":1483907,"l":2252551},"mob":{"t":1059,"l":1860}},
-    {"name":"homaro","mob":{"t":16908}},
-    {"name":"Hwei","brawl":{"d":[286170,595546,115139,324527,372500,1270750],"t":2964632,"l":2559545},"mob":{"t":6301,"l":6585}},
-    {"name":"Jackal","brawl":{"d":[945223,517420,335143,500639,410806,1017148],"t":3726379,"l":3916447},"mob":{"t":13537,"l":9429}},
-    {"name":"Jacks junket","mob":{"t":5933}},
-    {"name":"Jambai","brawl":{"d":[450001,161125,126500,219995,477141,825928],"t":2260690,"l":2196705},"mob":{"t":5460,"l":3666}},
-    {"name":"JARO","left":true,"brawl":{"d":[325391,266655,302229,420181,228619,310919],"t":1853994,"l":1971277},"mob":{"t":13749,"l":11767},"gov":{"t":43041849}},
-    {"name":"Jota","brawl":{"d":[0,943485,241188,75590,310897,423325],"t":1994485,"l":1606029},"mob":{"t":3216,"l":5560}},
-    {"name":"JrNp¹¹","mob":{"t":5842}},
-    {"name":"Juan D","brawl":{"d":[123136,759527,0,353860,384750,793858],"t":2415131,"l":2695983},"mob":{"t":4745,"l":3353}},
-    {"name":"KingCarlosIII","mob":{"t":7296},"gov":{"t":4869548}},
-    {"name":"KrisBlaq","brawl":{"d":[1066519,1352023,650360,702973,1784353,9545426],"t":15101654,"l":3620578},"mob":{"t":30470,"l":28646}},
-    {"name":"KTA","mob":{"t":22093},"gov":{"t":4445640}},
-    {"name":"Lady mini Sansa","brawl":{"d":[107350,113750,196126,127044,73000,122975],"t":740245,"l":1054863},"mob":{"l":7580}},
-    {"name":"lady smallbear","mob":{"t":1996}},
-    {"name":"Leon","brawl":{"d":[607564,397954,320889,370924,468275,409073],"t":2574679,"l":2554739},"mob":{"t":18208,"l":19689}},
-    {"name":"lil nova","left":true,"ps":"none","brawl":{"d":[20977,0,82862,0,0,0],"t":103839},"mob":{"l":2376}},
-    {"name":"Lily","brawl":{"d":[814257,588669,356621,785741,713321,1188994],"t":4447603,"l":5660044},"mob":{"t":24267,"l":21974}},
-    {"name":"Lord DavidM","brawl":{"d":[679290,406695,637157,994715,1660547,735115],"t":5113519,"l":8030538},"mob":{"t":21008,"l":17050},"gov":{"t":5208545}},
-    {"name":"Lord GoldenEyes","mob":{"t":15455}},
-    {"name":"Lord Nedd","brawl":{"d":[5567625,1166748,960025,2090957,3456400,6854525],"t":20096280,"l":3983823},"mob":{"t":13392,"l":13860}},
-    {"name":"Lord Squashballs","mob":{"t":6210},"gov":{"t":4515398}},
-    {"name":"Manc II","left":true,"brawl":{"l":355862},"mob":{"t":4538}},
-    {"name":"Mare","brawl":{"d":[346497,218605,249864,1024790,1480808,2183229],"t":5503793,"l":2927402},"mob":{"t":9678,"l":3930},"gov":{"t":11314900}},
-    {"name":"Mayhem","brawl":{"d":[435166,668919,251109,617470,191482,449149],"t":2613295,"l":2033314},"mob":{"t":2618,"l":1914}},
-    {"name":"MetalMucke","brawl":{"d":[446222,343624,464161,526967,6885562,1996270],"t":10662806,"l":3805456},"mob":{"t":14334,"l":16546}},
-    {"name":"Mike D","ps":"later"},
-    {"name":"Mike_d","left":true,"ps":"later","brawl":{"d":[20000,28750,0,0,0,0],"t":48750,"l":136428}},
-    {"name":"Minas Tirith","mob":{"t":8056},"gov":{"t":4549061}},
-    {"name":"Momentum","brawl":{"d":[837196,376238,303100,681826,1238849,177366],"t":3614575,"l":5070762},"mob":{"t":11782,"l":8630}},
-    {"name":"mrsblack","brawl":{"d":[393300,183391,121137,734126,0,537312],"t":1969266,"l":3661977},"mob":{"t":519,"l":1017}},
-    {"name":"MrSir8326","brawl":{"d":[1064935,646721,434155,461210,560062,725350],"t":3892433,"l":4338540},"mob":{"t":10356,"l":15360},"gov":{"t":12793423}},
-    {"name":"Nitrow","left":true,"brawl":{"d":[1746102,976733,519250,625472,1450378,700200],"t":6018135,"l":5352489},"mob":{"t":16176,"l":13056}},
-    {"name":"Nol","mob":{"t":9170}},
-    {"name":"OzBlight","brawl":{"d":[501534,529955,451505,764878,592862,570237],"t":3410971,"l":3992087},"mob":{"t":8004,"l":8148}},
-    {"name":"Queen Bob","mob":{"t":9156}},
-    {"name":"Queenie Kwan","mob":{"t":4512},"gov":{"t":4914955}},
-    {"name":"RappasMu","brawl":{"d":[357121,473805,329091,747852,597565,692381],"t":3197815,"l":2950526},"mob":{"t":21978,"l":20808}},
-    {"name":"RushMN","brawl":{"d":[198568,1069863,154519,321063,1334658,374293],"t":3452964,"l":5932022},"mob":{"t":9559,"l":7974},"gov":{"t":5085888}},
-    {"name":"Sabina","brawl":{"d":[253708,220900,864260,305930,252905,542075],"t":2439778,"l":1402576},"mob":{"t":6723,"l":7286}},
-    {"name":"SelinaNox","mob":{"t":14257}},
-    {"name":"Sir TrojanHombre","brawl":{"d":[963773,545960,401095,571630,528267,713035],"t":3723760,"l":5454702},"mob":{"t":8778,"l":5317},"gov":{"t":7507633}},
-    {"name":"SirLıøn","mob":{"t":9947},"gov":{"t":5153926}},
-    {"name":"sly","brawl":{"d":[1474723,921803,375540,482066,649651,1418400],"t":5322183,"l":3574052},"mob":{"t":17334,"l":12899}},
-    {"name":"SmittyWerben","brawl":{"d":[203205,276200,335043,416656,207775,319275],"t":1758154,"l":1851407},"mob":{"t":9055,"l":12552}},
-    {"name":"South50","brawl":{"d":[1480301,306828,189013,973326,424225,1302925],"t":4676618,"l":4109347},"mob":{"t":1956,"l":2748},"gov":{"t":6617964}},
-    {"name":"Sparty","left":true,"brawl":{"d":[1729835,1347509,4411095,645974,2258197,2968458],"t":14457255,"l":7868708},"mob":{"t":16758,"l":30520},"gov":{"t":6212541}},
-    {"name":"StannisBaratheon","brawl":{"d":[1309527,469793,1043912,607804,949245,821833],"t":5202114,"l":5123479},"mob":{"t":14916,"l":16483}},
-    {"name":"Tainan City","brawl":{"d":[2577508,6568640,2273297,1079139,1802507,8959829],"t":23260920,"l":2507496},"mob":{"t":7407,"l":21470}},
-    {"name":"Tattyman57uk","mob":{"t":3379},"gov":{"t":4358471}},
-    {"name":"totally real bob","brawl":{"d":[361077,450014,469639,363724,356888,381422],"t":2382764,"l":2149589},"mob":{"t":3683,"l":4968}},
-    {"name":"VEK","left":true,"ps":"none","brawl":{"d":[703968,322700,138250,402359,1152193,846802],"t":3566272,"l":3846711},"mob":{"l":6576}},
-    {"name":"Webby","brawl":{"d":[602002,273132,120250,509160,6565195,4609109],"t":12678848,"l":2689499},"mob":{"t":6824,"l":6891}},
-    {"name":"WienX","mob":{"t":6706},"gov":{"t":20462051}},
-    {"name":"Wollmaus","mob":{"t":11754},"gov":{"t":4647895}},
-    {"name":"Wolow1zard","brawl":{"d":[68750,107500,178755,339770,248783,262128],"t":1205686,"l":1734379},"mob":{"t":7131,"l":2529}},
-    {"name":"Wonkas Kingdom","mob":{"t":11051}},
-    {"name":"Wookie","brawl":{"d":[1316948,424457,717881,689223,746514,1295889],"t":5190912,"l":4842546},"mob":{"t":33168,"l":32117}},
-    {"name":"Yv0nnE","mob":{"t":5170}},
-    {"name":"ZORAX","brawl":{"d":[345838,1535543,1977331,1207644,4940456,2213113],"t":12219925,"l":7808928},"mob":{"t":13496,"l":10393},"gov":{"t":4536647}},
-    {"name":"وزير السعادة","mob":{"t":36574},"gov":{"t":4486439}},
-    {"name":"ᚼ ᚼ ᚼ","left":true,"brawl":{"d":[312514,253405,435101,309935,393300,882405],"t":2586660,"l":2736633},"mob":{"t":14885,"l":14573}},
-    {"name":"그림자군주","left":true,"ps":"none","brawl":{"d":[718856,278537,216010,0,0,0],"t":1213403,"l":5855652}}
+  "seasons": [
+    {"season": 23, "updated": "2026-11-08T00:49Z", "players": [
+      {"name":"2512","ps":"later"},
+      {"name":"@Carole","brawl":{"d":[135253,151985,152110,257071,877962,693403],"t":2267784},"mob":{"t":6718}},
+      {"name":"Aggg","brawl":{"d":[325533,153850,1042690,46250,0,0],"t":1568323},"mob":{"t":10358}},
+      {"name":"Aku Akuᵛᵛˢ","left":true,"brawl":{"d":[594155,304826,365495,333447,718294,1739195],"t":4055412},"mob":{"t":16498}},
+      {"name":"Artimus","brawl":{"d":[417585,248000,167466,315936,895110,0],"t":2044097},"mob":{"t":6311}},
+      {"name":"Atreides","brawl":{"d":[568368,539885,444207,509244,980126,926810],"t":3968640},"mob":{"t":13340}},
+      {"name":"Ben Benson","brawl":{"d":[2714586,1616547,473179,2462039,702880,4307319],"t":12276550},"mob":{"t":6588}},
+      {"name":"Blanta","left":true,"brawl":{"d":[391278,862754,415990,761680,1864782,697204],"t":4993688},"mob":{"t":8193}},
+      {"name":"Boardytaz","brawl":{"d":[372108,1122808,1217234,389222,1199593,1474331],"t":5775296},"mob":{"t":5451}},
+      {"name":"Bobbi","ps":"none"},
+      {"name":"BuMeR","brawl":{"d":[235120,203830,284694,388474,604059,376744],"t":2092921},"mob":{"t":4148}},
+      {"name":"CC Rendaman","left":true,"brawl":{"d":[566402,976639,593685,633037,2151974,9266860],"t":14188597},"mob":{"t":30499}},
+      {"name":"Cheese","mob":{"t":8512}},
+      {"name":"CheeseToastie","ps":"later"},
+      {"name":"Chrome","brawl":{"d":[1053532,526088,724952,799351,858408,1072507],"t":5034838},"mob":{"t":5000}},
+      {"name":"ChunkyMonkey","ps":"later"},
+      {"name":"Churro","brawl":{"d":[599038,576656,379109,1157563,550009,1682920],"t":4945295},"mob":{"t":8052}},
+      {"name":"Ciotka_sknerus","brawl":{"d":[656884,256730,179250,324904,171000,750254],"t":2339022},"mob":{"t":29736}},
+      {"name":"cja951ᵛᵛˢ","brawl":{"d":[970081,480657,504412,480588,854994,913488],"t":4204220},"mob":{"t":9982}},
+      {"name":"Clash","brawl":{"d":[84000,326250,105075,0,0,0],"t":515325},"mob":{"t":245}},
+      {"name":"ComicSansLight","brawl":{"d":[1154180,485710,253296,462033,518678,1503240],"t":4377137},"mob":{"t":6104}},
+      {"name":"CoriFox","brawl":{"d":[1641212,431350,743568,830448,1117400,1653078],"t":6417056},"mob":{"t":13895}},
+      {"name":"DABOO","ps":"later"},
+      {"name":"Danii","brawl":{"d":[79333,0,195725,146076,389038,593382],"t":1403554},"mob":{"t":2032}},
+      {"name":"Darkbone","brawl":{"d":[678070,543488,319443,647909,666183,915346],"t":3770439},"mob":{"t":17224}},
+      {"name":"DarkKnight","brawl":{"d":[2822616,929763,2796469,1432267,1473430,3417638],"t":12872183},"mob":{"t":21240}},
+      {"name":"Daroy King","left":true,"brawl":{"d":[1250531,559663,891380,829042,1185045,2538435],"t":7254096}},
+      {"name":"Dartanian ᚼ","left":true,"brawl":{"d":[535315,409749,443633,468322,1238513,520204],"t":3615736},"mob":{"t":3879}},
+      {"name":"Deim","left":true,"ps":"none","brawl":{"d":[0,256569,30054,101020,85172,401704],"t":874519}},
+      {"name":"Dein","brawl":{"d":[466300,468118,371625,563896,298893,857276],"t":3026108},"mob":{"t":13986}},
+      {"name":"Deniz","brawl":{"d":[118539,721511,723064,248657,925604,764762],"t":3502137},"mob":{"t":6198}},
+      {"name":"Desperat","brawl":{"d":[238420,258538,239800,476328,499700,1293520],"t":3006306},"mob":{"t":18216}},
+      {"name":"DusanTheMighty","brawl":{"d":[1164708,399249,413245,719848,911112,1881349],"t":5489511},"mob":{"t":32185}},
+      {"name":"Echsekutter","brawl":{"d":[964461,697073,1125729,1864190,1772251,747078],"t":7170782},"mob":{"t":11340}},
+      {"name":"Ege","brawl":{"d":[604780,1220422,95636,300256,299994,195725],"t":2716813},"mob":{"t":5315}},
+      {"name":"Einar","ps":"later"},
+      {"name":"ferencka","left":true,"brawl":{"d":[1121003,833172,180801,291881,931425,2234663],"t":5592945},"mob":{"t":9285}},
+      {"name":"Govna Bluejeans","brawl":{"d":[196507,365850,120805,146116,192640,598390],"t":1620308},"mob":{"t":3270}},
+      {"name":"Gregor","brawl":{"d":[531782,481943,579922,459654,503438,1746311],"t":4303050},"mob":{"t":3853}},
+      {"name":"Harry the Herald","mob":{"t":4080}},
+      {"name":"HazeTheMightier","brawl":{"d":[205295,271160,173690,283936,777970,540500],"t":2252551},"mob":{"t":1860}},
+      {"name":"homaro","ps":"later"},
+      {"name":"Hwei","brawl":{"d":[159769,314029,176000,676400,736749,496598],"t":2559545},"mob":{"t":6585}},
+      {"name":"Jackal","brawl":{"d":[1167016,582294,287870,522070,676550,680647],"t":3916447},"mob":{"t":9429}},
+      {"name":"Jacks junket","ps":"later"},
+      {"name":"Jambai","brawl":{"d":[415648,106584,276588,282720,864815,250350],"t":2196705},"mob":{"t":3666}},
+      {"name":"JARO","left":true,"brawl":{"d":[327770,301988,338657,419018,256408,327436],"t":1971277},"mob":{"t":11767}},
+      {"name":"Jota","brawl":{"d":[299703,118620,181229,276260,353029,377188],"t":1606029},"mob":{"t":5560}},
+      {"name":"JrNp¹¹","ps":"later"},
+      {"name":"Juan D","brawl":{"d":[577757,337679,348175,433335,412411,586626],"t":2695983},"mob":{"t":3353}},
+      {"name":"KingCarlosIII","ps":"later"},
+      {"name":"KrisBlaq","brawl":{"d":[1087097,1323495,569370,413550,227066,0],"t":3620578},"mob":{"t":28646}},
+      {"name":"KTA","ps":"later"},
+      {"name":"Lady mini Sansa","brawl":{"d":[129209,196968,139873,272163,197850,118800],"t":1054863},"mob":{"t":7580}},
+      {"name":"lady smallbear","ps":"later"},
+      {"name":"Leon","brawl":{"d":[574511,294800,311439,392116,459215,522658],"t":2554739},"mob":{"t":19689}},
+      {"name":"lil nova","left":true,"mob":{"t":2376}},
+      {"name":"Lily","brawl":{"d":[816830,553189,925552,619623,1248635,1496215],"t":5660044},"mob":{"t":21974}},
+      {"name":"Lord DavidM","brawl":{"d":[884782,810419,1241711,940018,1760671,2392937],"t":8030538},"mob":{"t":17050}},
+      {"name":"Lord GoldenEyes","ps":"later"},
+      {"name":"Lord Nedd","brawl":{"d":[728100,524737,430200,824162,761287,715337],"t":3983823},"mob":{"t":13860}},
+      {"name":"Lord Squashballs","ps":"later"},
+      {"name":"Manc II","left":true,"brawl":{"d":[99300,256562,0,0,0,0],"t":355862}},
+      {"name":"Mare","brawl":{"d":[425190,547477,301941,584984,468672,599138],"t":2927402},"mob":{"t":3930}},
+      {"name":"Mayhem","brawl":{"d":[272900,222427,210178,554182,342917,430710],"t":2033314},"mob":{"t":1914}},
+      {"name":"Mengashko","ps":"later"},
+      {"name":"MetalMucke","brawl":{"d":[747065,487121,364360,491762,1013765,701383],"t":3805456},"mob":{"t":16546}},
+      {"name":"Mike D","ps":"later"},
+      {"name":"Mike_d","left":true,"brawl":{"d":[49878,0,0,35300,37500,13750],"t":136428}},
+      {"name":"Minas Tirith","ps":"later"},
+      {"name":"Momentum","brawl":{"d":[1141335,425724,467755,466930,1296592,1272426],"t":5070762},"mob":{"t":8630}},
+      {"name":"mrsblack","brawl":{"d":[399480,248516,133902,399914,849439,1630726],"t":3661977},"mob":{"t":1017}},
+      {"name":"MrSir8326","brawl":{"d":[701280,771987,442730,403513,732249,1286781],"t":4338540},"mob":{"t":15360}},
+      {"name":"Nitrow","left":true,"brawl":{"d":[848650,374260,456613,531844,589350,2551772],"t":5352489},"mob":{"t":13056}},
+      {"name":"Nol","ps":"later"},
+      {"name":"OzBlight","brawl":{"d":[666742,745290,425427,543806,731115,879707],"t":3992087},"mob":{"t":8148}},
+      {"name":"Queen Bob","ps":"later"},
+      {"name":"Queenie Kwan","ps":"later"},
+      {"name":"RappasMu","brawl":{"d":[611417,482966,359686,601108,343586,551763],"t":2950526},"mob":{"t":20808}},
+      {"name":"RushMN","brawl":{"d":[615290,1395933,770169,1139427,1064642,946561],"t":5932022},"mob":{"t":7974}},
+      {"name":"Sabina","brawl":{"d":[328982,233875,90600,238119,236750,274250],"t":1402576},"mob":{"t":7286}},
+      {"name":"SelinaNox","ps":"later"},
+      {"name":"Sir TrojanHombre","brawl":{"d":[553933,681789,582957,935119,940238,1760666],"t":5454702},"mob":{"t":5317}},
+      {"name":"SirLıøn","ps":"later"},
+      {"name":"sly","brawl":{"d":[711807,324559,363160,453554,959720,761252],"t":3574052},"mob":{"t":12899}},
+      {"name":"SmittyWerben","brawl":{"d":[288296,275519,239610,358455,459987,229540],"t":1851407},"mob":{"t":12552}},
+      {"name":"South50","brawl":{"d":[2082084,385408,574549,98000,465001,504305],"t":4109347},"mob":{"t":2748}},
+      {"name":"Sparty","left":true,"brawl":{"d":[2639621,604987,985807,1446352,1796996,394945],"t":7868708},"mob":{"t":30520}},
+      {"name":"StannisBaratheon","brawl":{"d":[620603,1639624,702973,453432,999469,707378],"t":5123479},"mob":{"t":16483}},
+      {"name":"Tainan City","brawl":{"d":[785853,313000,292368,418780,409519,287976],"t":2507496},"mob":{"t":21470}},
+      {"name":"Tattyman57uk","ps":"later"},
+      {"name":"totally real bob","brawl":{"d":[584050,339575,452966,425332,183866,163800],"t":2149589},"mob":{"t":4968}},
+      {"name":"VEK","left":true,"brawl":{"d":[495362,1021292,170625,270744,294000,1594688],"t":3846711},"mob":{"t":6576}},
+      {"name":"Webby","brawl":{"d":[358266,609290,298535,383628,502078,537702],"t":2689499},"mob":{"t":6891}},
+      {"name":"WienX","ps":"later"},
+      {"name":"Wollmaus","ps":"later"},
+      {"name":"Wolow1zard","brawl":{"d":[306565,338038,178901,270904,298646,341325],"t":1734379},"mob":{"t":2529}},
+      {"name":"Wonkas Kingdom","ps":"later"},
+      {"name":"Wookie","brawl":{"d":[1020183,384512,701463,657243,889146,1189999],"t":4842546},"mob":{"t":32117}},
+      {"name":"Yv0nnE","ps":"later"},
+      {"name":"ZORAX","brawl":{"d":[835411,677625,969099,1437887,2583197,1305709],"t":7808928},"mob":{"t":10393}},
+      {"name":"وزير السعادة","ps":"later"},
+      {"name":"ᚼ ᚼ ᚼ","left":true,"brawl":{"d":[371411,254550,389048,435254,323900,962470],"t":2736633},"mob":{"t":14573}},
+      {"name":"그림자군주","left":true,"brawl":{"d":[719579,424952,255910,248702,3308605,897904],"t":5855652}}
+    ]},
+    {"season": 24, "updated": "2026-12-05T22:20Z", "players": [
+      {"name":"2512","mob":{"t":15582}},
+      {"name":"@Carole","brawl":{"d":[807968,210340,192095,280968,1170064,3061560],"t":5722995,"l":2267784},"mob":{"t":5406,"l":6718}},
+      {"name":"Aggg","brawl":{"d":[602659,3513034,374691,940214,580621,2488121],"t":8499340,"l":1568323},"mob":{"t":17422,"l":10358}},
+      {"name":"Aku Akuᵛᵛˢ","left":true,"brawl":{"d":[329040,333368,426687,729355,494820,508823],"t":2822093,"l":4055412},"mob":{"t":13152,"l":16498},"gov":{"t":7482101}},
+      {"name":"Artimus","brawl":{"d":[457100,215000,184500,394977,444750,214625],"t":1910952,"l":2044097},"mob":{"t":7489,"l":6311}},
+      {"name":"Atreides","brawl":{"d":[732658,530611,1081878,395040,892215,503003],"t":4135405,"l":3968640},"mob":{"t":13825,"l":13340},"gov":{"t":4442779}},
+      {"name":"BANDOLERO","left":true,"mob":{"t":13321},"gov":{"t":31893760}},
+      {"name":"Ben Benson","brawl":{"d":[2570109,1705597,1268789,1350884,1411143,3395638],"t":11702160,"l":12276550},"mob":{"t":10219,"l":6588},"gov":{"t":6251568}},
+      {"name":"Blanta","left":true,"brawl":{"d":[691729,423160,635147,444311,1551955,1083429],"t":4829731,"l":4993688},"mob":{"t":6698,"l":8193},"gov":{"t":4442159}},
+      {"name":"Boardytaz","brawl":{"d":[516669,615650,104125,627316,414573,633250],"t":2911583,"l":5775296},"mob":{"t":5040,"l":5451}},
+      {"name":"Bobbi","ps":"none","brawl":{"d":[0,0,0,0,319758,0],"t":319758}},
+      {"name":"BuMeR","brawl":{"d":[179958,190000,232077,298162,425894,431213],"t":1757304,"l":2092921},"mob":{"t":2347,"l":4148}},
+      {"name":"CC Rendaman","left":true,"brawl":{"d":[690128,848047,597738,771034,7506662,13729005],"t":24142614,"l":14188597},"mob":{"t":37992,"l":30499}},
+      {"name":"Cheese","brawl":{"d":[220110,144119,201755,450631,260100,318600],"t":1595315},"mob":{"t":4873,"l":8512}},
+      {"name":"CheeseToastie","mob":{"t":3999}},
+      {"name":"Chrome","brawl":{"d":[395880,867606,671005,363379,435000,1023455],"t":3756325,"l":5034838},"mob":{"t":5697,"l":5000},"gov":{"t":4904281}},
+      {"name":"ChunkyMonkey","mob":{"t":20554}},
+      {"name":"Churro","brawl":{"d":[520865,272608,174977,586059,973556,1233816],"t":3761881,"l":4945295},"mob":{"t":6009,"l":8052}},
+      {"name":"Ciotka_sknerus","brawl":{"d":[374375,172600,162520,388808,874165,671675],"t":2644143,"l":2339022},"mob":{"t":22960,"l":29736},"gov":{"t":5917034}},
+      {"name":"cja951ᵛᵛˢ","brawl":{"d":[800242,465904,519579,818693,650737,459314],"t":3714469,"l":4204220},"mob":{"t":10645,"l":9982}},
+      {"name":"Clash","brawl":{"d":[0,0,0,20000,0,0],"t":20000,"l":515325},"mob":{"l":245}},
+      {"name":"ComicSansLight","brawl":{"d":[802705,691857,256490,531692,758989,947944],"t":3989677,"l":4377137},"mob":{"t":12029,"l":6104},"gov":{"t":6096772}},
+      {"name":"CoriFox","brawl":{"d":[2653212,418559,582076,1030188,573312,2068201],"t":7325548,"l":6417056},"mob":{"t":6537,"l":13895},"gov":{"t":3204830}},
+      {"name":"DABOO","mob":{"t":19928}},
+      {"name":"Danii","brawl":{"d":[700026,371918,49287,179220,509160,0],"t":1809611,"l":1403554},"mob":{"l":2032}},
+      {"name":"Darkbone","brawl":{"d":[668614,425982,300283,443530,1011664,577149],"t":3427222,"l":3770439},"mob":{"t":19928,"l":17224}},
+      {"name":"DarkKnight","brawl":{"d":[3360458,1816588,437607,1393802,1548253,5094240],"t":13650948,"l":12872183},"mob":{"t":16524,"l":21240},"gov":{"t":5258100}},
+      {"name":"Daroy King","left":true,"brawl":{"d":[1421642,247576,613250,1802654,903955,1877408],"t":6866485,"l":7254096},"mob":{"t":15871},"gov":{"t":7003636}},
+      {"name":"Dartanian ᚼ","left":true,"brawl":{"d":[468420,321839,427682,433755,915706,527774],"t":3095176,"l":3615736},"mob":{"t":17498,"l":3879}},
+      {"name":"Dein","brawl":{"d":[268414,488551,299764,386887,332930,281702],"t":2058248,"l":3026108},"mob":{"t":19061,"l":13986}},
+      {"name":"Deniz","brawl":{"d":[961314,149150,812950,265200,601000,845125],"t":3634739,"l":3502137},"mob":{"t":8852,"l":6198}},
+      {"name":"Desperat","brawl":{"d":[237820,249000,217500,482620,350300,1285720],"t":2822960,"l":3006306},"mob":{"t":18358,"l":18216}},
+      {"name":"DusanTheMighty","brawl":{"d":[2091322,919385,771891,1254631,3383827,3079414],"t":11500470,"l":5489511},"mob":{"t":26270,"l":32185}},
+      {"name":"EASY","left":true,"ps":"none","brawl":{"d":[824307,286375,0,266080,0,0],"t":1373762}},
+      {"name":"Echsekutter","brawl":{"d":[1074272,817668,893671,1299895,1601317,1768873],"t":7455696,"l":7170782},"mob":{"t":8844,"l":11340},"gov":{"t":5455209}},
+      {"name":"Ege","brawl":{"d":[266991,20400,10000,168008,99100,1782],"t":566281,"l":2716813},"mob":{"t":1368,"l":5315}},
+      {"name":"Einar","mob":{"t":821}},
+      {"name":"ferencka","left":true,"ps":"none","brawl":{"d":[265484,608873,591192,283436,884251,0],"t":2633236,"l":5592945},"mob":{"t":1859,"l":9285},"gov":{"t":5379942}},
+      {"name":"Govna Bluejeans","brawl":{"d":[217386,127225,226901,247746,336590,250850],"t":1406698,"l":1620308},"mob":{"t":2950,"l":3270}},
+      {"name":"Gregor","brawl":{"d":[355182,1320184,421856,2608812,1830533,5260330],"t":11796897,"l":4303050},"mob":{"t":36694,"l":3853}},
+      {"name":"Harry the Herald","brawl":{"d":[151863,191560,144472,178184,253370,478056],"t":1397505},"mob":{"t":6910,"l":4080}},
+      {"name":"HazeTheMightier","brawl":{"d":[309750,236250,168392,177750,296750,295015],"t":1483907,"l":2252551},"mob":{"t":1059,"l":1860}},
+      {"name":"homaro","mob":{"t":16908}},
+      {"name":"Hwei","brawl":{"d":[286170,595546,115139,324527,372500,1270750],"t":2964632,"l":2559545},"mob":{"t":6301,"l":6585}},
+      {"name":"Jackal","brawl":{"d":[945223,517420,335143,500639,410806,1017148],"t":3726379,"l":3916447},"mob":{"t":13537,"l":9429}},
+      {"name":"Jacks junket","mob":{"t":5933}},
+      {"name":"Jambai","brawl":{"d":[450001,161125,126500,219995,477141,825928],"t":2260690,"l":2196705},"mob":{"t":5460,"l":3666}},
+      {"name":"JARO","left":true,"brawl":{"d":[325391,266655,302229,420181,228619,310919],"t":1853994,"l":1971277},"mob":{"t":13749,"l":11767},"gov":{"t":43041849}},
+      {"name":"Jota","brawl":{"d":[0,943485,241188,75590,310897,423325],"t":1994485,"l":1606029},"mob":{"t":3216,"l":5560}},
+      {"name":"JrNp¹¹","mob":{"t":5842}},
+      {"name":"Juan D","brawl":{"d":[123136,759527,0,353860,384750,793858],"t":2415131,"l":2695983},"mob":{"t":4745,"l":3353}},
+      {"name":"KingCarlosIII","mob":{"t":7296},"gov":{"t":4869548}},
+      {"name":"KrisBlaq","brawl":{"d":[1066519,1352023,650360,702973,1784353,9545426],"t":15101654,"l":3620578},"mob":{"t":30470,"l":28646}},
+      {"name":"KTA","mob":{"t":22093},"gov":{"t":4445640}},
+      {"name":"Lady mini Sansa","brawl":{"d":[107350,113750,196126,127044,73000,122975],"t":740245,"l":1054863},"mob":{"l":7580}},
+      {"name":"lady smallbear","mob":{"t":1996}},
+      {"name":"Leon","brawl":{"d":[607564,397954,320889,370924,468275,409073],"t":2574679,"l":2554739},"mob":{"t":18208,"l":19689}},
+      {"name":"lil nova","left":true,"ps":"none","brawl":{"d":[20977,0,82862,0,0,0],"t":103839},"mob":{"l":2376}},
+      {"name":"Lily","brawl":{"d":[814257,588669,356621,785741,713321,1188994],"t":4447603,"l":5660044},"mob":{"t":24267,"l":21974}},
+      {"name":"Lord DavidM","brawl":{"d":[679290,406695,637157,994715,1660547,735115],"t":5113519,"l":8030538},"mob":{"t":21008,"l":17050},"gov":{"t":5208545}},
+      {"name":"Lord GoldenEyes","mob":{"t":15455}},
+      {"name":"Lord Nedd","brawl":{"d":[5567625,1166748,960025,2090957,3456400,6854525],"t":20096280,"l":3983823},"mob":{"t":13392,"l":13860}},
+      {"name":"Lord Squashballs","mob":{"t":6210},"gov":{"t":4515398}},
+      {"name":"Manc II","left":true,"brawl":{"l":355862},"mob":{"t":4538}},
+      {"name":"Mare","brawl":{"d":[346497,218605,249864,1024790,1480808,2183229],"t":5503793,"l":2927402},"mob":{"t":9678,"l":3930},"gov":{"t":11314900}},
+      {"name":"Mayhem","brawl":{"d":[435166,668919,251109,617470,191482,449149],"t":2613295,"l":2033314},"mob":{"t":2618,"l":1914}},
+      {"name":"Mengashko","ps":"later"},
+      {"name":"MetalMucke","brawl":{"d":[446222,343624,464161,526967,6885562,1996270],"t":10662806,"l":3805456},"mob":{"t":14334,"l":16546}},
+      {"name":"Mike D","ps":"later"},
+      {"name":"Mike_d","left":true,"ps":"later","brawl":{"d":[20000,28750,0,0,0,0],"t":48750,"l":136428}},
+      {"name":"Minas Tirith","mob":{"t":8056},"gov":{"t":4549061}},
+      {"name":"Momentum","brawl":{"d":[837196,376238,303100,681826,1238849,177366],"t":3614575,"l":5070762},"mob":{"t":11782,"l":8630}},
+      {"name":"mrsblack","brawl":{"d":[393300,183391,121137,734126,0,537312],"t":1969266,"l":3661977},"mob":{"t":519,"l":1017}},
+      {"name":"MrSir8326","brawl":{"d":[1064935,646721,434155,461210,560062,725350],"t":3892433,"l":4338540},"mob":{"t":10356,"l":15360},"gov":{"t":12793423}},
+      {"name":"Nitrow","left":true,"brawl":{"d":[1746102,976733,519250,625472,1450378,700200],"t":6018135,"l":5352489},"mob":{"t":16176,"l":13056}},
+      {"name":"Nol","mob":{"t":9170}},
+      {"name":"OzBlight","brawl":{"d":[501534,529955,451505,764878,592862,570237],"t":3410971,"l":3992087},"mob":{"t":8004,"l":8148}},
+      {"name":"Queen Bob","mob":{"t":9156}},
+      {"name":"Queenie Kwan","mob":{"t":4512},"gov":{"t":4914955}},
+      {"name":"RappasMu","brawl":{"d":[357121,473805,329091,747852,597565,692381],"t":3197815,"l":2950526},"mob":{"t":21978,"l":20808}},
+      {"name":"RushMN","brawl":{"d":[198568,1069863,154519,321063,1334658,374293],"t":3452964,"l":5932022},"mob":{"t":9559,"l":7974},"gov":{"t":5085888}},
+      {"name":"Sabina","brawl":{"d":[253708,220900,864260,305930,252905,542075],"t":2439778,"l":1402576},"mob":{"t":6723,"l":7286}},
+      {"name":"SelinaNox","mob":{"t":14257}},
+      {"name":"Sir TrojanHombre","brawl":{"d":[963773,545960,401095,571630,528267,713035],"t":3723760,"l":5454702},"mob":{"t":8778,"l":5317},"gov":{"t":7507633}},
+      {"name":"SirLıøn","mob":{"t":9947},"gov":{"t":5153926}},
+      {"name":"sly","brawl":{"d":[1474723,921803,375540,482066,649651,1418400],"t":5322183,"l":3574052},"mob":{"t":17334,"l":12899}},
+      {"name":"SmittyWerben","brawl":{"d":[203205,276200,335043,416656,207775,319275],"t":1758154,"l":1851407},"mob":{"t":9055,"l":12552}},
+      {"name":"South50","brawl":{"d":[1480301,306828,189013,973326,424225,1302925],"t":4676618,"l":4109347},"mob":{"t":1956,"l":2748},"gov":{"t":6617964}},
+      {"name":"Sparty","left":true,"brawl":{"d":[1729835,1347509,4411095,645974,2258197,2968458],"t":14457255,"l":7868708},"mob":{"t":16758,"l":30520},"gov":{"t":6212541}},
+      {"name":"StannisBaratheon","brawl":{"d":[1309527,469793,1043912,607804,949245,821833],"t":5202114,"l":5123479},"mob":{"t":14916,"l":16483}},
+      {"name":"Tainan City","brawl":{"d":[2577508,6568640,2273297,1079139,1802507,8959829],"t":23260920,"l":2507496},"mob":{"t":7407,"l":21470}},
+      {"name":"Tattyman57uk","mob":{"t":3379},"gov":{"t":4358471}},
+      {"name":"totally real bob","brawl":{"d":[361077,450014,469639,363724,356888,381422],"t":2382764,"l":2149589},"mob":{"t":3683,"l":4968}},
+      {"name":"VEK","left":true,"ps":"none","brawl":{"d":[703968,322700,138250,402359,1152193,846802],"t":3566272,"l":3846711},"mob":{"l":6576}},
+      {"name":"Webby","brawl":{"d":[602002,273132,120250,509160,6565195,4609109],"t":12678848,"l":2689499},"mob":{"t":6824,"l":6891}},
+      {"name":"WienX","mob":{"t":6706},"gov":{"t":20462051}},
+      {"name":"Wollmaus","mob":{"t":11754},"gov":{"t":4647895}},
+      {"name":"Wolow1zard","brawl":{"d":[68750,107500,178755,339770,248783,262128],"t":1205686,"l":1734379},"mob":{"t":7131,"l":2529}},
+      {"name":"Wonkas Kingdom","mob":{"t":11051}},
+      {"name":"Wookie","brawl":{"d":[1316948,424457,717881,689223,746514,1295889],"t":5190912,"l":4842546},"mob":{"t":33168,"l":32117}},
+      {"name":"Yv0nnE","mob":{"t":5170}},
+      {"name":"ZORAX","brawl":{"d":[345838,1535543,1977331,1207644,4940456,2213113],"t":12219925,"l":7808928},"mob":{"t":13496,"l":10393},"gov":{"t":4536647}},
+      {"name":"وزير السعادة","mob":{"t":36574},"gov":{"t":4486439}},
+      {"name":"ᚼ ᚼ ᚼ","left":true,"brawl":{"d":[312514,253405,435101,309935,393300,882405],"t":2586660,"l":2736633},"mob":{"t":14885,"l":14573}},
+      {"name":"그림자군주","left":true,"ps":"none","brawl":{"d":[718856,278537,216010,0,0,0],"t":1213403,"l":5855652}}
+    ]},
+    {"season": 25, "updated": "2026-12-15T21:20Z", "players": [
+      {"name":"2512","brawl":{"d":[275333,351948,276923,468101,335324,368592],"t":2076221},"mob":{"l":15582}},
+      {"name":"@Carole","brawl":{"d":[480029,111950,702235,294072,682373,718769],"t":2989428,"l":5722995},"mob":{"l":5406}},
+      {"name":"Aggg","brawl":{"d":[979723,2079558,745753,1261776,5557742,4674644],"t":15299196,"l":8499340},"mob":{"l":17422},"gov":{"t":2210690}},
+      {"name":"Aku Akuᵛᵛˢ","left":true,"brawl":{"d":[446205,1881901,225543,881794,1213213,2179505],"t":6828161,"l":2822093},"mob":{"l":13152},"gov":{"l":7482101}},
+      {"name":"Artimus","brawl":{"d":[420500,196348,179000,363561,196858,287250],"t":1643517,"l":1910952},"mob":{"l":7489}},
+      {"name":"Atreides","brawl":{"d":[490332,643230,442518,570742,457180,1042107],"t":3646109,"l":4135405},"mob":{"l":13825},"gov":{"l":4442779}},
+      {"name":"BANDOLERO","left":true,"brawl":{"d":[313143,265650,344681,371690,264969,400251],"t":1960384},"mob":{"l":13321},"gov":{"l":31893760}},
+      {"name":"Ben Benson","brawl":{"d":[1558808,1595785,934041,884848,1316857,1051352],"t":7341691,"l":11702160},"mob":{"l":10219},"gov":{"t":1622200,"l":6251568}},
+      {"name":"Blanta","left":true,"brawl":{"d":[811907,411358,346451,292295,893877,522968],"t":3455491,"l":4829731},"mob":{"l":6698},"gov":{"l":4442159}},
+      {"name":"Boardytaz","brawl":{"d":[869031,907518,853708,448962,465080,2863455],"t":6407754,"l":2911583},"mob":{"l":5040},"gov":{"t":1869390}},
+      {"name":"Bobbi","brawl":{"l":319758}},
+      {"name":"BuMeR","brawl":{"d":[254084,224426,577901,272422,849375,437572],"t":2615780,"l":1757304},"mob":{"l":2347}},
+      {"name":"CC Rendaman","left":true,"brawl":{"d":[571776,834754,572221,705016,786446,1262199],"t":4732412,"l":24142614},"mob":{"l":37992}},
+      {"name":"Cheese","brawl":{"d":[362211,263050,289094,311688,149625,247326],"t":1622994,"l":1595315},"mob":{"l":4873}},
+      {"name":"CheeseToastie","brawl":{"d":[164061,143500,179247,215632,180625,328225],"t":1211290},"mob":{"l":3999}},
+      {"name":"Chrome","brawl":{"d":[419185,773500,282000,336563,574058,1439016],"t":3824322,"l":3756325},"mob":{"l":5697},"gov":{"l":4904281}},
+      {"name":"ChunkyMonkey","brawl":{"d":[185845,228225,158450,433935,354375,241650],"t":1602480},"mob":{"l":20554}},
+      {"name":"Churro","brawl":{"d":[503622,188438,387313,441585,292089,412611],"t":2225658,"l":3761881},"mob":{"l":6009}},
+      {"name":"Ciotka_sknerus","brawl":{"d":[383036,180819,176220,242804,190250,962350],"t":2135479,"l":2644143},"mob":{"l":22960},"gov":{"l":5917034}},
+      {"name":"cja951ᵛᵛˢ","brawl":{"d":[615370,650456,437448,414733,267425,1131136],"t":3516568,"l":3714469},"mob":{"l":10645}},
+      {"name":"Clash","brawl":{"d":[0,0,0,20000,0,0],"t":20000,"l":20000}},
+      {"name":"ComicSansLight","brawl":{"d":[493874,976603,265859,428231,415690,628204],"t":3208461,"l":3989677},"mob":{"l":12029},"gov":{"l":6096772}},
+      {"name":"CoriFox","brawl":{"d":[402810,423259,328017,329826,391528,776204],"t":2651644,"l":7325548},"mob":{"l":6537},"gov":{"l":3204830}},
+      {"name":"DABOO","brawl":{"d":[371768,784037,318845,576449,928997,908709],"t":3888805},"mob":{"l":19928}},
+      {"name":"Danii","brawl":{"d":[0,0,0,85032,0,0],"t":85032,"l":1809611}},
+      {"name":"Darkbone","brawl":{"d":[498258,689985,303841,571093,946876,857193],"t":3867246,"l":3427222},"mob":{"l":19928}},
+      {"name":"DarkKnight","brawl":{"d":[1782642,724266,1183149,309896,705570,1248649],"t":6385336,"l":13650948},"mob":{"l":16524},"gov":{"t":1728230,"l":5258100}},
+      {"name":"Daroy King","left":true,"brawl":{"d":[693141,860068,671750,1375675,1225311,2090923],"t":6916868,"l":6866485},"mob":{"l":15871},"gov":{"t":640680,"l":7003636}},
+      {"name":"Dartanian ᚼ","left":true,"brawl":{"d":[1200713,822074,352900,720678,1879510,3281913],"t":8257788,"l":3095176},"mob":{"l":17498}},
+      {"name":"Dein","brawl":{"l":2058248},"mob":{"l":19061}},
+      {"name":"Deniz","brawl":{"l":3634739},"mob":{"l":8852},"gov":{"t":1907480}},
+      {"name":"Desperat","brawl":{"d":[223520,987720,220000,468864,372400,1008950],"t":3281454,"l":2822960},"mob":{"l":18358}},
+      {"name":"DusanTheMighty","brawl":{"d":[728316,691783,429132,532354,1480878,1106982],"t":4969445,"l":11500470},"mob":{"l":26270}},
+      {"name":"Echsekutter","brawl":{"d":[975980,472278,534059,689473,366426,975691],"t":4013907,"l":7455696},"mob":{"l":8844},"gov":{"l":5455209}},
+      {"name":"Ege","brawl":{"d":[422894,123625,0,461498,2038287,905000],"t":3951304,"l":566281},"mob":{"l":1368},"gov":{"t":3146700}},
+      {"name":"Einar","brawl":{"d":[149598,0,0,655226,0,0],"t":804824},"mob":{"l":821}},
+      {"name":"Govna Bluejeans","brawl":{"d":[139625,162575,235299,237721,96650,770525],"t":1642395,"l":1406698},"mob":{"l":2950}},
+      {"name":"Gregor","brawl":{"l":11796897},"mob":{"l":36694}},
+      {"name":"Harry the Herald","brawl":{"l":1397505},"mob":{"l":6910}},
+      {"name":"HazeTheMightier","brawl":{"d":[94547,0,13750,0,64375,381250],"t":553922,"l":1483907},"mob":{"l":1059}},
+      {"name":"homaro","brawl":{"d":[613705,594623,379025,457217,305596,1105245],"t":3455411},"mob":{"l":16908}},
+      {"name":"Hwei","brawl":{"d":[246180,232440,57900,111297,349250,527471],"t":1524538,"l":2964632},"mob":{"l":6301}},
+      {"name":"Jackal","brawl":{"d":[1019160,333965,587972,476133,395585,1058106],"t":3870921,"l":3726379},"mob":{"l":13537}},
+      {"name":"Jacks junket","brawl":{"d":[735370,462778,346630,481357,629194,1693801],"t":4349130},"mob":{"l":5933},"gov":{"t":2362800}},
+      {"name":"Jambai","brawl":{"d":[269534,204125,232703,147000,149000,226875],"t":1229237,"l":2260690},"mob":{"l":5460}},
+      {"name":"JARO","left":true,"brawl":{"d":[328200,243985,334046,364785,263269,401053],"t":1935338,"l":1853994},"mob":{"l":13749},"gov":{"l":43041849}},
+      {"name":"Jota","brawl":{"d":[241745,661245,326631,278580,399884,315930],"t":2224015,"l":1994485},"mob":{"l":3216}},
+      {"name":"JrNp¹¹","brawl":{"d":[248578,245983,187150,338935,236270,552144],"t":1809060},"mob":{"l":5842},"gov":{"t":1669280}},
+      {"name":"Juan D","brawl":{"d":[733378,751175,1055126,3490427,508600,3016617],"t":9555323,"l":2415131},"mob":{"l":4745},"gov":{"t":1593430}},
+      {"name":"KingCarlosIII","brawl":{"d":[1017967,390643,648413,531642,808738,1133203],"t":4530606},"mob":{"l":7296},"gov":{"l":4869548}},
+      {"name":"KrisBlaq","brawl":{"d":[1114286,625358,782348,478801,4574913,11425832],"t":19001538,"l":15101654},"mob":{"l":30470},"gov":{"t":1696370}},
+      {"name":"KTA","brawl":{"d":[892244,380422,577314,1801835,1974095,1155091],"t":6781001},"mob":{"l":22093},"gov":{"l":4445640}},
+      {"name":"Lady mini Sansa","brawl":{"d":[106600,72900,116475,291480,82500,75100],"t":745055,"l":740245}},
+      {"name":"lady smallbear","brawl":{"d":[928888,245199,164618,204142,555962,421250],"t":2520059},"mob":{"l":1996},"gov":{"t":1860480}},
+      {"name":"Leon","brawl":{"d":[634119,346487,334096,372104,317927,458046],"t":2462779,"l":2574679},"mob":{"l":18208}},
+      {"name":"Lily","brawl":{"l":4447603},"mob":{"l":24267}},
+      {"name":"Lord DavidM","brawl":{"d":[1057858,969941,729824,909632,1075455,1066156],"t":5808866,"l":5113519},"mob":{"l":21008},"gov":{"t":2743430,"l":5208545}},
+      {"name":"Lord GoldenEyes","brawl":{"d":[410107,968477,392745,351481,384450,385205],"t":2892465},"mob":{"l":15455}},
+      {"name":"Lord Nedd","brawl":{"d":[436577,566909,985525,1167859,516650,2338234],"t":6011754,"l":20096280},"mob":{"l":13392}},
+      {"name":"Lord Squashballs","brawl":{"d":[311001,795114,190345,267204,508750,1554010],"t":3626424},"mob":{"l":6210},"gov":{"l":4515398}},
+      {"name":"Mare","brawl":{"d":[631319,712933,885358,490726,565426,512950],"t":3798712,"l":5503793},"mob":{"l":9678},"gov":{"t":2110590,"l":11314900}},
+      {"name":"Mayhem","brawl":{"d":[856828,214302,261064,394611,290356,290317],"t":2307478,"l":2613295},"mob":{"l":2618}},
+      {"name":"Mengashko","brawl":{"d":[1638699,430336,84000,0,0,0],"t":2153035}},
+      {"name":"MetalMucke","brawl":{"d":[586394,429780,514361,760684,363660,523680],"t":3447162,"l":10662806},"mob":{"l":14334}},
+      {"name":"Mike D"},
+      {"name":"Minas Tirith","brawl":{"d":[639113,494768,419899,670802,2252678,1361020],"t":5838280},"mob":{"l":8056},"gov":{"t":3107250,"l":4549061}},
+      {"name":"Momentum","brawl":{"d":[1062619,634729,966248,703721,280715,901695],"t":4709022,"l":3614575},"mob":{"l":11782}},
+      {"name":"mrsblack","brawl":{"d":[223254,486243,99250,410352,1518216,515832],"t":3253147,"l":1969266},"mob":{"l":519}},
+      {"name":"MrSir8326","brawl":{"d":[457386,289000,424980,510134,286214,398775],"t":2366489,"l":3892433},"mob":{"l":10356},"gov":{"l":12793423}},
+      {"name":"Nitrow","left":true,"brawl":{"d":[505475,775404,424358,604151,1075599,694858],"t":4079845,"l":6018135},"mob":{"l":16176}},
+      {"name":"Nol","brawl":{"d":[294874,228600,331246,355443,371823,366725],"t":1948711},"mob":{"l":9170}},
+      {"name":"OzBlight","brawl":{"l":3410971},"mob":{"l":8004}},
+      {"name":"Queen Bob","brawl":{"d":[1245193,600672,1007800,1361920,408428,458753],"t":5082766},"mob":{"l":9156}},
+      {"name":"Queenie Kwan","brawl":{"d":[285607,225750,187685,138718,50750,0],"t":888510},"mob":{"l":4512},"gov":{"l":4914955}},
+      {"name":"RappasMu","brawl":{"d":[237908,690325,498941,746954,528540,527496],"t":3230164,"l":3197815},"mob":{"l":21978}},
+      {"name":"RushMN","brawl":{"d":[688341,297584,739634,467171,1979587,650888],"t":4823205,"l":3452964},"mob":{"l":9559},"gov":{"t":4075200,"l":5085888}},
+      {"name":"Sabina","brawl":{"d":[186879,189500,241940,253893,254245,379250],"t":1505707,"l":2439778},"mob":{"l":6723}},
+      {"name":"SelinaNox","brawl":{"d":[250900,470928,152529,561050,402000,0],"t":1837407},"mob":{"l":14257}},
+      {"name":"Sir TrojanHombre","brawl":{"d":[329467,357012,452845,419910,565530,523506],"t":2648270,"l":3723760},"mob":{"l":8778},"gov":{"l":7507633}},
+      {"name":"SirLıøn","brawl":{"d":[2665850,881286,2274932,3093071,3201982,5060536],"t":17177657},"mob":{"l":9947},"gov":{"l":5153926}},
+      {"name":"sly","brawl":{"d":[444363,642112,391045,396162,565347,837938],"t":3276967,"l":5322183},"mob":{"l":17334}},
+      {"name":"SmittyWerben","brawl":{"d":[384809,305025,393970,566184,359956,406990],"t":2416934,"l":1758154},"mob":{"l":9055}},
+      {"name":"South50","brawl":{"d":[890239,544085,196024,597722,7142737,43500],"t":9414307,"l":4676618},"mob":{"l":1956},"gov":{"l":6617964}},
+      {"name":"Sparty","left":true,"brawl":{"d":[3405279,1658791,1079400,1785965,2240141,2749925],"t":12919501,"l":14457255},"mob":{"l":16758},"gov":{"t":1826000,"l":6212541}},
+      {"name":"StannisBaratheon","brawl":{"d":[397959,481395,330673,553031,734685,973940],"t":3471683,"l":5202114},"mob":{"l":14916}},
+      {"name":"Tainan City","brawl":{"d":[129000,0,0,0,0,0],"t":129000,"l":23260920},"mob":{"l":7407}},
+      {"name":"Tattyman57uk","brawl":{"d":[1086947,760839,350087,817362,422275,890314],"t":4327824},"mob":{"l":3379},"gov":{"l":4358471}},
+      {"name":"totally real bob","brawl":{"d":[74174,351675,269912,238790,115200,152705],"t":1202456,"l":2382764},"mob":{"l":3683}},
+      {"name":"Webby","brawl":{"d":[333890,638066,174126,300536,1212655,507221],"t":3166494,"l":12678848},"mob":{"l":6824}},
+      {"name":"WienX","brawl":{"d":[636662,512660,925361,367282,363420,1343168],"t":4148553},"mob":{"l":6706},"gov":{"l":20462051}},
+      {"name":"Wollmaus","brawl":{"d":[1675538,1447474,1543625,479787,654499,719936],"t":6520859},"mob":{"l":11754},"gov":{"l":4647895}},
+      {"name":"Wolow1zard","brawl":{"d":[219235,222941,240606,372582,343800,314512],"t":1713676,"l":1205686},"mob":{"l":7131}},
+      {"name":"Wonkas Kingdom","mob":{"l":11051}},
+      {"name":"Wookie","brawl":{"d":[886550,659127,575396,775177,1160324,941199],"t":4997773,"l":5190912},"mob":{"l":33168}},
+      {"name":"Yv0nnE","brawl":{"d":[261495,186000,180005,384230,485000,615526],"t":2112256},"mob":{"l":5170}},
+      {"name":"ZORAX","brawl":{"d":[740575,523661,672863,576052,1695318,1769688],"t":5978157,"l":12219925},"mob":{"l":13496},"gov":{"t":1921030,"l":4536647}},
+      {"name":"وزير السعادة","brawl":{"d":[438448,791941,403949,389960,813337,1298979],"t":4136614},"mob":{"l":36574},"gov":{"t":1552850,"l":4486439}},
+      {"name":"ᚼ ᚼ ᚼ","left":true,"brawl":{"d":[323419,304872,389391,376750,444275,1410807],"t":3249514,"l":2586660},"mob":{"l":14885}}
+    ]}
   ]
 }
 /* FALLBACK_DATA:END */;
@@ -880,6 +1119,8 @@ var SC_CFG = (function () {
       noData: "Es liegen noch keine Daten vor.",
       view: "Mitglieder", viewCur: "Aktuelle", viewAll: "Mit Ausgetretenen", viewCurT: "Nur Mitglieder, die jetzt in der Allianz sind", viewAllT: "Auch Spieler, die inzwischen ausgetreten sind ({n})",
       sea: "Season {n}", stand: "Stand {d}",
+      interim: "Zwischenstand", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season und Anzeige", rankS: "Platz {r}", hiT: "Seasons im Vergleich", hiCap: "Summe der Allianz je Season in der gewählten Disziplin und Ansicht. Tippen wechselt die Season.",
+      noneSea: "In dieser Season gibt es für diese Disziplin noch keine Punkte (noch nicht gespielt oder nicht im Export).", dlgNoYet: "In dieser Season noch keine Punkte in dieser Disziplin.",
       m_brawl: "Brawl", m_mob: "Mobilization", m_gov: "Governor",
       kN: "{n} mit Punkten", kVs: "ggü. Zyklus davor", kPrev: "davor {v}", kNoCmp: "kein Vergleich möglich", kNone: "keine Punkte",
       stSum: "Summe", stN: "Mit Punkten", stMed: "Median", stAvg: "Durchschnitt", stTop: "Top-10-Anteil", stBest: "Bestwert",
@@ -899,7 +1140,7 @@ var SC_CFG = (function () {
       dlgClose: "Schließen", rank: "Platz {r} von {n}", vsPrev: "Zyklus davor", dlgMed: "Median {v}", dlgMid: "mittlere Hälfte {a} – {b}",
       dlgNo: "Keine Punkte in diesem Zyklus.", dlgWas: "Im Zyklus davor: {v}.", dlgNoPrev: "Im Zyklus davor keine Punkte.", dlgDays: "Punkte je Tag", dlgMedDay: "Gold: Median der Allianz an dem Tag",
       foot: "Scorecard der Mitglieder von {tag} · Season {s} · Quelle: {src}", footStamp: "Datenstand: {d}", fatalBoot: "Die Scorecard konnte nicht gestartet werden. Bitte die Seite neu laden. Bleibt der Fehler, bitte dem Admin Bescheid geben.",
-      how_h: "<h3>Was zeigt die Scorecard?</h3><p>Die Scorecard zeigt, wie die Mitglieder von {tag} in der Season {s} abgeschnitten haben: in <b>Brawl</b> (6 Tage), <b>Alliance Mobilization</b> und <b>Strongest Governor</b>, jeweils im Vergleich zum Zyklus davor. Die Werte stammen aus dem Scorecard-Export der Allianz, den der Admin einspielt. Datenstand: {stand}.</p><h3>Die Kacheln</h3><p>Jede Kachel zeigt die Summe der Allianz in einer Disziplin, die Veränderung zum Zyklus davor und wie viele Mitglieder Punkte haben. Tippe eine Kachel an: Alles darunter zeigt dann diese Disziplin. Läuft die Season noch, sind die Werte Zwischenstände, und der Vergleich fällt entsprechend niedrig aus.</p><h3>Aktuelle oder mit Ausgetretenen</h3><p>Standard sind die aktuellen Mitglieder. Mit „Mit Ausgetretenen“ zählen auch Spieler mit, die ihre Punkte gesammelt haben und die Allianz danach verlassen haben. Das verschiebt Summen, Median und Plätze.</p><h3>Die Grafik „Alle Mitglieder“</h3><p>Jeder gefüllte Punkt ist ein Mitglied, links die meisten Punkte. Der leere Kreis ist sein Wert im Zyklus davor, die Linie verbindet beide (grün: mehr als davor, rot: weniger). Die goldene Linie ist der Median, die Hälfte der Mitglieder liegt darüber. Die Höhe ist logarithmisch: gleiche Abstände bedeuten gleiche Verhältnisse, so bleiben Spitze und Mittelfeld lesbar.</p><h3>Veränderung, Teilnahme, Tabelle</h3><p>„Veränderung“ nennt die größten Zuwächse und Rückgänge gegenüber dem Zyklus davor. „Teilnahme“ zeigt je Disziplin, wie viele Mitglieder Punkte haben, und wer keine hat. In der Tabelle sortierst du mit einem Tipp auf die Spaltenüberschrift. Tippe einen Namen an: Die Karte zeigt Platz, Lage zum Median und bei Brawl die einzelnen Tage.</p><h3>Was hier nicht steht</h3><p>Kingdom of Power (Preparation und Battle) zeigt diese Seite bewusst nicht; die Prep-Punkte findest du auf Prep Week. Die Combat Power steht nicht im Scorecard-Export, ihre Entwicklung zeigt Crowth.</p>"
+      how_h: "<h3>Was zeigt die Scorecard?</h3><p>Die Scorecard zeigt, wie die Mitglieder von {tag} in der Season {s} abgeschnitten haben: in <b>Brawl</b> (6 Tage), <b>Alliance Mobilization</b> und <b>Strongest Governor</b>, jeweils im Vergleich zum Zyklus davor. Die Werte stammen aus dem Scorecard-Export der Allianz, den der Admin einspielt. Datenstand: {stand}.</p><h3>Die Kacheln</h3><p>Jede Kachel zeigt die Summe der Allianz in einer Disziplin, die Veränderung zum Zyklus davor und wie viele Mitglieder Punkte haben. Tippe eine Kachel an: Alles darunter zeigt dann diese Disziplin. Läuft die Season noch, sind die Werte Zwischenstände, und der Vergleich fällt entsprechend niedrig aus.</p><h3>Seasons</h3><p>Oben wählst du die Season. „Seasons im Vergleich“ zeigt die Summe der gewählten Disziplin in allen Seasons; ein Tipp auf eine Zeile wechselt dorthin. Der Vergleich „ggü. Zyklus davor“ steht im Export selbst und ist die Season davor. Hat eine Disziplin in einer Season noch keine Punkte (zum Beispiel weil sie noch nicht gespielt wurde), steht das dort auch. Auf der Spielerkarte siehst du jedes Mitglied über alle Seasons.</p><h3>Aktuelle oder mit Ausgetretenen</h3><p>Standard sind die aktuellen Mitglieder, also wer heute in der Allianz ist, auch wenn du eine ältere Season ansiehst. Mit „Mit Ausgetretenen“ zählen auch Spieler mit, die ihre Punkte gesammelt haben und die Allianz danach verlassen haben. Das verschiebt Summen, Median und Plätze.</p><h3>Die Grafik „Alle Mitglieder“</h3><p>Jeder gefüllte Punkt ist ein Mitglied, links die meisten Punkte. Der leere Kreis ist sein Wert im Zyklus davor, die Linie verbindet beide (grün: mehr als davor, rot: weniger). Die goldene Linie ist der Median, die Hälfte der Mitglieder liegt darüber. Die Höhe ist logarithmisch: gleiche Abstände bedeuten gleiche Verhältnisse, so bleiben Spitze und Mittelfeld lesbar.</p><h3>Veränderung, Teilnahme, Tabelle</h3><p>„Veränderung“ nennt die größten Zuwächse und Rückgänge gegenüber dem Zyklus davor. „Teilnahme“ zeigt je Disziplin, wie viele Mitglieder Punkte haben, und wer keine hat. In der Tabelle sortierst du mit einem Tipp auf die Spaltenüberschrift. Tippe einen Namen an: Die Karte zeigt Platz, Lage zum Median und bei Brawl die einzelnen Tage.</p><h3>Was hier nicht steht</h3><p>Kingdom of Power (Preparation und Battle) zeigt diese Seite bewusst nicht; die Prep-Punkte findest du auf Prep Week. Auch die Combat Power zeigt diese Seite nicht; ihre Entwicklung zeigt Crowth.</p>"
     },
     en: {
       title: "Scorecard",
@@ -913,6 +1154,8 @@ var SC_CFG = (function () {
       noData: "There is no data yet.",
       view: "Members", viewCur: "Current", viewAll: "With former members", viewCurT: "Only members who are in the alliance now", viewAllT: "Also players who have left since ({n})",
       sea: "Season {n}", stand: "As of {d}",
+      interim: "interim figures", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season and display", rankS: "Rank {r}", hiT: "Seasons compared", hiCap: "Alliance total per season for the chosen discipline and view. Tap to switch season.",
+      noneSea: "This discipline has no points in this season yet (not played yet, or not in the export).", dlgNoYet: "No points in this discipline in this season yet.",
       m_brawl: "Brawl", m_mob: "Mobilization", m_gov: "Governor",
       kN: "{n} with points", kVs: "vs. previous cycle", kPrev: "before {v}", kNoCmp: "no comparison possible", kNone: "no points",
       stSum: "Total", stN: "With points", stMed: "Median", stAvg: "Average", stTop: "Top 10 share", stBest: "Best",
@@ -932,7 +1175,7 @@ var SC_CFG = (function () {
       dlgClose: "Close", rank: "Place {r} of {n}", vsPrev: "Previous cycle", dlgMed: "Median {v}", dlgMid: "middle half {a} – {b}",
       dlgNo: "No points in this cycle.", dlgWas: "In the previous cycle: {v}.", dlgNoPrev: "No points in the previous cycle.", dlgDays: "Points per day", dlgMedDay: "Gold: alliance median that day",
       foot: "Scorecard of the members of {tag} · Season {s} · Source: {src}", footStamp: "Data as of: {d}", fatalBoot: "The scorecard could not start. Please reload the page. If the error stays, please tell the admin.",
-      how_h: "<h3>What does the scorecard show?</h3><p>The scorecard shows how the members of {tag} did in Season {s}: in <b>Brawl</b> (6 days), <b>Alliance Mobilization</b> and <b>Strongest Governor</b>, each compared with the previous cycle. The values come from the alliance’s scorecard export, which the admin adds. Data as of: {stand}.</p><h3>The tiles</h3><p>Each tile shows the alliance total in one discipline, the change against the previous cycle and how many members have points. Tap a tile: everything below then shows that discipline. While the season is still running the values are interim figures, and the comparison is correspondingly low.</p><h3>Current or with former members</h3><p>The default is current members. “With former members” also counts players who scored their points and left the alliance afterwards. That shifts totals, median and places.</p><h3>The “All members” chart</h3><p>Each filled dot is a member, most points on the left. The empty circle is their value in the previous cycle, the line joins the two (green: more than before, red: less). The gold line is the median: half of the members are above it. The height is logarithmic: equal distances mean equal ratios, so the top and the middle both stay readable.</p><h3>Change, participation, table</h3><p>“Change” names the biggest gains and drops against the previous cycle. “Participation” shows for each discipline how many members have points, and who has none. In the table, tap a column heading to sort. Tap a name: the card shows the place, the position against the median and, for Brawl, the single days.</p><h3>What is not shown here</h3><p>This page deliberately leaves out Kingdom of Power (Preparation and Battle); you will find the prep points on Prep Week. Combat Power is not part of the scorecard export; Crowth shows how it develops.</p>"
+      how_h: "<h3>What does the scorecard show?</h3><p>The scorecard shows how the members of {tag} did in Season {s}: in <b>Brawl</b> (6 days), <b>Alliance Mobilization</b> and <b>Strongest Governor</b>, each compared with the previous cycle. The values come from the alliance’s scorecard export, which the admin adds. Data as of: {stand}.</p><h3>The tiles</h3><p>Each tile shows the alliance total in one discipline, the change against the previous cycle and how many members have points. Tap a tile: everything below then shows that discipline. While the season is still running the values are interim figures, and the comparison is correspondingly low.</p><h3>Seasons</h3><p>Pick the season at the top. “Seasons compared” shows the total of the chosen discipline across all seasons; tap a row to switch to it. The comparison “vs previous cycle” comes from the export itself and is the season before. If a discipline has no points yet in a season (for example because it has not been played yet), that is shown too. The player card shows each member across all seasons.</p><h3>Current or with former members</h3><p>The default is current members, meaning whoever is in the alliance today, even when you look at an older season. “With former members” also counts players who scored their points and left the alliance afterwards. That shifts totals, median and places.</p><h3>The “All members” chart</h3><p>Each filled dot is a member, most points on the left. The empty circle is their value in the previous cycle, the line joins the two (green: more than before, red: less). The gold line is the median: half of the members are above it. The height is logarithmic: equal distances mean equal ratios, so the top and the middle both stay readable.</p><h3>Change, participation, table</h3><p>“Change” names the biggest gains and drops against the previous cycle. “Participation” shows for each discipline how many members have points, and who has none. In the table, tap a column heading to sort. Tap a name: the card shows the place, the position against the median and, for Brawl, the single days.</p><h3>What is not shown here</h3><p>This page deliberately leaves out Kingdom of Power (Preparation and Battle); you will find the prep points on Prep Week. Combat Power is not shown here either; Crowth shows how it develops.</p>"
     },
     fr: {
       title: "Scorecard",
@@ -946,6 +1189,8 @@ var SC_CFG = (function () {
       noData: "Il n’y a pas encore de données.",
       view: "Membres", viewCur: "Actuels", viewAll: "Avec anciens membres", viewCurT: "Seulement les membres actuellement dans l’alliance", viewAllT: "Aussi les joueurs partis depuis ({n})",
       sea: "Season {n}", stand: "Au {d}",
+      interim: "valeurs intermédiaires", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season et affichage", rankS: "Rang {r}", hiT: "Comparaison des Seasons", hiCap: "Total de l’alliance par Season pour la discipline et la vue choisies. Touche pour changer de Season.",
+      noneSea: "Cette discipline n’a pas encore de points dans cette Season (pas encore jouée ou absente de l’export).", dlgNoYet: "Pas encore de points dans cette discipline pour cette Season.",
       m_brawl: "Brawl", m_mob: "Mobilization", m_gov: "Governor",
       kN: "{n} avec des points", kVs: "vs cycle précédent", kPrev: "avant {v}", kNoCmp: "comparaison impossible", kNone: "aucun point",
       stSum: "Total", stN: "Avec des points", stMed: "Médiane", stAvg: "Moyenne", stTop: "Part du top 10", stBest: "Meilleur",
@@ -965,7 +1210,7 @@ var SC_CFG = (function () {
       dlgClose: "Fermer", rank: "Place {r} sur {n}", vsPrev: "Cycle précédent", dlgMed: "Médiane {v}", dlgMid: "moitié centrale {a} – {b}",
       dlgNo: "Aucun point dans ce cycle.", dlgWas: "Au cycle précédent : {v}.", dlgNoPrev: "Aucun point au cycle précédent.", dlgDays: "Points par jour", dlgMedDay: "Or : médiane de l’alliance ce jour-là",
       foot: "Scorecard des membres de {tag} · Season {s} · Source : {src}", footStamp: "Données du : {d}", fatalBoot: "La scorecard n’a pas pu démarrer. Recharge la page. Si l’erreur reste, préviens l’admin.",
-      how_h: "<h3>Que montre la scorecard ?</h3><p>La scorecard montre les résultats des membres de {tag} en Season {s} : en <b>Brawl</b> (6 jours), <b>Alliance Mobilization</b> et <b>Strongest Governor</b>, chaque fois comparés au cycle précédent. Les valeurs viennent de l’export de scorecard de l’alliance, que l’admin ajoute. Données du : {stand}.</p><h3>Les tuiles</h3><p>Chaque tuile montre le total de l’alliance dans une discipline, l’évolution par rapport au cycle précédent et combien de membres ont des points. Touche une tuile : tout ce qui est dessous montre alors cette discipline. Tant que la Season est en cours, ce sont des valeurs intermédiaires et la comparaison est donc basse.</p><h3>Actuels ou avec anciens membres</h3><p>Par défaut : les membres actuels. « Avec anciens membres » compte aussi les joueurs qui ont marqué leurs points puis quitté l’alliance. Cela déplace totaux, médiane et places.</p><h3>Le graphique « Tous les membres »</h3><p>Chaque point plein est un membre, le plus de points à gauche. Le cercle vide est sa valeur au cycle précédent, le trait relie les deux (vert : plus qu’avant, rouge : moins). La ligne dorée est la médiane : la moitié des membres est au-dessus. La hauteur est logarithmique : des écarts égaux signifient des rapports égaux, ainsi le sommet et le milieu restent lisibles.</p><h3>Évolution, participation, tableau</h3><p>« Évolution » nomme les plus fortes hausses et baisses par rapport au cycle précédent. « Participation » montre par discipline combien de membres ont des points, et qui n’en a pas. Dans le tableau, touche un titre de colonne pour trier. Touche un nom : la carte montre la place, la position par rapport à la médiane et, pour Brawl, chaque jour.</p><h3>Ce qui n’est pas montré ici</h3><p>Cette page laisse volontairement de côté Kingdom of Power (Preparation et Battle) ; les points de prep sont sur Prep Week. La Combat Power ne figure pas dans l’export de scorecard, Crowth montre son évolution.</p>"
+      how_h: "<h3>Que montre la scorecard ?</h3><p>La scorecard montre les résultats des membres de {tag} en Season {s} : en <b>Brawl</b> (6 jours), <b>Alliance Mobilization</b> et <b>Strongest Governor</b>, chaque fois comparés au cycle précédent. Les valeurs viennent de l’export de scorecard de l’alliance, que l’admin ajoute. Données du : {stand}.</p><h3>Les tuiles</h3><p>Chaque tuile montre le total de l’alliance dans une discipline, l’évolution par rapport au cycle précédent et combien de membres ont des points. Touche une tuile : tout ce qui est dessous montre alors cette discipline. Tant que la Season est en cours, ce sont des valeurs intermédiaires et la comparaison est donc basse.</p><h3>Seasons</h3><p>Choisis la Season en haut. « Comparaison des Seasons » montre le total de la discipline choisie sur toutes les Seasons ; touche une ligne pour y passer. La comparaison « vs cycle précédent » vient de l’export lui-même et correspond à la Season précédente. Si une discipline n’a pas encore de points dans une Season (par exemple parce qu’elle n’a pas encore été jouée), c’est indiqué aussi. La carte du joueur montre chaque membre sur toutes les Seasons.</p><h3>Actuels ou avec anciens membres</h3><p>Par défaut : les membres actuels, c’est-à-dire ceux qui sont dans l’alliance aujourd’hui, même si tu regardes une Season plus ancienne. « Avec anciens membres » compte aussi les joueurs qui ont marqué leurs points puis quitté l’alliance. Cela déplace totaux, médiane et places.</p><h3>Le graphique « Tous les membres »</h3><p>Chaque point plein est un membre, le plus de points à gauche. Le cercle vide est sa valeur au cycle précédent, le trait relie les deux (vert : plus qu’avant, rouge : moins). La ligne dorée est la médiane : la moitié des membres est au-dessus. La hauteur est logarithmique : des écarts égaux signifient des rapports égaux, ainsi le sommet et le milieu restent lisibles.</p><h3>Évolution, participation, tableau</h3><p>« Évolution » nomme les plus fortes hausses et baisses par rapport au cycle précédent. « Participation » montre par discipline combien de membres ont des points, et qui n’en a pas. Dans le tableau, touche un titre de colonne pour trier. Touche un nom : la carte montre la place, la position par rapport à la médiane et, pour Brawl, chaque jour.</p><h3>Ce qui n’est pas montré ici</h3><p>Cette page laisse volontairement de côté Kingdom of Power (Preparation et Battle) ; les points de prep sont sur Prep Week. La Combat Power n’est pas non plus montrée ici ; Crowth montre son évolution.</p>"
     },
     es: {
       title: "Scorecard",
@@ -979,6 +1224,8 @@ var SC_CFG = (function () {
       noData: "Todavía no hay datos.",
       view: "Miembros", viewCur: "Actuales", viewAll: "Con ex miembros", viewCurT: "Solo los miembros que están ahora en la alianza", viewAllT: "También los jugadores que se han ido ({n})",
       sea: "Season {n}", stand: "A {d}",
+      interim: "valores parciales", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season y vista", rankS: "Puesto {r}", hiT: "Seasons en comparación", hiCap: "Total de la alianza por Season en la disciplina y la vista elegidas. Toca para cambiar de Season.",
+      noneSea: "Esta disciplina aún no tiene puntos en esta Season (todavía no se jugó o no está en la exportación).", dlgNoYet: "Aún no hay puntos en esta disciplina en esta Season.",
       m_brawl: "Brawl", m_mob: "Mobilization", m_gov: "Governor",
       kN: "{n} con puntos", kVs: "vs ciclo anterior", kPrev: "antes {v}", kNoCmp: "sin comparación posible", kNone: "sin puntos",
       stSum: "Total", stN: "Con puntos", stMed: "Mediana", stAvg: "Promedio", stTop: "Cuota del top 10", stBest: "Mejor",
@@ -998,7 +1245,7 @@ var SC_CFG = (function () {
       dlgClose: "Cerrar", rank: "Puesto {r} de {n}", vsPrev: "Ciclo anterior", dlgMed: "Mediana {v}", dlgMid: "mitad central {a} – {b}",
       dlgNo: "Sin puntos en este ciclo.", dlgWas: "En el ciclo anterior: {v}.", dlgNoPrev: "Sin puntos en el ciclo anterior.", dlgDays: "Puntos por día", dlgMedDay: "Oro: mediana de la alianza ese día",
       foot: "Scorecard de los miembros de {tag} · Season {s} · Fuente: {src}", footStamp: "Datos del: {d}", fatalBoot: "La scorecard no pudo arrancar. Vuelve a cargar la página. Si el error sigue, avisa al admin.",
-      how_h: "<h3>¿Qué muestra la scorecard?</h3><p>La scorecard muestra cómo les fue a los miembros de {tag} en la Season {s}: en <b>Brawl</b> (6 días), <b>Alliance Mobilization</b> y <b>Strongest Governor</b>, siempre comparado con el ciclo anterior. Los valores proceden de la exportación de scorecard de la alianza, que añade el admin. Datos del: {stand}.</p><h3>Los mosaicos</h3><p>Cada mosaico muestra el total de la alianza en una disciplina, el cambio respecto al ciclo anterior y cuántos miembros tienen puntos. Toca un mosaico: todo lo de abajo muestra entonces esa disciplina. Mientras la Season sigue en curso, son valores parciales y la comparación sale baja.</p><h3>Actuales o con ex miembros</h3><p>Por defecto, los miembros actuales. «Con ex miembros» cuenta también a los jugadores que hicieron sus puntos y luego dejaron la alianza. Eso cambia totales, mediana y puestos.</p><h3>El gráfico «Todos los miembros»</h3><p>Cada punto lleno es un miembro, con más puntos a la izquierda. El círculo vacío es su valor en el ciclo anterior, la línea une ambos (verde: más que antes, rojo: menos). La línea dorada es la mediana: la mitad de los miembros está por encima. La altura es logarítmica: distancias iguales significan proporciones iguales, así se leen bien la cima y el medio.</p><h3>Cambio, participación, tabla</h3><p>«Cambio» nombra las mayores subidas y caídas respecto al ciclo anterior. «Participación» muestra por disciplina cuántos miembros tienen puntos y quién no. En la tabla, toca el título de una columna para ordenar. Toca un nombre: la tarjeta muestra el puesto, la posición respecto a la mediana y, en Brawl, cada día.</p><h3>Lo que no se muestra aquí</h3><p>Esta página deja fuera a propósito Kingdom of Power (Preparation y Battle); los puntos de prep están en Prep Week. La Combat Power no viene en la exportación de scorecard, Crowth muestra su evolución.</p>"
+      how_h: "<h3>¿Qué muestra la scorecard?</h3><p>La scorecard muestra cómo les fue a los miembros de {tag} en la Season {s}: en <b>Brawl</b> (6 días), <b>Alliance Mobilization</b> y <b>Strongest Governor</b>, siempre comparado con el ciclo anterior. Los valores proceden de la exportación de scorecard de la alianza, que añade el admin. Datos del: {stand}.</p><h3>Los mosaicos</h3><p>Cada mosaico muestra el total de la alianza en una disciplina, el cambio respecto al ciclo anterior y cuántos miembros tienen puntos. Toca un mosaico: todo lo de abajo muestra entonces esa disciplina. Mientras la Season sigue en curso, son valores parciales y la comparación sale baja.</p><h3>Seasons</h3><p>Elige la Season arriba. «Seasons en comparación» muestra el total de la disciplina elegida en todas las Seasons; toca una fila para ir a ella. La comparación «vs ciclo anterior» viene de la propia exportación y es la Season anterior. Si una disciplina aún no tiene puntos en una Season (por ejemplo porque todavía no se jugó), también se indica. La tarjeta del jugador muestra a cada miembro en todas las Seasons.</p><h3>Actuales o con ex miembros</h3><p>Por defecto, los miembros actuales, es decir, quienes están hoy en la alianza, incluso si miras una Season anterior. «Con ex miembros» cuenta también a los jugadores que hicieron sus puntos y luego dejaron la alianza. Eso cambia totales, mediana y puestos.</p><h3>El gráfico «Todos los miembros»</h3><p>Cada punto lleno es un miembro, con más puntos a la izquierda. El círculo vacío es su valor en el ciclo anterior, la línea une ambos (verde: más que antes, rojo: menos). La línea dorada es la mediana: la mitad de los miembros está por encima. La altura es logarítmica: distancias iguales significan proporciones iguales, así se leen bien la cima y el medio.</p><h3>Cambio, participación, tabla</h3><p>«Cambio» nombra las mayores subidas y caídas respecto al ciclo anterior. «Participación» muestra por disciplina cuántos miembros tienen puntos y quién no. En la tabla, toca el título de una columna para ordenar. Toca un nombre: la tarjeta muestra el puesto, la posición respecto a la mediana y, en Brawl, cada día.</p><h3>Lo que no se muestra aquí</h3><p>Esta página deja fuera a propósito Kingdom of Power (Preparation y Battle); los puntos de prep están en Prep Week. La Combat Power tampoco se muestra aquí; Crowth muestra su evolución.</p>"
     }
   };
   let LANG = (() => { const s = lsGet('crowth:lang'); if (s && Object.prototype.hasOwnProperty.call(I18N, s)) return s; const m = /^(de|fr|es)\b/i.exec(navigator.language || ''); return m ? m[1].toLowerCase() : 'en'; })();
@@ -1018,9 +1265,10 @@ var SC_CFG = (function () {
   const DTF = {};
   const dtf = (k, o) => { const key = LANG + k; if (!DTF[key]) DTF[key] = new Intl.DateTimeFormat(DLOC[LANG], Object.assign({ timeZone: 'UTC' }, o)); return DTF[key]; };
   const fmtStamp = (ms) => (ms ? dtf('y', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(ms)) + ', ' + dtf('t', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)) + ' UTC' : '–');
+  const fmtDay = (ms) => dtf('y', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(ms));
   const ago = (ms) => { const m = Math.round(ms / 60000); if (m < 2) return t('now'); if (m < 90) return t('agoM', { n: m }); const h = Math.round(m / 60); if (h < 36) return t('agoH', { n: h }); const d = Math.round(h / 24); return d === 1 ? t('agoD1') : t('agoD', { n: d }); };
   const parseIso = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?Z$/.exec(str(s)); if (!m) return NaN; const ms = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)); return new Date(ms).getUTCDate() === +m[3] && +m[4] < 24 && +m[5] < 60 ? ms : NaN; };
-  const isoT = (ms) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z').replace(/:00Z$/, 'Z');
+  const isoT = (ms) => (Number.isFinite(ms) ? new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z').replace(/:00Z$/, 'Z') : '');
   const cleanName = (n) => { let s = String(n == null ? '' : n).replace(/[\u0000-\u001f\u007f‎‏‪-‮⁦-⁩]/g, '').trim(); if (/^'[=+\-@#]/.test(s)) s = s.slice(1); return s.slice(0, 64); };
   const pctl = (v, q) => { const p = q * (v.length - 1), i = Math.floor(p); return i + 1 < v.length ? v[i] + (v[i + 1] - v[i]) * (p - i) : v[i]; };
   const sgn = (n) => (n > 0 ? '+' : n < 0 ? '−' : '±');
@@ -1057,17 +1305,19 @@ var SC_CFG = (function () {
   }
 
   /* ---------- Datenmodell ----------
-     Datei scorecard.json: { scorecard:1, lastUpdated:"…Z", alliance, season, source, note,
-       players:[{name, left?:true, ps?:"later"|"none", brawl:{d:[6 Tage], t:Gesamt, l:Zyklus davor}, mob:{t,l}, gov:{t,l}}] }.
-     Eine Disziplin ohne Eintrag = keine Punkte. Spieler-IDs gibt es hier nicht. */
+     Datei scorecard.json: { scorecard:2, lastUpdated:"…Z", alliance, source, note,
+       seasons:[{ season:25, updated:"…Z", players:[{name, left?:true, ps?:"later"|"none",
+         brawl:{d:[6 Tage], t:Gesamt, l:Zyklus davor}, mob:{t,l}, gov:{t,l}}] }] }.
+     Eine Disziplin ohne Eintrag = keine Punkte. Spieler-IDs gibt es hier nicht. Eine Datei mit nur einer Season
+     im alten Format (season, lastUpdated, players, ohne „seasons“) wird ebenfalls gelesen.
+     Im Speicher: ALL = die ganze Datei { SE:[{n, stamp, P}], W, stamp (jüngste Season), alliance, source, note },
+     D = die gewählte Season als Ansicht { P, stamp, season, alliance, source, note, W }. */
   const num = (v) => { if (v == null || v === '' || typeof v === 'boolean') return null; const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.round(n) : null; };
-  function normalize(raw) {
-    const W = [];
-    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.players)) throw new Error('Die Datei ist keine Scorecard-Datei (es fehlt „players“).');
-    const P = [], seen = new Set();
-    raw.players.forEach((p) => {
-      const name = cleanName(p && p.name); if (!name) { W.push('Ein Eintrag ohne Namen wurde übersprungen.'); return; }
-      const key = flat(name); if (seen.has(key)) { W.push('„' + name + '“ steht doppelt in der Datei; der zweite Eintrag wurde übersprungen.'); return; }
+  function normPlayers(list, W, sn) {
+    const P = [], seen = new Set(), pre = sn ? 'Season ' + sn + ': ' : '';
+    list.forEach((p) => {
+      const name = cleanName(p && p.name); if (!name) { W.push(pre + 'Ein Eintrag ohne Namen wurde übersprungen.'); return; }
+      const key = flat(name); if (seen.has(key)) { W.push(pre + '„' + name + '“ steht doppelt in der Datei; der zweite Eintrag wurde übersprungen.'); return; }
       seen.add(key);
       const m = {};
       MET.forEach((M) => {
@@ -1077,34 +1327,64 @@ var SC_CFG = (function () {
         if (tt == null && ll == null && !d) return;
         m[M.k] = { t: tt, l: ll, d: d };
       });
-      P.push({ name: name, key: key, left: p.left === true || p.left === 1, ps: p.ps === 'later' || p.ps === 'none' ? p.ps : '', m: m });
+      P.push({ name: name, key: key, left: p.left === true || p.left === 1, ps: p.ps === 'later' || p.ps === 'none' ? p.ps : '', m: m, gone: false });
     });
-    if (!P.length) throw new Error('Die Datei enthält keine Spieler.');
-    const stamp = parseIso(raw.lastUpdated);
-    if (raw.lastUpdated && !Number.isFinite(stamp)) W.push('Der Stand „' + str(raw.lastUpdated) + '“ ist keine Zeitangabe.');
-    const season = Math.round(Number(raw.season));
-    return { P: P, W: W, stamp: Number.isFinite(stamp) ? stamp : NaN, alliance: str(raw.alliance) || 'EVO', season: season >= 1 && season <= 999 ? season : 0, source: str(raw.source) || 'Scorecard export', note: str(raw.note).slice(0, 300) };
+    return P;
+  }
+  function mkAll(SE, W, alliance, source, note) {
+    const st = SE.map((s) => s.stamp).filter(Number.isFinite);
+    return { SE: SE, W: W, stamp: st.length ? Math.max.apply(null, st) : NaN, alliance: alliance, source: source, note: note };
+  }
+  /* „ausgetreten“ gilt über alle Seasons nach dem Stand der jüngsten Season: Wer dort „Left“ ist oder fehlt, ist heute nicht mehr dabei
+     (auch wenn er in einer älteren Season noch „In alliance“ war). */
+  function markGone(SE) {
+    const last = SE[SE.length - 1], now = new Map(last.P.map((p) => [p.key, p.left]));
+    SE.forEach((s) => s.P.forEach((p) => { p.gone = now.has(p.key) ? now.get(p.key) : true; }));
+  }
+  function normalize(raw) {
+    const W = [], bad = 'Die Datei ist keine Scorecard-Datei (es fehlt „seasons“).';
+    if (!raw || typeof raw !== 'object') throw new Error(bad);
+    const src = Array.isArray(raw.seasons) ? raw.seasons : Array.isArray(raw.players) ? [{ season: raw.season, updated: raw.lastUpdated, players: raw.players }] : null;
+    if (!src) throw new Error(bad);
+    const SE = [], seen = new Set();
+    src.forEach((s) => {
+      const n = Math.round(Number(s && s.season));
+      if (!(n >= 1 && n <= 999)) { W.push('Ein Eintrag ohne gültige Season-Nummer wurde übersprungen.'); return; }
+      if (seen.has(n)) { W.push('Season ' + n + ' steht doppelt in der Datei; der zweite Eintrag wurde übersprungen.'); return; }
+      seen.add(n);
+      const P = normPlayers(Array.isArray(s.players) ? s.players : [], W, n);
+      if (!P.length) { W.push('Season ' + n + ' enthält keine Spieler und wurde übersprungen.'); return; }
+      const stamp = parseIso(s.updated);
+      if (s.updated && !Number.isFinite(stamp)) W.push('Season ' + n + ': Der Stand „' + str(s.updated) + '“ ist keine Zeitangabe.');
+      SE.push({ n: n, stamp: Number.isFinite(stamp) ? stamp : NaN, P: P });
+    });
+    if (!SE.length) throw new Error('Die Datei enthält keine Spieler.');
+    SE.sort((a, b) => a.n - b.n);
+    return mkAll(SE, W, str(raw.alliance) || 'EVO', str(raw.source) || 'Scorecard export', str(raw.note).slice(0, 300));
   }
   function serialize(d) {
-    const pl = d.P.slice().sort((a, b) => cmpS(flat(a.name), flat(b.name)) || cmpS(a.name, b.name)).map((p) => {
-      const o = { name: p.name }; if (p.left) o.left = true; if (p.ps) o.ps = p.ps;
-      MET.forEach((M) => { const m = p.m[M.k]; if (!m) return; const q = {}; if (m.d) q.d = m.d; if (m.t != null) q.t = m.t; if (m.l != null) q.l = m.l; o[M.k] = q; });
-      return '    ' + JSON.stringify(o);
-    });
-    return '{\n  "scorecard": 1,\n  "lastUpdated": ' + JSON.stringify(isoT(d.stamp)) + ',\n  "alliance": ' + JSON.stringify(d.alliance) + ',\n  "season": ' + d.season + ',\n  "source": ' + JSON.stringify(d.source) + ',\n  "note": ' + JSON.stringify(d.note) + ',\n  "players": [\n' + pl.join(',\n') + '\n  ]\n}\n';
+    const ser = (s) => {
+      const pl = s.P.slice().sort((a, b) => cmpS(flat(a.name), flat(b.name)) || cmpS(a.name, b.name)).map((p) => {
+        const o = { name: p.name }; if (p.left) o.left = true; if (p.ps) o.ps = p.ps;
+        MET.forEach((M) => { const m = p.m[M.k]; if (!m) return; const q = {}; if (m.d) q.d = m.d; if (m.t != null) q.t = m.t; if (m.l != null) q.l = m.l; o[M.k] = q; });
+        return '      ' + JSON.stringify(o);
+      });
+      return '    {"season": ' + s.n + ', "updated": ' + JSON.stringify(isoT(s.stamp)) + ', "players": [\n' + pl.join(',\n') + '\n    ]}';
+    };
+    return '{\n  "scorecard": 2,\n  "lastUpdated": ' + JSON.stringify(isoT(d.stamp)) + ',\n  "alliance": ' + JSON.stringify(d.alliance) + ',\n  "source": ' + JSON.stringify(d.source) + ',\n  "note": ' + JSON.stringify(d.note) + ',\n  "seasons": [\n' + d.SE.map(ser).join(',\n') + '\n  ]\n}\n';
   }
 
-  /* ---------- Rechnen: alles je Ansicht (aktuelle Mitglieder oder mit Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', view: lsGet('crowth:sc:view') === 'all' ? 'all' : 'cur', metric: 'brawl', sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, err: '', warn: [], base: null, lastTry: 0 };
-  let D = null, C = null, ROSTER = [];
-  const inView = (p) => S.view === 'all' || !p.left;
+  /* ---------- Rechnen: alles je Season und Ansicht (aktuelle Mitglieder oder mit Ausgetretenen) ---------- */
+  const S = { data: null, mode: 'loading', view: lsGet('crowth:sc:view') === 'all' ? 'all' : 'cur', sea: 0, metric: 'brawl', sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, err: '', warn: [], base: null, lastTry: 0 };
+  let ALL = null, D = null, C = null, CS = {}, ROSTER = [];
+  const inView = (p) => S.view === 'all' || !p.gone;
   const hasPts = (p) => MET.some((M) => p.m[M.k] && p.m[M.k].t > 0);
-  function calc() {
-    ROSTER = D.P.filter((p) => inView(p) && (p.ps !== 'later' || hasPts(p)));
-    C = {};
+  const rosterOf = (P) => P.filter((p) => inView(p) && (p.ps !== 'later' || hasPts(p)));
+  function metricsOf(P) {
+    const R = rosterOf(P), out = {};
     MET.forEach((M) => {
       const rows = [], lv = []; let lastSum = 0, lastN = 0, neu = 0, gone = 0;
-      ROSTER.forEach((p) => {
+      R.forEach((p) => {
         const m = p.m[M.k]; if (!m) return;
         const tt = m.t > 0 ? m.t : 0, ll = m.l > 0 ? m.l : 0;
         if (ll) { lastSum += ll; lastN++; lv.push(ll); }
@@ -1115,18 +1395,33 @@ var SC_CFG = (function () {
       const asc = rows.map((x) => x.v).reverse(), total = sum(asc), n = asc.length;
       lv.sort((a, b) => a - b);
       const c = { M: M, rows: rows, n: n, sum: total, lastSum: lastSum, lastN: lastN, neu: neu, gone: gone, map: new Map(rows.map((x) => [x.p.key, x])),
+        zero: !P.some((p) => p.m[M.k] && p.m[M.k].t > 0),   // in der ganzen Season hat niemand Punkte (noch nicht gespielt oder nicht im Export)
         delta: lastSum > 0 && n ? (total - lastSum) / lastSum : null, lmed: lv.length ? pctl(lv, 0.5) : null, lavg: lastN ? lastSum / lastN : null };
       if (n) { c.med = pctl(asc, 0.5); c.q1 = pctl(asc, 0.25); c.q3 = pctl(asc, 0.75); c.p5 = pctl(asc, 0.05); c.p95 = pctl(asc, 0.95); c.avg = total / n; c.top = sum(rows.slice(0, 10).map((x) => x.v)) / total; c.best = rows[0]; }
       if (M.nd) { c.days = []; for (let i = 0; i < M.nd; i++) { const a = rows.map((x) => (x.d ? x.d[i] : 0)).filter((v) => v > 0).sort((x, y) => x - y); c.days.push({ sum: sum(a), n: a.length, med: a.length ? pctl(a, 0.5) : 0 }); } }
-      C[M.k] = c;
+      out[M.k] = c;
     });
+    return { R: R, C: out };
+  }
+  function selectSeason() {
+    if (!ALL.SE.some((s) => s.n === S.sea)) S.sea = ALL.SE[ALL.SE.length - 1].n;
+    const s = ALL.SE.find((x) => x.n === S.sea);
+    D = { P: s.P, stamp: s.stamp, season: s.n, alliance: ALL.alliance, source: ALL.source, note: ALL.note, W: ALL.W };
+  }
+  function calc() {
+    CS = {}; ALL.SE.forEach((s) => { CS[s.n] = metricsOf(s.P); });
+    ROSTER = CS[D.season].R; C = CS[D.season].C;
   }
 
   /* ---------- Anzeige ---------- */
   const byName = (a, b) => cmpS(flat(a.name), flat(b.name)) || cmpS(a.name, b.name);
-  const goneB = (p) => (p.left ? '<span class="sc-gone" title="' + esc(t('goneNote')) + '">' + esc(t('gone')) + '</span>' : '') + (p.ps === 'later' ? '<span class="sc-gone">' + esc(t('later')) + '</span>' : '');
+  const goneB = (p) => (p.gone ? '<span class="sc-gone" title="' + esc(t('goneNote')) + '">' + esc(t('gone')) + '</span>' : '') + (p.ps === 'later' ? '<span class="sc-gone">' + esc(t('later')) + '</span>' : '');
   const pct0 = (x) => Math.round(x * 100) + (LANG === 'en' ? '%' : NB + '%');
   const tag = () => '[' + (D ? D.alliance : 'EVO') + '] Momentum';
+  const noneMsg = (c) => '<p class="gw-msg">' + esc(t(c.zero ? 'noneSea' : 'noneAll')) + '</p>';
+  function fitSel(n, vid) { const o = n.options[n.selectedIndex], v = $(vid); if (o && v) v.textContent = o.textContent; }
+  function fillSel(id, opts, val) { const n = $(id), sig = JSON.stringify(opts); if (n.dataset.sig !== sig) { n.innerHTML = opts.map((o) => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join(''); n.dataset.sig = sig; } n.value = val; }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (D && $('seaSel').options.length) fitSel($('seaSel'), 'seaV'); });
 
   function renderStatic() {
     document.documentElement.lang = LANG;
@@ -1135,18 +1430,26 @@ var SC_CFG = (function () {
     $('tQ') && $('tQ').setAttribute('placeholder', t('tbQ')); $('tQ') && $('tQ').setAttribute('aria-label', t('tbQ'));
     document.querySelectorAll('#langG button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
     $('ally').textContent = 'By ' + tag();
+    $('tHdT').textContent = t('topT'); $('cHdT').textContent = t('chT'); $('pHdT').textContent = t('paT'); $('hHdT').textContent = t('hiT'); $('mHdT').textContent = t('tbT');
     const open = !$('how').hidden; if (open && D) $('howB').innerHTML = t('how_h', { tag: tag(), s: D.season || '–', stand: Number.isFinite(D.stamp) ? fmtStamp(D.stamp) : '–' });
   }
   function renderBar() {
-    const nGone = D.P.filter((p) => p.left).length;
-    $('bar').hidden = !nGone;
-    $('lView').textContent = t('view');
+    const nGone = D.P.filter((p) => p.gone).length, many = ALL.SE.length > 1;
+    $('ctlView').hidden = !nGone; $('ctlSea').hidden = !many; $('bar').hidden = !nGone && !many;
+    $('bar').setAttribute('aria-label', t('barAria'));
+    $('lSea').textContent = t('lSea'); $('lView').textContent = t('view');
+    fillSel('seaSel', ALL.SE.slice().reverse().map((x) => [String(x.n), Number.isFinite(x.stamp) ? t('seaOpt', { n: x.n, d: fmtDay(x.stamp) }) : t('sea', { n: x.n })]), String(D.season)); fitSel($('seaSel'), 'seaV');
     $('viewSeg').innerHTML = [['cur', 'viewCur', 'viewCurT'], ['all', 'viewAll', 'viewAllT']].map((a) =>
       '<button type="button" class="es-pill' + (S.view === a[0] ? ' on' : '') + '" data-v="' + a[0] + '" aria-pressed="' + (S.view === a[0]) + '" title="' + esc(t(a[2], { n: nGone })) + '">' + esc(t(a[1])) + '</button>').join('');
   }
+  /* the newest season is still running when a discipline has no points yet that the season before had (e.g. Mobilization not played yet) */
+  function interim() {
+    const i = ALL.SE.findIndex((x) => x.n === D.season); if (i < 1 || i !== ALL.SE.length - 1) return false;
+    const pv = CS[ALL.SE[i - 1].n].C; return MET.some((M) => C[M.k].zero && !pv[M.k].zero);
+  }
   function renderKpis() {
     $('kHdT').textContent = D.season ? t('sea', { n: D.season }) : t('title');
-    $('kHdS').textContent = Number.isFinite(D.stamp) ? t('stand', { d: fmtStamp(D.stamp) }) : '';
+    $('kHdS').textContent = [Number.isFinite(D.stamp) ? t('stand', { d: fmtStamp(D.stamp) }) : '', interim() ? t('interim') : ''].filter(Boolean).join(' · ');
     $('kpis').innerHTML = MET.map((M) => {
       const c = C[M.k];
       const d = !c.n ? '<small>' + esc(t('kNone')) + '</small>' : c.delta == null ? '<small>' + esc(t('kNoCmp')) + '</small>' : dl(c.sum, c.lastSum) + '<small>' + esc(t('kVs')) + '</small>';
@@ -1197,7 +1500,7 @@ var SC_CFG = (function () {
   function renderDetail() {
     const c = C[S.metric];
     $('dHdT').textContent = c.M.n; $('dHdS').textContent = D.season ? t('sea', { n: D.season }) : '';
-    if (!c.n) { $('dBody').innerHTML = '<p class="gw-msg">' + esc(t('noneAll')) + '</p>'; PL = null; return; }
+    if (!c.n) { $('dBody').innerHTML = noneMsg(c); PL = null; return; }
     const prev = (v) => (v != null && c.lastN ? t('stPrev', { v: fmtC(v) }) : '');
     const st = [[t('stSum'), fmtC(c.sum), prev(c.lastN ? c.lastSum : null)], [t('stN'), String(c.n), t('stOf', { n: ROSTER.length })], [t('stMed'), fmtC(c.med), prev(c.lmed)],
       [t('stAvg'), fmtC(c.avg), prev(c.lavg)], [t('stTop'), fmtP(c.top * 100), t('stTopS')], [t('stBest'), fmtC(c.best.v), c.best.p.name]];
@@ -1220,6 +1523,7 @@ var SC_CFG = (function () {
   function renderChange() {
     const c = C[S.metric]; $('cHdS').textContent = c.M.n;
     const both = c.rows.filter((x) => x.l);
+    if (!c.n) { $('cBody').innerHTML = noneMsg(c); return; }
     if (!c.lastN) { $('cBody').innerHTML = '<p class="gw-msg">' + esc(t('chNone', { m: c.M.n })) + '</p>'; return; }
     if (both.length < 2) { $('cBody').innerHTML = '<p class="gw-msg">' + esc(t('chFew')) + '</p>'; return; }
     const diff = both.map((x) => ({ x: x, d: x.v - x.l })).sort((a, b) => b.d - a.d || cmpS(a.x.p.name, b.x.p.name));
@@ -1230,11 +1534,25 @@ var SC_CFG = (function () {
     $('cBody').innerHTML = '<div class="sc-two">' + col('chUp', ups) + col('chDn', dns) + '</div><p class="sc-note">' + esc(t('chNote') + (extra.length ? ' ' + extra.join(' · ') + '.' : '')) + '</p>';
   }
 
+  function renderHist() {
+    const k = S.metric, rows = ALL.SE.slice().reverse().map((s) => ({ s: s, c: CS[s.n].C[k] }));
+    $('hCard').hidden = ALL.SE.length < 2; if (ALL.SE.length < 2) return;
+    $('hHdS').textContent = C[k].M.n;
+    const mx = Math.max.apply(null, rows.map((r) => r.c.sum)) || 1;
+    $('hBody').innerHTML = '<div class="sc-hl">' + rows.map((r) => {
+      const c = r.c, on = r.s.n === D.season, sn = t('sea', { n: r.s.n });
+      return '<button type="button" class="sc-hr' + (on ? ' on' : '') + '" data-n="' + r.s.n + '" aria-pressed="' + on + '" aria-label="' + esc(sn + ': ' + (c.n ? fmtC(c.sum) + ', ' + t('kN', { n: c.n }) : t('kNone'))) + '">' +
+        '<span class="hn"><b>' + esc(sn) + '</b><small>' + esc(c.n ? t('kN', { n: c.n }) : t('kNone')) + '</small></span><span class="hv mono">' + (c.n ? fmtC(c.sum) : '–') + '</span><span class="hd">' + (c.n ? dl(c.sum, c.lastSum) : '') + '</span>' +
+        '<span class="hb" aria-hidden="true"><i style="width:' + (c.n ? Math.max(1.5, c.sum / mx * 100).toFixed(1) : 0) + '%"></i></span></button>';
+    }).join('') + '</div><p class="sc-cap">' + esc(t('hiCap')) + '</p>';
+  }
+
   function renderPart() {
     const c = C[S.metric], N = ROSTER.length;
     $('pHdS').textContent = N + ' ' + t('view');
-    let h = MET.map((M) => { const k = C[M.k]; return '<div class="sc-pr" data-on="' + (M.k === S.metric ? 1 : 0) + '"><div class="sc-prh"><span class="sc-pn1">' + esc(t('m_' + M.k)) + '</span><b class="mono">' + esc(t('paOf', { n: k.n, m: N })) + ' · ' + pct0(N ? k.n / N : 0) + '</b></div><div class="sc-prb" aria-hidden="true"><i style="width:' + (N ? (k.n / N * 100).toFixed(1) : 0) + '%"></i></div></div>'; }).join('');
+    let h = MET.map((M) => { const k = C[M.k]; return '<div class="sc-pr" data-on="' + (M.k === S.metric ? 1 : 0) + '"><div class="sc-prh"><span class="sc-pn1">' + esc(t('m_' + M.k)) + '</span><b class="mono">' + (k.zero ? esc(t('kNone')) : esc(t('paOf', { n: k.n, m: N })) + ' · ' + pct0(N ? k.n / N : 0)) + '</b></div><div class="sc-prb" aria-hidden="true"><i style="width:' + (N ? (k.n / N * 100).toFixed(1) : 0) + '%"></i></div></div>'; }).join('');
     const non = ROSTER.filter((p) => !(p.m[S.metric] && p.m[S.metric].t > 0)).sort(byName);
+    if (c.zero) { $('pBody').innerHTML = h + noneMsg(c); return; }
     h += '<h3 class="sc-h3">' + esc(t('paNone', { m: c.M.n })) + '<small>' + non.length + '</small></h3>' +
       (non.length ? '<ul class="sc-chips">' + non.map((p) => '<li><button type="button" data-k="' + esc(p.key) + '">' + av(p, 24) + '<span>' + esc(p.name) + '</span></button></li>').join('') + '</ul>' : '<p class="gw-msg">' + esc(t('paAll')) + '</p>');
     $('pBody').innerHTML = h;
@@ -1267,9 +1585,18 @@ var SC_CFG = (function () {
   }
 
   /* ---------- Spielerkarte ---------- */
+  /* the same member in every season (rank within that season's roster, in the chosen view) */
+  function histStrip(p, M) {
+    if (ALL.SE.length < 2) return '';
+    const cells = ALL.SE.slice(-6).map((s) => {
+      const c = CS[s.n].C[M.k], x = c.map.get(p.key);
+      return '<span class="sc-hc' + (s.n === D.season ? ' on' : '') + '"><b>S' + s.n + '</b><span class="mono">' + (x ? fmtC(x.v) : '–') + '</span><small>' + (x ? esc(t('rankS', { r: x.r })) : NB) + '</small></span>';
+    });
+    return '<h5 class="sc-h3">' + esc(t('hiT')) + '</h5><div class="sc-hs">' + cells.join('') + '</div>';
+  }
   function metricBlock(p, M) {
     const c = C[M.k], x = c.map.get(p.key), m = p.m[M.k], h = '<section class="sc-pm"><h4>' + esc(M.n) + '</h4>';
-    if (!x) return h + '<p class="gw-msg">' + esc(t('dlgNo')) + (m && m.l > 0 ? ' ' + esc(t('dlgWas', { v: fmtC(m.l) })) : '') + '</p></section>';
+    if (!x) return h + '<p class="gw-msg">' + (c.zero ? esc(t('dlgNoYet')) : esc(t('dlgNo')) + (m && m.l > 0 ? ' ' + esc(t('dlgWas', { v: fmtC(m.l) })) : '')) + '</p>' + histStrip(p, M) + '</section>';
     const pos = (v) => (c.p95 > c.p5 ? Math.max(0, Math.min(100, (v - c.p5) / (c.p95 - c.p5) * 100)) : 50);
     const q1 = pos(c.q1), q3 = pos(c.q3);
     let o = h + '<div class="gw-big"><b class="mono" title="' + fmtF(x.v) + '">' + fmtC(x.v) + '</b><span class="gw-p">' + (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i> ' : '') + esc(t('rank', { r: x.r, n: c.n })) + '</span></div>';
@@ -1281,7 +1608,7 @@ var SC_CFG = (function () {
       o += '<h5 class="sc-h3">' + esc(t('dlgDays')) + '</h5><div class="pw-days all" style="grid-template-columns:repeat(' + M.nd + ',minmax(0,1fr))">' +
         x.d.map((v, i) => '<span class="pw-d"><span class="pw-dv">' + (v ? fmtC(v) : '–') + '</span><span class="pw-col"><i class="pw-bar" style="height:' + (v / mx * 100).toFixed(1) + '%"></i>' + (c.days[i].med ? '<i class="pw-md" style="bottom:' + (c.days[i].med / mx * 100).toFixed(1) + '%"></i>' : '') + '</span><span class="pw-dn">' + esc(t('day', { n: i + 1 })) + '</span></span>').join('') + '</div><p class="sc-cap">' + esc(t('dlgMedDay')) + '</p>';
     }
-    return o + '</section>';
+    return o + histStrip(p, M) + '</section>';
   }
   let PK = null;
   function openPlayer(key) {
@@ -1296,16 +1623,16 @@ var SC_CFG = (function () {
   /* ---------- Status, Hinweise, Laden ---------- */
   function renderStatus() {
     const pill = $('pill'), pt = $('pillT'), nt = $('notice');
-    const stand = D && Number.isFinite(D.stamp) ? fmtStamp(D.stamp) : t('noData');
+    const stamp = ALL ? ALL.stamp : NaN, stand = Number.isFinite(stamp) ? fmtStamp(stamp) : t('noData');
     pill.hidden = false;
     pill.className = 'pill ' + (S.mode === 'live' ? 'live' : S.mode === 'preview' ? 'prev' : S.mode === 'loading' ? 'loading' : 'off');
-    const a = D && Number.isFinite(D.stamp) ? t('standAgo', { d: stand, a: ago(Date.now() - D.stamp) }) : stand;
+    const a = Number.isFinite(stamp) ? t('standAgo', { d: stand, a: ago(Date.now() - stamp) }) : stand;
     pt.textContent = S.mode === 'loading' ? t('loading') : S.mode === 'preview' ? t('preview') + ' · ' + stand : (S.mode === 'live' ? t('live') : S.mode === 'embedded' ? t('embedded') : t('offline')) + ' · ' + a;
     nt.hidden = S.mode !== 'offline';
     if (S.mode === 'offline') { $('noticeT').textContent = t('offNotice', { d: stand }); $('noticeR').textContent = [S.errT, t('offReason'), S.lastTry ? t('lastTry', { t: new Date(S.lastTry).toISOString().slice(11, 16) }) : ''].filter(Boolean).join(' '); }
     $('reload').hidden = !(S.mode === 'live' || S.mode === 'offline');
     const f = D ? t('foot', { tag: tag(), s: D.season || '–', src: D.source }) : '';
-    $('fText').textContent = f; $('fStamp').textContent = D && Number.isFinite(D.stamp) ? t('footStamp', { d: stand }) : '';
+    $('fText').textContent = f; $('fStamp').textContent = D && Number.isFinite(D.stamp) ? t('footStamp', { d: fmtStamp(D.stamp) }) : '';
     document.title = t('title') + (D ? ' · ' + D.alliance + (D.season ? ' · Season ' + D.season : '') : '');
   }
   function renderAdmin() {
@@ -1320,10 +1647,10 @@ var SC_CFG = (function () {
     renderStatic();
     if (!D) return;
     $('boot').hidden = true; $('fatal').hidden = true; $('content').hidden = false;
-    renderBar(); renderKpis(); renderDetail(); renderTop(); renderChange(); renderPart(); renderTable(); renderStatus(); renderAdmin();
+    renderBar(); renderKpis(); renderDetail(); renderTop(); renderChange(); renderPart(); renderHist(); renderTable(); renderStatus(); renderAdmin();
   }
   function fatal(msg) { $('boot').hidden = true; $('content').hidden = true; const f = $('fatal'); f.hidden = false; f.textContent = msg; }
-  function show(d, mode) { D = d; S.data = d; S.mode = mode; calc(); try { renderAll(); } catch (e) { fatal(t('fatalBoot')); if (window.console) console.error(e); } }
+  function show(all, mode) { ALL = all; S.data = all; S.mode = mode; markGone(ALL.SE); selectSeason(); calc(); try { renderAll(); } catch (e) { fatal(t('fatalBoot')); if (window.console) console.error(e); } }
 
   const tryNorm = (raw) => { try { return normalize(raw); } catch (e) { return null; } };
   async function fetchLive() {
@@ -1339,15 +1666,15 @@ var SC_CFG = (function () {
   let loading = false;
   async function load(manual) {
     if (loading || S.mode === 'preview') return; loading = true;
-    if (!D) { S.mode = 'loading'; renderStatus(); }
+    if (!ALL) { S.mode = 'loading'; renderStatus(); }
     try {
       const d = await fetchLive(); S.err = ''; S.errT = '';
-      const same = D && S.mode === 'live' && serialize(D) === serialize(d);
+      const same = ALL && S.mode === 'live' && serialize(ALL) === serialize(d);
       if (!same) show(d, 'live'); else renderStatus();
     } catch (e) {
       S.err = errText(e) + (e && e.message && !e.http ? ' (' + e.message + ')' : ''); S.errT = errText(e); S.lastTry = Date.now();
-      if (!D) { const fb = SC_CFG.fbOk && SC_CFG.fb ? tryNorm(SC_CFG.fb) : null; if (fb) show(fb, DATA_URL ? 'offline' : 'embedded'); else { S.mode = 'offline'; renderStatus(); fatal(t('fatal')); } }
-      else if (S.mode === 'live') show(D, 'offline'); else renderAll();
+      if (!ALL) { const fb = SC_CFG.fbOk && SC_CFG.fb ? tryNorm(SC_CFG.fb) : null; if (fb) show(fb, DATA_URL ? 'offline' : 'embedded'); else { S.mode = 'offline'; renderStatus(); fatal(t('fatal')); } }
+      else if (S.mode === 'live') show(ALL, 'offline'); else renderAll();
     } finally { loading = false; }
   }
 
@@ -1404,26 +1731,37 @@ var SC_CFG = (function () {
       const p = { name: name, key: key, left: lf === true, ps: ps === 'joinedlater' ? 'later' : ps === 'noscoreonrecord' ? 'none' : '', m: {} };
       MET.forEach((M) => { if (m[M.k]) p.m[M.k] = { t: m[M.k].t != null ? m[M.k].t : null, l: m[M.k].l != null ? m[M.k].l : null, d: m[M.k].d || null }; });
       if (p.left) nLeft++;
-      if (!Object.keys(p.m).length) nodata.push(name);
+      if (!Object.keys(p.m).length && p.ps !== 'later') nodata.push(name);   // „Joined later“ = noch nicht in der Allianz: kein Hinweis nötig
       out.push(p);
     });
     if (!out.length) throw new Error('In der Datei stehen keine Spieler.');
-    const d = { P: out, W: [], stamp: stamp, alliance: (S.data && S.data.alliance) || 'EVO', season: season, source: 'Scorecard export', note: '' };
+    const sNew = { n: season, stamp: stamp, P: out };
     MET.forEach((M) => { const n = out.filter((p) => p.m[M.k] && p.m[M.k].t > 0).length, nl = out.filter((p) => p.m[M.k] && p.m[M.k].l > 0).length; if (!n) warn.push(M.n + ': Keine Punkte in der Datei.'); else if (!nl) warn.push(M.n + ': Keine Werte für den Zyklus davor, es gibt dort keinen Vergleich.'); });
-    if (S.base && S.base.data) { const old = new Set(S.base.data.P.map((p) => p.key)), now = new Set(out.map((p) => p.key)); const add = out.filter((p) => !old.has(p.key)).map((p) => p.name), del = S.base.data.P.filter((p) => !now.has(p.key)).map((p) => p.name);
-      if (add.length) warn.push(add.length + ' Name(n) neu gegenüber der bisherigen Datei: ' + nameList(add) + '. Hat jemand den Namen geändert, fehlt sein Profilbild.'); if (del.length) warn.push(del.length + ' Name(n) fehlen jetzt: ' + nameList(del) + '.'); }
+    const others = ALL ? ALL.SE.filter((x) => x.n !== season).map((x) => x.n) : [], had = ALL && ALL.SE.some((x) => x.n === season);
+    warn.unshift(!ALL ? 'Season ' + season + ' ist die erste Season in der Datei.' : had ? 'Season ' + season + ' ersetzt die vorhandene Season ' + season + (others.length ? '. Die anderen Seasons (' + others.join(', ') + ') bleiben.' : '.') : 'Season ' + season + ' wird neu hinzugefügt. Vorhanden: ' + others.join(', ') + '.');
+    const ref = ALL ? (ALL.SE.find((x) => x.n === season) || ALL.SE.filter((x) => x.n < season).pop()) : null;
+    if (ref) {
+      const old = new Set(ref.P.map((p) => p.key)), now = new Set(out.map((p) => p.key)), cmp = ref.n === season ? 'der bisherigen Season ' + season : 'Season ' + ref.n;
+      const add = out.filter((p) => !old.has(p.key)).map((p) => p.name), del = ref.P.filter((p) => !now.has(p.key)).map((p) => p.name);
+      if (add.length) warn.push(add.length + ' Name(n) neu gegenüber ' + cmp + ': ' + nameList(add) + '. Hat jemand den Namen geändert, fehlt sein Profilbild.');
+      if (del.length) warn.push(del.length + ' Name(n) fehlen jetzt gegenüber ' + cmp + ': ' + nameList(del) + '.');
+    }
     if (nLeft) warn.push(nLeft + ' Spieler haben den Status „Left“ (ausgetreten); sie zählen nur in der Ansicht „Mit Ausgetretenen“.');
     if (nodata.length) warn.push(nodata.length + ' Spieler ohne Punkte in allen Disziplinen: ' + nameList(nodata) + '.');
     if (mism.length) warn.push('Die Summe der Tage passt nicht zum Gesamtwert bei ' + mism.slice(0, 10).join(', ') + (mism.length > 10 ? ' und ' + (mism.length - 10) + ' weiteren' : '') + '. Es gilt der Gesamtwert aus dem Export.');
     if (dup.length) warn.push('Doppelte Namen, der zweite Eintrag wurde übersprungen: ' + nameList(dup) + '.');
     if (bad.length) warn.push('Werte, die keine ganzen Zahlen sind, wurden ignoriert: ' + nameList(bad) + '.');
-    return { d: d, warn: warn };
+    return { s: sNew, warn: warn };
   }
   const aMsg = (m, err) => { const e = $('aMsg'); e.textContent = m; e.className = 'msg' + (err ? ' err' : ''); };
   function metaFromName(name) {
     const m = /season[-_ ]?(\d{1,3})/i.exec(name), u = /updated-(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})-utc/i.exec(name);
-    if (m) $('aSea').value = String(+m[1]);
-    if (u) $('aStamp').value = u[1] + '-' + u[2] + '-' + u[3] + 'T' + u[4] + ':' + u[5];
+    $('aSea').value = m ? String(+m[1]) : '';
+    $('aStamp').value = u ? u[1] + '-' + u[2] + '-' + u[3] + 'T' + u[4] + ':' + u[5] : '';   // not in the file name: please fill in (never keep the value of the previous file)
+  }
+  function withSeason(all, sNew) {
+    const SE = (all ? all.SE.filter((x) => x.n !== sNew.n) : []).concat([sNew]).sort((a, b) => a.n - b.n);
+    return mkAll(SE, all ? all.W : [], all ? all.alliance : 'EVO', all ? all.source : 'Scorecard export', all ? all.note : '');
   }
   function applyAdmin() {
     const text = $('aIn').value, n = parseInt($('aSea').value, 10), st = $('aStamp').value;
@@ -1431,23 +1769,25 @@ var SC_CFG = (function () {
     if (!(n >= 1 && n <= 999)) { aMsg('Bitte die Season-Nummer eintragen (z. B. 25).', true); return; }
     const ms = parseIso(st + (st.length === 16 ? ':00Z' : 'Z'));
     if (!Number.isFinite(ms)) { aMsg('Bitte den Stand der Scorecard eintragen (Datum und Uhrzeit in UTC, steht im Dateinamen).', true); return; }
-    if (!S.base && D && S.mode !== 'preview') S.base = { data: D, mode: S.mode };
+    if (!S.base && ALL && S.mode !== 'preview') S.base = { data: ALL, mode: S.mode };
     let res; try { res = csvToData(text, n, ms); } catch (e) { aMsg(e.message, true); return; }
-    S.warn = res.warn; S.mode = 'preview'; S.err = '';
-    show(res.d, 'preview');
-    aMsg('Vorschau steht oben. Passt alles, „scorecard.json herunterladen“ tippen und die Datei hochladen. ' + res.d.P.length + ' Spieler eingelesen.', false);
+    const all = withSeason(ALL, res.s);
+    S.warn = res.warn; S.mode = 'preview'; S.err = ''; S.sea = n; S.topAll = false; S.tAll = false;
+    show(all, 'preview');
+    aMsg('Vorschau steht oben (Season ' + n + '). Passt alles, „scorecard.json herunterladen“ tippen und die Datei hochladen. ' + res.s.P.length + ' Spieler eingelesen, die Datei hat jetzt ' + all.SE.length + ' Season(s).', false);
   }
   function exitPreview() {
     if (S.mode !== 'preview') { aMsg('Es ist keine Vorschau aktiv.', false); return; }
     S.warn = []; const b = S.base; S.base = null; S.mode = 'loading';
-    if (b && b.data) show(b.data, b.mode); else { D = null; S.data = null; load(); }
+    if (b && b.data) show(b.data, b.mode); else { ALL = null; D = null; S.data = null; load(); }
     aMsg('Vorschau beendet.', false);
   }
   function download(name, text) { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }
   async function copyText(txt) { try { await navigator.clipboard.writeText(txt); return true; } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) { ok = false; } ta.remove(); return ok; } }
 
   /* ---------- Ereignisse ---------- */
-  function setMetric(k) { S.metric = k; S.sort = k; S.dir = -1; S.topAll = false; renderKpis(); renderDetail(); renderTop(); renderChange(); renderPart(); renderTable(); }
+  function setMetric(k) { S.metric = k; S.sort = k; S.dir = -1; S.topAll = false; renderKpis(); renderDetail(); renderTop(); renderChange(); renderPart(); renderHist(); renderTable(); }
+  function setSeason(n) { if (!ALL || n === S.sea || !ALL.SE.some((x) => x.n === n)) return; S.sea = n; S.topAll = false; S.tAll = false; selectSeason(); calc(); renderAll(); }
   const openFrom = (ev, sel) => { const b = ev.target.closest(sel); if (b && b.dataset.k) openPlayer(b.dataset.k); return !!b; };
   function plotAt(ev) {
     const sv = ev.target.closest && ev.target.closest('.sc-sv'); if (!sv || !PL) return null;
@@ -1470,12 +1810,14 @@ var SC_CFG = (function () {
   function bind() {
     $('kpis').addEventListener('click', (ev) => { const b = ev.target.closest('.sc-kpi'); if (b) setMetric(b.dataset.m); });
     $('viewSeg').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-v]'); if (!b || b.dataset.v === S.view) return; S.view = b.dataset.v; lsSet('crowth:sc:view', S.view); S.topAll = false; S.tAll = false; calc(); renderAll(); });
+    $('seaSel').addEventListener('change', (ev) => setSeason(+ev.target.value));
+    $('hBody').addEventListener('click', (ev) => { const b = ev.target.closest('.sc-hr'); if (!b) return; const n = +b.dataset.n; if (n !== S.sea) { setSeason(n); $('kHd').scrollIntoView({ block: 'start' }); } });
     $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; renderTop(); return; } openFrom(ev, '.gw-row'); });
     $('cBody').addEventListener('click', (ev) => openFrom(ev, '.sc-ch'));
     $('pBody').addEventListener('click', (ev) => openFrom(ev, '.sc-chips button'));
     $('mBody').addEventListener('click', (ev) => {
       if (ev.target.closest('#tabMore')) { S.tAll = !S.tAll; renderTable(); return; }
-      const h = ev.target.closest('thead button[data-s]'); if (h) { const k = h.dataset.s; if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === 'name' ? 1 : -1; } if (k !== 'name' && k !== S.metric) { S.metric = k; S.topAll = false; renderKpis(); renderDetail(); renderTop(); renderChange(); renderPart(); } renderTable(); return; }
+      const h = ev.target.closest('thead button[data-s]'); if (h) { const k = h.dataset.s; if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === 'name' ? 1 : -1; } if (k !== 'name' && k !== S.metric) { S.metric = k; S.topAll = false; renderKpis(); renderDetail(); renderTop(); renderChange(); renderPart(); renderHist(); } renderTable(); return; }
       openFrom(ev, '.sc-nm');
     });
     const dB = $('dBody'); dB.addEventListener('pointermove', plotTip); dB.addEventListener('pointerleave', () => { const tip = $('plotTip'), hi = $('plotHi'); if (tip) tip.hidden = true; if (hi) hi.setAttribute('visibility', 'hidden'); });
@@ -1483,14 +1825,14 @@ var SC_CFG = (function () {
     $('pdX').addEventListener('click', () => $('pDlg').close ? $('pDlg').close() : $('pDlg').removeAttribute('open'));
     $('pDlg').addEventListener('click', (ev) => { if (ev.target === $('pDlg')) $('pDlg').close(); });
     $('pDlg').addEventListener('close', () => { PK = null; });
-    $('langG').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-lang]'); if (!b || !I18N[b.dataset.lang]) return; LANG = b.dataset.lang; lsSet('crowth:lang', LANG); if (D) { renderAll(); if ($('pDlg').open && PK) openPlayer(PK); } else renderStatic(); });
+    $('langG').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-lang]'); if (!b || !I18N[b.dataset.lang]) return; LANG = b.dataset.lang; lsSet('crowth:lang', LANG); if (ALL) { renderAll(); if ($('pDlg').open && PK) openPlayer(PK); } else renderStatic(); });
     $('howBtn').addEventListener('click', () => { const open = $('how').hidden; $('how').hidden = !open; $('howBtn').setAttribute('aria-expanded', String(open)); renderStatic(); });
     let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (D && PL && !$('content').hidden && plotW() !== PL.W) renderDetail(); }, 150); });
     $('retry').addEventListener('click', () => load(true)); $('reload').addEventListener('click', () => load(true));
     $('aFile').addEventListener('change', () => { const f = $('aFile').files && $('aFile').files[0]; if (!f) return; metaFromName(f.name); const rd = new FileReader(); rd.onload = () => { $('aIn').value = String(rd.result || ''); aMsg('Datei „' + f.name + '“ gelesen. Season und Stand bitte prüfen, dann „Übernehmen (Vorschau)“.', false); }; rd.onerror = () => aMsg('Die Datei konnte nicht gelesen werden.', true); rd.readAsText(f); });
     $('aApply').addEventListener('click', applyAdmin); $('aExit').addEventListener('click', exitPreview);
-    $('aDl').addEventListener('click', () => { if (!D) { aMsg('Es sind noch keine Daten geladen.', true); return; } download('scorecard.json', serialize(D)); aMsg(S.mode === 'preview' ? 'scorecard.json heruntergeladen. Jetzt dort hochladen, wo scorecard.html liegt.' : 'scorecard.json heruntergeladen (die aktuell gezeigten Daten).', false); });
-    $('aJson').addEventListener('click', async () => { if (!D) { aMsg('Es sind noch keine Daten geladen.', true); return; } aMsg(await copyText(serialize(D)) ? 'JSON kopiert. Zum Auffrischen der Offline-Kopie zwischen FALLBACK_DATA:START und FALLBACK_DATA:END einfügen.' : 'Kopieren nicht möglich. Bitte „scorecard.json herunterladen“ nehmen.', false); });
+    $('aDl').addEventListener('click', () => { if (!ALL) { aMsg('Es sind noch keine Daten geladen.', true); return; } download('scorecard.json', serialize(ALL)); aMsg(S.mode === 'preview' ? 'scorecard.json heruntergeladen. Jetzt dort hochladen, wo scorecard.html liegt.' : 'scorecard.json heruntergeladen (die aktuell gezeigten Daten).', false); });
+    $('aJson').addEventListener('click', async () => { if (!ALL) { aMsg('Es sind noch keine Daten geladen.', true); return; } aMsg(await copyText(serialize(ALL)) ? 'JSON kopiert. Zum Auffrischen der Offline-Kopie zwischen FALLBACK_DATA:START und FALLBACK_DATA:END einfügen.' : 'Kopieren nicht möglich. Bitte „scorecard.json herunterladen“ nehmen.', false); });
     const admVis = () => { const on = /^#admin$/i.test(location.hash); $('adm').hidden = !on; if (on) $('adm').scrollIntoView({ block: 'nearest' }); };
     admVis(); window.addEventListener('hashchange', admVis);
     if (AUTO_REFRESH_MIN > 0) setInterval(() => { if (!document.hidden && S.mode !== 'preview' && !$('pDlg').open) load(); }, AUTO_REFRESH_MIN * 60000);
