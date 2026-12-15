@@ -7,7 +7,7 @@ diesen Ordner nicht; er ist nur zum Pflegen und Neu-Bauen da.
   Aufbau eines Eintrags: `id`, `cat`, `name`, `summary`, `tags`, `grp`, `facts`, `blocks`, `src`, `rel`.
 - `wiki_template.html`: die App (Aussehen, Suche, Navigation, DE/EN).
 - `assemble.py`: Regeln beim Zusammenbau (keine Packs, Rechner, Codes, News; Trennung Events/Deals;
-  tote Links werden zu Text).
+  Shops als eigene Kategorie, getrennt von Deals; tote Links werden zu Text).
 - `build.py`: baut die Seite. Schriften und Emblem kommen aus `crowth.html`.
 - `validate.py`: prüft die Daten auf Schemafehler und tote Links.
 
