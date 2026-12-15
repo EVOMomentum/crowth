@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kingshot Wiki · EVO</title>
+<!--
+  ==================================================================
+  KINGSHOT WIKI · Admin-Anleitung (Mitglieder sehen diesen Text nicht)
+  ==================================================================
+
+  WAS IST DAS?
+    Eine Kingshot-Wissensdatenbank in einer einzigen HTML-Datei: Helden,
+    Meister, Haustiere, Gebäude, Forschung, Allianz-Technologie, Truppen,
+    Oasis-Insel, Items, Ausrüstung, Events, Deals, Spielsysteme, Guides
+    und Allianz.
+    Die Inhalte stammen aus sechs öffentlichen Kingshot-Seiten (Stand siehe
+    Seite "Quellen"), wurden inhaltlich zusammengeführt (eine Seite je Held,
+    Gebäude, Forschung ...), mit eigenen Worten verdichtet und mit Links zu
+    den Originalseiten versehen. Story- und Lore-Texte sind absichtlich
+    nicht enthalten, ebenso keine Bilder von den Quellseiten.
+    Funktionen: Volltextsuche (Taste "/"), Filter, sortierbare Tabellen,
+    Querverweise, "Verweise hierher", Deutsch/Englisch (nur die Oberfläche;
+    Spielbegriffe und Inhalte bleiben englisch, wie im Spiel).
+
+  AUFBAU
+    kingshot-wiki.html = App UND Daten, alles eingebettet (Schrift, Grafik,
+                         Inhalte). Läuft auch per Doppelklick offline.
+    Die Daten stehen im Block <script id="kb" type="application/json">
+    weiter unten (eine sehr lange Zeile; nicht von Hand ändern).
+
+  AKTUALISIEREN
+    Die Seite ist eine Momentaufnahme. Neue Inhalte (neuer Held, neue
+    Season) entstehen durch erneutes Einlesen der Quellseiten
+    und Neuaufbau der Datei; dann kann die Datei auf GitHub ersetzt werden
+    (Add file -> Upload files -> Commit). Zeitabhängige Angaben (Events,
+    Deals) immer im Spiel prüfen.
+
+  RECHTLICHES
+    Inoffizielle Fan-Zusammenstellung für den Eigengebrauch der Allianz.
+    Spielinhalte und Marken gehören Century Games. Die Seite sollte nicht
+    öffentlich beworben werden; sie ist per "noindex" von Suchmaschinen
+    ausgenommen.
+  ==================================================================
+-->
+<style>
+@@FONTS@@
+:root{--bg:#fff;--card:#fff;--side:#f3f7fa;--line:#d5e0ea;--text:#2b4c6f;--deep:#14233a;--soft:rgba(43,76,111,.06);--gold:#e2c98f;--gold-bar:#d4b46a;--warn:#fbf3df;--warn-line:#e2c98f;--conf:#fdeee6;--conf-line:#f0b79a;--info:#eaf3fb;--info-line:#b9d4ec;--link:#1d5ea8;--shadow:0 1px 2px rgba(43,76,111,.04),0 4px 14px -6px rgba(43,76,111,.10);--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--disp:Montserrat,Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--page:1368px;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+[hidden]{display:none!important}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* Band */
+.band{position:sticky;top:0;z-index:30;background:var(--side);border-bottom:1px solid var(--line)}
+.band-in{display:flex;align-items:center;gap:16px;max-width:var(--page);margin:0 auto;padding:10px 24px;min-height:68px}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:18px;line-height:1}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none!important;flex:none}
+.brand img{width:46px;height:46px;animation:swirl 60s linear infinite}
+@keyframes swirl{to{transform:rotate(-360deg)}}
+.brand b{display:block;font:800 22px/1 var(--disp);letter-spacing:.03em;text-transform:uppercase}
+.brand small{display:block;margin-top:3px;font:600 11px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.sbox{position:relative;flex:1;max-width:560px;margin-left:auto}
+.sbox input{width:100%;height:40px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:0 16px 0 40px;font-size:15px}
+.sbox svg{position:absolute;left:14px;top:11px;width:18px;height:18px;opacity:.55}
+.sbox kbd{position:absolute;right:12px;top:9px;border:1px solid var(--line);border-radius:6px;padding:0 7px;font:600 12px/20px var(--mono);opacity:.6;background:var(--side)}
+.drop{position:absolute;left:0;right:0;top:46px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;max-height:70vh;overflow-y:auto}
+.drop a{display:flex;gap:10px;align-items:baseline;padding:9px 14px;color:var(--text);border-bottom:1px solid var(--soft)}
+.drop a:hover,.drop a.on{background:var(--side);text-decoration:none}
+.drop .c{font:600 11px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;opacity:.6;min-width:78px}
+.drop .all{justify-content:center;font-weight:600;color:var(--link)}
+.lang{display:flex;gap:4px;flex:none}
+.lang button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font:600 12px/1.3 var(--sans);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);border-color:var(--gold-bar)}
+
+/* Shell */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:var(--page);margin:0 auto;padding:22px 24px 60px}
+.nav{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 106px);overflow:auto;padding-right:6px}
+.nav h6{margin:16px 0 6px;font:700 11px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;opacity:.6}
+.nav h6:first-child{margin-top:0}
+.nav a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;color:var(--text)}
+.nav a:hover{background:var(--soft);text-decoration:none}
+.nav a.on{background:var(--gold);font-weight:600}
+.nav a span{opacity:.55;font:500 12px/1.9 var(--mono)}
+main{min-width:0;overflow-wrap:break-word}
+.crumb{font-size:13px;opacity:.8;margin-bottom:8px}
+h1{margin:0 0 6px;font:800 32px/1.15 var(--disp);letter-spacing:.01em;color:var(--deep)}
+h2{margin:30px 0 10px;font:700 20px/1.25 var(--disp);color:var(--deep)}
+h3{margin:22px 0 8px;font:700 16px/1.3 var(--sans);color:var(--deep)}
+.lead{font-size:17px;margin:4px 0 12px;max-width:80ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font:600 12px/1.4 var(--sans);color:var(--text);cursor:default}
+button.chip{cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold-bar)}
+.chip.t{background:var(--side)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* Home */
+.hero{padding:28px;border-radius:18px;background:var(--side);border:1px solid var(--line);margin-bottom:22px}
+.hero h1{font-size:34px}
+.hero p{margin:6px 0 0;max-width:70ch}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px}
+.stats b{display:block;font:800 26px/1 var(--disp);color:var(--deep)}
+.stats span{font-size:12px;opacity:.75;text-transform:uppercase;letter-spacing:.05em}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quick a{border:1px solid var(--gold-bar);background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;color:var(--text)}
+.quick a:hover{background:var(--gold);text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{display:flex;gap:12px;padding:14px;color:var(--text);transition:transform .12s,border-color .12s}
+.tile:hover{text-decoration:none;transform:translateY(-1px);border-color:var(--gold-bar)}
+.tile.empty{opacity:.5}
+.badge{flex:none;width:42px;height:42px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font:800 15px/1 var(--disp);color:var(--text)}
+.tile b{display:block;font-weight:700;color:var(--deep)}
+.tile small{display:block;opacity:.8;line-height:1.35}
+.tile em{font:500 12px/1 var(--mono);opacity:.6;font-style:normal}
+.news-l a{display:flex;gap:14px;padding:10px 4px;border-bottom:1px solid var(--soft);color:var(--text)}
+.news-l a:hover{background:var(--side);text-decoration:none}
+.news-l time{flex:none;min-width:84px;font:500 13px/1.6 var(--mono);opacity:.7}
+
+/* Lists */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.tools input{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 12px;min-width:240px;background:#fff}
+.count{opacity:.7;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ecard{display:block;padding:12px 14px;color:var(--text)}
+.ecard:hover{text-decoration:none;border-color:var(--gold-bar)}
+.ecard b{display:block;color:var(--deep);font-size:16px}
+.ecard p{margin:4px 0 0;font-size:13px;line-height:1.4;opacity:.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ecard .chips{margin:6px 0 0}
+.rows a{display:grid;grid-template-columns:minmax(150px,260px) minmax(0,1fr);gap:4px 16px;padding:8px 10px;border-bottom:1px solid var(--soft);color:var(--text)}
+.rows a:hover{background:var(--side);text-decoration:none}
+.rows b{color:var(--deep);font-weight:600}
+.rows span{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.grp{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:#fff}
+details.grp>summary{cursor:pointer;padding:10px 14px;font:700 15px/1.4 var(--sans);color:var(--deep);list-style:none;display:flex;justify-content:space-between}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary::before{content:"▸";margin-right:8px;opacity:.6}
+details.grp[open]>summary::before{content:"▾"}
+details.grp>summary em{font:500 12px/1.7 var(--mono);opacity:.6;font-style:normal;margin-left:auto}
+details.grp .rows{border-top:1px solid var(--line)}
+
+/* Entry */
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.side{position:sticky;top:90px;display:flex;flex-direction:column;gap:14px}
+.facts{padding:6px 14px 10px}
+.facts h4,.toc h4,.srcs h4{margin:10px 0 6px;font:700 11px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;opacity:.6}
+.facts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px}
+.facts dt{opacity:.7;font-size:13px}
+.facts dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.facts dt.lg{grid-column:1/-1;margin-top:4px}
+.facts dd.lg{grid-column:1/-1;text-align:left;font-weight:500;font-size:14px;line-height:1.45;padding-bottom:4px;border-bottom:1px solid var(--soft)}
+.toc{padding:4px 14px 12px}
+.toc a{display:block;padding:3px 0;font-size:13px;cursor:pointer}
+.srcs{padding:4px 14px 12px}
+.srcs a{display:block;font-size:13px;padding:2px 0;overflow-wrap:anywhere}
+.body p{margin:8px 0;max-width:84ch}
+.body ul,.body ol{margin:8px 0;padding-left:22px;max-width:84ch}
+.body li{margin:3px 0}
+.note{margin:14px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--info-line);background:var(--info);max-width:84ch}
+.note.warn{background:var(--warn);border-color:var(--warn-line)}
+.note.conflict{background:var(--conf);border-color:var(--conf-line)}
+.note b.k{display:block;font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;opacity:.75}
+.tw{margin:12px 0 4px;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:620px;background:#fff}
+.tw table{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+.tw th{position:sticky;top:0;background:var(--side);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none;z-index:1}
+.tw th.n,.tw td.n{text-align:right}
+.tw th::after{content:"";margin-left:5px;opacity:.5}
+.tw th[data-d="1"]::after{content:"▲"}
+.tw th[data-d="-1"]::after{content:"▼"}
+.tw td{padding:6px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+.tw td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw tr:hover td{background:rgba(226,201,143,.18)}
+.ttl{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:18px}
+.ttl h3{margin:0}
+.ttl input{height:30px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:13px;width:170px}
+.tnote{font-size:12.5px;opacity:.75;margin:4px 0 12px}
+.more{margin-top:26px}
+.more h2{font-size:16px;margin:0 0 8px}
+.more .chips a{background:var(--side);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--text)}
+.foot{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;opacity:.8;max-width:100ch}
+.empty-state{padding:40px 10px;text-align:center;opacity:.7}
+table.simple{border-collapse:collapse;width:100%;font-size:14px}
+table.simple th,table.simple td{padding:7px 10px;border-bottom:1px solid var(--soft);text-align:left;vertical-align:top}
+@media(max-width:1100px){.entry{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:900px){
+  .menu-btn{display:block}.shell{grid-template-columns:1fr;padding:16px}
+  .nav{display:none;position:fixed;inset:68px 0 0 0;z-index:25;background:#fff;max-height:none;padding:16px}
+  body.nav-open .nav{display:block}
+  .band-in{padding:8px 14px;gap:10px}.brand small,.sbox kbd{display:none}.brand b{font-size:18px}
+  h1{font-size:26px}.rows a{grid-template-columns:minmax(0,1fr)}.rows span{white-space:normal}
+  .ttl{flex-wrap:wrap}.ttl input{width:140px}.body,.entry>*{min-width:0}h1,.lead{overflow-wrap:anywhere}
+}
+@media(max-width:560px){
+  .band-in{flex-wrap:wrap;gap:8px 10px;padding:8px 12px}.brand{flex:1;min-width:0}.brand img{width:34px;height:34px}.brand b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sbox{order:5;flex:1 0 100%;max-width:none;margin:0}.nav{inset:112px 0 0 0}
+  .quick a{white-space:normal}
+}
+@media print{.band,.nav,.side .toc,.tools{display:none!important}.shell{display:block}.tw{max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<header class="band"><div class="band-in">
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  <a class="brand" href="#/"><img src="@@SWIRL@@" alt=""><span><b>Kingshot Wiki</b><small id="tagline"></small></span></a>
+  <div class="sbox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search">
+    <kbd>/</kbd>
+    <div class="drop" id="drop" hidden></div>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="de">DE</button><button data-lang="en">EN</button></div>
+</div></header>
+<div class="shell">
+  <nav class="nav" id="nav"></nav>
+  <main id="main"></main>
+</div>
+<noscript><p style="padding:24px">JavaScript wird benötigt. / JavaScript is required.</p></noscript>
+<script id="kb" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+/* ---------- data ---------- */
+const KB = JSON.parse(document.getElementById('kb').textContent);
+const ENT = KB.entries;
+const BY = Object.create(null);
+for (const e of ENT) BY[e.id] = e;
+
+/* ---------- i18n ---------- */
+const UI = {
+  de: {
+    tag:'Wissensdatenbank · EVO', search:'Suchen: Held, Gebäude, Forschung, Event …', home:'Start', all:'Alle', results:'Treffer', noRes:'Nichts gefunden.', tryOther:'Anderen Suchbegriff oder weniger Wörter probieren.',
+    pages:'Seiten', tables:'Tabellen', sources:'Quellen', cats:'Kategorien', filter:'Filtern …', filterRows:'Zeilen filtern …', show:'anzeigen', of:'von',
+    overview:'Übersicht', facts:'Eckdaten', toc:'Auf dieser Seite', srcs:'Quellen', backlinks:'Verweisen hierher', related:'Siehe auch',
+    note_info:'Hinweis', note_warn:'Achtung', note_conflict:'Quellen widersprechen sich', latest:'Neueste Meldungen', quick:'Schnellzugriff',
+    welcome:'Alles Wichtige zu Kingshot an einem Ort: Helden, Gebäude, Forschung, Events, Deals und Guides, aus sechs Quellen zusammengeführt und mit Quellenlinks.',
+    snap:'Stand', notFound:'Diese Seite gibt es nicht.', back:'Zur Startseite', about:'Quellen & Hinweise', aboutIntro:'Diese Wissensdatenbank fasst öffentlich verfügbare Kingshot-Seiten zusammen. Sie ist eine inoffizielle Fan-Zusammenstellung für den Eigengebrauch; Spielinhalte und Marken gehören Century Games.',
+    srcTbl:'Verwendete Quellen', site:'Seite', usedBy:'Einträge', conf:'Abweichungen zwischen Quellen', confIntro:'Auf diesen Seiten sind sich die Quellen nicht einig oder eine Zahl wurde korrigiert. Die Seite nennt, was genau abweicht.', rules:'Wie diese Seite entstanden ist', linked:'Weitere Seiten (nur verlinkt)', linkedNote:'Diese Seiten untersagen in ihrer robots.txt das automatische Auslesen durch KI-Dienste (u. a. Anthropic). Deshalb sind ihre Inhalte hier nicht eingearbeitet; bitte direkt dort nachlesen.',
+    rulesTxt:['Je Held, Gebäude, Forschung, Item oder Event gibt es genau eine Seite, auf der die Angaben aller Quellen zusammenlaufen.','Zahlen stammen möglichst aus der genauesten Quelle (exakte statt gerundete Werte); offensichtliche Tippfehler wurden nur korrigiert, wenn eine zweite Quelle sie bestätigt.','Texte sind eigene, verdichtete Zusammenfassungen. Story- und Lore-Texte sowie Bilder wurden bewusst nicht übernommen.','Die Spielinhalte ändern sich mit Updates: Geschenkcodes und Event-Angaben immer im Spiel gegenprüfen.'],
+    sort:'Sortieren', rowsN:'Zeilen', menu:'Menü', langNote:'Oberfläche DE/EN, Inhalte englisch (Spielbegriffe)',
+    disclaimer:'Inoffizielle Fan-Zusammenstellung aus öffentlichen Quellen, nur für den Eigengebrauch der Allianz. Spielinhalte © Century Games. Angaben ohne Gewähr; Stand ',
+    grpSpiel:'Spielwelt', grpPlay:'Spielen', grpMeta:'Mehr', cat_empty:'Noch keine Einträge'
+  },
+  en: {
+    tag:'Knowledge base · EVO', search:'Search: hero, building, research, event …', home:'Home', all:'All', results:'results', noRes:'Nothing found.', tryOther:'Try another term or fewer words.',
+    pages:'pages', tables:'tables', sources:'sources', cats:'Categories', filter:'Filter …', filterRows:'Filter rows …', show:'show', of:'of',
+    overview:'Overview', facts:'Key facts', toc:'On this page', srcs:'Sources', backlinks:'Linked from', related:'See also',
+    note_info:'Note', note_warn:'Caution', note_conflict:'Sources disagree', latest:'Latest news', quick:'Quick links',
+    welcome:'Everything about Kingshot in one place: heroes, buildings, research, events, deals and guides, merged from six sources with source links.',
+    snap:'As of', notFound:'This page does not exist.', back:'Back to start', about:'Sources & notes', aboutIntro:'This knowledge base condenses publicly available Kingshot sites. It is an unofficial fan compilation for personal use; game content and trademarks belong to Century Games.',
+    srcTbl:'Sources used', site:'Site', usedBy:'Entries', conf:'Differences between sources', confIntro:'On these pages the sources disagree or a figure was corrected. Each page states exactly what differs.', rules:'How this was built', linked:'More sites (links only)', linkedNote:'These sites forbid automated reading by AI services (including Anthropic) in their robots.txt. Their content is therefore not merged here; please read it there directly.',
+    rulesTxt:['Each hero, building, research, item or event has exactly one page where all sources are merged.','Numbers come from the most precise source (exact rather than rounded values); obvious typos were fixed only when a second source confirms them.','Texts are condensed summaries in our own words. Story/lore text and images were deliberately not copied.','Game content changes with updates: always double-check gift codes and event details in game.'],
+    sort:'Sort', rowsN:'rows', menu:'Menu', langNote:'UI DE/EN, content in English (game terms)',
+    disclaimer:'Unofficial fan compilation from public sources, for the alliance’s personal use only. Game content © Century Games. No guarantee; as of ',
+    grpSpiel:'Game world', grpPlay:'Play', grpMeta:'More', cat_empty:'No entries yet'
+  }
+};
+const CATS = [
+  {id:'heroes',g:'S',b:'He',de:'Helden',en:'Heroes',dd:'Werte, Fähigkeiten, Sterne und Einstufungen aller Helden',dden:'Stats, skills, stars and ratings of every hero'},
+  {id:'masters',g:'S',b:'Ma',de:'Meister',en:'Masters',dd:'Meister mit Boni, Fähigkeiten und Talenten',dden:'Masters with bonuses, skills and talents'},
+  {id:'pets',g:'S',b:'Pe',de:'Haustiere',en:'Pets',dd:'Haustiere mit Stufen, Fütterungskosten und Boni',dden:'Pets with levels, food costs and bonuses'},
+  {id:'buildings',g:'S',b:'Bu',de:'Gebäude',en:'Buildings',dd:'Alle Gebäude mit Stufentabellen: Kosten, Zeiten, Voraussetzungen',dden:'All buildings with level tables: costs, times, requirements'},
+  {id:'research',g:'S',b:'Fo',de:'Forschung',en:'Research',dd:'Akademie-, Truegold- und War-Academy-Forschung',dden:'Academy, Truegold and War Academy research'},
+  {id:'alliance-tech',g:'S',b:'AT',de:'Allianz-Technologie',en:'Alliance tech',dd:'Technologien der Allianz mit Kosten und Boni',dden:'Alliance technologies with costs and bonuses'},
+  {id:'troops',g:'S',b:'Tr',de:'Truppen',en:'Troops',dd:'Infanterie, Kavallerie und Bogenschützen: Stufen, Werte, Kosten',dden:'Infantry, cavalry and archers: tiers, stats, costs'},
+  {id:'oasis',g:'S',b:'Oa',de:'Oasis-Insel',en:'Oasis Island',dd:'Dekorationen, Fountain of Life, Räumung, Shop und Boni der Insel',dden:'Decorations, Fountain of Life, clearing, shop and bonuses of the island'},
+  {id:'items',g:'S',b:'It',de:'Items',en:'Items',dd:'Gegenstände, Boosts, Truhen und Skins',dden:'Items, boosts, chests and skins'},
+  {id:'gear',g:'S',b:'Au',de:'Ausrüstung',en:'Gear',dd:'Gouverneur-, Helden- und Chief-Ausrüstung, Charms',dden:'Governor, hero and chief gear, charms'},
+  {id:'events',g:'P',b:'Ev',de:'Events',en:'Events',dd:'Alles, was im Spiel unter Events läuft: Ablauf, Zeitplan, Belohnungen, Tipps',dden:'Everything that runs under Events in the game: flow, schedule, rewards, tips'},
+  {id:'deals',g:'P',b:'De',de:'Deals',en:'Deals',dd:'Alles aus dem Deals-Menü (Hero Rally, Voyage, Champagne Fair, Treasure Cove …): Ablauf, Preise, lohnt sich das?',dden:'Everything from the in-game Deals menu (Hero Rally, Voyage, Champagne Fair, Treasure Cove …): flow, prices, worth it?'},
+  {id:'systems',g:'P',b:'Sy',de:'Spielsysteme',en:'Game systems',dd:'Shops, Währungen, Königreich-Zeitplan und Spielmechaniken',dden:'Shops, currencies, kingdom timeline and game mechanics'},
+  {id:'guides',g:'P',b:'Gu',de:'Guides',en:'Guides',dd:'Strategie: beste Helden, Forschungsreihenfolge, KvK',dden:'Strategy: best heroes, research order, KvK'},
+  {id:'alliance',g:'P',b:'Al',de:'Allianz',en:'Alliance',dd:'Territorium, Ruinen und Außenposten',dden:'Territory, ruins and outposts'}
+];
+const CBY = Object.fromEntries(CATS.map(c => [c.id, c]));
+let LANG = (() => { try { const s = localStorage.getItem('crowth:lang'); if (s === 'de' || s === 'en') return s; } catch (e) {} return /^de/i.test(navigator.language || '') ? 'de' : 'en'; })();
+const t = k => (UI[LANG][k] !== undefined ? UI[LANG][k] : UI.en[k]);
+const catName = c => c[LANG];
+const catDesc = c => (LANG === 'de' ? c.dd : c.dden);
+const LOC = () => (LANG === 'de' ? 'de-DE' : 'en-US');
+
+/* ---------- helpers ---------- */
+const $ = (s, el) => (el || document).querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function md(s) {
+  s = esc(s);
+  s = s.replace(/\[\[([a-z0-9-]+)(?:\|([^\]]*))?\]\]/g, (m, id, l) => BY[id] ? `<a href="#/e/${id}">${l || esc(BY[id].name)}</a>` : (l || esc(id)));
+  return s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+const plain = s => String(s).replace(/\[\[[a-z0-9-]+\|?([^\]]*)\]\]/g, '$1').replace(/\*\*/g, '');
+const fmtNum = v => (Number.isInteger(v) ? v.toLocaleString(LOC()) : v.toLocaleString(LOC(), {maximumFractionDigits: 3}));
+const cellHtml = v => (typeof v === 'number' ? fmtNum(v) : md(v == null ? '' : v));
+function sortKey(v) {
+  if (typeof v === 'number') return v;
+  const s = plain(v == null ? '' : v).trim();
+  let m = /^(\d+):(\d{2}):(\d{2})$/.exec(s); if (m) return +m[1] * 3600 + +m[2] * 60 + +m[3];
+  m = /^[+-]?\d[\d,. ]*%?$/.exec(s); if (m) { const f = parseFloat(s.replace(/[ ,]/g, '')); if (!isNaN(f)) return f; }
+  m = /^([\d.]+)\s*([KMB])$/i.exec(s); if (m) return parseFloat(m[1]) * {k:1e3,m:1e6,b:1e9}[m[2].toLowerCase()];
+  return s.toLowerCase();
+}
+const isNumCol = (rows, i) => { let n = 0, k = 0; for (const r of rows) { const v = r[i]; if (v === '' || v == null) continue; k++; if (typeof sortKey(v) === 'number') n++; } return k > 0 && n / k > 0.8; };
+const ROMAN = {I:1,V:5,X:10,L:50,C:100};
+function romanVal(s) { let v = 0; for (let i = 0; i < s.length; i++) { const a = ROMAN[s[i]], b = ROMAN[s[i + 1]] || 0; v += a < b ? -a : a; } return v; }
+function natKey(name) {
+  const m = /^(.*?)(?:\s+([IVXLC]+))?$/.exec(name);
+  return [m[1].toLowerCase(), m[2] ? romanVal(m[2]) : 0];
+}
+function cmpEntry(a, b) {
+  const sa = a.sort == null ? 1e15 : a.sort, sb = b.sort == null ? 1e15 : b.sort;
+  if (sa !== sb) return sa - sb;
+  const ka = natKey(a.name), kb = natKey(b.name);
+  return ka[0] < kb[0] ? -1 : ka[0] > kb[0] ? 1 : ka[1] - kb[1];
+}
+const isOverview = e => /-overview$/.test(e.id) || e.id === 'news-timeline';
+
+/* ---------- index / search ---------- */
+const BYCAT = {};
+for (const c of CATS) BYCAT[c.id] = [];
+for (const e of ENT) (BYCAT[e.cat] || (BYCAT[e.cat] = [])).push(e);
+for (const k in BYCAT) BYCAT[k].sort(cmpEntry);
+const BACK = Object.create(null);
+function linksOf(e) {
+  const out = new Set(e.rel || []);
+  const re = /\[\[([a-z0-9-]+)(?:\|[^\]]*)?\]\]/g; let m;
+  const s = JSON.stringify(e.blocks || []) + JSON.stringify(e.facts || []);
+  while ((m = re.exec(s))) out.add(m[1]);
+  return out;
+}
+for (const e of ENT) for (const id of linksOf(e)) if (BY[id] && id !== e.id) (BACK[id] || (BACK[id] = new Set())).add(e.id);
+function bodyText(e) {
+  const parts = [];
+  for (const b of e.blocks || []) {
+    if (b.t === 'table') { if (b.title) parts.push(b.title); for (const r of b.rows.slice(0, 80)) parts.push(r.join(' ')); }
+    else if (Array.isArray(b.x)) parts.push(b.x.join(' ')); else if (b.x) parts.push(b.x);
+  }
+  for (const f of e.facts || []) parts.push(f.join(' '));
+  return plain(parts.join(' ')).toLowerCase();
+}
+for (const e of ENT) { e._n = e.name.toLowerCase(); e._t = (e.tags || []).join(' ').toLowerCase() + ' ' + (e.grp || '').toLowerCase(); e._s = (e.summary || '').toLowerCase(); e._b = null; }
+function search(q, limit) {
+  const toks = q.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return [];
+  const out = [];
+  for (const e of ENT) {
+    let sc = 0, ok = true;
+    for (const tk of toks) {
+      let s = 0;
+      if (e._n === tk) s = 200; else if (e._n.startsWith(tk)) s = 120; else if (e._n.includes(' ' + tk)) s = 90; else if (e._n.includes(tk)) s = 60;
+      else if (e._t.includes(tk)) s = 40; else if (e._s.includes(tk)) s = 20;
+      else { if (e._b === null) e._b = bodyText(e); if (e._b.includes(tk)) s = 5; }
+      if (!s) { ok = false; break; } sc += s;
+    }
+    if (ok) { if (isOverview(e)) sc += 8; out.push([sc, e]); }
+  }
+  out.sort((a, b) => b[0] - a[0] || cmpEntry(a[1], b[1]));
+  return (limit ? out.slice(0, limit) : out).map(x => x[1]);
+}
+
+/* ---------- views ---------- */
+const main = $('#main');
+function setTitle(s) { document.title = (s ? s + ' · ' : '') + 'Kingshot Wiki · EVO'; }
+function entryRow(e) { return `<a href="#/e/${e.id}"><b>${esc(e.name)}</b><span>${md(e.summary || '')}</span></a>`; }
+function tagChips(e, n) { return (e.tags || []).slice(0, n || 4).map(x => `<span class="chip t">${esc(x)}</span>`).join(''); }
+
+function renderNav(cur) {
+  const groups = [['S', t('grpSpiel')], ['P', t('grpPlay')], ['M', t('grpMeta')]].filter(([g]) => CATS.some(c => c.g === g && (BYCAT[c.id] || []).length));
+  let h = `<a href="#/" class="${cur === 'home' ? 'on' : ''}">${t('home')}</a>`;
+  for (const [g, label] of groups) {
+    h += `<h6>${label}</h6>`;
+    for (const c of CATS.filter(c => c.g === g && (BYCAT[c.id] || []).length)) h += `<a href="#/c/${c.id}" class="${cur === c.id ? 'on' : ''}">${esc(catName(c))}<span>${(BYCAT[c.id] || []).length}</span></a>`;
+  }
+  h += `<h6>${t('sources')}</h6><a href="#/about" class="${cur === 'about' ? 'on' : ''}">${t('about')}</a>`;
+  $('#nav').innerHTML = h;
+}
+
+function viewHome() {
+  setTitle('');
+  const total = ENT.length, tables = ENT.reduce((n, e) => n + (e.blocks || []).filter(b => b.t === 'table').length, 0);
+  const quickIds = ['heroes-overview', 'events-overview', 'deals-overview', 'buildings-overview'].filter(i => BY[i]);
+  const news = (BYCAT.news || []).filter(e => !isOverview(e)).slice().sort((a, b) => (b.sort || 0) - (a.sort || 0)).slice(0, 6);
+  main.innerHTML = `
+  <section class="hero"><h1>Kingshot Wiki</h1><p>${t('welcome')}</p>
+    <div class="stats"><div><b>${total.toLocaleString(LOC())}</b><span>${t('pages')}</span></div><div><b>${tables.toLocaleString(LOC())}</b><span>${t('tables')}</span></div><div><b>${KB.meta.sources.length}</b><span>${t('sources')}</span></div><div><b>${esc(KB.meta.built)}</b><span>${t('snap')}</span></div></div>
+    ${quickIds.length ? `<div class="quick">${quickIds.map(i => `<a href="#/e/${i}">${esc(BY[i].name)}</a>`).join('')}</div>` : ''}
+  </section>
+  <h2 style="margin-top:0">${t('cats')}</h2>
+  <div class="tiles">${CATS.filter(c => (BYCAT[c.id] || []).length).map(c => { const n = (BYCAT[c.id] || []).length; return `<a class="card tile ${n ? '' : 'empty'}" href="#/c/${c.id}"><span class="badge">${c.b}</span><span><b>${esc(catName(c))}</b><small>${esc(catDesc(c))}</small><em>${n} ${t('pages')}</em></span></a>`; }).join('')}</div>
+  ${news.length ? `<h2>${t('latest')}</h2><div class="news-l">${news.map(e => { const f = (e.facts || []).find(x => /date/i.test(x[0])); return `<a href="#/e/${e.id}"><time>${f ? esc(f[1]) : ''}</time><span><b>${esc(e.name)}</b> <span style="opacity:.75">${md(e.summary || '')}</span></span></a>`; }).join('')}</div>` : ''}
+  ${footer()}`;
+  renderNav('home');
+}
+const footer = () => `<div class="foot">${t('disclaimer')}${esc(KB.meta.built)}. <a href="#/about">${t('about')}</a></div>`;
+
+const FILT = {cat: null, q: '', tags: new Set()};
+function viewCat(id) {
+  const c = CBY[id]; if (!c) return viewNotFound();
+  if (FILT.cat !== id) { FILT.cat = id; FILT.q = ''; FILT.tags = new Set(); }
+  setTitle(catName(c));
+  const all = BYCAT[id] || [];
+  const ov = all.find(isOverview);
+  const list = all.filter(e => !isOverview(e));
+  const tagCount = {}; for (const e of list) for (const x of e.tags || []) tagCount[x] = (tagCount[x] || 0) + 1;
+  const facets = Object.entries(tagCount).filter(([k, n]) => n >= 2 && n < list.length).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 28);
+  main.innerHTML = `
+  <div class="crumb"><a href="#/">${t('home')}</a> › ${esc(catName(c))}</div>
+  <h1>${esc(catName(c))}</h1><p class="lead">${esc(catDesc(c))}</p>
+  ${ov ? `<p><a class="chip" href="#/e/${ov.id}" style="background:var(--gold);border-color:var(--gold-bar)">${t('overview')}: ${esc(ov.name)} →</a></p>` : ''}
+  ${list.length ? `<div class="tools"><input id="cf" type="search" placeholder="${t('filter')}" value="${esc(FILT.q)}"><span class="count" id="cc"></span></div>
+  ${facets.length ? `<div class="chips" id="facets">${facets.map(([k, n]) => `<button class="chip" data-tag="${esc(k)}" aria-pressed="${FILT.tags.has(k)}">${esc(k)} <small>${n}</small></button>`).join('')}</div>` : ''}
+  <div id="clist"></div>` : `<div class="empty-state">${t('cat_empty')}</div>`}
+  ${footer()}`;
+  renderNav(id);
+  if (!list.length) return;
+  const draw = () => {
+    const q = FILT.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const shown = list.filter(e => (!FILT.tags.size || [...FILT.tags].every(x => (e.tags || []).includes(x))) && q.every(tk => (e._n + ' ' + e._t + ' ' + e._s).includes(tk)));
+    $('#cc').textContent = `${shown.length} ${t('of')} ${list.length}`;
+    const grps = new Map();
+    for (const e of shown) { const k = e.grp || ''; if (!grps.has(k)) grps.set(k, []); grps.get(k).push(e); }
+    const keys = [...grps.keys()].sort((a, b) => { const sa = Math.min(...grps.get(a).map(e => e.sort == null ? 1e15 : e.sort)), sb = Math.min(...grps.get(b).map(e => e.sort == null ? 1e15 : e.sort)); return sa !== sb ? sa - sb : (a < b ? -1 : a > b ? 1 : 0); });
+    const cards = list.length <= 64;
+    const body = e => cards ? `<a class="card ecard" href="#/e/${e.id}"><b>${esc(e.name)}</b>${e.tags && e.tags.length ? `<div class="chips">${tagChips(e, 3)}</div>` : ''}<p>${md(e.summary || '')}</p></a>` : entryRow(e);
+    const wrap = items => cards ? `<div class="grid">${items.map(body).join('')}</div>` : `<div class="rows">${items.map(body).join('')}</div>`;
+    let h = '';
+    if (keys.length === 1 && keys[0] === '') h = wrap(grps.get(''));
+    else for (const k of keys) { const items = grps.get(k); h += `<details class="grp" ${(keys.length <= 3 || FILT.q || FILT.tags.size) ? 'open' : ''}><summary>${esc(k || '—')}<em>${items.length}</em></summary>${wrap(items)}</details>`; }
+    $('#clist').innerHTML = h || `<div class="empty-state">${t('noRes')}</div>`;
+  };
+  draw();
+  const cf = $('#cf'); cf.addEventListener('input', () => { FILT.q = cf.value; draw(); });
+  const fc = $('#facets'); if (fc) fc.addEventListener('click', ev => { const b = ev.target.closest('button[data-tag]'); if (!b) return; const k = b.dataset.tag; FILT.tags.has(k) ? FILT.tags.delete(k) : FILT.tags.add(k); b.setAttribute('aria-pressed', FILT.tags.has(k)); draw(); });
+}
+
+let TBL = [];
+function tableHtml(b, idx) {
+  const numc = b.cols.map((_, i) => isNumCol(b.rows, i));
+  TBL[idx] = {b, numc, col: -1, dir: 1, q: ''};
+  return `<div class="ttl"><h3>${b.title ? esc(b.title) : ''}</h3>${b.rows.length > 18 ? `<input data-tf="${idx}" type="search" placeholder="${t('filterRows')}">` : ''}</div>
+  <div class="tw" data-tw="${idx}"><table><thead><tr>${b.cols.map((c, i) => `<th data-ti="${i}" class="${numc[i] ? 'n' : ''}" title="${t('sort')}">${md(c)}</th>`).join('')}</tr></thead><tbody></tbody></table></div>
+  <div class="tnote" data-tn="${idx}"></div>${b.note ? `<div class="tnote">${md(b.note)}</div>` : ''}`;
+}
+function fillTable(idx) {
+  const T = TBL[idx], root = document.querySelector(`[data-tw="${idx}"]`); if (!root) return;
+  let rows = T.b.rows.slice();
+  if (T.q) { const q = T.q.toLowerCase().split(/\s+/).filter(Boolean); rows = rows.filter(r => { const s = plain(r.join(' ')).toLowerCase(); return q.every(x => s.includes(x)); }); }
+  if (T.col >= 0) { const i = T.col; rows.sort((a, b) => { const x = sortKey(a[i]), y = sortKey(b[i]); const nx = typeof x === 'number', ny = typeof y === 'number'; if (nx && ny) return (x - y) * T.dir; if (nx !== ny) return nx ? -1 : 1; return (x < y ? -1 : x > y ? 1 : 0) * T.dir; }); }
+  root.querySelector('tbody').innerHTML = rows.map(r => '<tr>' + r.map((v, i) => `<td class="${T.numc[i] ? 'n' : ''}">${cellHtml(v)}</td>`).join('') + '</tr>').join('');
+  root.querySelectorAll('th').forEach((th, i) => { th.dataset.d = i === T.col ? T.dir : 0; });
+  const tn = document.querySelector(`[data-tn="${idx}"]`); if (tn) tn.textContent = (T.q || T.b.rows.length > 18) ? `${rows.length} ${t('of')} ${T.b.rows.length} ${t('rowsN')}` : '';
+}
+
+function viewEntry(id) {
+  const e = BY[id]; if (!e) return viewNotFound();
+  setTitle(e.name); TBL = [];
+  const c = CBY[e.cat];
+  const heads = (e.blocks || []).map((b, i) => [b, i]).filter(([b]) => b.t === 'h' || (b.t === 'table' && b.title));
+  let ti = 0, hi = 0;
+  const blocks = (e.blocks || []).map(b => {
+    switch (b.t) {
+      case 'h': return `<h2 id="s${hi++}">${md(b.x)}</h2>`;
+      case 'p': return `<p>${md(b.x)}</p>`;
+      case 'ul': return `<ul>${b.x.map(i => `<li>${md(i)}</li>`).join('')}</ul>`;
+      case 'ol': return `<ol>${b.x.map(i => `<li>${md(i)}</li>`).join('')}</ol>`;
+      case 'note': { const k = b.kind === 'warn' || b.kind === 'conflict' ? b.kind : 'info'; return `<div class="note ${k}"><b class="k">${t('note_' + k)}</b>${md(b.x)}</div>`; }
+      case 'table': { const h = b.title ? `<span id="s${hi++}"></span>` : ''; return h + tableHtml(b, ti++); }
+    }
+    return '';
+  }).join('');
+  const tocItems = [];
+  { let k = 0; for (const [b] of heads) tocItems.push([`s${k++}`, plain(b.t === 'h' ? b.x : b.title)]); }
+  const rel = [...new Set([...(e.rel || []), ...(BACK[id] || [])])].filter(x => BY[x] && x !== id);
+  const back = [...(BACK[id] || [])].filter(x => BY[x]).sort((a, b) => cmpEntry(BY[a], BY[b]));
+  const relOnly = (e.rel || []).filter(x => BY[x] && x !== id);
+  const srcs = (e.src || []);
+  const grouped = {}; for (const s of srcs) (grouped[s.s] || (grouped[s.s] = [])).push(s.u);
+  main.innerHTML = `
+  <div class="crumb"><a href="#/">${t('home')}</a> › <a href="#/c/${e.cat}">${esc(c ? catName(c) : e.cat)}</a>${e.grp ? ' › ' + esc(e.grp) : ''}</div>
+  <div class="entry"><article class="body">
+    <h1>${esc(e.name)}</h1>
+    ${(e.tags || []).length ? `<div class="chips">${tagChips(e, 8)}</div>` : ''}
+    <p class="lead">${md(e.summary || '')}</p>
+    ${blocks}
+    ${relOnly.length ? `<div class="more"><h2>${t('related')}</h2><div class="chips">${relOnly.map(x => `<a href="#/e/${x}">${esc(BY[x].name)}</a>`).join('')}</div></div>` : ''}
+    ${back.length ? `<div class="more"><h2>${t('backlinks')} (${back.length})</h2><div class="chips">${back.slice(0, 24).map(x => `<a href="#/e/${x}">${esc(BY[x].name)}</a>`).join('')}${back.length > 24 ? `<span class="chip">+${back.length - 24}</span>` : ''}</div></div>` : ''}
+    ${footer()}
+  </article>
+  <aside class="side">
+    ${(e.facts || []).length ? `<div class="card facts"><h4>${t('facts')}</h4><dl>${e.facts.map(([k, v]) => { const lg = typeof v === 'string' && v.length > 34; return `<dt class="${lg ? 'lg' : ''}">${esc(k)}</dt><dd class="${lg ? 'lg' : ''}">${typeof v === 'number' ? fmtNum(v) : md(v)}</dd>`; }).join('')}</dl></div>` : ''}
+    ${tocItems.length >= 3 ? `<div class="card toc"><h4>${t('toc')}</h4>${tocItems.map(([i, s]) => `<a data-go="${i}">${esc(s)}</a>`).join('')}</div>` : ''}
+    ${srcs.length ? `<div class="card srcs"><h4>${t('srcs')}</h4>${Object.entries(grouped).map(([s, us]) => us.slice(0, 6).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(s)}${us.length > 1 ? ' #' + (i + 1) : ''} ↗</a>`).join('') + (us.length > 6 ? `<span class="count">+${us.length - 6}</span>` : '')).join('')}</div>` : ''}
+  </aside></div>`;
+  renderNav(e.cat);
+  TBL.forEach((_, i) => fillTable(i));
+}
+
+function viewSearch(q) {
+  setTitle(q); const res = search(q);
+  const by = {}; for (const e of res) (by[e.cat] || (by[e.cat] = [])).push(e);
+  main.innerHTML = `<div class="crumb"><a href="#/">${t('home')}</a> › ${t('results')}</div><h1>“${esc(q)}”</h1><p class="count">${res.length} ${t('results')}</p>
+  ${res.length ? CATS.filter(c => by[c.id]).map(c => `<h2>${esc(catName(c))} <span class="count">${by[c.id].length}</span></h2><div class="rows">${by[c.id].slice(0, 60).map(entryRow).join('')}</div>${by[c.id].length > 60 ? `<p class="count">+${by[c.id].length - 60}</p>` : ''}`).join('') : `<div class="empty-state"><p>${t('noRes')}</p><p>${t('tryOther')}</p></div>`}${footer()}`;
+  renderNav('');
+}
+
+function viewAbout() {
+  setTitle(t('about'));
+  const use = {}; for (const e of ENT) for (const s of e.src || []) use[s.s] = (use[s.s] || new Set()).add(e.id);
+  const conf = ENT.filter(e => (e.blocks || []).some(b => b.t === 'note' && b.kind === 'conflict'));
+  main.innerHTML = `<div class="crumb"><a href="#/">${t('home')}</a> › ${t('about')}</div><h1>${t('about')}</h1>
+  <p class="lead">${t('aboutIntro')}</p>
+  <h2>${t('srcTbl')}</h2><div class="card" style="padding:6px 10px;overflow-x:auto"><table class="simple"><thead><tr><th>${t('site')}</th><th>URL</th><th>${t('usedBy')}</th></tr></thead><tbody>
+  ${KB.meta.sources.map(s => `<tr><td><b>${esc(s.name)}</b></td><td><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.url.replace(/^https?:\/\//, ''))} ↗</a><br><span class="count">${esc(s.role || '')}</span></td><td class="mono">${(use[s.name] ? use[s.name].size : 0).toLocaleString(LOC())}</td></tr>`).join('')}</tbody></table></div>
+  ${KB.meta.linked && KB.meta.linked.length ? `<h2>${t('linked')}</h2><p>${t('linkedNote')}</p><div class="rows">${KB.meta.linked.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(l.name)} ↗</b><span>${esc(l.url.replace(/^https?:\/\//, ''))}</span></a>`).join('')}</div>` : ''}
+  <h2>${t('rules')}</h2><ul>${t('rulesTxt').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+  ${KB.meta.notes && KB.meta.notes.length ? `<h2>${LANG === 'de' ? 'Lücken & Besonderheiten' : 'Gaps & caveats'}</h2><ul>${KB.meta.notes.map(x => `<li>${md(x)}</li>`).join('')}</ul>` : ''}
+  <h2>${t('conf')} (${conf.length})</h2><p>${t('confIntro')}</p><div class="rows">${conf.sort(cmpEntry).map(e => `<a href="#/e/${e.id}"><b>${esc(e.name)}</b><span>${esc(CBY[e.cat] ? catName(CBY[e.cat]) : e.cat)}</span></a>`).join('') || '—'}</div>
+  <p class="count" style="margin-top:20px">${t('langNote')}</p>${footer()}`;
+  renderNav('about');
+}
+function viewNotFound() { setTitle(''); main.innerHTML = `<div class="empty-state"><h1>404</h1><p>${t('notFound')}</p><p><a href="#/">${t('back')}</a></p></div>`; renderNav(''); }
+
+/* ---------- router ---------- */
+function route() {
+  document.body.classList.remove('nav-open');
+  const h = decodeURIComponent((location.hash || '#/').slice(1));
+  const p = h.split('/').filter(Boolean);
+  if (!p.length) viewHome();
+  else if (p[0] === 'c') viewCat(p[1]);
+  else if (p[0] === 'e') viewEntry(p[1]);
+  else if (p[0] === 's') viewSearch(p.slice(1).join('/'));
+  else if (p[0] === 'about') viewAbout();
+  else viewNotFound();
+  window.scrollTo(0, 0);
+}
+function applyLang() {
+  document.documentElement.lang = LANG;
+  $('#q').placeholder = t('search'); $('#tagline').textContent = t('tag');
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
+}
+window.addEventListener('hashchange', route);
+document.querySelector('.lang').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; LANG = b.dataset.lang; try { localStorage.setItem('crowth:lang', LANG); } catch (e) {} applyLang(); const y = window.scrollY; route(); window.scrollTo(0, y); });
+$('#menuBtn').addEventListener('click', () => document.body.classList.toggle('nav-open'));
+main.addEventListener('click', ev => {
+  const th = ev.target.closest('th[data-ti]');
+  if (th) { const idx = +th.closest('[data-tw]').dataset.tw, i = +th.dataset.ti, T = TBL[idx]; if (T.col === i) T.dir = -T.dir; else { T.col = i; T.dir = 1; } fillTable(idx); return; }
+  const go = ev.target.closest('[data-go]'); if (go) { const el = document.getElementById(go.dataset.go); if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+});
+main.addEventListener('input', ev => { const i = ev.target.dataset && ev.target.dataset.tf; if (i !== undefined && i !== '') { TBL[+i].q = ev.target.value; fillTable(+i); } });
+
+/* header search with dropdown */
+const q = $('#q'), drop = $('#drop'); let sel = -1, cur = [];
+function closeDrop() { drop.hidden = true; sel = -1; }
+q.addEventListener('input', () => {
+  const v = q.value.trim(); if (v.length < 2) return closeDrop();
+  cur = search(v, 8);
+  drop.innerHTML = (cur.length ? cur.map(e => `<a href="#/e/${e.id}"><span class="c">${esc(CBY[e.cat] ? catName(CBY[e.cat]) : e.cat)}</span><span><b>${esc(e.name)}</b></span></a>`).join('') : `<a class="all" style="pointer-events:none">${t('noRes')}</a>`) + (cur.length ? `<a class="all" href="#/s/${encodeURIComponent(v)}">${t('results')} →</a>` : '');
+  drop.hidden = false; sel = -1;
+});
+q.addEventListener('keydown', ev => {
+  const items = [...drop.querySelectorAll('a[href]')];
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); if (!items.length) return; sel = (sel + (ev.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; items.forEach((a, i) => a.classList.toggle('on', i === sel)); }
+  else if (ev.key === 'Enter') { const v = q.value.trim(); if (!v) return; ev.preventDefault(); if (sel >= 0 && items[sel]) location.hash = items[sel].getAttribute('href'); else location.hash = '#/s/' + encodeURIComponent(v); closeDrop(); q.blur(); }
+  else if (ev.key === 'Escape') { closeDrop(); q.blur(); }
+});
+document.addEventListener('click', ev => { if (!ev.target.closest('.sbox')) closeDrop(); else if (ev.target.closest('#drop a')) setTimeout(closeDrop, 0); });
+document.addEventListener('keydown', ev => { if (ev.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { ev.preventDefault(); q.focus(); q.select(); } });
+
+applyLang(); route();
+</script>
+</body>
+</html>
