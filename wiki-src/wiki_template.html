@@ -93,6 +93,7 @@ h1{margin:0 0 6px;font:800 32px/1.15 var(--disp);letter-spacing:.01em;color:var(
 h2{margin:30px 0 10px;font:700 20px/1.25 var(--disp);color:var(--deep)}
 h3{margin:22px 0 8px;font:700 16px/1.3 var(--sans);color:var(--deep)}
 .lead{font-size:17px;margin:4px 0 12px;max-width:80ch}
+.where{font-size:14px;margin:-4px 0 14px;color:var(--text);max-width:80ch}.where b{font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font:600 12px/1.4 var(--sans);color:var(--text);cursor:default}
 button.chip{cursor:pointer}
@@ -242,7 +243,7 @@ const UI = {
     rulesTxt:['Je Held, Gebäude, Forschung, Item oder Event gibt es genau eine Seite, auf der die Angaben aller Quellen zusammenlaufen.','Zahlen stammen möglichst aus der genauesten Quelle (exakte statt gerundete Werte); offensichtliche Tippfehler wurden nur korrigiert, wenn eine zweite Quelle sie bestätigt.','Texte sind eigene, verdichtete Zusammenfassungen. Story- und Lore-Texte sowie Bilder wurden bewusst nicht übernommen.','Die Spielinhalte ändern sich mit Updates: Geschenkcodes und Event-Angaben immer im Spiel gegenprüfen.'],
     sort:'Sortieren', rowsN:'Zeilen', menu:'Menü', langNote:'Oberfläche DE/EN, Inhalte englisch (Spielbegriffe)',
     disclaimer:'Inoffizielle Fan-Zusammenstellung aus öffentlichen Quellen, nur für den Eigengebrauch der Allianz. Spielinhalte © Century Games. Angaben ohne Gewähr; Stand ',
-    grpSpiel:'Spielwelt', grpPlay:'Spielen', grpMeta:'Mehr', cat_empty:'Noch keine Einträge'
+    grpBar:'Menüleiste im Spiel', grpRight:'Events & Deals', grpCity:'Stadt & Ausbau', grpKnow:'Wissen', inGame:'Im Spiel', cat_empty:'Noch keine Einträge'
   },
   en: {
     tag:'Kingshot knowledge base · EVO', search:'Search: hero, building, research, event …', home:'Home', all:'All', results:'results', noRes:'Nothing found.', tryOther:'Try another term or fewer words.',
@@ -255,32 +256,33 @@ const UI = {
     rulesTxt:['Each hero, building, research, item or event has exactly one page where all sources are merged.','Numbers come from the most precise source (exact rather than rounded values); obvious typos were fixed only when a second source confirms them.','Texts are condensed summaries in our own words. Story/lore text and images were deliberately not copied.','Game content changes with updates: always double-check gift codes and event details in game.'],
     sort:'Sort', rowsN:'rows', menu:'Menu', langNote:'UI DE/EN, content in English (game terms)',
     disclaimer:'Unofficial fan compilation from public sources, for the alliance’s personal use only. Game content © Century Games. No guarantee; as of ',
-    grpSpiel:'Game world', grpPlay:'Play', grpMeta:'More', cat_empty:'No entries yet'
+    grpBar:'Game menu bar', grpRight:'Events & deals', grpCity:'City & growth', grpKnow:'Knowledge', inGame:'In the game', cat_empty:'No entries yet'
   }
 };
 const CATS = [
-  {id:'heroes',g:'S',b:'He',de:'Helden',en:'Heroes',dd:'Werte, Fähigkeiten, Sterne und Einstufungen aller Helden',dden:'Stats, skills, stars and ratings of every hero'},
-  {id:'masters',g:'S',b:'Ma',de:'Meister',en:'Masters',dd:'Meister mit Boni, Fähigkeiten und Talenten',dden:'Masters with bonuses, skills and talents'},
-  {id:'pets',g:'S',b:'Pe',de:'Haustiere',en:'Pets',dd:'Haustiere mit Stufen, Fütterungskosten und Boni',dden:'Pets with levels, food costs and bonuses'},
-  {id:'buildings',g:'S',b:'Bu',de:'Gebäude',en:'Buildings',dd:'Alle Gebäude mit Stufentabellen: Kosten, Zeiten, Voraussetzungen',dden:'All buildings with level tables: costs, times, requirements'},
-  {id:'research',g:'S',b:'Fo',de:'Forschung',en:'Research',dd:'Akademie-, Truegold- und War-Academy-Forschung',dden:'Academy, Truegold and War Academy research'},
-  {id:'alliance-tech',g:'S',b:'AT',de:'Allianz-Technologie',en:'Alliance tech',dd:'Technologien der Allianz mit Kosten und Boni',dden:'Alliance technologies with costs and bonuses'},
-  {id:'troops',g:'S',b:'Tr',de:'Truppen',en:'Troops',dd:'Infanterie, Kavallerie und Bogenschützen: Stufen, Werte, Kosten',dden:'Infantry, cavalry and archers: tiers, stats, costs'},
-  {id:'oasis',g:'S',b:'Oa',de:'Oasis-Insel',en:'Oasis Island',dd:'Dekorationen, Fountain of Life, Räumung, Shop und Boni der Insel',dden:'Decorations, Fountain of Life, clearing, shop and bonuses of the island'},
-  {id:'items',g:'S',b:'It',de:'Items',en:'Items',dd:'Gegenstände, Boosts, Truhen und Skins',dden:'Items, boosts, chests and skins'},
-  {id:'gear',g:'S',b:'Au',de:'Ausrüstung',en:'Gear',dd:'Gouverneur-, Helden- und Chief-Ausrüstung, Charms',dden:'Governor, hero and chief gear, charms'},
-  {id:'events',g:'P',b:'Ev',de:'Events',en:'Events',dd:'Alles, was im Spiel unter Events läuft: Ablauf, Zeitplan, Belohnungen, Tipps',dden:'Everything that runs under Events in the game: flow, schedule, rewards, tips'},
-  {id:'deals',g:'P',b:'De',de:'Deals',en:'Deals',dd:'Nur Deal-Programme aus dem Deals-Menü (Hero Rally, Voyage, Champagne Fair, Treasure Cove …): Ablauf, Preise, lohnt sich das?',dden:'Deal programmes of the in-game Deals menu only (Hero Rally, Voyage, Champagne Fair, Treasure Cove …): flow, prices, worth it?'},
-  {id:'shops',g:'P',b:'Sh',de:'Shops',en:'Shops',dd:'Event-Shops und feste Shops: Währung, Preise, Limits, beste Käufe',dden:'Event shops and permanent shops: currency, prices, limits, best buys'},
-  {id:'systems',g:'P',b:'Sy',de:'Spielsysteme',en:'Game systems',dd:'Währungen, Königreich-Zeitplan und Spielmechaniken',dden:'Currencies, kingdom timeline and game mechanics'},
-  {id:'guides',g:'P',b:'Gu',de:'Guides',en:'Guides',dd:'Strategie: beste Helden, Forschungsreihenfolge, KvK',dden:'Strategy: best heroes, research order, KvK'},
-  {id:'alliance',g:'P',b:'Al',de:'Allianz',en:'Alliance',dd:'Territorium, Ruinen und Außenposten',dden:'Territory, ruins and outposts'}
+  {id:'heroes',g:'B',b:'He',de:'Helden',en:'Heroes',dd:'Werte, Fähigkeiten, Sterne und Einstufungen aller Helden',dden:'Stats, skills, stars and ratings of every hero',ig:'untere Menüleiste → Heroes',igen:'bottom menu bar → Heroes'},
+  {id:'items',g:'B',b:'Ba',de:'Rucksack & Items',en:'Backpack & items',dd:'Gegenstände, sortiert wie die Tabs im Rucksack (Resources, Speedups, Bonuses, Gear, Other), dazu Kosmetik',dden:'Items sorted like the Backpack tabs (Resources, Speedups, Bonuses, Gear, Other), plus cosmetics',ig:'untere Menüleiste → Backpack',igen:'bottom menu bar → Backpack'},
+  {id:'shops',g:'B',b:'Sh',de:'Shops',en:'Shops',dd:'Event-Shops und feste Shops: Währung, Preise, Limits, beste Käufe',dden:'Event shops and permanent shops: currency, prices, limits, best buys',ig:'untere Menüleiste → Shop (eigener Menüpunkt, getrennt von Deals und Events); Event-Shops liegen im jeweiligen Event',igen:'bottom menu bar → Shop (its own menu, separate from Deals and Events); event shops sit inside their event'},
+  {id:'alliance',g:'B',b:'Al',de:'Allianz',en:'Alliance',dd:'Territorium, Ruinen und Außenposten',dden:'Territory, ruins and outposts',ig:'untere Menüleiste → Alliance',igen:'bottom menu bar → Alliance'},
+  {id:'alliance-tech',g:'B',b:'AT',de:'Allianz-Technologie',en:'Alliance tech',dd:'Technologien der Allianz mit Kosten und Boni',dden:'Alliance technologies with costs and bonuses',ig:'untere Menüleiste → Alliance',igen:'bottom menu bar → Alliance'},
+  {id:'events',g:'R',b:'Ev',de:'Events',en:'Events',dd:'Alles, was im Spiel unter Events läuft: Ablauf, Zeitplan, Belohnungen, Tipps',dden:'Everything that runs under Events in the game: flow, schedule, rewards, tips',ig:'rechter Bildschirmrand → Events',igen:'right edge of the screen → Events'},
+  {id:'deals',g:'R',b:'De',de:'Deals',en:'Deals',dd:'Nur Deal-Programme aus dem Deals-Menü (Hero Rally, Voyage, Champagne Fair, Treasure Cove …): Ablauf, Preise, lohnt sich das?',dden:'Deal programmes of the in-game Deals menu only (Hero Rally, Voyage, Champagne Fair, Treasure Cove …): flow, prices, worth it?',ig:'rechter Bildschirmrand → Deals (Geschenk-Symbol)',igen:'right edge of the screen → Deals (gift icon)'},
+  {id:'buildings',g:'C',b:'Bu',de:'Gebäude',en:'Buildings',dd:'Alle Gebäude mit Stufentabellen: Kosten, Zeiten, Voraussetzungen',dden:'All buildings with level tables: costs, times, requirements'},
+  {id:'research',g:'C',b:'Fo',de:'Forschung',en:'Research',dd:'Akademie-, Truegold- und War-Academy-Forschung',dden:'Academy, Truegold and War Academy research'},
+  {id:'troops',g:'C',b:'Tr',de:'Truppen',en:'Troops',dd:'Infanterie, Kavallerie und Bogenschützen: Stufen, Werte, Kosten',dden:'Infantry, cavalry and archers: tiers, stats, costs'},
+  {id:'gear',g:'C',b:'Au',de:'Ausrüstung',en:'Gear',dd:'Gouverneur-, Helden- und Chief-Ausrüstung, Charms',dden:'Governor, hero and chief gear, charms'},
+  {id:'pets',g:'C',b:'Pe',de:'Haustiere',en:'Pets',dd:'Haustiere mit Stufen, Fütterungskosten und Boni',dden:'Pets with levels, food costs and bonuses',ig:'linker Bildschirmrand → Pfoten-Symbol',igen:'left edge of the screen → paw icon'},
+  {id:'masters',g:'C',b:'Ma',de:'Meister',en:'Masters',dd:'Meister mit Boni, Fähigkeiten und Talenten',dden:'Masters with bonuses, skills and talents'},
+  {id:'oasis',g:'C',b:'Oa',de:'Oasis-Insel',en:'Oasis Island',dd:'Dekorationen, Fountain of Life, Räumung, Shop und Boni der Insel',dden:'Decorations, Fountain of Life, clearing, shop and bonuses of the island'},
+  {id:'guides',g:'W',b:'Gu',de:'Guides',en:'Guides',dd:'Strategie: beste Helden, Forschungsreihenfolge, KvK',dden:'Strategy: best heroes, research order, KvK'},
+  {id:'systems',g:'W',b:'Sy',de:'Spielsysteme',en:'Game systems',dd:'Währungen, Königreich-Zeitplan und Spielmechaniken',dden:'Currencies, kingdom timeline and game mechanics'}
 ];
 const CBY = Object.fromEntries(CATS.map(c => [c.id, c]));
 let LANG = (() => { try { const s = localStorage.getItem('crowth:lang'); if (s === 'de' || s === 'en') return s; } catch (e) {} return /^de/i.test(navigator.language || '') ? 'de' : 'en'; })();
 const t = k => (UI[LANG][k] !== undefined ? UI[LANG][k] : UI.en[k]);
 const catName = c => c[LANG];
 const catDesc = c => (LANG === 'de' ? c.dd : c.dden);
+const catWhere = c => (LANG === 'de' ? c.ig : c.igen) || '';
 const LOC = () => (LANG === 'de' ? 'de-DE' : 'en-US');
 
 /* ---------- helpers ---------- */
@@ -366,7 +368,7 @@ function entryRow(e) { return `<a href="#/e/${e.id}"><b>${esc(e.name)}</b><span>
 function tagChips(e, n) { return (e.tags || []).slice(0, n || 4).map(x => `<span class="chip t">${esc(x)}</span>`).join(''); }
 
 function renderNav(cur) {
-  const groups = [['S', t('grpSpiel')], ['P', t('grpPlay')], ['M', t('grpMeta')]].filter(([g]) => CATS.some(c => c.g === g && (BYCAT[c.id] || []).length));
+  const groups = [['B', t('grpBar')], ['R', t('grpRight')], ['C', t('grpCity')], ['W', t('grpKnow')]].filter(([g]) => CATS.some(c => c.g === g && (BYCAT[c.id] || []).length));
   let h = `<a href="#/" class="${cur === 'home' ? 'on' : ''}">${t('home')}</a>`;
   for (const [g, label] of groups) {
     h += `<h6>${label}</h6>`;
@@ -406,7 +408,7 @@ function viewCat(id) {
   const facets = Object.entries(tagCount).filter(([k, n]) => n >= 2 && n < list.length).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 28);
   main.innerHTML = `
   <div class="crumb"><a href="#/">${t('home')}</a> › ${esc(catName(c))}</div>
-  <h1>${esc(catName(c))}</h1><p class="lead">${esc(catDesc(c))}</p>
+  <h1>${esc(catName(c))}</h1><p class="lead">${esc(catDesc(c))}</p>${catWhere(c) ? `<p class="where"><b>${t('inGame')}:</b> ${esc(catWhere(c))}</p>` : ''}
   ${ov ? `<p><a class="chip" href="#/e/${ov.id}" style="background:var(--gold);border-color:var(--gold-bar)">${t('overview')}: ${esc(ov.name)} →</a></p>` : ''}
   ${list.length ? `<div class="tools"><input id="cf" type="search" placeholder="${t('filter')}" value="${esc(FILT.q)}"><span class="count" id="cc"></span></div>
   ${facets.length ? `<div class="chips" id="facets">${facets.map(([k, n]) => `<button class="chip" data-tag="${esc(k)}" aria-pressed="${FILT.tags.has(k)}">${esc(k)} <small>${n}</small></button>`).join('')}</div>` : ''}

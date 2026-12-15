@@ -22,6 +22,15 @@ RENAME = {'deals-best-shop-deals': ('shops-best-lines', 'shops', 'Comparison'),
           'deals-custom-choice-chests': ('items-custom-choice-chests', 'items', 'Chests: Custom and Choice')}
 SHOP_OPEN_EVENT = "A shop, not a deal: you exchange the event's currency for items at fixed prices; price and limit per line are what matter."
 SHOP_OPEN_REGULAR = "A permanent shop, neither an event nor a deal: you spend a currency earned elsewhere at fixed prices; what matters is price, limit and reset."
+# items follow the in-game Backpack tabs (screenshot 2026-12-15: Resources, Speedups, Bonuses, Gear, Other)
+BP = ['Backpack: Resources', 'Backpack: Speedups', 'Backpack: Bonuses', 'Backpack: Gear', 'Backpack: Other',
+      'Cosmetics (not in the Backpack)']
+BP_OF = {'Basic Resources': 0, 'Truegold': 0, 'Speedups': 1, 'Buffs & Shields': 2, 'Gear Materials': 3}
+BP_ID = {'items-hero-xp': 0}
+COSM = re.compile(r'skin|frame|nameplate|cosmetic', re.I)
+BP_NOTE = ("Items are grouped like the tabs of the in-game Backpack: Resources, Speedups, Bonuses, Gear and Other (screenshot 2026-12-15). "
+           "Only the Resources tab was seen: gems, two gold-coloured materials (read as Truegold and Truegold Dust), Hero XP, resource chests, bread, wood, stone and iron. "
+           "Items of the other tabs are assigned by their type and may sit in a different tab in the game. Cosmetics are not Backpack items.")
 LINK = re.compile(r'\[\[([a-z0-9-]+)(?:\|([^\]]*))?\]\]')
 
 def _map(x, fn):
@@ -66,6 +75,17 @@ def assemble(entries):
                 if x.startswith('This is a deals-side comparison: '):
                     x = x[len('This is a deals-side comparison: '):]; e['blocks'][0]['x'] = x[0].upper() + x[1:]
                 else: e['blocks'] = e['blocks'][1:]
+    # items: group by Backpack tab, keep the former group as first tag
+    order = []
+    for e in entries:
+        if e.get('cat') == 'items' and e.get('grp') and e['grp'] != 'Overview' and e['grp'] not in order: order.append(e['grp'])
+    for e in entries:
+        if e.get('cat') != 'items' or e.get('grp') in (None, 'Overview'): continue
+        g = e['grp']
+        tab = BP_ID.get(e['id'], BP_OF.get(g, 5 if COSM.search(g) else 4))
+        if not any(t.lower() == g.lower() for t in e.get('tags', [])): e['tags'] = [g] + e.get('tags', [])
+        e['sort'] = (tab + 1) * 100000 + order.index(g) * 1000 + (e.get('sort') or 0) % 1000
+        e['grp'] = BP[tab]
     def res(i):
         seen = set()
         while i in alias and i not in seen: seen.add(i); i = alias[i]
@@ -111,6 +131,8 @@ def assemble(entries):
                 b = {'t': 'note', 'kind': 'info', 'x': "Events tagged **Optional purchase** (Mystic Divination, Treasure Raiders, Buccaneer Bounty, Roulette Hero, Truegold Refinement) have draws, spend milestones or a shop but are gameplay events. Hero Roulette and Treasure Raiders are confirmed in the in-game Events menu (2026-12-15); the others are classified by their mechanics."}
             nb.append(b)
         o['blocks'] = nb
+    io = by.get('items-overview')
+    if io: io['blocks'] = [{'t': 'note', 'kind': 'info', 'x': BP_NOTE}] + io.get('blocks', [])
     for e in out:  # a shop must not name itself as its own event
         if e['cat'] == 'shops' and e.get('blocks') and e['blocks'][0]['t'] == 'p':
             e['blocks'][0]['x'] = e['blocks'][0]['x'].replace(' The event that earns the currency: [[%s]].' % e['id'], '')
