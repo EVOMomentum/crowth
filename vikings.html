@@ -44,7 +44,7 @@
     Wikingern und Punkten) stehen unter "reports" in vikings.json und
     werden von Hand eingetragen; beim Ersetzen der Kämpfe bleiben sie.
 
-  B) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 623)
+  B) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 711)
     const DATA_URL = 'vikings.json';
     Eine andere Adresse (https) oder '' (dann gelten nur die eingebetteten
     Daten) ist möglich. FETCH_TIMEOUT_MS und AUTO_REFRESH_MIN stehen darunter.
@@ -402,7 +402,9 @@ dialog:not([open]){display:none}
 @media (forced-colors:active){.dt-m,.gw-big b{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}.es-pill.on,.gw-row.on,.pick.is-cur,.lang button[aria-pressed=true]{outline:2px solid CanvasText;outline-offset:-2px}.gw-rb,.gw-rp,.gw-rm{forced-color-adjust:none}.gw-sp path,.gw-sp line.gw-mk,.gw-sp .gw-hlg line{stroke:CanvasText}.gw-sp path.all{opacity:.7}.gw-sp circle{fill:Canvas;stroke:CanvasText}.gw-sp circle.on,.gw-sp .gw-hlg circle{fill:Highlight;stroke:CanvasText}.gw-sp rect.gw-band{fill:Highlight;opacity:.35}.gw-bar,.pill i,.pill.live i,.pill.off i,.pill.prev i{forced-color-adjust:none;background:CanvasText}.gw-rt{border:1px solid CanvasText}.gw-rm{background:CanvasText}.gw-rp{background:Highlight;border-color:Canvas}}
 /* ---- Vikings: additions to the Growth design (waves, cities, the table of battles, the reports) ---- */
 :root{--own:#2b4c6f;--ally:#7090b4;--hq:#d4b46a}
-@media (min-width:900px){.grid>#sCard{grid-column:1;grid-row:1}.grid>#rCard{grid-column:2;grid-row:1}.grid>#wCard{grid-column:1/-1;grid-row:2}.grid>#hCard{grid-column:1/-1;grid-row:3}.grid>#bCard{grid-column:1/-1;grid-row:4}}
+@media (min-width:900px){.grid>#sCard{grid-column:1;grid-row:1}.grid>#rCard{grid-column:2;grid-row:1}.grid>#wCard{grid-column:1/-1;grid-row:2}.grid>#kCard{grid-column:1/-1;grid-row:3}.grid>#vCard{grid-column:1/-1;grid-row:4}.grid>#hCard{grid-column:1/-1;grid-row:5}.grid>#bCard{grid-column:1/-1;grid-row:6}}
+#kCard{background-position:85% 15%;background-size:900px auto}
+#vCard{background-position:15% 80%;background-size:900px auto}
 #rCard{background-position:10% 90%;background-size:760px auto}
 #wCard{background-position:92% 10%;background-size:900px auto}
 #hCard{background-position:20% 85%;background-size:900px auto}
@@ -490,6 +492,76 @@ div.gw-row:hover{background:none}
 .vk-hm tfoot th,.vk-hm tfoot td{font-size:10.5px;font-weight:700;height:26px;color:var(--text)}
 .vk-hm tfoot th.vk-hl{font:800 10.5px/1.2 var(--disp);letter-spacing:.05em;text-transform:uppercase;padding-left:6px}
 .vk-hm tbody tr.on .vk-hl .vk-hn{background:var(--sel);border-color:#a3843f}
+/* ranking: key figures, two lists, a filter */
+:root{--s1:#2370cd;--s2:#e8710a}
+.vk-rkp{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 0}
+.vk-rkp .pill{flex:0 1 auto;min-height:36px;text-decoration:none;font-weight:700}
+.vk-rkp .pill:hover{border-color:var(--gold-bar)}
+.vk-kst{margin:0 0 16px}
+.vk-kc{min-width:0}
+.vk-kc+.vk-kc{margin-top:18px}
+@media (min-width:900px){.vk-kc+.vk-kc{margin-top:0}}
+.vk-dh2{margin-top:18px}
+.vk-kl.cap{max-height:720px;overflow:auto;overscroll-behavior:contain;padding-right:2px}
+.vk-kr{cursor:default}
+.vk-kr:hover{background:none}
+.vk-kr.me{background:var(--sel)}
+.vk-kr.ev .gw-rn b{font-weight:800}
+.vk-kr .gw-rk{width:26px}
+.vk-nn{font-style:italic;font-weight:500}
+.gw-bar.mu{background:var(--ally)}
+.vk-kr.me .gw-bar{background:var(--own)}
+.vk-tb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--track);box-shadow:0 0 0 1px rgba(43,76,111,.18);font:700 10px/1 var(--mono);letter-spacing:-.02em;color:var(--text);overflow:hidden}
+.vk-tb.vk-hq{background:#fff var(--swirl-icon) center/86% no-repeat}
+.vk-seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 8px 8px}
+.vk-seg button{min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12.5px/1.2 var(--sans);color:var(--text);cursor:pointer}
+.vk-seg button:hover{border-color:var(--gold-bar)}
+.vk-seg button[aria-pressed=true]{background:var(--sel);border-color:#a3843f;font-weight:800}
+/* history: places over time, then one row per event */
+.vk-ln{display:inline-block;width:18px;height:0;border-top:3px solid var(--s1);border-radius:2px}
+.vk-ln.s2{border-top-color:var(--s2)}
+.vk-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--s1);box-shadow:0 0 0 2px #fff}
+.vk-dot.s2{background:var(--s2)}
+.vk-dot.o{background:#fff;box-shadow:inset 0 0 0 2px var(--text)}
+.vk-dot.o.s1{box-shadow:inset 0 0 0 2px var(--s1)}.vk-dot.o.s2{box-shadow:inset 0 0 0 2px var(--s2)}
+.vk-ch{margin:6px 0 4px;min-height:60px}
+.vk-bump{display:block;max-width:100%;overflow:visible;font:600 10.5px/1 var(--sans);fill:var(--text)}
+.vk-bump .gl{stroke:var(--line);stroke-width:1}
+.vk-bump .bl{stroke:var(--text);stroke-width:1;stroke-dasharray:4 4;opacity:.55}
+.vk-bump .now{fill:var(--soft)}
+.vk-bump .xl{font-size:10.5px}.vk-bump .xl.b{font-weight:800}
+.vk-bump .el{font-size:12px;font-weight:800}
+.vk-bump .ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.vk-bump .ln.s1,.vk-bump .dt.s1{stroke:var(--s1)}.vk-bump .ln.s2,.vk-bump .dt.s2{stroke:var(--s2)}
+.vk-bump .dt{stroke-width:0}.vk-bump .dt.s1{fill:var(--s1)}.vk-bump .dt.s2{fill:var(--s2)}
+.vk-bump .dt{stroke:#fff;stroke-width:2;paint-order:stroke}
+.vk-bump .oo{fill:#fff;stroke-width:2}.vk-bump .oo.s1{stroke:var(--s1)}.vk-bump .oo.s2{stroke:var(--s2)}
+.vk-bump .hit{fill:transparent}
+.vk-hds{margin-top:10px;border-top:1px solid var(--line)}
+.vk-hd{border-bottom:1px solid var(--line)}
+.vk-hd summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;min-height:48px;padding:10px 30px 10px 8px;cursor:pointer;list-style:none;position:relative;font-size:13px;line-height:1.35}
+.vk-hd summary::-webkit-details-marker{display:none}
+.vk-hd summary::after{content:"";position:absolute;right:12px;top:18px;width:8px;height:8px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:rotate(45deg);transition:transform .15s}
+.vk-hd[open] summary::after{transform:rotate(-135deg);top:21px}
+.vk-hd summary:hover{background:rgba(255,255,255,.6)}
+.vk-hdd{font:800 13px/1.3 var(--disp);min-width:116px}
+.vk-hdd small{margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--gold);font:700 10.5px/1.4 var(--sans)}
+.vk-bds{display:flex;flex-wrap:wrap;gap:2px 18px;flex:1 1 auto;min-width:0}
+.vk-bd{display:inline-flex;align-items:center;gap:7px}
+.vk-hdt{flex:1 1 100%;font-size:12px;opacity:.9;padding-left:132px}
+@media (max-width:640px){.vk-hdt{padding-left:0}.vk-hdd{flex:1 1 100%}}
+.vk-hd .vk-two{padding:2px 8px 14px}
+.vk-hd h4{margin:8px 0 4px;font:800 11px/1.3 var(--disp);letter-spacing:.06em;text-transform:uppercase}
+.vk-ol{list-style:none;margin:0;padding:0}
+.vk-ol li{display:grid;grid-template-columns:24px auto minmax(0,1fr) auto;align-items:baseline;gap:0 8px;padding:5px 6px;border-radius:8px;font-size:13px;line-height:1.3}
+.vk-ol li.me{background:var(--sel)}
+.vk-ol li.ev b{font-weight:800}
+.vk-ol li.ev:not(.me){background:var(--soft)}
+.vk-rn{font:600 11.5px/1.3 var(--mono);text-align:right}
+.vk-tg{font:600 11px/1.3 var(--mono);opacity:.8}
+.vk-ol b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:isolate}
+.vk-op{font:600 11.5px/1.3 var(--mono)}
+.vk-hd:focus-within summary{outline:2px solid var(--focus);outline-offset:-2px}
 /* the opened reports */
 .vk-intro{margin:-4px 0 12px;font-size:13px;line-height:1.45;max-width:80ch}
 .vk-reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
@@ -521,7 +593,8 @@ div.gw-row:hover{background:none}
 @media (max-width:640px){.vk-col{height:140px}.vk-ws{gap:1px}.vk-w{padding:3px 0 4px;border-radius:7px}.vk-wn{font-size:10px}.vk-ws .vk-w:not([aria-pressed=true]) .vk-wv{visibility:hidden}.vk-sg{width:76%}.vk-hm td{min-width:38px}}
 @media (max-width:374px){.vk-rl th{font-size:9.5px;letter-spacing:0}.vk-rl td{font-size:11.5px}}
 @media (max-width:420px){.vk-shl li{grid-template-columns:minmax(0,1fr)}.vk-shl li .vk-sw{display:none}.vk-shl li b,.vk-shl li small{grid-column:1}.vk-shl li b{font-size:13px}}
-@media (forced-colors:active){.vk-sg,.vk-sh i,.vk-sw,.gw-bar{forced-color-adjust:none}.vk-sg.o,.vk-sh i.o,.vk-sw.o,.gw-bar.o{background:CanvasText}.vk-sg.a,.vk-sh i.a,.vk-sw.a,.gw-bar.a{background:GrayText}.vk-sg.h,.vk-sh i.h,.vk-sw.h,.gw-bar.h{background:Highlight}.vk-w[aria-pressed=true],.vk-hb[aria-pressed=true],.vk-hn[aria-pressed=true]{outline:2px solid CanvasText;outline-offset:-2px}.vk-hm td{forced-color-adjust:none}}
+@media (max-width:420px){.vk-ol li{grid-template-columns:22px minmax(0,1fr) auto}.vk-ol .vk-tg{display:none}}
+@media (forced-colors:active){.vk-bump .ln,.vk-bump .dt,.vk-bump .oo{forced-color-adjust:none}.vk-bump .ln.s1,.vk-bump .dt.s1,.vk-bump .oo.s1{stroke:Highlight}.vk-bump .ln.s2,.vk-bump .dt.s2,.vk-bump .oo.s2{stroke:CanvasText;stroke-dasharray:6 3}.vk-bump .dt.s1{fill:Highlight}.vk-bump .dt.s2{fill:CanvasText}.vk-ln,.vk-dot{forced-color-adjust:none}.vk-ln.s1,.vk-dot.s1{background:Highlight;border-color:Highlight}.vk-ln.s2,.vk-dot.s2{background:CanvasText;border-color:CanvasText}.vk-sg,.vk-sh i,.vk-sw,.gw-bar{forced-color-adjust:none}.vk-sg.o,.vk-sh i.o,.vk-sw.o,.gw-bar.o{background:CanvasText}.vk-sg.a,.vk-sh i.a,.vk-sw.a,.gw-bar.a{background:GrayText}.vk-sg.h,.vk-sh i.h,.vk-sw.h,.gw-bar.h{background:Highlight}.vk-w[aria-pressed=true],.vk-hb[aria-pressed=true],.vk-hn[aria-pressed=true]{outline:2px solid CanvasText;outline-offset:-2px}.vk-hm td{forced-color-adjust:none}}
 @media print{.vk-sg,.vk-sh i,.vk-sw,.gw-bar,.vk-hm td,.vk-win{-webkit-print-color-adjust:exact;print-color-adjust:exact}.vk-hw{overflow:visible}.vk-x{display:none}}
 </style>
 <script>
@@ -574,6 +647,14 @@ window.addEventListener('error', function () {
       <h2 class="lbl" id="rHead"><span id="rHeadT">Punkte je Stadt</span><small id="rSub"></small></h2>
       <div id="rBody"></div>
     </section>
+    <section class="card" id="kCard" aria-labelledby="kHead" hidden>
+      <h2 class="lbl" id="kHead"><span id="kHeadT">Rangliste</span><small id="kSub"></small></h2>
+      <div id="kBody"></div>
+    </section>
+    <section class="card" id="vCard" aria-labelledby="vHead" hidden>
+      <h2 class="lbl" id="vHead"><span id="vHeadT">Verlauf</span><small id="vSub"></small></h2>
+      <div id="vBody"></div>
+    </section>
     <section class="card" id="hCard" aria-labelledby="hHead">
       <h2 class="lbl" id="hHead"><span id="hHeadT">Alle Kämpfe</span><small id="hSub"></small></h2>
       <div id="hBody"></div>
@@ -612,6 +693,13 @@ window.addEventListener('error', function () {
       <div class="row"><label>Datum (UTC) <input type="date" id="aDate"></label><label>Erste Welle um (UTC) <input type="time" id="aTime"></label><label>Berichte von <input type="text" id="aPl" maxlength="40" placeholder="Momentum" autocomplete="off"></label></div>
       <div class="row"><label>Stufe <input type="number" id="aLv" min="1" max="99" step="1" inputmode="numeric" placeholder="21"></label><label>Wellen <input type="number" id="aN" min="1" max="99" step="1" inputmode="numeric" value="20"></label><label>Held-Wellen <input type="text" id="aHero" placeholder="7, 14, 17" autocomplete="off"></label><label>König-Wellen (HQ) <input type="text" id="aKing" placeholder="10, 20" autocomplete="off"></label></div>
       <div class="row"><button class="abtn pri" id="aApply" type="button">Übernehmen (Vorschau)</button><button class="abtn" id="aDel" type="button">Eintrag entfernen</button><button class="abtn" id="aExit" type="button">Vorschau beenden</button></div>
+      <h3>Rangliste des Events (optional)</h3>
+      <p class="adm-more">Im Spiel unter Events, Wikinger-Rache, „Persönlicher Rang“ und „Allianzrang“. Eine Zeile je Platz, vom ersten Platz an: <b>Tag; Name; Punkte</b>, zum Beispiel „447; GokuVN; 4.097.549“. Gilt für das Datum oben. Ein Feld leer lassen, um es nicht zu ändern; „-“ löscht die Liste.</p>
+      <label for="aRkP">Spieler</label>
+      <textarea id="aRkP" rows="5" spellcheck="false" placeholder="447; GokuVN; 4.097.549&#10;447; King Dragon; 3.545.726"></textarea>
+      <label for="aRkA">Allianzen</label>
+      <textarea id="aRkA" rows="3" spellcheck="false" placeholder="EVO; Evolution; 98.684.128&#10;STR; StarsInTheMaking; 85.483.649"></textarea>
+      <div class="row"><button class="abtn pri" id="aRkApply" type="button">Rangliste übernehmen (Vorschau)</button></div>
       <h3>Veröffentlichen</h3>
       <div class="row"><button class="abtn pri" id="aDl" type="button">vikings.json herunterladen</button><button class="abtn" id="aJson" type="button">JSON kopieren</button></div>
       <p class="msg" id="aMsg" role="status"></p>
@@ -630,7 +718,7 @@ const AUTO_REFRESH_MIN = 15;      // offene Seiten laden alle X Minuten neu (0 =
 const FALLBACK_DATA = /* FALLBACK_DATA:START */
 {
   "vikings": 1,
-  "lastUpdated": "2026-12-16T02:48Z",
+  "lastUpdated": "2026-12-16T03:10Z",
   "alliance": "EVO",
   "source": "In-game battle reports",
   "note": "",
@@ -785,8 +873,140 @@ const FALLBACK_DATA = /* FALLBACK_DATA:START */
             {"w":2,"at":"2026-12-15T20:02:33Z","t":"Darkbone","xy":[526,749],"enemy":42307,"won":true,"def":[["Darkbone",0,16727],["Momentum",16315,3585],["sly",13446,2659],["Echsekutter",12546,2482]]}
           ]
         }
-      ]
+      ],
+      "ranking": {
+        "players": [
+          ["447","GokuVN",4097549],
+          ["447","King Dragon",3545726],
+          ["NEX","Raven",3288330],
+          ["WAR","ALL@TIME!",3075585],
+          ["447","Moppaman",2907455],
+          ["447","Waveryder",2594452],
+          ["STR","Kubilai",2541168],
+          ["EVO","Momentum",2536023],
+          ["447","XRay",2461138],
+          ["EVO","Queen Bob",2446525],
+          ["447","Chuckie Arlaw",2310026],
+          ["447","Nitrow",2290096],
+          ["WAR","Master_YODA",2288543],
+          ["447","A50",2275857],
+          ["APX","Nat",2238961],
+          ["APX","Leah",2236176],
+          ["447","Gregor",2233466],
+          ["447","Espresso",2191409],
+          ["STR","Harren",2176784],
+          ["EVO","OzBlight",2171147],
+          ["447","flokii",2099787],
+          ["EVO","Lord Nedd",2090262],
+          ["EVO","Aggg",2065583],
+          ["447","abu norah",2023946],
+          ["EVO","South50",2020673],
+          ["447","Adys05r",1999912],
+          ["STR","皇帝 Chan Saro",1989771],
+          ["STR","Kekiyto",1978881],
+          ["447","Motek",1973968],
+          ["NEX","PKwin",1959322],
+          ["NEX","albert",1937856],
+          ["EVO","CoriFox",1924894],
+          ["EVO","Darkbone",1912106],
+          ["447","Ariψ",1909481],
+          ["NEX","Bub slap",1908624],
+          ["EVO","Ben Benson",1889921],
+          ["447","Sn1pa",1886068],
+          ["NEX","WiegelSpiegel",1873930],
+          ["447","Dein",1864904],
+          ["APX","Aylanator",1863776],
+          ["EVO","Wookie",1860767],
+          ["EVO","Echsekutter",1860391],
+          ["EVO","RappasMu",1847946],
+          ["EVO","Desperat",1819466],
+          ["NEX","Abu Shalan",1810850],
+          ["APX","RAMPAGE",1785710],
+          ["APX","Tanuki",1772794],
+          ["447","Joker58",1760290],
+          ["NAP","Natalie @ Nitty",1760253],
+          ["447","Mių Mių",1760210],
+          ["447","Dorka",1747080],
+          ["NEX","Jinshi",1735768],
+          ["NAP","Mių Farm",1732601],
+          ["NAP","Leroy Mashing",1732019],
+          ["WAR","ObiWan",1728588],
+          ["EVO","Mike D",1712331],
+          ["447","Queen g6",1705983],
+          ["447","mojahed",1704890],
+          ["NEX","Teaclk",1698607],
+          ["STR","Bad Lancelot",1694845],
+          ["APX","SCHLAND",1688351],
+          ["STR","AHMΣD",1682574],
+          ["NEX","GOHAN19",1682289],
+          ["EVO","Ege",1650776],
+          ["APX","Nowgaths",1649174],
+          ["EVO","DusanTheMighty",1641346],
+          ["447","PRATEEK",1631802],
+          ["NEX","Dexter",1631255],
+          ["EVO","KTA",1625350],
+          ["STR","Fauna",1606166],
+          ["NEX","Steve O",1588349],
+          ["447","",1584258],
+          ["APX","Pfeffersack",1575951],
+          ["AAA","Audi",1570946],
+          ["NEX","Scott_",1556077],
+          ["NEX","ŊĂŤƐ",1546171],
+          ["NEX","Baby Frosty",1532467],
+          ["NEX","Wolfgang",1527113],
+          ["APX","Cedie",1522129],
+          ["APX","LegendsNeverDie",1494223],
+          ["EVO","Mayhem",1488297],
+          ["447","Blanta",1486096],
+          ["NEX","Esdo",1461569],
+          ["447","Black Rhino",1456127],
+          ["NEX","MidnightBlue",1448959],
+          ["STR","Earl of Belmont",1446052],
+          ["NAP","Littlenator",1438309],
+          ["EVO","Jacks junket",1431743],
+          ["APX","乃丹刀乃回丫",1431735],
+          ["STR","snoof",1429700],
+          ["EVO","Lily",1411728],
+          ["447","CC Rendaman",1404233],
+          ["STR","Kaptain Kaos",1403170],
+          ["447","Expiredfilm",1382601],
+          ["EVO","Lord DavidM",1381108],
+          ["APX","Morpheus",1380792],
+          ["NEX","COUGAR",1380333],
+          ["447","BANDOLERO",1375972],
+          ["NEX","LordSpoon",1370953],
+          ["EVO","DABOO",1366137]
+        ],
+        "alliances": [
+          ["EVO","Evolution",98684128],
+          ["STR","StarsInTheMaking",85483649],
+          ["APX","ApexMonkeys",82144759],
+          ["NEX","NexusImperium",78669109],
+          ["NAP","Nap4FarmAlliance",43468724],
+          ["WAR","RIORSAlwaysRise",42211208],
+          ["447","WayToGreatness",39449062],
+          ["BAE","BellumAeternum",10643550],
+          ["AAA","THIRSTYTRAP",9644404],
+          ["CCC","Doodleland",9239442]
+        ]
+      }
     }
+  ],
+  "history": [
+    {"date":"2026-12-04","alliances":[["EVO","Evolution"],["NEX","NexusImperium"],["STR","StarsInTheMaking"],["APX","ApexMonkeys"],["NAP","Nap4FarmAlliance"],["WAR","RIORSAlwaysRise"],["BAE","BellumAeternum"],["CCC","Doodleland"],["AAA","THIRSTYTRAP"],["Top","kingdom"]],"players":[["447","GokuVN"],["NEX","Raven"],["WAR","ALL@TIME!"],["447","Moppaman"],["NEX","The Guvnor"],["447","_cheung"],["EVO","Momentum"],["STR","Kubilai"],["447","A50"],["447","abu norah"]]},
+    {"date":"2026-12-02","alliances":[["NEX","NexusImperium"],["EVO","Evolution"],["STR","StarsInTheMaking"],["APX","ApexMonkeys"],["NAP","Nap4FarmAlliance"],["WAR","RIORSAlwaysRise"],["AAA","THIRSTYTRAP"],["CCC","Doodleland"],["BAE","BellumAeternum"],["Top","kingdom"]],"players":[["447","GokuVN"],["NEX","Raven"],["WAR","ALL@TIME!"],["STR","Kubilai"],["447","A50"],["STR","Kekiyto"],["NEX","The Guvnor"],["447","King Dragon"],["EVO","Momentum"],["447","Nitrow"]]},
+    {"date":"2026-11-20","alliances":[["EVO","Evolution"],["NEX","NexusImperium"],["STR","StarsInTheMaking"],["APX","ApexMonkeys"],["NAP","Nap4FarmAlliance"],["WAR","RIORSAlwaysRise"],["BT3","APXBearTrap3"],["BAE","BellumAeternum"],["CCC","Doodleland"],["AAA","THIRSTYTRAP"]],"players":[["447","GokuVN"],["NEX","Raven"],["447","King Dragon"],["447","XRay"],["WAR","ALL@TIME!"],["STR","Kekiyto"],["STR","Kubilai"],["NEX","The Guvnor"],["447","Moppaman"],["EVO","Momentum"]]},
+    {"date":"2026-11-18","alliances":[["EVO","Evolution"],["NEX","NexusImperium"],["STR","StarsInTheMaking"],["APX","ApexMonkeys"],["WAR","RIORSAlwaysRise"],["NAP","Nap4FarmAlliance"],["BT3","APXBearTrap3"],["BAE","BellumAeternum"],["CCC","Doodleland"],["AAA","THIRSTYTRAP"]],"players":[["447","GokuVN"],["WAR","ALL@TIME!"],["447","King Dragon"],["EVO","Momentum"],["447","A50"],["447","abu norah"],["447","XRay"],["STR","Kubilai"],["EVO","Lord Nedd"],["NEX","The Guvnor"]]},
+    {"date":"2026-11-06","alliances":[["NEX","NexusImperium"],["APX","ApexMonkeys"],["EVO","Evolution"],["STR","StarsInTheMaking"],["WAR","RIORSAlwaysRise"],["NAP","Nap4FarmAlliance"],["BT3","APXBearTrap3"],["CCC","Doodleland"],["BAE","BellumAeternum"],["Top","kingdom"]],"players":[["447","GokuVN"],["447","XRay"],["EVO","Momentum"],["STR","Kubilai"],["447","King Dragon"],["WAR","ALL@TIME!"],["STR","tim_boya"],["NEX","The Guvnor"],["STR","Kekiyto"],["EVO","Lord Nedd"]]},
+    {"date":"2026-11-04","alliances":[["NEX","NexusImperium"],["EVO","Evolution"],["APX","ApexMonkeys"],["STR","StarsInTheMaking"],["WAR","RIORSAlwaysRise"],["NAP","Nap4FarmAlliance"],["BT3","APXBearTrap3"],["BAE","BellumAeternum"],["CCC","Doodleland"],["Top","kingdom"]],"players":[["447","GokuVN"],["447","XRay"],["STR","tim_boya"],["STR","Kubilai"],["STR","Kekiyto"],["NEX","Raven"],["NEX","The Guvnor"],["447","King Dragon"],["EVO","Lord Nedd"],["EVO","Momentum"]]},
+    {"date":"2026-10-23","alliances":[["447","WayToGreatness"],["APX","ApexMonkeys"],["EVO","Evolution"],["STR","StarsInTheMaking"],["NEX","NexusImperium"],["WAR","RIORSAlwaysRise"],["NAP","Nap4FarmAlliance"],["BT3","APXBearTrap3"],["CCC","Doodleland"],["Top","kingdom"]],"players":[["447","GokuVN"],["447","XRay"],["NEX","Raven"],["STR","Kubilai"],["STR","tim_boya"],["447","King Dragon"],["NEX","The Guvnor"],["EVO","South50"],["APX","YouKnowMe"],["447","A50"]]},
+    {"date":"2026-10-21","alliances":[["EVO","Evolution"],["APX","ApexMonkeys"],["STR","StarsInTheMaking"],["447","WayToGreatness"],["NEX","NexusImperium"],["WAR","RIORSAlwaysRise"],["NAP","Nap4FarmAlliance"],["BT3","APXBearTrap3"],["CCC","Doodleland"],["Top","kingdom"]],"players":[["447","GokuVN"],["NEX","Raven"],["STR","Kekiyto"],["NEX","The Guvnor"],["447","King Dragon"],["STR","tim_boya"],["STR","Kubilai"],["APX","YouKnowMe"],["447","_cheung"],["NAP","Mių Farm"]]},
+    {"date":"2026-10-09","alliances":[["APX","ApexMonkeys"],["NEX","NexusImperium"],["EVO","Evolution"],["WAR","RIORSAlwaysRise"],["STR","StarsInTheMaking"],["NAP","Nap4FarmAlliance"],["BT3","APXBearTrap3"],["CCC","Doodleland"],["BAE","BellumAeternum"],["Top","kingdom"]],"players":[["447","GokuVN"],["STR","tim_boya"],["NEX","Raven"],["447","XRay"],["NEX","The Guvnor"],["447","King Dragon"],["STR","Kubilai"],["WAR","Master_YODA"],["447","Katie Baby"],["EVO","Momentum"]]},
+    {"date":"2026-10-07","alliances":[["APX","ApexMonkeys"],["NEX","NexusImperium"],["WAR","RIORSAlwaysRise"],["EVO","Evolution"],["STR","StarsInTheMaking"],["NAP","Nap4FarmAlliance"],["BT3","APXBearTrap3"],["BAE","BellumAeternum"],["CCC","Doodleland"],["Top","kingdom"]],"players":[["447","GokuVN"],["447","XRay"],["447","King Dragon"],["NEX","Raven"],["NEX","The Guvnor"],["STR","tim_boya"],["STR","Kubilai"],["WAR","ALL@TIME!"],["447","A50"],["APX","YouKnowMe"]]},
+    {"date":"2026-09-25","alliances":[["APX","ApexMonkeys"],["NEX","NexusImperium"],["WAR","RIORSAlwaysRise"],["STR","StarsInTheMaking"],["EVO","Evolution"],["NAP","Nap4FarmAlliance"],["BT3","APXBearTrap3"],["CCC","Doodleland"],["BAE","BellumAeternum"],["Top","kingdom"]],"players":[["447","GokuVN"],["447","XRay"],["447","King Dragon"],["STR","Kubilai"],["NEX","Abu Shalan"],["NEX","CoolWilliam"],["WAR","ALL@TIME!"],["NEX","Raven"],["NEX","The Guvnor"],["447","Katie Baby"]]},
+    {"date":"2026-09-23","alliances":[["NEX","NexusImperium"],["APX","ApexMonkeys"],["STR","StarsInTheMaking"],["WAR","RIORSAlwaysRise"],["EVO","Evolution"],["NAP","Nap4FarmAlliance"],["BT3","APXBearTrap3"],["BAE","BellumAeternum"],["CCC","Doodleland"],["III","Error404"]],"players":[["447","GokuVN"],["447","XRay"],["NEX","Vamp"],["APX","Nat"],["NEX","Raven"],["STR","Kubilai"],["447","King Dragon"],["STR","tim_boya"],["EVO","KTA"],["WAR","ALL@TIME!"]]},
+    {"date":"2026-09-11","alliances":[["NEX","NexusImperium"],["APX","ApexMonkeys"],["447","WayToGreatness"],["STR","StarsInTheMaking"],["NAP","Nap4FarmAlliance"],["WAR","RIORSAlwaysRise"],["BT3","APXBearTrap3"],["CCC","Doodleland"],["Top","kingdom"],["BKZ","theballzer"]],"players":[["447","GokuVN"],["447","XRay"],["NEX","Vamp"],["APX","Nat"],["WAR","ALL@TIME!"],["BDS","Novazan"],["STR","Kubilai"],["NEX","The Guvnor"],["NEX","Dexter"],["447","King Dragon"]]},
+    {"date":"2026-09-09","players":[["447","GokuVN"],["447","XRay"],["NEX","Vamp"],["WAR","ALL@TIME!"],["BDS","Novazan"],["447","King Dragon"],["447","Katie Baby"],["STR","Kubilai"],["NEX","Abu Shalan"],["447","abu norah"]]}
   ]
 }
 /* FALLBACK_DATA:END */;
@@ -862,7 +1082,8 @@ var VK_CFG = (function () {
       bDef: "Verteidiger", bKills: "Besiegt", bPts: "Punkte", bCity: "Stadt", bSum: "Summe",
       selW: "Welle {n}: {v} Punkte", selT: "{n}: {v} Punkte", selAll: "Alle Wellen und Städte",
       noData: "Noch keine Kämpfe eingetragen.",
-      how: "<h3>Was zeigt Vikings?</h3><p>Die Punkte von {p} im Allianz-Event <b>Wikinger-Rache</b>, Kampf für Kampf. Die Zahlen stammen aus den Kampfberichten im Spiel, die der Admin nach dem Event einträgt. Du musst nichts tun: Lade die Seite einfach neu, dann siehst du den neuesten Stand.</p><h3>Das Event</h3><ul><li><b>{N} Wellen:</b> Wikinger greifen die Städte der Allianz an, jede Welle stärker als die davor (Wikinger Lv. 1 bis {N}).</li><li><b>Held-Wellen</b> " + STAR + ": In den Wellen {hero} kommt ein Wikinger-Held. Er greift nur Mitglieder an, die gerade online sind. Diese Wellen bringen deutlich mehr Punkte.</li><li><b>König-Wellen</b> " + CROWN + ": In den Wellen {king} greift der Wikinger-König nur das Allianz-Hauptquartier (HQ) an.</li></ul><h3>Stufe und Truppen</h3><p>Die Wikinger-Rache gibt es in Stufen: Je höher die Stufe, desto mehr Wikinger und desto mehr Punkte. {lvl}Wie viele Wikinger in einer Welle kamen, steht unter den Balken, wenn du die Welle antippst. Die Zahl stammt aus den geöffneten Berichten oder aus der Tabelle von <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; mit ≈ ist sie hochgerechnet.</p><h3>Woher kommen die Punkte?</h3><p>Punkte gibt es für jede Verteidigung, an der man beteiligt ist:</p><ul><li><b>Eigene Stadt:</b> die Stadt von {p}. Hier gibt es mit Abstand die meisten Punkte.</li><li><b>Verstärkung:</b> Truppen in der Stadt eines anderen Mitglieds. Jede verstärkte Stadt ist ein eigener Kampf. Die Verstärker teilen sich höchstens die Hälfte der Punkte der Welle, je nachdem, wie viel sie zum Kampf beitragen.</li><li><b>Allianz-HQ:</b> die Verteidigung des Hauptquartiers gegen den König.</li></ul><p>Die Kampfberichte zeigen nur Kämpfe, an denen {p} beteiligt war, und jeweils nur die Punkte von {p}. Was die anderen Verteidiger bekommen haben, steht nur in den geöffneten Berichten.</p><h3>So liest du die Seite</h3><ul><li><b>Überblick:</b> alle Punkte, wie viele Kämpfe gewonnen wurden und wie sich die Punkte auf eigene Stadt, Verstärkung und HQ verteilen.</li><li><b>Punkte je Welle:</b> ein Balken je Welle. Tippe auf einen Balken, dann stehen darunter die Kämpfe dieser Welle. Nochmal tippen zeigt wieder alle.</li><li><b>Punkte je Stadt:</b> wo die Punkte herkommen. Tippe auf eine Stadt, dann zeigen die Balken nur ihre Punkte.</li><li><b>Alle Kämpfe:</b> jede Stadt und jede Welle in einer Tabelle.</li><li><b>Geöffnete Kampfberichte:</b> einzelne Berichte mit allen Verteidigern der Stadt, ihren besiegten Wikingern und Punkten.</li></ul><p>Alle Zeiten in UTC, wie im Spiel. Datenstand: {stand}.</p>"
+      kHead: "Rangliste", kSubP: "Top {n} Spieler", kSubA: "Top {n} Allianzen", kAl: "Allianzen", kPl: "Spieler", kTop: "Top {n}", kStA: "{a} bei den Allianzen", kRank: "Platz {r}", kOut: "nicht in den Top {n}", kStLead: "Vorsprung", kStLeadS: "vor {n}", kStGap: "Rückstand", kStGapS: "auf {n}", kStN: "{a} in den Top {n}", kStNS: "Spieler", kByA: "Top {n} nach Allianz", kByAs: "Spieler · ihre Punkte", kFil: "Welche Spieler?", kFEvo: "{a} · {n}", kFAll: "Alle · {n}", kNoName: "(ohne Namen)", kNote: "Endstand der Ranglisten im Spiel, so wie sie nach dem Event angezeigt werden.", kNoteSum: "Das Spiel zeigt die Allianzpunkte als eigene Zahl; sie müssen nicht zur Summe der Spieler passen. Die {n} Spieler von {t} in den Top {p} haben zusammen {s} Punkte, die Allianz {a}.", ovP: "Platz {r} von allen Spielern", ovA: "{a}: Platz {r} der Allianzen", vHead: "Verlauf", vSub1: "1 Event", vSubN: "{n} Events", vLegA: "{a} (Allianz)", vLegP: "{p} (Spieler)", vLegO: "nicht in den Top {n}", vTip: "{d}: {w} auf Platz {r}", vTipOut: "{d}: {w} nicht in den Top {n}", vCap: "Plätze von {a} bei den Allianzen und von {p} bei den Spielern in {n} Events", vSumA: "Allianz {a}: Platz {r}", vSumAo: "Allianz {a}: nicht in den Top {n}", vSumP: "{p}: Platz {r}", vSumPo: "{p}: nicht in den Top {n}", vTopEvo: "{a} in den Top {n}: {l}", vNoEvo: "Kein Spieler von {a} in den Top {n}", vNow: "aktuell", vNote: "Im Verlauf zeigt das Spiel je Event nur die Top 10 und keine Punkte. Die Daten stehen so im Spiel unter „Historischer Rang“; das neueste Event stammt aus der Rangliste oben.",
+      how: "<h3>Was zeigt Vikings?</h3><p>Die Punkte von {p} im Allianz-Event <b>Wikinger-Rache</b>, Kampf für Kampf. Dazu die Ranglisten des Events und die Plätze von {a} und {p} in den letzten Events. Die Zahlen stammen aus den Kampfberichten und Ranglisten im Spiel, die der Admin nach dem Event einträgt. Du musst nichts tun: Lade die Seite einfach neu, dann siehst du den neuesten Stand.</p><h3>Das Event</h3><ul><li><b>{N} Wellen:</b> Wikinger greifen die Städte der Allianz an, jede Welle stärker als die davor (Wikinger Lv. 1 bis {N}).</li><li><b>Held-Wellen</b> " + STAR + ": In den Wellen {hero} kommt ein Wikinger-Held. Er greift nur Mitglieder an, die gerade online sind. Diese Wellen bringen deutlich mehr Punkte.</li><li><b>König-Wellen</b> " + CROWN + ": In den Wellen {king} greift der Wikinger-König nur das Allianz-Hauptquartier (HQ) an.</li></ul><h3>Stufe und Truppen</h3><p>Die Wikinger-Rache gibt es in Stufen: Je höher die Stufe, desto mehr Wikinger und desto mehr Punkte. {lvl}Wie viele Wikinger in einer Welle kamen, steht unter den Balken, wenn du die Welle antippst. Die Zahl stammt aus den geöffneten Berichten oder aus der Tabelle von <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; mit ≈ ist sie hochgerechnet.</p><h3>Woher kommen die Punkte?</h3><p>Punkte gibt es für jede Verteidigung, an der man beteiligt ist:</p><ul><li><b>Eigene Stadt:</b> die Stadt von {p}. Hier gibt es mit Abstand die meisten Punkte.</li><li><b>Verstärkung:</b> Truppen in der Stadt eines anderen Mitglieds. Jede verstärkte Stadt ist ein eigener Kampf. Die Verstärker teilen sich höchstens die Hälfte der Punkte der Welle, je nachdem, wie viel sie zum Kampf beitragen.</li><li><b>Allianz-HQ:</b> die Verteidigung des Hauptquartiers gegen den König.</li></ul><p>Die Kampfberichte zeigen nur Kämpfe, an denen {p} beteiligt war, und jeweils nur die Punkte von {p}. Was die anderen Verteidiger bekommen haben, steht nur in den geöffneten Berichten.</p><h3>So liest du die Seite</h3><ul><li><b>Überblick:</b> alle Punkte, wie viele Kämpfe gewonnen wurden und wie sich die Punkte auf eigene Stadt, Verstärkung und HQ verteilen.</li><li><b>Punkte je Welle:</b> ein Balken je Welle. Tippe auf einen Balken, dann stehen darunter die Kämpfe dieser Welle. Nochmal tippen zeigt wieder alle.</li><li><b>Punkte je Stadt:</b> wo die Punkte herkommen. Tippe auf eine Stadt, dann zeigen die Balken nur ihre Punkte.</li><li><b>Alle Kämpfe:</b> jede Stadt und jede Welle in einer Tabelle.</li><li><b>Geöffnete Kampfberichte:</b> einzelne Berichte mit allen Verteidigern der Stadt, ihren besiegten Wikingern und Punkten.</li><li><b>Rangliste:</b> der Endstand im Spiel, mit den besten Spielern und Allianzen. Mit „Alle“ siehst du alle Spieler, nicht nur die von {a}.</li><li><b>Verlauf:</b> die Plätze von {a} und {p} in den letzten Events. Unter der gestrichelten Linie heißt: nicht in den Top 10. Tippe auf ein Datum, dann siehst du die ganzen Top 10.</li></ul><p>Alle Zeiten in UTC, wie im Spiel. Datenstand: {stand}.</p>"
     },
     en: {
       lvl: "Level {n}", detTroops: "{a}{n} Vikings ({tier})", lvlHow: "This event ran at level {n}. ", lvlAbove: "That is one level above the highest in the table (level 20); at the high levels each level brings about 40% more Vikings. ",
@@ -905,7 +1126,8 @@ var VK_CFG = (function () {
       bDef: "Defender", bKills: "Defeated", bPts: "Points", bCity: "City", bSum: "Total",
       selW: "Wave {n}: {v} points", selT: "{n}: {v} points", selAll: "All waves and cities",
       noData: "No battles yet.",
-      how: "<h3>What does Vikings show?</h3><p>The points of {p} in the alliance event <b>Viking Vengeance</b>, battle by battle. The numbers come from the in-game battle reports, which the admin enters after the event. You don't need to do anything: just reload the page to see the latest data.</p><h3>The event</h3><ul><li><b>{N} waves:</b> Vikings attack the alliance's cities, each wave stronger than the one before (Vikings Lv. 1 to {N}).</li><li><b>Hero waves</b> " + STAR + ": in waves {hero} a Viking Hero comes along. It only attacks members who are online. These waves bring far more points.</li><li><b>King waves</b> " + CROWN + ": in waves {king} the Viking King attacks only the alliance headquarters (HQ).</li></ul><h3>Level and troops</h3><p>Viking Vengeance comes in levels: the higher the level, the more Vikings and the more points. {lvl}How many Vikings came in a wave shows under the bars when you tap the wave. The number comes from the opened reports or from the table on <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; with ≈ it is extrapolated.</p><h3>Where do the points come from?</h3><p>Every defense you take part in gives points:</p><ul><li><b>Own city:</b> the city of {p}. By far the most points come from here.</li><li><b>Reinforcement:</b> troops in another member's city. Every reinforced city is a battle of its own. The reinforcers share at most half of the wave's points, depending on how much they add to the fight.</li><li><b>Alliance HQ:</b> defending the headquarters against the King.</li></ul><p>The battle reports only list battles {p} took part in, and only the points of {p}. What the other defenders got is only in the opened reports.</p><h3>Reading the page</h3><ul><li><b>Overview:</b> all points, how many battles were won and how the points split between own city, reinforcement and HQ.</li><li><b>Points per wave:</b> one bar per wave. Tap a bar to list the battles of that wave below it. Tap again to see all.</li><li><b>Points per city:</b> where the points come from. Tap a city and the bars show only its points.</li><li><b>All battles:</b> every city and every wave in one table.</li><li><b>Opened battle reports:</b> single reports with every defender of the city, the Vikings they defeated and their points.</li></ul><p>All times in UTC, as in the game. Data as of {stand}.</p>"
+      kHead: "Ranking", kSubP: "Top {n} players", kSubA: "top {n} alliances", kAl: "Alliances", kPl: "Players", kTop: "Top {n}", kStA: "{a} among alliances", kRank: "Rank {r}", kOut: "not in the top {n}", kStLead: "Lead", kStLeadS: "ahead of {n}", kStGap: "Behind", kStGapS: "behind {n}", kStN: "{a} in the top {n}", kStNS: "players", kByA: "Top {n} by alliance", kByAs: "players · their points", kFil: "Which players?", kFEvo: "{a} · {n}", kFAll: "All · {n}", kNoName: "(no name)", kNote: "Final standings of the in-game rankings, as shown after the event.", kNoteSum: "The game shows alliance points as a number of their own; it need not match the sum of the players. The {n} players of {t} in the top {p} have {s} points together, the alliance {a}.", ovP: "Rank {r} of all players", ovA: "{a}: rank {r} of the alliances", vHead: "History", vSub1: "1 event", vSubN: "{n} events", vLegA: "{a} (alliance)", vLegP: "{p} (player)", vLegO: "not in the top {n}", vTip: "{d}: {w} rank {r}", vTipOut: "{d}: {w} not in the top {n}", vCap: "Places of {a} among alliances and of {p} among players in {n} events", vSumA: "Alliance {a}: rank {r}", vSumAo: "Alliance {a}: not in the top {n}", vSumP: "{p}: rank {r}", vSumPo: "{p}: not in the top {n}", vTopEvo: "{a} in the top {n}: {l}", vNoEvo: "No {a} player in the top {n}", vNow: "current", vNote: "In the history the game shows only the top 10 of each event, without points. The dates are as the game lists them in its ranking history; the newest event comes from the ranking above.",
+      how: "<h3>What does Vikings show?</h3><p>The points of {p} in the alliance event <b>Viking Vengeance</b>, battle by battle. Plus the event rankings and the places of {a} and {p} in recent events. The numbers come from the in-game battle reports and rankings, which the admin enters after the event. You don't need to do anything: just reload the page to see the latest data.</p><h3>The event</h3><ul><li><b>{N} waves:</b> Vikings attack the alliance's cities, each wave stronger than the one before (Vikings Lv. 1 to {N}).</li><li><b>Hero waves</b> " + STAR + ": in waves {hero} a Viking Hero comes along. It only attacks members who are online. These waves bring far more points.</li><li><b>King waves</b> " + CROWN + ": in waves {king} the Viking King attacks only the alliance headquarters (HQ).</li></ul><h3>Level and troops</h3><p>Viking Vengeance comes in levels: the higher the level, the more Vikings and the more points. {lvl}How many Vikings came in a wave shows under the bars when you tap the wave. The number comes from the opened reports or from the table on <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; with ≈ it is extrapolated.</p><h3>Where do the points come from?</h3><p>Every defense you take part in gives points:</p><ul><li><b>Own city:</b> the city of {p}. By far the most points come from here.</li><li><b>Reinforcement:</b> troops in another member's city. Every reinforced city is a battle of its own. The reinforcers share at most half of the wave's points, depending on how much they add to the fight.</li><li><b>Alliance HQ:</b> defending the headquarters against the King.</li></ul><p>The battle reports only list battles {p} took part in, and only the points of {p}. What the other defenders got is only in the opened reports.</p><h3>Reading the page</h3><ul><li><b>Overview:</b> all points, how many battles were won and how the points split between own city, reinforcement and HQ.</li><li><b>Points per wave:</b> one bar per wave. Tap a bar to list the battles of that wave below it. Tap again to see all.</li><li><b>Points per city:</b> where the points come from. Tap a city and the bars show only its points.</li><li><b>All battles:</b> every city and every wave in one table.</li><li><b>Opened battle reports:</b> single reports with every defender of the city, the Vikings they defeated and their points.</li><li><b>Ranking:</b> the final standings in the game, with the best players and alliances. Tap “All” to see every player, not only those of {a}.</li><li><b>History:</b> the places of {a} and {p} in recent events. Below the dashed line means: not in the top 10. Tap a date to see the full top 10.</li></ul><p>All times in UTC, as in the game. Data as of {stand}.</p>"
     },
     fr: {
       lvl: "Niveau {n}", detTroops: "{a}{n} Vikings ({tier})", lvlHow: "Cet événement s’est joué au niveau {n}. ", lvlAbove: "C’est un niveau au-dessus du plus haut du tableau (niveau 20) ; aux niveaux élevés, chaque niveau apporte environ 40 % de Vikings en plus. ",
@@ -948,7 +1170,8 @@ var VK_CFG = (function () {
       bDef: "Défenseur", bKills: "Vaincus", bPts: "Points", bCity: "Ville", bSum: "Total",
       selW: "Vague {n} : {v} points", selT: "{n} : {v} points", selAll: "Toutes les vagues et villes",
       noData: "Pas encore de combats.",
-      how: "<h3>Que montre Vikings ?</h3><p>Les points de {p} pendant l’événement d’alliance <b>Vengeance viking</b>, combat par combat. Les chiffres viennent des rapports de combat du jeu, que l’admin saisit après l’événement. Tu n’as rien à faire : recharge simplement la page pour voir les dernières données.</p><h3>L’événement</h3><ul><li><b>{N} vagues :</b> des Vikings attaquent les villes de l’alliance, chaque vague plus forte que la précédente (Vikings niv. 1 à {N}).</li><li><b>Vagues de héros</b> " + STAR + " : dans les vagues {hero}, un héros viking arrive. Il n’attaque que les membres en ligne. Ces vagues rapportent bien plus de points.</li><li><b>Vagues du roi</b> " + CROWN + " : dans les vagues {king}, le roi viking n’attaque que le quartier général de l’alliance (QG).</li></ul><h3>Niveau et troupes</h3><p>La Vengeance viking se joue par niveaux : plus le niveau est haut, plus il y a de Vikings et de points. {lvl}Le nombre de Vikings d’une vague s’affiche sous les barres quand tu touches la vague. Il vient des rapports ouverts ou du tableau de <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a> ; avec ≈, il est extrapolé.</p><h3>D’où viennent les points ?</h3><p>Chaque défense à laquelle on participe rapporte des points :</p><ul><li><b>Sa ville :</b> la ville de {p}. C’est de loin là qu’il y a le plus de points.</li><li><b>Renfort :</b> des troupes dans la ville d’un autre membre. Chaque ville renforcée est un combat à part. Les renforts se partagent au plus la moitié des points de la vague, selon leur part dans le combat.</li><li><b>QG de l’alliance :</b> la défense du quartier général contre le roi.</li></ul><p>Les rapports de combat ne montrent que les combats auxquels {p} a participé, et seulement les points de {p}. Ce qu’ont obtenu les autres défenseurs n’apparaît que dans les rapports ouverts.</p><h3>Lire la page</h3><ul><li><b>Aperçu :</b> tous les points, combien de combats ont été gagnés et la répartition entre sa ville, les renforts et le QG.</li><li><b>Points par vague :</b> une barre par vague. Touche une barre pour voir les combats de cette vague en dessous. Touche à nouveau pour tout revoir.</li><li><b>Points par ville :</b> d’où viennent les points. Touche une ville et les barres ne montrent que ses points.</li><li><b>Tous les combats :</b> chaque ville et chaque vague dans un tableau.</li><li><b>Rapports de combat ouverts :</b> des rapports avec tous les défenseurs de la ville, les Vikings vaincus et leurs points.</li></ul><p>Toutes les heures en UTC, comme dans le jeu. Données du {stand}.</p>"
+      kHead: "Classement", kSubP: "Top {n} joueurs", kSubA: "top {n} alliances", kAl: "Alliances", kPl: "Joueurs", kTop: "Top {n}", kStA: "{a} parmi les alliances", kRank: "Rang {r}", kOut: "hors du top {n}", kStLead: "Avance", kStLeadS: "devant {n}", kStGap: "Retard", kStGapS: "sur {n}", kStN: "{a} dans le top {n}", kStNS: "joueurs", kByA: "Top {n} par alliance", kByAs: "joueurs · leurs points", kFil: "Quels joueurs ?", kFEvo: "{a} · {n}", kFAll: "Tous · {n}", kNoName: "(sans nom)", kNote: "Classements finaux du jeu, tels qu’ils s’affichent après l’événement.", kNoteSum: "Le jeu affiche les points d’alliance comme un chiffre à part ; il ne correspond pas forcément à la somme des joueurs. Les {n} joueurs de {t} dans le top {p} ont {s} points à eux tous, l’alliance {a}.", ovP: "Rang {r} parmi tous les joueurs", ovA: "{a} : rang {r} des alliances", vHead: "Historique", vSub1: "1 événement", vSubN: "{n} événements", vLegA: "{a} (alliance)", vLegP: "{p} (joueur)", vLegO: "hors du top {n}", vTip: "{d} : {w} au rang {r}", vTipOut: "{d} : {w} hors du top {n}", vCap: "Places de {a} parmi les alliances et de {p} parmi les joueurs sur {n} événements", vSumA: "Alliance {a} : rang {r}", vSumAo: "Alliance {a} : hors du top {n}", vSumP: "{p} : rang {r}", vSumPo: "{p} : hors du top {n}", vTopEvo: "{a} dans le top {n} : {l}", vNoEvo: "Aucun joueur de {a} dans le top {n}", vNow: "actuel", vNote: "Dans l’historique, le jeu ne montre que le top 10 de chaque événement, sans points. Les dates sont celles de l’historique des classements du jeu ; l’événement le plus récent vient du classement ci-dessus.",
+      how: "<h3>Que montre Vikings ?</h3><p>Les points de {p} pendant l’événement d’alliance <b>Vengeance viking</b>, combat par combat. Avec les classements de l’événement et les places de {a} et de {p} aux derniers événements. Les chiffres viennent des rapports de combat et des classements du jeu, que l’admin saisit après l’événement. Tu n’as rien à faire : recharge simplement la page pour voir les dernières données.</p><h3>L’événement</h3><ul><li><b>{N} vagues :</b> des Vikings attaquent les villes de l’alliance, chaque vague plus forte que la précédente (Vikings niv. 1 à {N}).</li><li><b>Vagues de héros</b> " + STAR + " : dans les vagues {hero}, un héros viking arrive. Il n’attaque que les membres en ligne. Ces vagues rapportent bien plus de points.</li><li><b>Vagues du roi</b> " + CROWN + " : dans les vagues {king}, le roi viking n’attaque que le quartier général de l’alliance (QG).</li></ul><h3>Niveau et troupes</h3><p>La Vengeance viking se joue par niveaux : plus le niveau est haut, plus il y a de Vikings et de points. {lvl}Le nombre de Vikings d’une vague s’affiche sous les barres quand tu touches la vague. Il vient des rapports ouverts ou du tableau de <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a> ; avec ≈, il est extrapolé.</p><h3>D’où viennent les points ?</h3><p>Chaque défense à laquelle on participe rapporte des points :</p><ul><li><b>Sa ville :</b> la ville de {p}. C’est de loin là qu’il y a le plus de points.</li><li><b>Renfort :</b> des troupes dans la ville d’un autre membre. Chaque ville renforcée est un combat à part. Les renforts se partagent au plus la moitié des points de la vague, selon leur part dans le combat.</li><li><b>QG de l’alliance :</b> la défense du quartier général contre le roi.</li></ul><p>Les rapports de combat ne montrent que les combats auxquels {p} a participé, et seulement les points de {p}. Ce qu’ont obtenu les autres défenseurs n’apparaît que dans les rapports ouverts.</p><h3>Lire la page</h3><ul><li><b>Aperçu :</b> tous les points, combien de combats ont été gagnés et la répartition entre sa ville, les renforts et le QG.</li><li><b>Points par vague :</b> une barre par vague. Touche une barre pour voir les combats de cette vague en dessous. Touche à nouveau pour tout revoir.</li><li><b>Points par ville :</b> d’où viennent les points. Touche une ville et les barres ne montrent que ses points.</li><li><b>Tous les combats :</b> chaque ville et chaque vague dans un tableau.</li><li><b>Rapports de combat ouverts :</b> des rapports avec tous les défenseurs de la ville, les Vikings vaincus et leurs points.</li><li><b>Classement :</b> le classement final du jeu, avec les meilleurs joueurs et alliances. Touche « Tous » pour voir tous les joueurs, pas seulement ceux de {a}.</li><li><b>Historique :</b> les places de {a} et de {p} aux derniers événements. Sous la ligne pointillée : hors du top 10. Touche une date pour voir tout le top 10.</li></ul><p>Toutes les heures en UTC, comme dans le jeu. Données du {stand}.</p>"
     },
     es: {
       lvl: "Nivel {n}", detTroops: "{a}{n} vikingos ({tier})", lvlHow: "Este evento se jugó en el nivel {n}. ", lvlAbove: "Es un nivel por encima del más alto de la tabla (nivel 20); en los niveles altos, cada nivel trae alrededor de un 40 % más de vikingos. ",
@@ -991,7 +1214,8 @@ var VK_CFG = (function () {
       bDef: "Defensor", bKills: "Derrotados", bPts: "Puntos", bCity: "Ciudad", bSum: "Total",
       selW: "Oleada {n}: {v} puntos", selT: "{n}: {v} puntos", selAll: "Todas las oleadas y ciudades",
       noData: "Todavía no hay batallas.",
-      how: "<h3>¿Qué muestra Vikings?</h3><p>Los puntos de {p} en el evento de alianza <b>Venganza vikinga</b>, batalla a batalla. Las cifras vienen de los informes de batalla del juego, que el admin introduce después del evento. No tienes que hacer nada: vuelve a cargar la página para ver los datos más recientes.</p><h3>El evento</h3><ul><li><b>{N} oleadas:</b> los vikingos atacan las ciudades de la alianza, cada oleada más fuerte que la anterior (vikingos nv. 1 a {N}).</li><li><b>Oleadas de héroe</b> " + STAR + ": en las oleadas {hero} llega un héroe vikingo. Solo ataca a los miembros conectados. Estas oleadas dan muchos más puntos.</li><li><b>Oleadas del rey</b> " + CROWN + ": en las oleadas {king} el rey vikingo solo ataca el cuartel general de la alianza.</li></ul><h3>Nivel y tropas</h3><p>La Venganza vikinga tiene niveles: cuanto más alto el nivel, más vikingos y más puntos. {lvl}Cuántos vikingos llegaron en una oleada aparece bajo las barras al tocar la oleada. La cifra viene de los informes abiertos o de la tabla de <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; con ≈ está extrapolada.</p><h3>¿De dónde vienen los puntos?</h3><p>Cada defensa en la que participas da puntos:</p><ul><li><b>Ciudad propia:</b> la ciudad de {p}. Aquí es, con diferencia, donde hay más puntos.</li><li><b>Refuerzo:</b> tropas en la ciudad de otro miembro. Cada ciudad reforzada es una batalla aparte. Los refuerzos se reparten como mucho la mitad de los puntos de la oleada, según lo que aporten al combate.</li><li><b>Cuartel de la alianza:</b> la defensa del cuartel general contra el rey.</li></ul><p>Los informes de batalla solo muestran las batallas en las que participó {p}, y solo los puntos de {p}. Lo que obtuvieron los demás defensores solo aparece en los informes abiertos.</p><h3>Cómo leer la página</h3><ul><li><b>Resumen:</b> todos los puntos, cuántas batallas se ganaron y cómo se reparten entre ciudad propia, refuerzo y cuartel.</li><li><b>Puntos por oleada:</b> una barra por oleada. Toca una barra para ver debajo las batallas de esa oleada. Vuelve a tocar para ver todas.</li><li><b>Puntos por ciudad:</b> de dónde vienen los puntos. Toca una ciudad y las barras solo muestran sus puntos.</li><li><b>Todas las batallas:</b> cada ciudad y cada oleada en una tabla.</li><li><b>Informes de batalla abiertos:</b> informes con todos los defensores de la ciudad, los vikingos derrotados y sus puntos.</li></ul><p>Todas las horas en UTC, como en el juego. Datos del {stand}.</p>"
+      kHead: "Clasificación", kSubP: "Top {n} jugadores", kSubA: "top {n} alianzas", kAl: "Alianzas", kPl: "Jugadores", kTop: "Top {n}", kStA: "{a} entre las alianzas", kRank: "Puesto {r}", kOut: "fuera del top {n}", kStLead: "Ventaja", kStLeadS: "sobre {n}", kStGap: "Desventaja", kStGapS: "respecto a {n}", kStN: "{a} en el top {n}", kStNS: "jugadores", kByA: "Top {n} por alianza", kByAs: "jugadores · sus puntos", kFil: "¿Qué jugadores?", kFEvo: "{a} · {n}", kFAll: "Todos · {n}", kNoName: "(sin nombre)", kNote: "Clasificación final del juego, tal como se muestra después del evento.", kNoteSum: "El juego muestra los puntos de alianza como una cifra aparte; no tiene por qué coincidir con la suma de los jugadores. Los {n} jugadores de {t} en el top {p} suman {s} puntos, la alianza {a}.", ovP: "Puesto {r} entre todos los jugadores", ovA: "{a}: puesto {r} de las alianzas", vHead: "Historial", vSub1: "1 evento", vSubN: "{n} eventos", vLegA: "{a} (alianza)", vLegP: "{p} (jugador)", vLegO: "fuera del top {n}", vTip: "{d}: {w} en el puesto {r}", vTipOut: "{d}: {w} fuera del top {n}", vCap: "Puestos de {a} entre las alianzas y de {p} entre los jugadores en {n} eventos", vSumA: "Alianza {a}: puesto {r}", vSumAo: "Alianza {a}: fuera del top {n}", vSumP: "{p}: puesto {r}", vSumPo: "{p}: fuera del top {n}", vTopEvo: "{a} en el top {n}: {l}", vNoEvo: "Ningún jugador de {a} en el top {n}", vNow: "actual", vNote: "En el historial, el juego solo muestra el top 10 de cada evento, sin puntos. Las fechas son las del historial de clasificaciones del juego; el evento más reciente viene de la clasificación de arriba.",
+      how: "<h3>¿Qué muestra Vikings?</h3><p>Los puntos de {p} en el evento de alianza <b>Venganza vikinga</b>, batalla a batalla. Además, las clasificaciones del evento y los puestos de {a} y {p} en los últimos eventos. Las cifras vienen de los informes de batalla y las clasificaciones del juego, que el admin introduce después del evento. No tienes que hacer nada: vuelve a cargar la página para ver los datos más recientes.</p><h3>El evento</h3><ul><li><b>{N} oleadas:</b> los vikingos atacan las ciudades de la alianza, cada oleada más fuerte que la anterior (vikingos nv. 1 a {N}).</li><li><b>Oleadas de héroe</b> " + STAR + ": en las oleadas {hero} llega un héroe vikingo. Solo ataca a los miembros conectados. Estas oleadas dan muchos más puntos.</li><li><b>Oleadas del rey</b> " + CROWN + ": en las oleadas {king} el rey vikingo solo ataca el cuartel general de la alianza.</li></ul><h3>Nivel y tropas</h3><p>La Venganza vikinga tiene niveles: cuanto más alto el nivel, más vikingos y más puntos. {lvl}Cuántos vikingos llegaron en una oleada aparece bajo las barras al tocar la oleada. La cifra viene de los informes abiertos o de la tabla de <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; con ≈ está extrapolada.</p><h3>¿De dónde vienen los puntos?</h3><p>Cada defensa en la que participas da puntos:</p><ul><li><b>Ciudad propia:</b> la ciudad de {p}. Aquí es, con diferencia, donde hay más puntos.</li><li><b>Refuerzo:</b> tropas en la ciudad de otro miembro. Cada ciudad reforzada es una batalla aparte. Los refuerzos se reparten como mucho la mitad de los puntos de la oleada, según lo que aporten al combate.</li><li><b>Cuartel de la alianza:</b> la defensa del cuartel general contra el rey.</li></ul><p>Los informes de batalla solo muestran las batallas en las que participó {p}, y solo los puntos de {p}. Lo que obtuvieron los demás defensores solo aparece en los informes abiertos.</p><h3>Cómo leer la página</h3><ul><li><b>Resumen:</b> todos los puntos, cuántas batallas se ganaron y cómo se reparten entre ciudad propia, refuerzo y cuartel.</li><li><b>Puntos por oleada:</b> una barra por oleada. Toca una barra para ver debajo las batallas de esa oleada. Vuelve a tocar para ver todas.</li><li><b>Puntos por ciudad:</b> de dónde vienen los puntos. Toca una ciudad y las barras solo muestran sus puntos.</li><li><b>Todas las batallas:</b> cada ciudad y cada oleada en una tabla.</li><li><b>Informes de batalla abiertos:</b> informes con todos los defensores de la ciudad, los vikingos derrotados y sus puntos.</li><li><b>Clasificación:</b> la clasificación final del juego, con los mejores jugadores y alianzas. Toca «Todos» para ver a todos los jugadores, no solo los de {a}.</li><li><b>Historial:</b> los puestos de {a} y {p} en los últimos eventos. Debajo de la línea discontinua significa: fuera del top 10. Toca una fecha para ver el top 10 completo.</li></ul><p>Todas las horas en UTC, como en el juego. Datos del {stand}.</p>"
     }
   };
   let LANG = (() => { const s = lsGet('crowth:lang'); if (s && Object.prototype.hasOwnProperty.call(I18N, s)) return s; const m = /^(de|fr|es)\b/i.exec(navigator.language || ''); return m ? m[1].toLowerCase() : 'en'; })();
@@ -1057,7 +1281,9 @@ var VK_CFG = (function () {
        events:[{ date:"JJJJ-MM-TT", start:"…Z" (erste Welle), waves:20, heroWaves:[7,14,17], kingWaves:[10,20],
          logs:[{ player, battles:[{w, t, p}], reports:[{w, at, t, xy:[x,y], enemy, won, def:[[Name, besiegt, Punkte], …]}] }] }] }
      Ein Log = die Kampfberichte eines Spielers: jeder Kampf, an dem er beteiligt war, mit seinen Punkten.
-     Die Stadt "HQ" ist das Allianz-Hauptquartier. Ein verlorener Kampf hat "won": false. */
+     Die Stadt "HQ" ist das Allianz-Hauptquartier. Ein verlorener Kampf hat "won": false.
+     Optional je Event: ranking:{ players:[[Tag, Name, Punkte], …] (Platz 1, 2, …), alliances:[[Tag, Name, Punkte], …] } = der Endstand im Spiel.
+     Optional oben: history:[{ date, alliances:[[Tag, Name], …], players:[[Tag, Name], …] }] = „Historischer Rang“ im Spiel (je Datum die Top 10, ohne Punkte). */
   /* Wikinger je Welle und Stufe (Stufe 1–20, Wellen 1–20) und die Truppenstufe je Welle, nach kingshotdata.com (Viking Vengeance Level Stats).
      Über Stufe 20 hochgerechnet: In den hohen Stufen bringt jede Stufe das 1,3975-Fache (Stufe 20 → 21 passt auf ±0,01 % zu den Berichten vom 15.12.2026). */
   const TROOPS = [[300,546,840,1271,1895,2572,3657,4749,5885,7704,9477,12145,16223,22535,38966,62051,89972,124908,173601,241494],[332,609,937,1417,2118,2874,4085,5309,6578,8609,10594,13576,18135,25192,43560,69368,100587,139645,194081,269986],[371,681,1045,1585,2367,3212,4566,5935,7353,9627,11843,15176,20274,28166,48703,77557,112457,156124,216984,301846],[417,761,1169,1772,2647,3592,5108,6635,8221,10763,13242,16970,22666,31489,54449,86708,125727,174545,242590,337463],[466,851,1309,1983,2958,4015,5708,7418,9190,12032,14805,18970,25342,35206,60875,96941,140563,195142,271216,377285],[523,952,1463,2217,3309,4489,6385,8292,10276,13454,16551,21212,28332,39359,68057,108379,157149,218168,303221,421806],[583,1065,1637,2479,3699,5021,7137,9272,11487,15040,18505,23713,31678,44004,76089,121168,175693,243913,339002,471579],[651,1190,1830,2772,4136,5612,7982,10367,12847,16816,20688,26512,35415,49197,85067,135467,196424,272696,379002,527225],[728,1331,2048,3099,4624,6274,8923,11590,14361,18801,23131,29639,39594,55002,95106,151450,219604,304873,423725,589439],[814,1488,2291,3465,5170,7015,9976,12958,16055,21021,25860,33138,44269,61493,106330,169322,245516,340850,473725,658991],[912,1664,2560,3873,5779,7844,11154,14487,17952,23501,28911,37049,49492,68749,118875,189305,274488,381070,529624,736753],[1142,2080,3200,4844,7225,9805,13942,18107,22439,29374,36137,46310,61860,85931,148587,236616,343090,476309,661990,920889],[1596,2908,4471,6769,10096,13703,19485,25305,31359,41048,50499,64716,86445,120082,207638,330652,479438,665602,925077,1286864],[2232,4064,6252,9462,14111,19150,27229,35363,43818,57366,70570,90435,120801,167806,290156,462059,669976,930124,1292717,1798282],[3119,5681,8737,13222,19718,26760,38050,49416,61235,80165,98615,126376,168812,234495,405472,645690,936234,1299773,1806463,2512949],[4360,7938,12211,18477,27554,37397,53175,69055,85572,112022,137806,176601,235900,327687,566613,902299,1308308,1816323,2524381,3511635],[6092,11093,17066,25823,38506,52260,74306,96500,119580,156544,192574,246786,329652,457915,791797,1260888,1828251,2538156,3527611,4907212],[8516,15503,23848,36088,53809,73030,103839,134850,167105,218760,269105,344863,460663,639897,1106468,1761985,2554825,3546860,4929536,6857412],[11902,21664,33330,50431,75194,102056,145108,188443,233517,305697,376052,481917,643737,894204,1546195,2462225,3570151,4956435,6888610,9582651],[16632,30274,46576,70474,105077,142615,202778,263332,326323,427188,525503,673443,899570,1249574,2160678,3440751,4988986,6926200,9626247,13390944]];
@@ -1067,6 +1293,39 @@ var VK_CFG = (function () {
     for (const l of ev.logs) for (const r of l.R) if (r.w === w && r.enemy) return { n: r.enemy, est: false };
     if (!ev.level || ev.N !== 20) return null;
     return ev.level <= 20 ? { n: TROOPS[ev.level - 1][w - 1], est: false } : { n: Math.round(TROOPS[19][w - 1] * Math.pow(GROW, ev.level - 20)), est: true };
+  }
+  const tagOf = (v) => cleanName(v).replace(/^\[|\]$/g, '').trim().slice(0, 8);
+  // rows of a ranking: [tag, name] or [tag, name, points]; the order is the rank
+  function rankRows(a, pts, where, W) {
+    const out = []; let bad = 0;
+    (Array.isArray(a) ? a : []).slice(0, 500).forEach((x) => {
+      const tg = tagOf(Array.isArray(x) ? x[0] : ''), n = cleanName(Array.isArray(x) ? x[1] : ''), p = Number(Array.isArray(x) ? x[2] : NaN);
+      if (!tg && !n) { bad++; return; }
+      if (pts && !(Number.isFinite(p) && p >= 0)) { bad++; return; }
+      out.push(pts ? { tag: tg, n: n, p: Math.round(p) } : { tag: tg, n: n });
+    });
+    if (bad) W.push(where + ': ' + bad + (bad === 1 ? ' Zeile ist' : ' Zeilen sind') + ' fehlerhaft und ' + (bad === 1 ? 'wurde' : 'wurden') + ' übersprungen.');
+    if (pts && out.some((x, i) => i && x.p > out[i - 1].p)) { out.sort((x, y) => y.p - x.p); W.push(where + ': Die Zeilen waren nicht nach Punkten sortiert; die Seite hat sie sortiert.'); }
+    return out;
+  }
+  function normRanking(r, date, W) {
+    if (r == null) return null;
+    if (typeof r !== 'object' || Array.isArray(r)) { W.push('Event ' + date + ': Die Rangliste ist ungültig und wurde weggelassen.'); return null; }
+    const P = rankRows(r.players, true, 'Event ' + date + ', Rangliste Spieler', W), A = rankRows(r.alliances, true, 'Event ' + date + ', Rangliste Allianzen', W);
+    return P.length || A.length ? { P: P, A: A } : null;
+  }
+  function normHistory(a, W) {
+    const H = [], seen = new Set();
+    if (a != null && !Array.isArray(a)) { W.push('„history“ ist keine Liste und wurde weggelassen.'); return H; }
+    (a || []).forEach((h, i) => {
+      const date = str(h && h.date);
+      if (!isDay(date)) { W.push('Verlauf Nr. ' + (i + 1) + ': Das Datum fehlt oder ist ungültig (JJJJ-MM-TT); übersprungen.'); return; }
+      if (seen.has(date)) { W.push('Verlauf: Der ' + date + ' steht doppelt; der zweite Eintrag wurde übersprungen.'); return; }
+      const A = rankRows(h.alliances, false, 'Verlauf ' + date + ', Allianzen', W), P = rankRows(h.players, false, 'Verlauf ' + date + ', Spieler', W);
+      if (!A.length && !P.length) { W.push('Verlauf ' + date + ': keine Plätze; übersprungen.'); return; }
+      seen.add(date); H.push({ date: date, A: A, P: P });
+    });
+    return H.sort((x, y) => (x.date < y.date ? 1 : -1));
   }
   const waveList = (a, N) => (Array.isArray(a) ? Array.from(new Set(a.map(Number).filter((x) => Number.isInteger(x) && x >= 1 && x <= N))).sort((x, y) => x - y) : []);
   function normalize(raw) {
@@ -1112,13 +1371,13 @@ var VK_CFG = (function () {
       });
       if (!logs.length) { W.push('Das Event vom ' + date + ' hat keine Kämpfe; übersprungen.'); return; }
       seen.add(date);
-      EV.push({ date: date, start: Number.isFinite(st) ? st : dayT(date), hasStart: Number.isFinite(st), level: lv, N: N, hero: hero, king: king, logs: logs });
+      EV.push({ date: date, start: Number.isFinite(st) ? st : dayT(date), hasStart: Number.isFinite(st), level: lv, N: N, hero: hero, king: king, logs: logs, rk: normRanking(e.ranking, date, W) });
     });
     if (!EV.length) throw new Error('Die Datei enthält kein gültiges Event.');
     EV.sort((a, b) => (a.date < b.date ? -1 : 1));
     const lu = parseIso(raw.lastUpdated);
     if (!Number.isFinite(lu)) W.push('„lastUpdated“ fehlt oder ist ungültig; als Stand gilt der Beginn des neuesten Events.');
-    return { data: { lastUpdated: (Number.isFinite(lu) ? lu : EV[EV.length - 1].start) * 1000, alliance: cleanName(raw.alliance).slice(0, 8) || 'EVO', source: str(raw.source).slice(0, 120), note: str(raw.note).slice(0, 400), EV: EV }, warnings: W };
+    return { data: { lastUpdated: (Number.isFinite(lu) ? lu : EV[EV.length - 1].start) * 1000, alliance: cleanName(raw.alliance).slice(0, 8) || 'EVO', source: str(raw.source).slice(0, 120), note: str(raw.note).slice(0, 400), EV: EV, H: normHistory(raw.history, W) }, warnings: W };
   }
   function toJSON(d) {
     const q = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
@@ -1140,9 +1399,24 @@ var VK_CFG = (function () {
         }
         L.push('        }' + (j < e.logs.length - 1 ? ',' : ''));
       });
-      L.push('      ]', '    }' + (i < d.EV.length - 1 ? ',' : ''));
+      L.push('      ]' + (e.rk ? ',' : ''));
+      if (e.rk) {
+        const parts = [['players', e.rk.P], ['alliances', e.rk.A]].filter((x) => x[1].length);
+        L.push('      "ranking": {');
+        parts.forEach((x, k) => { L.push('        "' + x[0] + '": ['); x[1].forEach((r, j) => L.push('          ' + q([r.tag, r.n, r.p]) + (j < x[1].length - 1 ? ',' : ''))); L.push('        ]' + (k < parts.length - 1 ? ',' : '')); });
+        L.push('      }');
+      }
+      L.push('    }' + (i < d.EV.length - 1 ? ',' : ''));
     });
-    L.push('  ]', '}');
+    const H = d.H || [];
+    L.push('  ]' + (H.length ? ',' : ''));
+    if (H.length) {
+      L.push('  "history": [');
+      H.forEach((h, k) => { const o = { date: h.date }; if (h.A.length) o.alliances = h.A.map((x) => [x.tag, x.n]); if (h.P.length) o.players = h.P.map((x) => [x.tag, x.n]);
+        L.push('    ' + q(o) + (k < H.length - 1 ? ',' : '')); });
+      L.push('  ]');
+    }
+    L.push('}');
     return L.join('\n') + '\n';
   }
 
@@ -1151,9 +1425,9 @@ var VK_CFG = (function () {
   const LS_CACHE = 'vikings:cache:v1:' + (() => { try { return DATA_URL ? new URL(DATA_URL, location.href).href : ''; } catch (e) { return DATA_URL; } })();
   const S = { mode: 'loading', data: null, warnings: [], error: '', err: null, fetchedAt: 0, lastTry: 0, busy: false, preview: false, live: null, sig: '' };
   let FB = null, D = null, MC = new Map();
-  let ST = { ev: '', lg: '', w: 0, tg: null };
+  let ST = { ev: '', lg: '', w: 0, tg: null, rf: 'evo' };
   try { const v = JSON.parse(lsGet(VIEW_KEY) || 'null');
-    if (v && typeof v === 'object') ST = { ev: isDay(v.ev) ? v.ev : '', lg: typeof v.lg === 'string' ? v.lg.slice(0, 64) : '', w: Number.isInteger(v.w) && v.w >= 0 && v.w < 100 ? v.w : 0, tg: typeof v.tg === 'string' ? v.tg.slice(0, 64) : null }; } catch (e) { /* alter Zustand: egal */ }
+    if (v && typeof v === 'object') ST = { ev: isDay(v.ev) ? v.ev : '', lg: typeof v.lg === 'string' ? v.lg.slice(0, 64) : '', w: Number.isInteger(v.w) && v.w >= 0 && v.w < 100 ? v.w : 0, tg: typeof v.tg === 'string' ? v.tg.slice(0, 64) : null, rf: v.rf === 'all' ? 'all' : 'evo' }; } catch (e) { /* alter Zustand: egal */ }
   const save = () => lsSet(VIEW_KEY, JSON.stringify(ST));
   const curEv = () => D.EV.find((e) => e.date === ST.ev) || D.EV[D.EV.length - 1];
   const curLg = () => { const e = curEv(); return e.logs.find((l) => flat(l.p) === ST.lg) || e.logs[0]; };
@@ -1210,7 +1484,7 @@ var VK_CFG = (function () {
     const parts = [['o', m.own], ['a', m.ally], ['h', m.hq]].filter((x) => x[1] > 0);
     const won = m.n === 1 && m.won === 1 ? t('one') : m.won === m.n ? t('allWon', { n: fmtF(m.n) }) : t('someWon', { n: fmtF(m.n), w: fmtF(m.won) });
     const avg = m.total / m.n;
-    host.innerHTML = '<div class="gw-res"><div class="gw-big"><b>' + fmtF(m.total) + '</b><span class="gw-p">' + esc(t('pts')) + '</span></div><div class="gw-sub">' + esc(won) + '</div>' +
+    host.innerHTML = '<div class="gw-res"><div class="gw-big"><b>' + fmtF(m.total) + '</b><span class="gw-p">' + esc(t('pts')) + '</span></div><div class="gw-sub">' + esc(won) + '</div>' + rankPills(ev, lg) +
       '<div class="vk-sh" aria-hidden="true">' + parts.map((x) => '<i class="' + x[0] + '" style="width:' + pct(x[1], m.total).toFixed(2) + '%"></i>').join('') + '</div>' +
       '<ul class="vk-shl">' + parts.map((x) => '<li><i class="vk-sw ' + x[0] + '" aria-hidden="true"></i><span>' + esc(kindName(x[0])) + '</span><b>' + fmtF(x[1]) + '</b><small>' + fmtP(pct(x[1], m.total)) + '</small></li>').join('') + '</ul></div>' +
       '<dl class="vk-stats">' +
@@ -1307,13 +1581,146 @@ var VK_CFG = (function () {
         '</tbody><tfoot><tr><td>' + esc(t('bSum')) + '</td><td>' + fmtF(kills) + '</td><td>' + fmtF(pts) + '</td></tr></tfoot></table></article>';
     }).join('') + '</div>';
   }
+  /* ---------- Ranglisten und Verlauf ---------- */
+  const ours = (x) => x.tag.toLowerCase() === D.alliance.toLowerCase();
+  const isMe = (x, lg) => ours(x) && flat(x.n) === flat(lg.p);
+  const rkOf = (list, f) => { const i = list.findIndex(f); return i + 1; };
+  const tagTxt = (tg) => (tg ? '[' + tg + ']' : '');
+  const pName = (x) => x.n || t('kNoName');
+  // alliance names by tag, from every ranking we have
+  function allyNames() { const m = {}; D.EV.forEach((e) => { if (e.rk) e.rk.A.forEach((x) => { if (x.n) m[x.tag.toLowerCase()] = x.n; }); }); D.H.forEach((h) => h.A.forEach((x) => { if (x.n && !m[x.tag.toLowerCase()]) m[x.tag.toLowerCase()] = x.n; })); return m; }
+  function rankPills(ev, lg) {
+    if (!ev.rk) return '';
+    const pr = rkOf(ev.rk.P, (x) => isMe(x, lg)), ar = rkOf(ev.rk.A, ours), h = [];
+    if (pr) h.push('<a class="pill" href="#kCard">' + esc(t('ovP', { r: pr })) + '</a>');
+    if (ar) h.push('<a class="pill" href="#kCard">' + esc(t('ovA', { a: D.alliance, r: ar })) + '</a>');
+    return h.length ? '<p class="vk-rkp">' + h.join('') + '</p>' : '';
+  }
+  const tagBadge = (tg, ev) => (ev ? '<span class="vk-tb vk-hq" aria-hidden="true"></span>' : '<span class="vk-tb" aria-hidden="true">' + esc(tg || '?') + '</span>');
+  function renderRanking() {
+    const ev = curEv(), lg = curLg(), card = $('kCard'), rk = ev.rk;
+    card.hidden = !rk; if (!rk) { $('kBody').innerHTML = ''; return; }
+    const P = rk.P, A = rk.A, names = allyNames(), al = D.alliance;
+    $('kSub').textContent = [P.length ? t('kSubP', { n: P.length }) : '', A.length ? t('kSubA', { n: A.length }) : ''].filter(Boolean).join(' · ');
+    const mine = P.filter(ours), me = P.find((x) => isMe(x, lg)), ar = rkOf(A, ours);
+    // four key figures
+    const st = [];
+    if (A.length) {
+      st.push([t('kStA', { a: al }), ar ? t('kRank', { r: ar }) : '–', ar ? fmtF(A[ar - 1].p) + ' ' + t('pts') : t('kOut', { n: A.length })]);
+      if (ar === 1 && A[1]) st.push([t('kStLead'), fmtF(A[0].p - A[1].p), t('kStLeadS', { n: tagTxt(A[1].tag) + ' ' + A[1].n })]);
+      else if (ar > 1) st.push([t('kStGap'), fmtF(A[0].p - A[ar - 1].p), t('kStGapS', { n: tagTxt(A[0].tag) + ' ' + A[0].n })]);
+    }
+    if (P.length) {
+      st.push([t('kStN', { a: al, n: P.length }), String(mine.length), t('kStNS')]);
+      st.push([lg.p, me ? t('kRank', { r: P.indexOf(me) + 1 }) : '–', me ? fmtF(me.p) + ' ' + t('pts') : t('kOut', { n: P.length })]);
+    }
+    let h = '<dl class="vk-stats vk-kst">' + st.map((x) => '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>').join('') + '</dl><div class="vk-two">';
+    if (A.length) {
+      const mx = A[0].p || 1;
+      h += '<div class="vk-kc"><div class="vk-dh"><h3>' + esc(t('kAl')) + '</h3><span>' + esc(t('kTop', { n: A.length })) + '</span></div>' +
+        A.map((x, i) => { const e = ours(x); return '<div class="gw-row vk-kr' + (e ? ' me' : '') + '"><span class="gw-rk">' + (i + 1) + '</span>' + tagBadge(x.tag, e) +
+          '<span class="vk-n gw-rn"><b>' + esc(x.n || tagTxt(x.tag)) + '</b><small>' + esc(tagTxt(x.tag)) + '</small></span><span class="vk-v"><b>' + fmtF(x.p) + '</b></span>' +
+          '<i class="gw-bar' + (e ? '' : ' mu') + '" style="' + barW(x.p / mx, 74) + '" aria-hidden="true"></i></div>'; }).join('');
+      if (P.length) {
+        const by = new Map(); P.forEach((x) => { const k = x.tag.toLowerCase(); let o = by.get(k); if (!o) by.set(k, (o = { tag: x.tag, c: 0, p: 0 })); o.c++; o.p += x.p; });
+        const G = Array.from(by.values()).sort((a, b) => b.c - a.c || b.p - a.p), gm = G[0].c;
+        h += '<div class="vk-dh vk-dh2"><h3>' + esc(t('kByA', { n: P.length })) + '</h3><span>' + esc(t('kByAs')) + '</span></div>' +
+          G.map((g) => { const e = ours(g); return '<div class="gw-row vk-kr' + (e ? ' me' : '') + '">' + tagBadge(g.tag, e) +
+            '<span class="vk-n gw-rn"><b>' + esc(names[g.tag.toLowerCase()] || tagTxt(g.tag)) + '</b><small>' + esc(tagTxt(g.tag)) + '</small></span><span class="vk-v"><b>' + g.c + '</b><small>' + fmtC(g.p) + '</small></span>' +
+            '<i class="gw-bar' + (e ? '' : ' mu') + '" style="' + barW(g.c / gm, 50) + '" aria-hidden="true"></i></div>'; }).join('');
+        // the alliance score is counted on its own: say so when the players of one alliance have more than the alliance itself
+        const over = G.map((g) => ({ g: g, a: A.find((x) => x.tag.toLowerCase() === g.tag.toLowerCase()) })).filter((x) => x.a && x.g.p > x.a.p).sort((x, y) => y.g.p / y.a.p - x.g.p / x.a.p)[0];
+        if (over) h += '<p class="vk-note">' + esc(t('kNoteSum', { n: over.g.c, t: tagTxt(over.g.tag), p: P.length, s: fmtF(over.g.p), a: fmtF(over.a.p) })) + '</p>';
+      }
+      h += '</div>';
+    }
+    if (P.length) {
+      const all = ST.rf === 'all' || !mine.length, rows = all ? P : mine, mx = P[0].p || 1;
+      h += '<div class="vk-kc"><div class="vk-dh"><h3>' + esc(t('kPl')) + '</h3><span>' + esc(t('kTop', { n: P.length })) + '</span></div>' +
+        (mine.length ? '<div class="vk-seg" role="group" aria-label="' + esc(t('kFil')) + '"><button type="button" data-rf="evo" data-f="rf:evo" aria-pressed="' + !all + '">' + esc(t('kFEvo', { a: al, n: mine.length })) + '</button>' +
+          '<button type="button" data-rf="all" data-f="rf:all" aria-pressed="' + all + '">' + esc(t('kFAll', { n: P.length })) + '</button></div>' : '') +
+        '<div class="vk-kl' + (all && rows.length > 30 ? ' cap' : '') + '">' + rows.map((x) => { const i = P.indexOf(x), e = ours(x), m = isMe(x, lg), an = names[x.tag.toLowerCase()];
+          return '<div class="gw-row vk-kr' + (m ? ' me' : all && e ? ' ev' : '') + '"><span class="gw-rk">' + (i + 1) + '</span>' + (e ? av(x.n, 32) : ini(initial(x.n || x.tag), 32)) +
+            '<span class="vk-n gw-rn"><b' + (x.n ? '' : ' class="vk-nn"') + '>' + esc(pName(x)) + '</b><small>' + esc(tagTxt(x.tag) + (an ? ' ' + an : '')) + '</small></span><span class="vk-v"><b>' + fmtF(x.p) + '</b></span>' +
+            '<i class="gw-bar' + (e ? '' : ' mu') + '" style="' + barW(x.p / mx, 74) + '" aria-hidden="true"></i></div>'; }).join('') + '</div></div>';
+    }
+    h += '</div><p class="vk-note">' + esc(t('kNote')) + '</p>';
+    $('kBody').innerHTML = h;
+  }
+  // one row per event with a ranking: our alliance's place, the log player's place, the full top 10
+  function histRows(lg) {
+    const rows = [];
+    D.EV.forEach((e) => { if (e.rk) rows.push({ date: e.date, now: true, A: e.rk.A.slice(0, 10), P: e.rk.P.slice(0, 10), pts: true }); });
+    D.H.forEach((h) => { if (rows.some((r) => r.now && (r.date === h.date || dayOf(dayT(r.date) + 86400) === h.date))) return; rows.push({ date: h.date, now: false, A: h.A, P: h.P, pts: false }); });
+    rows.sort((a, b) => (a.date < b.date ? 1 : -1));
+    rows.forEach((r) => { r.aR = r.A.length ? rkOf(r.A, ours) : null; r.pR = r.P.length ? rkOf(r.P, (x) => isMe(x, lg)) : null; r.evo = r.P.map((x, i) => [x, i + 1]).filter((y) => ours(y[0])); });
+    if (rows.length) rows[0].last = rows[0].now;
+    return rows;
+  }
+  const dShort = (d) => dtf('dm', { day: 'numeric', month: 'numeric' }).format(new Date(dayT(d) * 1000));
+  // the places over time: one line for our alliance, one for the player; below the dashed line = not in the top 10
+  function bumpSvg(rows, lg, wd) {
+    const R = rows.slice().reverse(), n = R.length, big = wd >= 560, lim = 10;
+    const L = 30, RM = big ? 104 : 18, T = 10, step = wd >= 420 ? 18 : 16, ph = step * (lim - 1), gap = 20, B = 26;
+    const yOut = T + ph + gap, H = yOut + 10 + B, pw = Math.max(40, wd - L - RM), dx = n > 1 ? pw / (n - 1) : 0;
+    const X = (i) => L + (n > 1 ? i * dx : pw / 2), Y = (r) => (r > 0 ? T + (r - 1) * step : yOut);
+    const S2 = [{ c: 's1', name: t('vLegA', { a: D.alliance }), who: D.alliance, v: R.map((r) => r.aR) }, { c: 's2', name: t('vLegP', { p: lg.p }), who: lg.p, v: R.map((r) => r.pR) }];
+    let g = '';
+    R.forEach((r, i) => { if (r.last) g += '<rect class="now" x="' + (X(i) - Math.max(9, Math.min(16, dx / 2))).toFixed(1) + '" y="' + (T - 8) + '" width="' + (2 * Math.max(9, Math.min(16, dx / 2))).toFixed(1) + '" height="' + (yOut - T + 18) + '" rx="6"></rect>'; });
+    for (let r = 1; r <= lim; r++) g += '<line class="gl" x1="' + L + '" x2="' + (L + pw) + '" y1="' + Y(r) + '" y2="' + Y(r) + '"></line><text x="' + (L - 10) + '" y="' + (Y(r) + 3.5) + '" text-anchor="end">' + r + '</text>';
+    g += '<line class="bl" x1="' + L + '" x2="' + (L + pw) + '" y1="' + yOut + '" y2="' + yOut + '"></line><text x="' + (L - 10) + '" y="' + (yOut + 3.5) + '" text-anchor="end">&gt;' + lim + '</text>';
+    const every = Math.max(1, Math.ceil(40 / Math.max(1, dx)));
+    R.forEach((r, i) => { if ((n - 1 - i) % every) return; g += '<text class="xl' + (r.last ? ' b' : '') + '" x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(dShort(r.date)) + '</text>'; });
+    const off = (i, s) => { const a = S2[0].v[i], b = S2[1].v[i]; return a != null && b != null && a === b ? (s ? 2.5 : -2.5) : 0; };
+    S2.forEach((s, si) => {
+      let d = '';
+      s.v.forEach((v, i) => { if (!(v > 0)) return; const p = (X(i) + off(i, si)).toFixed(1) + ' ' + Y(v); d += (i && s.v[i - 1] > 0 ? ' L' : ' M') + p; });
+      if (d) g += '<path class="ln ' + s.c + '" d="' + d.trim() + '"></path>';
+    });
+    S2.forEach((s, si) => s.v.forEach((v, i) => { if (v == null) return;
+      const x = (X(i) + off(i, si)).toFixed(1), y = Y(v), tip = v > 0 ? t('vTip', { d: dMid(dayT(R[i].date)), w: s.who, r: v }) : t('vTipOut', { d: dMid(dayT(R[i].date)), w: s.who, n: lim });
+      g += '<g class="pt"><title>' + esc(tip) + '</title><circle class="hit" cx="' + x + '" cy="' + y + '" r="11"></circle>' +
+        (v > 0 ? '<circle class="dt ' + s.c + '" cx="' + x + '" cy="' + y + '" r="5"></circle>' : '<circle class="oo ' + s.c + '" cx="' + x + '" cy="' + y + '" r="4"></circle>') + '</g>'; }));
+    if (big) { const ends = S2.map((s) => ({ s: s, v: s.v[n - 1] })).filter((e) => e.v > 0).map((e) => ({ s: e.s, y: Y(e.v) + 4 }));
+      if (ends.length === 2 && Math.abs(ends[0].y - ends[1].y) < 13) { const up = ends[0].y <= ends[1].y ? 0 : 1; ends[up].y -= 6.5; ends[1 - up].y += 6.5; }
+      ends.forEach((e) => { g += '<text class="el" x="' + (X(n - 1) + 12).toFixed(1) + '" y="' + e.y.toFixed(1) + '">' + esc(e.s.who) + '</text>'; }); }
+    return '<svg class="vk-bump" width="' + wd + '" height="' + H + '" viewBox="0 0 ' + wd + ' ' + H + '" role="img" aria-label="' + esc(t('vCap', { a: D.alliance, p: lg.p, n: n })) + '">' + g + '</svg>';
+  }
+  const HOPEN = new Set(); let HSIG = null;
+  function renderChart() {
+    const host = $('vChart'); if (!host || !D) return;
+    const lg = curLg(), rows = histRows(lg); if (rows.length < 2) { host.innerHTML = ''; return; }
+    host.innerHTML = bumpSvg(rows, lg, Math.max(260, Math.floor(host.clientWidth || 300)));
+  }
+  function histList(rows, lg) {
+    const li = (x, i, pts) => { const e = ours(x), m = isMe(x, lg);
+      return '<li class="' + (m ? 'me' : e ? 'ev' : '') + '"><span class="vk-rn">' + (i + 1) + '</span><span class="vk-tg">' + esc(tagTxt(x.tag)) + '</span><b' + (x.n ? '' : ' class="vk-nn"') + '>' + esc(pName(x)) + '</b>' + (pts ? '<span class="vk-op">' + fmtC(x.p) + '</span>' : '') + '</li>'; };
+    return rows.map((r) => {
+      const a = r.aR == null ? '' : '<span class="vk-bd"><i class="vk-dot s1' + (r.aR ? '' : ' o') + '" aria-hidden="true"></i>' + esc(r.aR ? t('vSumA', { a: D.alliance, r: r.aR }) : t('vSumAo', { a: D.alliance, n: r.A.length })) + '</span>';
+      const p = r.pR == null ? '' : '<span class="vk-bd"><i class="vk-dot s2' + (r.pR ? '' : ' o') + '" aria-hidden="true"></i>' + esc(r.pR ? t('vSumP', { p: lg.p, r: r.pR }) : t('vSumPo', { p: lg.p, n: r.P.length })) + '</span>';
+      const top = r.P.length ? (r.evo.length ? t('vTopEvo', { a: D.alliance, n: r.P.length, l: lst(r.evo.map((y) => pName(y[0]) + ' (' + y[1] + ')')) }) : t('vNoEvo', { a: D.alliance, n: r.P.length })) : '';
+      return '<details class="vk-hd" data-d="' + r.date + '"' + (HOPEN.has(r.date) ? ' open' : '') + '><summary><span class="vk-hdd">' + esc(dMid(dayT(r.date))) + (r.last ? '<small>' + esc(t('vNow')) + '</small>' : '') + '</span>' + (a || p ? '<span class="vk-bds">' + a + p + '</span>' : '') +
+        (top ? '<span class="vk-hdt">' + esc(top) + '</span>' : '') + '</summary><div class="vk-two">' +
+        (r.A.length ? '<div><h4>' + esc(t('kAl')) + '</h4><ol class="vk-ol">' + r.A.map((x, i) => li(x, i, r.pts)).join('') + '</ol></div>' : '') +
+        (r.P.length ? '<div><h4>' + esc(t('kPl')) + '</h4><ol class="vk-ol">' + r.P.map((x, i) => li(x, i, r.pts)).join('') + '</ol></div>' : '') + '</div></details>';
+    }).join('');
+  }
+  function renderHistory() {
+    const lg = curLg(), card = $('vCard'), rows = histRows(lg);
+    card.hidden = !rows.length; if (!rows.length) { $('vBody').innerHTML = ''; HSIG = null; return; }
+    const sig = [D, LANG, flat(lg.p)]; if (HSIG && HSIG.every((v, i) => v === sig[i])) return; HSIG = sig;
+    $('vSub').textContent = rows.length === 1 ? t('vSub1') : t('vSubN', { n: rows.length });
+    const leg = '<p class="vk-leg"><span><i class="vk-ln s1" aria-hidden="true"></i>' + esc(t('vLegA', { a: D.alliance })) + '</span><span><i class="vk-ln s2" aria-hidden="true"></i>' + esc(t('vLegP', { p: lg.p })) + '</span><span><i class="vk-dot o" aria-hidden="true"></i>' + esc(t('vLegO', { n: 10 })) + '</span></p>';
+    $('vBody').innerHTML = (rows.length > 1 ? leg + '<div id="vChart" class="vk-ch"></div>' : '') + '<div class="vk-hds">' + histList(rows, lg) + '</div><p class="vk-note">' + esc(t('vNote')) + '</p>';
+    renderChart();
+  }
   function renderHow() {
     const ev = curEv(), lg = curLg();
-    $('howB').innerHTML = t('how', { lvl: ev.level ? esc(t('lvlHow', { n: ev.level }) + (ev.level > 20 ? t('lvlAbove') : '')) : '', p: esc(lg.p), N: ev.N, hero: esc(lst(ev.hero)), king: esc(lst(ev.king)), stand: '<span id="howStand">' + esc(standTxt()) + '</span>' });
+    $('howB').innerHTML = t('how', { a: esc(D.alliance), lvl: ev.level ? esc(t('lvlHow', { n: ev.level }) + (ev.level > 20 ? t('lvlAbove') : '')) : '', p: esc(lg.p), N: ev.N, hero: esc(lst(ev.hero)), king: esc(lst(ev.king)), stand: '<span id="howStand">' + esc(standTxt()) + '</span>' });
     // the panel sits right under the page title; its sub-headings are second-level headings for assistive technology
     Array.prototype.forEach.call($('howB').querySelectorAll('h3'), (h) => h.setAttribute('aria-level', '2'));
   }
-  function renderAll() { if (!D) return; renderControls(); renderOverview(); renderWaves(); renderRank(); renderGrid(); renderReports(); renderHow(); }
+  function renderAll() { if (!D) return; renderControls(); renderOverview(); renderWaves(); renderRank(); renderRanking(); renderHistory(); renderGrid(); renderReports(); renderHow(); }
   function keepFocus(fn) {
     const a = document.activeElement, f = a && a.dataset ? a.dataset.f : null;
     fn();
@@ -1329,7 +1736,9 @@ var VK_CFG = (function () {
   }
   function bindPage() {
     $('app').addEventListener('click', (ev) => {
-      const b = ev.target.closest('[data-w],[data-tg],[data-clr]'); if (!b || !D) return;
+      const b = ev.target.closest('[data-w],[data-tg],[data-clr],[data-rf]'); if (!b || !D) return;
+      if (b.hasAttribute('data-rf')) { const f = b.getAttribute('data-rf') === 'all' ? 'all' : 'evo'; if (f === ST.rf) return; ST.rf = f; save(); keepFocus(renderRanking);
+        const L = $('vkLive'), P = curEv().rk ? curEv().rk.P : []; L.textContent = ''; clearTimeout(announce.t); announce.t = setTimeout(() => { L.textContent = f === 'all' ? t('kFAll', { n: P.length }) : t('kFEvo', { a: D.alliance, n: P.filter(ours).length }); }, 60); return; }
       if (b.hasAttribute('data-clr')) ST.tg = null;
       else if (b.hasAttribute('data-w')) { const w = parseInt(b.getAttribute('data-w'), 10); ST.w = ST.w === w ? 0 : w; }
       else { const k = b.getAttribute('data-tg'); ST.tg = ST.tg === k ? null : k; }
@@ -1337,7 +1746,9 @@ var VK_CFG = (function () {
     });
     $('evSel').addEventListener('change', () => { ST.ev = $('evSel').value; const ev = curEv(); if (!ev.logs.some((l) => flat(l.p) === ST.lg)) ST.lg = flat(ev.logs[0].p); ST.w = 0; tidy(); save(); renderAll(); announce(); });
     $('lgSel').addEventListener('change', () => { ST.lg = $('lgSel').value; tidy(); save(); renderAll(); announce(); });
-    let rw = 0; window.addEventListener('resize', () => { const w = window.innerWidth; if (D && Math.abs(w - rw) > 40) { rw = w; renderOverview(); } });
+    $('vBody').addEventListener('toggle', (ev) => { const d = ev.target; if (!d || !d.classList || !d.classList.contains('vk-hd')) return; if (d.open) HOPEN.add(d.dataset.d); else HOPEN.delete(d.dataset.d); }, true);
+    let rw = 0, cw = 0; window.addEventListener('resize', () => { const w = window.innerWidth; if (D && Math.abs(w - rw) > 40) { rw = w; renderOverview(); }
+      const c = $('vChart'); if (D && c && Math.abs(c.clientWidth - cw) > 24) { cw = c.clientWidth; renderChart(); } });
   }
 
   /* ---------- Rahmen: Sprache, Stand, Offline ---------- */
@@ -1347,7 +1758,7 @@ var VK_CFG = (function () {
     catch (e) { FB = { data: null, warnings: ['FALLBACK_DATA ist fehlerhaft: ' + e.message] }; }
     return FB;
   }
-  const sigOf = (d) => hash(JSON.stringify([d.lastUpdated, d.alliance, d.source, d.note, d.EV]));
+  const sigOf = (d) => hash(JSON.stringify([d.lastUpdated, d.alliance, d.source, d.note, d.EV, d.H]));
   function applyLang() {
     document.documentElement.lang = LANG;
     document.querySelectorAll('#langG button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
@@ -1355,7 +1766,7 @@ var VK_CFG = (function () {
     $('reloadT').textContent = t('refresh'); $('retry').textContent = t('retry');
     $('lEv').textContent = t('lEv'); $('lLg').textContent = t('lLg');
     $('bar').setAttribute('aria-label', t('barAria'));
-    $('sHeadT').textContent = t('sHead'); $('wHeadT').textContent = t('wHead'); $('rHeadT').textContent = t('rHead'); $('hHeadT').textContent = t('hHead'); $('bHeadT').textContent = t('bHead');
+    $('sHeadT').textContent = t('sHead'); $('wHeadT').textContent = t('wHead'); $('rHeadT').textContent = t('rHead'); $('hHeadT').textContent = t('hHead'); $('bHeadT').textContent = t('bHead'); $('kHeadT').textContent = t('kHead'); $('vHeadT').textContent = t('vHead');
     $('howT').textContent = t('howT');
     const b = $('boot'); if (b) b.textContent = t('booting');
   }
@@ -1549,7 +1960,7 @@ var VK_CFG = (function () {
     const old = ev.logs.find((l) => flat(l.p) === flat(pl));
     if (old) { replaced = true; kept = old.R.length; old.p = pl; old.B = B; } else ev.logs.push({ p: pl, B: B, R: [] });
     EV2.sort((a, b) => (a.date < b.date ? -1 : 1));
-    const d2 = { lastUpdated: Math.floor(Date.now() / 60000) * 60000, alliance: S.data.alliance, source: S.data.source, note: S.data.note, EV: EV2 };
+    const d2 = { lastUpdated: Math.floor(Date.now() / 60000) * 60000, alliance: S.data.alliance, source: S.data.source, note: S.data.note, EV: EV2, H: S.data.H || [] };
     const warn = [], known = knownNames(), unk = Array.from(new Set(B.map((b) => b.t))).filter((n) => !isHQ(n) && !known.has(flat(n)));
     if (bad.length) warn.push((bad.length === 1 ? 'Zeile ' : 'Zeilen ') + bad.slice(0, 12).join(', ') + (bad.length > 12 ? ' …' : '') + (bad.length === 1 ? ' passt nicht zum Muster „Welle; Stadt; Punkte“ und wurde übersprungen.' : ' passen nicht zum Muster „Welle; Stadt; Punkte“ und wurden übersprungen.'));
     if (out.length) warn.push((out.length === 1 ? 'Zeile ' : 'Zeilen ') + out.slice(0, 12).join(', ') + (out.length === 1 ? ' hat eine Welle außerhalb von 1 bis ' + N + ' und wurde übersprungen.' : ' haben eine Welle außerhalb von 1 bis ' + N + ' und wurden übersprungen.'));
@@ -1568,6 +1979,41 @@ var VK_CFG = (function () {
     const tot = sum(B.map((b) => b.p));
     msg('Übernommen: ' + B.length + (B.length === 1 ? ' Kampf' : ' Kämpfe') + ' von ' + pl + ' am ' + date + ', zusammen ' + tot.toLocaleString('de-DE') + ' Punkte. Das ist nur eine Vorschau. Zum Veröffentlichen „vikings.json herunterladen“ und hochladen.');
   }
+  // "Tag; Name; Punkte" per line, in the order of the ranking (also tabs, or "447 GokuVN 4.097.549")
+  function parseRank(text) {
+    const rows = [], bad = [];
+    text.split(/\r\n|\n|\r/).forEach((line, i) => {
+      const s = line.trim(); if (!s) return;
+      let p = s.split(/\t|;/).map(str).filter((x) => x !== '');
+      if (p.length < 3) { const m = /^\[?([^\]\s]{1,8})\]?\s+(.+?)\s+(\d[\d.,'\s  ]*)$/.exec(s); p = m ? [m[1], m[2], m[3]] : p; }
+      const pts = p.length >= 3 ? numOf(p[p.length - 1]) : null;
+      if (p.length < 3 || pts == null) { if (rows.length || bad.length || !/^\D/.test(s)) bad.push(i + 1); return; }
+      rows.push([tagOf(p[0]), cleanName(p.slice(1, -1).join(' ')), pts]);
+    });
+    return { rows: rows, bad: bad };
+  }
+  function applyRanking() {
+    if (!S.data) { msg('Es sind noch keine Daten geladen. Bitte kurz warten oder die Seite neu laden.', true); return; }
+    const date = $('aDate').value, tp = $('aRkP').value.trim(), ta = $('aRkA').value.trim();
+    if (!isDay(date)) { msg('Bitte oben das Datum des Events eintragen (UTC).', true); return; }
+    if (!tp && !ta) { msg('Bitte die Rangliste der Spieler oder der Allianzen eintragen (eine Zeile je Platz, „Tag; Name; Punkte“).', true); return; }
+    const EV2 = JSON.parse(JSON.stringify(S.data.EV)), ev = EV2.find((e) => e.date === date);
+    if (!ev) { msg('Für den ' + date + ' gibt es noch kein Event. Zuerst die Kämpfe eintragen und übernehmen.', true); return; }
+    const warn = [], rk = ev.rk ? { P: ev.rk.P.slice(), A: ev.rk.A.slice() } : { P: [], A: [] };
+    [['Spieler', tp, 'P'], ['Allianzen', ta, 'A']].forEach((x) => {
+      if (!x[1]) return;
+      if (x[1] === '-') { rk[x[2]] = []; warn.push('Die Rangliste der ' + x[0] + ' wurde gelöscht.'); return; }
+      const r = parseRank(x[1]); if (!r.rows.length) { warn.push('Rangliste der ' + x[0] + ': keine Zeile passt zum Muster „Tag; Name; Punkte“; nichts übernommen.'); return; }
+      if (r.bad.length) warn.push('Rangliste der ' + x[0] + ': ' + (r.bad.length === 1 ? 'Zeile ' : 'Zeilen ') + r.bad.slice(0, 12).join(', ') + (r.bad.length === 1 ? ' passt nicht zum Muster und wurde übersprungen.' : ' passen nicht zum Muster und wurden übersprungen.'));
+      const rows = rankRows(r.rows, true, 'Rangliste der ' + x[0], warn); rk[x[2]] = rows;
+      if (x[2] === 'P' && rows.length < 10) warn.push('Nur ' + rows.length + ' Spieler eingetragen. Im Spiel gibt es die Top 100.');
+    });
+    if (!rk.P.length && !rk.A.length) ev.rk = null; else ev.rk = rk;
+    S.preview = true; S.error = '';
+    ST.ev = date; save();
+    show({ lastUpdated: Math.floor(Date.now() / 60000) * 60000, alliance: S.data.alliance, source: S.data.source, note: S.data.note, EV: EV2, H: S.data.H || [] }, 'preview', warn);
+    msg('Rangliste für den ' + date + ' übernommen: ' + rk.P.length + ' Spieler, ' + rk.A.length + ' Allianzen. Das ist nur eine Vorschau. Zum Veröffentlichen „vikings.json herunterladen“ und hochladen.');
+  }
   function delEntry() {
     if (!S.data) return;
     const date = $('aDate').value, pl = cleanName($('aPl').value);
@@ -1579,7 +2025,7 @@ var VK_CFG = (function () {
     if (!EV3.length) { msg('Das ist der letzte Eintrag. Die Seite braucht mindestens ein Event; es wurde nichts entfernt.', true); return; }
     if (!window.confirm('Die Kämpfe und Berichte von ' + pl + ' am ' + date + ' entfernen (Vorschau)?')) return;
     S.preview = true; S.error = '';
-    show({ lastUpdated: Math.floor(Date.now() / 60000) * 60000, alliance: S.data.alliance, source: S.data.source, note: S.data.note, EV: EV3 }, 'preview', []);
+    show({ lastUpdated: Math.floor(Date.now() / 60000) * 60000, alliance: S.data.alliance, source: S.data.source, note: S.data.note, EV: EV3, H: S.data.H || [] }, 'preview', []);
     msg('Eintrag von ' + pl + ' am ' + date + ' entfernt (Vorschau). Zum Veröffentlichen „vikings.json herunterladen“ und hochladen.');
   }
   function fillAdmin() {
@@ -1610,6 +2056,7 @@ var VK_CFG = (function () {
     }
     $('aApply').addEventListener('click', applyAdmin);
     $('aDel').addEventListener('click', delEntry);
+    $('aRkApply').addEventListener('click', applyRanking);
     // the admin area shows only with #admin at the end of the address (hidden, not locked: publishing needs the GitHub account)
     const admVis = () => { const on = /^#admin$/i.test(location.hash); $('adm').hidden = !on; if (on) $('adm').scrollIntoView({ block: 'nearest' }); };
     admVis(); window.addEventListener('hashchange', admVis);
