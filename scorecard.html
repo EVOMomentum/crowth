@@ -792,7 +792,6 @@ window.addEventListener('error', function () {
   <div class="tools">
     <button class="hbtn how-btn" id="howBtn" type="button" aria-expanded="false" aria-controls="how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg><span id="howT">So funktioniert’s</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="pill loading" id="pill" hidden><i></i><span id="pillT">Lade Daten …</span></div><span class="sr" id="srLive" role="status" aria-live="polite"></span>
-    <button class="hbtn" id="reload" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span id="reloadT">Aktualisieren</span></button>
     <div class="lang" role="group" id="langG" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button><button type="button" data-lang="de" aria-pressed="true" lang="de">DE</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button><button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   </div>
 </header>
@@ -1281,7 +1280,7 @@ var SC_CFG = (function () {
     de: {
       title: "Scorecard",
       loading: "Lade Daten …", live: "Live", offline: "Offline-Modus", preview: "Vorschau, nicht veröffentlicht", embedded: "Eingebettete Daten",
-      standAgo: "Stand {d} ({a})", refresh: "Aktualisieren", retry: "Erneut versuchen",
+      standAgo: "Stand {d} ({a})", retry: "Erneut versuchen",
       offNotice: "Offline-Modus – Datenstand: {d}", offReason: "In der Datei eingebettete Daten.", lastTry: "Letzter Versuch: {t} UTC.",
       eTimeout: "Die Datenquelle hat nicht innerhalb von {s} Sekunden geantwortet.", eHttp: "Die Datenquelle meldet {m}.", e404: " (Datei nicht gefunden)",
       eFile: "Lokal geöffnet: Der Browser lädt „{u}“ nicht direkt von der Festplatte.", eNet: "Keine Verbindung zur Datenquelle.", eData: "Die Daten sind fehlerhaft und wurden nicht übernommen.",
@@ -1319,7 +1318,7 @@ var SC_CFG = (function () {
     en: {
       title: "Scorecard",
       loading: "Loading data …", live: "Live", offline: "Offline mode", preview: "Preview, not published", embedded: "Embedded data",
-      standAgo: "As of {d} ({a})", refresh: "Refresh", retry: "Try again",
+      standAgo: "As of {d} ({a})", retry: "Try again",
       offNotice: "Offline mode – data as of: {d}", offReason: "Data embedded in the file.", lastTry: "Last try: {t} UTC.",
       eTimeout: "The data source did not answer within {s} seconds.", eHttp: "The data source reports {m}.", e404: " (file not found)",
       eFile: "Opened from disk: the browser does not load “{u}” straight from the disk.", eNet: "No connection to the data source.", eData: "The data is faulty and was not taken over.",
@@ -1357,7 +1356,7 @@ var SC_CFG = (function () {
     fr: {
       title: "Scorecard",
       loading: "Chargement des données …", live: "En direct", offline: "Mode hors ligne", preview: "Aperçu, non publié", embedded: "Données intégrées",
-      standAgo: "Au {d} ({a})", refresh: "Actualiser", retry: "Réessayer",
+      standAgo: "Au {d} ({a})", retry: "Réessayer",
       offNotice: "Mode hors ligne – données du : {d}", offReason: "Données intégrées au fichier.", lastTry: "Dernier essai : {t} UTC.",
       eTimeout: "La source de données n’a pas répondu en {s} secondes.", eHttp: "La source de données signale {m}.", e404: " (fichier introuvable)",
       eFile: "Ouvert depuis le disque : le navigateur ne charge pas « {u} » directement depuis le disque.", eNet: "Pas de connexion à la source de données.", eData: "Les données sont défectueuses et n’ont pas été reprises.",
@@ -1395,7 +1394,7 @@ var SC_CFG = (function () {
     es: {
       title: "Scorecard",
       loading: "Cargando datos …", live: "En vivo", offline: "Modo sin conexión", preview: "Vista previa, no publicada", embedded: "Datos integrados",
-      standAgo: "A {d} ({a})", refresh: "Actualizar", retry: "Reintentar",
+      standAgo: "A {d} ({a})", retry: "Reintentar",
       offNotice: "Modo sin conexión – datos del: {d}", offReason: "Datos integrados en el archivo.", lastTry: "Último intento: {t} UTC.",
       eTimeout: "La fuente de datos no respondió en {s} segundos.", eHttp: "La fuente de datos informa {m}.", e404: " (archivo no encontrado)",
       eFile: "Abierto desde el disco: el navegador no carga «{u}» directamente desde el disco.", eNet: "Sin conexión con la fuente de datos.", eData: "Los datos son erróneos y no se aplicaron.",
@@ -1622,7 +1621,7 @@ var SC_CFG = (function () {
 
   function renderStatic() {
     document.documentElement.lang = LANG;
-    $('howT').textContent = t('how'); $('reloadT').textContent = t('refresh'); $('retry').textContent = t('retry');
+    $('howT').textContent = t('how'); $('retry').textContent = t('retry');
     $('boot').textContent = t('booting'); $('pdX').setAttribute('aria-label', t('dlgClose'));
     $('tQ') && $('tQ').setAttribute('placeholder', t('tbQ')); $('tQ') && $('tQ').setAttribute('aria-label', t('tbQ'));
     document.querySelectorAll('#langG button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
@@ -1988,7 +1987,6 @@ var SC_CFG = (function () {
     pt.textContent = S.mode === 'loading' ? t('loading') : S.mode === 'preview' ? t('preview') + ' · ' + stand : (S.mode === 'live' ? t('live') : S.mode === 'embedded' ? t('embedded') : t('offline')) + ' · ' + a;
     nt.hidden = S.mode !== 'offline';
     if (S.mode === 'offline') { $('noticeT').textContent = t('offNotice', { d: stand }); $('noticeR').textContent = [t('offReason'), S.errE ? errText(S.errE) : S.errT, S.lastTry ? t('lastTry', { t: new Date(S.lastTry).toISOString().slice(11, 16) }) : ''].filter(Boolean).join(' '); }
-    $('reload').hidden = true;
     const f = D ? t('foot', { tag: tag(), s: D.season || '–', src: D.source }) : '';
     $('fText').textContent = f; $('fStamp').textContent = D && Number.isFinite(D.stamp) ? t('footStamp', { d: fmtStamp(D.stamp) }) + (C && CS && interim() ? ' · ' + t('interim') : '') : '';
     document.title = t('title') + (D ? ' · ' + D.alliance + (D.season ? ' · Season ' + D.season : '') : '');
@@ -2321,7 +2319,7 @@ var SC_CFG = (function () {
     $('langG').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-lang]'); if (!b || !I18N[b.dataset.lang]) return; LANG = b.dataset.lang; lsSet('crowth:lang', LANG); if (ALL) { renderAll(); if ($('pDlg').open && PK) openPlayer(PK); } else renderStatic(); });
     $('howBtn').addEventListener('click', () => { const open = $('how').hidden; $('how').hidden = !open; $('howBtn').setAttribute('aria-expanded', String(open)); renderStatic(); });
     let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (D && PL && !$('content').hidden && plotW() !== PL.W) renderDetail(); }, 150); });
-    $('retry').addEventListener('click', () => load(true)); $('reload').addEventListener('click', () => load(true));
+    $('retry').addEventListener('click', () => load(true));
     $('aFile').addEventListener('change', () => { const f = $('aFile').files && $('aFile').files[0]; if (!f) return; metaFromName(f.name); const rd = new FileReader(); rd.onload = () => { $('aIn').value = String(rd.result || ''); aMsg('Datei „' + f.name + '“ gelesen. Season und Stand bitte prüfen, dann „Übernehmen (Vorschau)“.', false); }; rd.onerror = () => aMsg('Die Datei konnte nicht gelesen werden.', true); rd.readAsText(f); });
     $('eFile').addEventListener('change', () => { const f = $('eFile').files && $('eFile').files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { $('eIn').value = String(rd.result || ''); aMsg('Datei „' + f.name + '“ gelesen. Jetzt „Event-Scores übernehmen (Vorschau)“ tippen.', false); }; rd.onerror = () => aMsg('Die Datei konnte nicht gelesen werden.', true); rd.readAsText(f); });
     $('eApply').addEventListener('click', applyEvents); $('eExit').addEventListener('click', exitPreview);
