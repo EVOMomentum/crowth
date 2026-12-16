@@ -42,7 +42,7 @@
     Dasselbe Datum mit demselben Spieler ersetzt dessen Kämpfe; alles
     andere bleibt.
 
-  B) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 680)
+  B) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 679)
     const DATA_URL = 'vikings.json';
     Eine andere Adresse (https) oder '' (dann gelten nur die eingebetteten
     Daten) ist möglich. FETCH_TIMEOUT_MS und AUTO_REFRESH_MIN stehen darunter.
@@ -63,13 +63,13 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#2b4c6f">
 <title>Vikings</title>
-<meta name="description" content="Vikings – Viking Vengeance of the alliance from the in-game battle reports: points per wave and per defended city, every battle. Wikinger-Rache der Allianz.">
+<meta name="description" content="Vikings – die Wikinger-Rache der Allianz: Punkte je Welle und je verteidigter Stadt, jeder Kampf.">
 <!-- link preview (Discord, WhatsApp, …): the logo must be a real file next to vikings.html, the address must be absolute -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="By [EVO] Momentum">
-<meta property="og:title" content="Vikings · Viking Vengeance of [EVO] Momentum">
-<meta property="og:description" content="Viking Vengeance from the battle reports: points per wave and per defended city, every battle, the event ranking and the history. Free to open, no login. (DE · EN · FR · ES)">
-<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Vikings · Wikinger-Rache von [EVO] Momentum">
+<meta property="og:description" content="Wikinger-Rache: Punkte je Welle und je verteidigter Stadt, jeder Kampf, die Rangliste des Events und der Verlauf.">
+<meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://evomomentum.github.io/crowth/vikings.html">
 <meta property="og:image" content="https://evomomentum.github.io/crowth/crowth-logo.jpeg">
 <meta property="og:image:type" content="image/jpeg">
@@ -575,7 +575,7 @@ div.gw-row:hover{background:none}
 window.addEventListener('error', function () {
   if (window.__crowthBooted) return;
   var f = document.getElementById('fatal');
-  if (f) { f.hidden = false; f.innerHTML = '<b>Vikings konnte nicht gestartet werden.</b> Bitte die Seite neu laden. Bleibt der Fehler, bitte dem Admin Bescheid geben. <span lang="en">(Vikings could not start. Please reload the page.)</span>'; }
+  if (f) { f.hidden = false; f.innerHTML = '<b>Vikings konnte nicht gestartet werden.</b> Bitte die Seite neu laden. Bleibt der Fehler, bitte dem Admin Bescheid geben.'; }
 });
 </script>
 </head>
@@ -591,7 +591,6 @@ window.addEventListener('error', function () {
     <button class="hbtn how-btn" id="howBtn" type="button" aria-expanded="false" aria-controls="how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg><span id="howT">So funktioniert’s</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="pill loading" id="pill" hidden><i></i><span id="pillT">Lade Daten …</span></div><span class="sr" id="srLive" role="status" aria-live="polite"></span>
     <button class="hbtn" id="reload" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span id="reloadT">Aktualisieren</span></button>
-    <div class="lang" role="group" id="langG" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button><button type="button" data-lang="de" aria-pressed="true" lang="de">DE</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button><button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
   </div>
 </header>
 <section class="wrap how" id="how" hidden aria-labelledby="howT"><div class="adm"><div class="adm-in" id="howB"></div></div></section>
@@ -601,7 +600,7 @@ window.addEventListener('error', function () {
 <p class="wrap annc" id="annc" hidden><span id="anncT"></span></p>
 <main class="wrap" id="app">
   <div class="fatal" id="fatal" hidden></div>
-  <noscript><div class="fatal"><b>Vikings braucht JavaScript.</b> Bitte JavaScript im Browser erlauben. <span lang="en">(Vikings needs JavaScript.)</span></div></noscript>
+  <noscript><div class="fatal"><b>Vikings braucht JavaScript.</b> Bitte JavaScript im Browser erlauben.</div></noscript>
   <section class="bar" id="bar" aria-label="Event und Spieler">
     <div class="ctl"><span class="ctl-l" id="lEv">Event</span><div class="gw-seg"><span class="gw-ps"><span class="gw-pv" id="evV" aria-hidden="true"></span><select class="gw-sel" id="evSel" aria-labelledby="lEv"></select></span></div></div>
     <div class="ctl" id="ctlLg" hidden><span class="ctl-l" id="lLg">Berichte von</span><div class="gw-seg"><span class="gw-ps"><span class="gw-pv" id="lgV" aria-hidden="true"></span><select class="gw-sel" id="lgSel" aria-labelledby="lLg"></select></span></div></div>
@@ -1011,7 +1010,7 @@ var VK_CFG = (function () {
       eData: "Die neuen Daten sind fehlerhaft und wurden nicht übernommen.", eFile: "Lokal geöffnet: Der Browser lädt „{u}“ nicht direkt von der Festplatte.", eNet: "Keine Verbindung zur Datenquelle.",
       footCache: " · zuletzt auf diesem Gerät geladen", noStand: "keine Daten",
       now: "gerade eben", agoM: "vor {n} Min.", agoH: "vor {n} Std.", agoD1: "vor 1 Tag", agoD: "vor {n} Tagen",
-      ally: "By [{tag}] Momentum", howT: "So funktioniert’s", langAria: "Sprache",
+      ally: "By [{tag}] Momentum", howT: "So funktioniert’s",
       footStand: "Datenstand: {d}", footSrc: " · geladen aus {u}", footEmb: " · eingebettete Daten",
       foot: "Wikinger-Rache der {tag}-Mitglieder aus den Kampfberichten · Quelle: {src}",
       fatal: "Vikings konnte die Daten nicht anzeigen. Bitte die Seite neu laden.", booting: "Vikings wird geladen …",
@@ -1020,6 +1019,12 @@ var VK_CFG = (function () {
       boHowA: "Alle Punkte enthalten das <b>Wikinger-Kopfgeld</b> des Spielers: +5 % Punkte je Stufe, auf Stufe 10 also +50 %. Für je 100.000 Punkte gibt es eine Truhe, höchstens 2 je Stufe (auf Stufe 10: 20 je Event).",
       boHowB: "{p} hat Stufe {n}, die Punkte hier sind also um {b} % erhöht.", boHowC: "{p} hat kein Wikinger-Kopfgeld; die Punkte sind nicht erhöht.",
       evName: "Wikinger-Rache",
+      hmAria: "Anzeige der Tabelle", hmP: "Punkte", hmX: "% vom Maximum", hmLiveP: "Die Tabelle zeigt Punkte.", hmLiveX: "Die Tabelle zeigt den Anteil am Maximum.",
+      hSubX: "Anteil am Maximum je Stadt und Welle", hCapX: "Anteil am Maximum von {p} je Stadt und Welle",
+      hNoteX: "Je Zelle: Punkte geteilt durch das Maximum des Kampfs, dunkler = näher am Maximum. Eigene Stadt: alle Wellenpunkte. Verstärkung: die Hälfte der Wellenpunkte, die sich alle Verstärker teilen. HQ: der König-Kampf, den sich alle Verteidiger teilen. Mit dem Kopfgeld-Bonus des Spielers. – = kein Kampf. Auf dem Handy seitlich wischen.",
+      hTipX: "{n} · Welle {w}: {v} von {m} Punkten ({x})", pcMax: "{x} vom Maximum",
+      maxHow: "<p><b>% vom Maximum:</b> Zu jedem Kampf kennt die Seite die höchstmöglichen Punkte. Sie ergeben sich aus der Welle, der Stufe des Events und dem Kopfgeld-Bonus des Spielers (Grundlage: Tabellen von kingshotdata.com und AetherPower). In der eigenen Stadt sind 100 % das Maximum. Bei Verstärkung gilt die Hälfte der Wellenpunkte, die sich alle Verstärker teilen, im HQ der ganze König-Kampf, den sich alle Verteidiger teilen; dort sind niedrige Werte normal.{lvlMax}</p>",
+      maxLvl: " Über Stufe 20 ist die Tabelle hochgerechnet; bei Stufe {n} passt sie genau zu den Punkten in der eigenen Stadt.",
       sHead: "Überblick", hero: "{ev} · {d}", from: "ab {t} UTC",
       pts: "Punkte", allWon: "{n} Kämpfe, alle gewonnen", someWon: "{n} Kämpfe, {w} gewonnen", one: "1 Kampf, gewonnen",
       kO: "Eigene Stadt", kA: "Verstärkung", kH: "Allianz-HQ", hqName: "Allianz-HQ",
@@ -1042,150 +1047,20 @@ var VK_CFG = (function () {
       selW: "Welle {n}: {v} Punkte", selT: "{n}: {v} Punkte", selAll: "Alle Wellen und Städte",
       noData: "Noch keine Kämpfe eingetragen.",
       kHead: "Rangliste", kSubP: "Top {n} Spieler", kSubA: "Top {n} Allianzen", kAl: "Allianzen", kPl: "Spieler", kTop: "Top {n}", kStA: "{a} bei den Allianzen", kRank: "Platz {r}", kOut: "nicht in den Top {n}", kStLead: "Vorsprung", kStLeadS: "vor {n}", kStGap: "Rückstand", kStGapS: "auf {n}", kStN: "{a} in den Top {n}", kStNS: "Spieler", kByA: "Top {n} nach Allianz", kByAs: "Spieler · ihre Punkte", kFil: "Welche Spieler?", kFEvo: "{a} · {n}", kFAll: "Alle · {n}", kNoName: "(ohne Namen)", kNote: "Endstand der Ranglisten im Spiel, so wie sie nach dem Event angezeigt werden.", kNoteSum: "Das Spiel zeigt die Allianzpunkte als eigene Zahl; sie müssen nicht zur Summe der Spieler passen. Die {n} Spieler von {t} in den Top {p} haben zusammen {s} Punkte, die Allianz {a}.", ovP: "Platz {r} von allen Spielern", ovA: "{a}: Platz {r} der Allianzen", vHead: "Verlauf", vSub1: "1 Event", vSubN: "{n} Events", vLegA: "{a} (Allianz)", vLegP: "{p} (Spieler)", vLegO: "nicht in den Top {n}", vTip: "{d}: {w} auf Platz {r}", vTipOut: "{d}: {w} nicht in den Top {n}", vCap: "Plätze von {a} bei den Allianzen und von {p} bei den Spielern in {n} Events", vSumA: "Allianz {a}: Platz {r}", vSumAo: "Allianz {a}: nicht in den Top {n}", vSumP: "{p}: Platz {r}", vSumPo: "{p}: nicht in den Top {n}", vTopEvo: "{a} in den Top {n}: {l}", vNoEvo: "Kein Spieler von {a} in den Top {n}", vNow: "aktuell", vNote: "Im Verlauf zeigt das Spiel je Event nur die Top 10 und keine Punkte. Die Daten stehen so im Spiel unter „Historischer Rang“; das neueste Event stammt aus der Rangliste oben.",
-      how: "<h3>Was zeigt Vikings?</h3><p>Die Punkte von {p} im Allianz-Event <b>Wikinger-Rache</b>, Kampf für Kampf. Dazu die Ranglisten des Events und die Plätze von {a} und {p} in den letzten Events. Die Zahlen stammen aus den Kampfberichten und Ranglisten im Spiel, die der Admin nach dem Event einträgt. Du musst nichts tun: Lade die Seite einfach neu, dann siehst du den neuesten Stand.</p><h3>Das Event</h3><ul><li><b>{N} Wellen:</b> Wikinger greifen die Städte der Allianz an, jede Welle stärker als die davor (Wikinger Lv. 1 bis {N}).</li><li><b>Held-Wellen</b> " + STAR + ": In den Wellen {hero} kommt ein Wikinger-Held. Er greift nur Mitglieder an, die gerade online sind. Diese Wellen bringen deutlich mehr Punkte.</li><li><b>König-Wellen</b> " + CROWN + ": In den Wellen {king} greift der Wikinger-König nur das Allianz-Hauptquartier (HQ) an.</li></ul><h3>Stufe und Truppen</h3><p>Die Wikinger-Rache gibt es in Stufen: Je höher die Stufe, desto mehr Wikinger und desto mehr Punkte. {lvl}Wie viele Wikinger in einer Welle kamen, steht unter den Balken, wenn du die Welle antippst. Die Zahl stammt aus der Tabelle von <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; mit ≈ ist sie hochgerechnet.</p><h3>Woher kommen die Punkte?</h3><p>Punkte gibt es für jede Verteidigung, an der man beteiligt ist:</p><ul><li><b>Eigene Stadt:</b> die Stadt von {p}. Hier gibt es mit Abstand die meisten Punkte.</li><li><b>Verstärkung:</b> Truppen in der Stadt eines anderen Mitglieds. Jede verstärkte Stadt ist ein eigener Kampf. Die Verstärker teilen sich höchstens die Hälfte der Punkte der Welle, je nachdem, wie viel sie zum Kampf beitragen.</li><li><b>Allianz-HQ:</b> die Verteidigung des Hauptquartiers gegen den König.</li></ul>{bounty}<p>Die Kampfberichte zeigen nur Kämpfe, an denen {p} beteiligt war, und jeweils nur die Punkte von {p}.</p><h3>So liest du die Seite</h3><ul><li><b>Überblick:</b> alle Punkte, wie viele Kämpfe gewonnen wurden und wie sich die Punkte auf eigene Stadt, Verstärkung und HQ verteilen.</li><li><b>Punkte je Welle:</b> ein Balken je Welle. Tippe auf einen Balken, dann stehen darunter die Kämpfe dieser Welle. Nochmal tippen zeigt wieder alle.</li><li><b>Punkte je Stadt:</b> wo die Punkte herkommen. Tippe auf eine Stadt, dann zeigen die Balken nur ihre Punkte.</li><li><b>Alle Kämpfe:</b> jede Stadt und jede Welle in einer Tabelle.</li><li><b>Rangliste:</b> der Endstand im Spiel, mit den besten Spielern und Allianzen. Mit „Alle“ siehst du alle Spieler, nicht nur die von {a}.</li><li><b>Verlauf:</b> die Plätze von {a} und {p} in den letzten Events. Unter der gestrichelten Linie heißt: nicht in den Top 10. Tippe auf ein Datum, dann siehst du die ganzen Top 10.</li></ul><p>Alle Zeiten in UTC, wie im Spiel. Datenstand: {stand}.</p>"
-    },
-    en: {
-      lvl: "Level {n}", detTroops: "{a}{n} Vikings ({tier})", lvlHow: "This event ran at level {n}. ", lvlAbove: "That is one level above the highest in the table (level 20); at the high levels each level brings about 40% more Vikings. ",
-      loading: "Loading data …", live: "Live", offline: "Offline mode", preview: "Preview, not published",
-      standAgo: "Updated {d} ({a})", refresh: "Refresh", retry: "Try again",
-      offNotice: "Offline mode – data as of {d}", lastTry: "Last attempt: {t} UTC.",
-      rCache: "Data last loaded on this device.", rFallback: "Data embedded in the file.",
-      eTimeout: "The data source did not answer within {s} seconds.", eHttp: "The data source reports {m}.", e404: " (file not found)",
-      eData: "The new data is faulty and was not used.", eFile: "Opened locally: the browser does not load “{u}” straight from the disk.", eNet: "No connection to the data source.",
-      footCache: " · last loaded on this device", noStand: "no data",
-      now: "just now", agoM: "{n} min ago", agoH: "{n} h ago", agoD1: "1 day ago", agoD: "{n} days ago",
-      ally: "By [{tag}] Momentum", howT: "How it works", langAria: "Language",
-      footStand: "Data as of {d}", footSrc: " · loaded from {u}", footEmb: " · embedded data",
-      foot: "Viking Vengeance of the {tag} members from the battle reports · Source: {src}",
-      fatal: "Vikings could not show the data. Please reload the page.", booting: "Loading Vikings …",
-      barAria: "Event and player", lEv: "Event", lLg: "Reports of",
-      boLine: "Viking Bounty level {n}", boSub: "without the bounty ≈ {v} points",
-      boHowA: "All points include the player’s <b>Viking Bounty</b>: +5% points per level, so +50% at level 10. Every 100,000 points earn a chest, at most 2 per level (level 10: 20 per event).",
-      boHowB: "{p} is at level {n}, so the points here are {b}% higher.", boHowC: "{p} has no Viking Bounty; the points are not boosted.",
-      evName: "Viking Vengeance",
-      sHead: "Overview", hero: "{ev} · {d}", from: "from {t} UTC",
-      pts: "points", allWon: "{n} battles, all won", someWon: "{n} battles, {w} won", one: "1 battle, won",
-      kO: "Own city", kA: "Reinforcement", kH: "Alliance HQ", hqName: "Alliance HQ",
-      stWaves: "Waves", stWavesS: "with a battle", stCities: "Cities reinforced", stCitiesS: "members", stAvg: "Avg per battle", stAvgS: "{n} battles", stTop: "Strongest wave", stTopV: "Wave {w}",
-      wHead: "Points per wave", wSub: "{n} waves · Vikings Lv. 1–{n}",
-      waveN: "Wave {n}", waveAria: "Wave {n}, {ty}: {v} points, {c}",
-      tyP: "Viking Marauder", tyH: "Viking Hero", tyK: "Viking King", tyPs: "Marauder", tyHs: "Hero", tyKs: "King",
-      tyRowP: "Marauder waves", tyRowH: "Hero waves", tyRowK: "King waves",
-      legH: "Hero wave", legK: "King wave: attacks the HQ only",
-      cnt1: "1 battle", cntN: "{n} battles", wv1: "1 wave", wvN: "{n} waves",
-      detNone: "Tap a wave to see its battles, or a city to see only its points.",
-      detType: "By kind of wave", detWave: "Wave {n} · {ty}", detWaveS: "Lv. {n} · {c} · {v} points",
-      detEmpty: "{p} has no battle in wave {n}.", detCity: "{n} · all waves", detCityS: "{c} · {v} points",
-      filClr: "Show all cities again", filSub: "{v} points · {c} · strongest wave {w} ({b})",
-      rHead: "Points per city", rSub: "{n} cities",
-      rNote: "The points {p} got for defending each city. Tap a city to see it in the waves.",
-      hHead: "All battles", hSub: "Points per city and wave", hCity: "City", hSum: "Total", hWave: "Total per wave",
-      hNote: "Per row: darker = more points. – = no battle. On a phone, swipe sideways.",
-      hCap: "Points of {p} per city and wave",
-      selW: "Wave {n}: {v} points", selT: "{n}: {v} points", selAll: "All waves and cities",
-      noData: "No battles yet.",
-      kHead: "Ranking", kSubP: "Top {n} players", kSubA: "top {n} alliances", kAl: "Alliances", kPl: "Players", kTop: "Top {n}", kStA: "{a} among alliances", kRank: "Rank {r}", kOut: "not in the top {n}", kStLead: "Lead", kStLeadS: "ahead of {n}", kStGap: "Behind", kStGapS: "behind {n}", kStN: "{a} in the top {n}", kStNS: "players", kByA: "Top {n} by alliance", kByAs: "players · their points", kFil: "Which players?", kFEvo: "{a} · {n}", kFAll: "All · {n}", kNoName: "(no name)", kNote: "Final standings of the in-game rankings, as shown after the event.", kNoteSum: "The game shows alliance points as a number of their own; it need not match the sum of the players. The {n} players of {t} in the top {p} have {s} points together, the alliance {a}.", ovP: "Rank {r} of all players", ovA: "{a}: rank {r} of the alliances", vHead: "History", vSub1: "1 event", vSubN: "{n} events", vLegA: "{a} (alliance)", vLegP: "{p} (player)", vLegO: "not in the top {n}", vTip: "{d}: {w} rank {r}", vTipOut: "{d}: {w} not in the top {n}", vCap: "Places of {a} among alliances and of {p} among players in {n} events", vSumA: "Alliance {a}: rank {r}", vSumAo: "Alliance {a}: not in the top {n}", vSumP: "{p}: rank {r}", vSumPo: "{p}: not in the top {n}", vTopEvo: "{a} in the top {n}: {l}", vNoEvo: "No {a} player in the top {n}", vNow: "current", vNote: "In the history the game shows only the top 10 of each event, without points. The dates are as the game lists them in its ranking history; the newest event comes from the ranking above.",
-      how: "<h3>What does Vikings show?</h3><p>The points of {p} in the alliance event <b>Viking Vengeance</b>, battle by battle. Plus the event rankings and the places of {a} and {p} in recent events. The numbers come from the in-game battle reports and rankings, which the admin enters after the event. You don't need to do anything: just reload the page to see the latest data.</p><h3>The event</h3><ul><li><b>{N} waves:</b> Vikings attack the alliance's cities, each wave stronger than the one before (Vikings Lv. 1 to {N}).</li><li><b>Hero waves</b> " + STAR + ": in waves {hero} a Viking Hero comes along. It only attacks members who are online. These waves bring far more points.</li><li><b>King waves</b> " + CROWN + ": in waves {king} the Viking King attacks only the alliance headquarters (HQ).</li></ul><h3>Level and troops</h3><p>Viking Vengeance comes in levels: the higher the level, the more Vikings and the more points. {lvl}How many Vikings came in a wave shows under the bars when you tap the wave. The number comes from the table on <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; with ≈ it is extrapolated.</p><h3>Where do the points come from?</h3><p>Every defense you take part in gives points:</p><ul><li><b>Own city:</b> the city of {p}. By far the most points come from here.</li><li><b>Reinforcement:</b> troops in another member's city. Every reinforced city is a battle of its own. The reinforcers share at most half of the wave's points, depending on how much they add to the fight.</li><li><b>Alliance HQ:</b> defending the headquarters against the King.</li></ul>{bounty}<p>The battle reports only list battles {p} took part in, and only the points of {p}.</p><h3>Reading the page</h3><ul><li><b>Overview:</b> all points, how many battles were won and how the points split between own city, reinforcement and HQ.</li><li><b>Points per wave:</b> one bar per wave. Tap a bar to list the battles of that wave below it. Tap again to see all.</li><li><b>Points per city:</b> where the points come from. Tap a city and the bars show only its points.</li><li><b>All battles:</b> every city and every wave in one table.</li><li><b>Ranking:</b> the final standings in the game, with the best players and alliances. Tap “All” to see every player, not only those of {a}.</li><li><b>History:</b> the places of {a} and {p} in recent events. Below the dashed line means: not in the top 10. Tap a date to see the full top 10.</li></ul><p>All times in UTC, as in the game. Data as of {stand}.</p>"
-    },
-    fr: {
-      lvl: "Niveau {n}", detTroops: "{a}{n} Vikings ({tier})", lvlHow: "Cet événement s’est joué au niveau {n}. ", lvlAbove: "C’est un niveau au-dessus du plus haut du tableau (niveau 20) ; aux niveaux élevés, chaque niveau apporte environ 40 % de Vikings en plus. ",
-      loading: "Chargement …", live: "En direct", offline: "Mode hors ligne", preview: "Aperçu, non publié",
-      standAgo: "Mis à jour {d} ({a})", refresh: "Actualiser", retry: "Réessayer",
-      offNotice: "Mode hors ligne – données du {d}", lastTry: "Dernier essai : {t} UTC.",
-      rCache: "Données chargées en dernier sur cet appareil.", rFallback: "Données intégrées au fichier.",
-      eTimeout: "La source de données n’a pas répondu en {s} secondes.", eHttp: "La source de données signale {m}.", e404: " (fichier introuvable)",
-      eData: "Les nouvelles données sont erronées et n’ont pas été reprises.", eFile: "Ouvert en local : le navigateur ne charge pas « {u} » directement depuis le disque.", eNet: "Pas de connexion à la source de données.",
-      footCache: " · chargé en dernier sur cet appareil", noStand: "aucune donnée",
-      now: "à l’instant", agoM: "il y a {n} min", agoH: "il y a {n} h", agoD1: "il y a 1 jour", agoD: "il y a {n} jours",
-      ally: "By [{tag}] Momentum", howT: "Comment ça marche", langAria: "Langue",
-      footStand: "Données du {d}", footSrc: " · chargées depuis {u}", footEmb: " · données intégrées",
-      foot: "Vengeance viking des membres {tag} d’après les rapports de combat · Source : {src}",
-      fatal: "Vikings n’a pas pu afficher les données. Merci de recharger la page.", booting: "Chargement de Vikings …",
-      barAria: "Événement et joueur", lEv: "Événement", lLg: "Rapports de",
-      boLine: "Prime des Vikings niveau {n}", boSub: "sans la prime ≈ {v} points",
-      boHowA: "Tous les points incluent la <b>Prime des Vikings</b> du joueur : +5 % de points par niveau, soit +50 % au niveau 10. Chaque tranche de 100 000 points donne un coffre, au maximum 2 par niveau (niveau 10 : 20 par événement).",
-      boHowB: "{p} est au niveau {n} : les points affichés ici sont donc majorés de {b} %.", boHowC: "{p} n’a pas de Prime des Vikings ; les points ne sont pas majorés.",
-      evName: "Vengeance viking",
-      sHead: "Aperçu", hero: "{ev} · {d}", from: "dès {t} UTC",
-      pts: "points", allWon: "{n} combats, tous gagnés", someWon: "{n} combats, {w} gagnés", one: "1 combat, gagné",
-      kO: "Sa ville", kA: "Renfort", kH: "QG de l’alliance", hqName: "QG de l’alliance",
-      stWaves: "Vagues", stWavesS: "avec un combat", stCities: "Villes renforcées", stCitiesS: "membres", stAvg: "Moy. par combat", stAvgS: "{n} combats", stTop: "Vague la plus forte", stTopV: "Vague {w}",
-      wHead: "Points par vague", wSub: "{n} vagues · Vikings niv. 1–{n}",
-      waveN: "Vague {n}", waveAria: "Vague {n}, {ty} : {v} points, {c}",
-      tyP: "Pillard viking", tyH: "Héros viking", tyK: "Roi viking", tyPs: "Pillard", tyHs: "Héros", tyKs: "Roi",
-      tyRowP: "Vagues de pillards", tyRowH: "Vagues de héros", tyRowK: "Vagues du roi",
-      legH: "Vague de héros", legK: "Vague du roi : n’attaque que le QG",
-      cnt1: "1 combat", cntN: "{n} combats", wv1: "1 vague", wvN: "{n} vagues",
-      detNone: "Touche une vague pour voir ses combats, ou une ville pour ne voir que ses points.",
-      detType: "Par type de vague", detWave: "Vague {n} · {ty}", detWaveS: "Niv. {n} · {c} · {v} points",
-      detEmpty: "{p} n’a pas de combat dans la vague {n}.", detCity: "{n} · toutes les vagues", detCityS: "{c} · {v} points",
-      filClr: "Afficher à nouveau toutes les villes", filSub: "{v} points · {c} · vague la plus forte {w} ({b})",
-      rHead: "Points par ville", rSub: "{n} villes",
-      rNote: "Les points obtenus par {p} en défendant chaque ville. Touche une ville pour la voir dans les vagues.",
-      hHead: "Tous les combats", hSub: "Points par ville et par vague", hCity: "Ville", hSum: "Total", hWave: "Total par vague",
-      hNote: "Par ligne : plus foncé = plus de points. – = pas de combat. Sur téléphone, balaye sur le côté.",
-      hCap: "Points de {p} par ville et par vague",
-      selW: "Vague {n} : {v} points", selT: "{n} : {v} points", selAll: "Toutes les vagues et villes",
-      noData: "Pas encore de combats.",
-      kHead: "Classement", kSubP: "Top {n} joueurs", kSubA: "top {n} alliances", kAl: "Alliances", kPl: "Joueurs", kTop: "Top {n}", kStA: "{a} parmi les alliances", kRank: "Rang {r}", kOut: "hors du top {n}", kStLead: "Avance", kStLeadS: "devant {n}", kStGap: "Retard", kStGapS: "sur {n}", kStN: "{a} dans le top {n}", kStNS: "joueurs", kByA: "Top {n} par alliance", kByAs: "joueurs · leurs points", kFil: "Quels joueurs ?", kFEvo: "{a} · {n}", kFAll: "Tous · {n}", kNoName: "(sans nom)", kNote: "Classements finaux du jeu, tels qu’ils s’affichent après l’événement.", kNoteSum: "Le jeu affiche les points d’alliance comme un chiffre à part ; il ne correspond pas forcément à la somme des joueurs. Les {n} joueurs de {t} dans le top {p} ont {s} points à eux tous, l’alliance {a}.", ovP: "Rang {r} parmi tous les joueurs", ovA: "{a} : rang {r} des alliances", vHead: "Historique", vSub1: "1 événement", vSubN: "{n} événements", vLegA: "{a} (alliance)", vLegP: "{p} (joueur)", vLegO: "hors du top {n}", vTip: "{d} : {w} au rang {r}", vTipOut: "{d} : {w} hors du top {n}", vCap: "Places de {a} parmi les alliances et de {p} parmi les joueurs sur {n} événements", vSumA: "Alliance {a} : rang {r}", vSumAo: "Alliance {a} : hors du top {n}", vSumP: "{p} : rang {r}", vSumPo: "{p} : hors du top {n}", vTopEvo: "{a} dans le top {n} : {l}", vNoEvo: "Aucun joueur de {a} dans le top {n}", vNow: "actuel", vNote: "Dans l’historique, le jeu ne montre que le top 10 de chaque événement, sans points. Les dates sont celles de l’historique des classements du jeu ; l’événement le plus récent vient du classement ci-dessus.",
-      how: "<h3>Que montre Vikings ?</h3><p>Les points de {p} pendant l’événement d’alliance <b>Vengeance viking</b>, combat par combat. Avec les classements de l’événement et les places de {a} et de {p} aux derniers événements. Les chiffres viennent des rapports de combat et des classements du jeu, que l’admin saisit après l’événement. Tu n’as rien à faire : recharge simplement la page pour voir les dernières données.</p><h3>L’événement</h3><ul><li><b>{N} vagues :</b> des Vikings attaquent les villes de l’alliance, chaque vague plus forte que la précédente (Vikings niv. 1 à {N}).</li><li><b>Vagues de héros</b> " + STAR + " : dans les vagues {hero}, un héros viking arrive. Il n’attaque que les membres en ligne. Ces vagues rapportent bien plus de points.</li><li><b>Vagues du roi</b> " + CROWN + " : dans les vagues {king}, le roi viking n’attaque que le quartier général de l’alliance (QG).</li></ul><h3>Niveau et troupes</h3><p>La Vengeance viking se joue par niveaux : plus le niveau est haut, plus il y a de Vikings et de points. {lvl}Le nombre de Vikings d’une vague s’affiche sous les barres quand tu touches la vague. Il vient du tableau de <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a> ; avec ≈, il est extrapolé.</p><h3>D’où viennent les points ?</h3><p>Chaque défense à laquelle on participe rapporte des points :</p><ul><li><b>Sa ville :</b> la ville de {p}. C’est de loin là qu’il y a le plus de points.</li><li><b>Renfort :</b> des troupes dans la ville d’un autre membre. Chaque ville renforcée est un combat à part. Les renforts se partagent au plus la moitié des points de la vague, selon leur part dans le combat.</li><li><b>QG de l’alliance :</b> la défense du quartier général contre le roi.</li></ul>{bounty}<p>Les rapports de combat ne montrent que les combats auxquels {p} a participé, et seulement les points de {p}.</p><h3>Lire la page</h3><ul><li><b>Aperçu :</b> tous les points, combien de combats ont été gagnés et la répartition entre sa ville, les renforts et le QG.</li><li><b>Points par vague :</b> une barre par vague. Touche une barre pour voir les combats de cette vague en dessous. Touche à nouveau pour tout revoir.</li><li><b>Points par ville :</b> d’où viennent les points. Touche une ville et les barres ne montrent que ses points.</li><li><b>Tous les combats :</b> chaque ville et chaque vague dans un tableau.</li><li><b>Classement :</b> le classement final du jeu, avec les meilleurs joueurs et alliances. Touche « Tous » pour voir tous les joueurs, pas seulement ceux de {a}.</li><li><b>Historique :</b> les places de {a} et de {p} aux derniers événements. Sous la ligne pointillée : hors du top 10. Touche une date pour voir tout le top 10.</li></ul><p>Toutes les heures en UTC, comme dans le jeu. Données du {stand}.</p>"
-    },
-    es: {
-      lvl: "Nivel {n}", detTroops: "{a}{n} vikingos ({tier})", lvlHow: "Este evento se jugó en el nivel {n}. ", lvlAbove: "Es un nivel por encima del más alto de la tabla (nivel 20); en los niveles altos, cada nivel trae alrededor de un 40 % más de vikingos. ",
-      loading: "Cargando datos …", live: "En vivo", offline: "Modo sin conexión", preview: "Vista previa, sin publicar",
-      standAgo: "Actualizado {d} ({a})", refresh: "Actualizar", retry: "Reintentar",
-      offNotice: "Modo sin conexión – datos del {d}", lastTry: "Último intento: {t} UTC.",
-      rCache: "Datos cargados por última vez en este dispositivo.", rFallback: "Datos incluidos en el archivo.",
-      eTimeout: "La fuente de datos no respondió en {s} segundos.", eHttp: "La fuente de datos indica {m}.", e404: " (archivo no encontrado)",
-      eData: "Los datos nuevos tienen errores y no se usaron.", eFile: "Abierto en local: el navegador no carga «{u}» directamente del disco.", eNet: "Sin conexión con la fuente de datos.",
-      footCache: " · cargado por última vez en este dispositivo", noStand: "sin datos",
-      now: "ahora mismo", agoM: "hace {n} min", agoH: "hace {n} h", agoD1: "hace 1 día", agoD: "hace {n} días",
-      ally: "By [{tag}] Momentum", howT: "Cómo funciona", langAria: "Idioma",
-      footStand: "Datos del {d}", footSrc: " · cargados de {u}", footEmb: " · datos incluidos",
-      foot: "Venganza vikinga de los miembros de {tag} según los informes de batalla · Fuente: {src}",
-      fatal: "Vikings no pudo mostrar los datos. Vuelve a cargar la página.", booting: "Cargando Vikings …",
-      barAria: "Evento y jugador", lEv: "Evento", lLg: "Informes de",
-      boLine: "Recompensa vikinga nivel {n}", boSub: "sin la recompensa ≈ {v} puntos",
-      boHowA: "Todos los puntos incluyen la <b>Recompensa vikinga</b> del jugador: +5 % de puntos por nivel, es decir, +50 % en el nivel 10. Cada 100.000 puntos dan un cofre, como máximo 2 por nivel (nivel 10: 20 por evento).",
-      boHowB: "{p} está en el nivel {n}, así que los puntos de aquí están aumentados un {b} %.", boHowC: "{p} no tiene Recompensa vikinga; los puntos no están aumentados.",
-      evName: "Venganza vikinga",
-      sHead: "Resumen", hero: "{ev} · {d}", from: "desde las {t} UTC",
-      pts: "puntos", allWon: "{n} batallas, todas ganadas", someWon: "{n} batallas, {w} ganadas", one: "1 batalla, ganada",
-      kO: "Ciudad propia", kA: "Refuerzo", kH: "Cuartel de la alianza", hqName: "Cuartel de la alianza",
-      stWaves: "Oleadas", stWavesS: "con una batalla", stCities: "Ciudades reforzadas", stCitiesS: "miembros", stAvg: "Media por batalla", stAvgS: "{n} batallas", stTop: "Oleada más fuerte", stTopV: "Oleada {w}",
-      wHead: "Puntos por oleada", wSub: "{n} oleadas · vikingos nv. 1–{n}",
-      waveN: "Oleada {n}", waveAria: "Oleada {n}, {ty}: {v} puntos, {c}",
-      tyP: "Saqueador vikingo", tyH: "Héroe vikingo", tyK: "Rey vikingo", tyPs: "Saqueador", tyHs: "Héroe", tyKs: "Rey",
-      tyRowP: "Oleadas de saqueadores", tyRowH: "Oleadas de héroe", tyRowK: "Oleadas del rey",
-      legH: "Oleada de héroe", legK: "Oleada del rey: solo ataca el cuartel",
-      cnt1: "1 batalla", cntN: "{n} batallas", wv1: "1 oleada", wvN: "{n} oleadas",
-      detNone: "Toca una oleada para ver sus batallas, o una ciudad para ver solo sus puntos.",
-      detType: "Por tipo de oleada", detWave: "Oleada {n} · {ty}", detWaveS: "Nv. {n} · {c} · {v} puntos",
-      detEmpty: "{p} no tiene batalla en la oleada {n}.", detCity: "{n} · todas las oleadas", detCityS: "{c} · {v} puntos",
-      filClr: "Mostrar de nuevo todas las ciudades", filSub: "{v} puntos · {c} · oleada más fuerte {w} ({b})",
-      rHead: "Puntos por ciudad", rSub: "{n} ciudades",
-      rNote: "Los puntos que obtuvo {p} al defender cada ciudad. Toca una ciudad para verla en las oleadas.",
-      hHead: "Todas las batallas", hSub: "Puntos por ciudad y oleada", hCity: "Ciudad", hSum: "Total", hWave: "Total por oleada",
-      hNote: "Por fila: más oscuro = más puntos. – = sin batalla. En el móvil, desliza hacia el lado.",
-      hCap: "Puntos de {p} por ciudad y oleada",
-      selW: "Oleada {n}: {v} puntos", selT: "{n}: {v} puntos", selAll: "Todas las oleadas y ciudades",
-      noData: "Todavía no hay batallas.",
-      kHead: "Clasificación", kSubP: "Top {n} jugadores", kSubA: "top {n} alianzas", kAl: "Alianzas", kPl: "Jugadores", kTop: "Top {n}", kStA: "{a} entre las alianzas", kRank: "Puesto {r}", kOut: "fuera del top {n}", kStLead: "Ventaja", kStLeadS: "sobre {n}", kStGap: "Desventaja", kStGapS: "respecto a {n}", kStN: "{a} en el top {n}", kStNS: "jugadores", kByA: "Top {n} por alianza", kByAs: "jugadores · sus puntos", kFil: "¿Qué jugadores?", kFEvo: "{a} · {n}", kFAll: "Todos · {n}", kNoName: "(sin nombre)", kNote: "Clasificación final del juego, tal como se muestra después del evento.", kNoteSum: "El juego muestra los puntos de alianza como una cifra aparte; no tiene por qué coincidir con la suma de los jugadores. Los {n} jugadores de {t} en el top {p} suman {s} puntos, la alianza {a}.", ovP: "Puesto {r} entre todos los jugadores", ovA: "{a}: puesto {r} de las alianzas", vHead: "Historial", vSub1: "1 evento", vSubN: "{n} eventos", vLegA: "{a} (alianza)", vLegP: "{p} (jugador)", vLegO: "fuera del top {n}", vTip: "{d}: {w} en el puesto {r}", vTipOut: "{d}: {w} fuera del top {n}", vCap: "Puestos de {a} entre las alianzas y de {p} entre los jugadores en {n} eventos", vSumA: "Alianza {a}: puesto {r}", vSumAo: "Alianza {a}: fuera del top {n}", vSumP: "{p}: puesto {r}", vSumPo: "{p}: fuera del top {n}", vTopEvo: "{a} en el top {n}: {l}", vNoEvo: "Ningún jugador de {a} en el top {n}", vNow: "actual", vNote: "En el historial, el juego solo muestra el top 10 de cada evento, sin puntos. Las fechas son las del historial de clasificaciones del juego; el evento más reciente viene de la clasificación de arriba.",
-      how: "<h3>¿Qué muestra Vikings?</h3><p>Los puntos de {p} en el evento de alianza <b>Venganza vikinga</b>, batalla a batalla. Además, las clasificaciones del evento y los puestos de {a} y {p} en los últimos eventos. Las cifras vienen de los informes de batalla y las clasificaciones del juego, que el admin introduce después del evento. No tienes que hacer nada: vuelve a cargar la página para ver los datos más recientes.</p><h3>El evento</h3><ul><li><b>{N} oleadas:</b> los vikingos atacan las ciudades de la alianza, cada oleada más fuerte que la anterior (vikingos nv. 1 a {N}).</li><li><b>Oleadas de héroe</b> " + STAR + ": en las oleadas {hero} llega un héroe vikingo. Solo ataca a los miembros conectados. Estas oleadas dan muchos más puntos.</li><li><b>Oleadas del rey</b> " + CROWN + ": en las oleadas {king} el rey vikingo solo ataca el cuartel general de la alianza.</li></ul><h3>Nivel y tropas</h3><p>La Venganza vikinga tiene niveles: cuanto más alto el nivel, más vikingos y más puntos. {lvl}Cuántos vikingos llegaron en una oleada aparece bajo las barras al tocar la oleada. La cifra viene de la tabla de <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; con ≈ está extrapolada.</p><h3>¿De dónde vienen los puntos?</h3><p>Cada defensa en la que participas da puntos:</p><ul><li><b>Ciudad propia:</b> la ciudad de {p}. Aquí es, con diferencia, donde hay más puntos.</li><li><b>Refuerzo:</b> tropas en la ciudad de otro miembro. Cada ciudad reforzada es una batalla aparte. Los refuerzos se reparten como mucho la mitad de los puntos de la oleada, según lo que aporten al combate.</li><li><b>Cuartel de la alianza:</b> la defensa del cuartel general contra el rey.</li></ul>{bounty}<p>Los informes de batalla solo muestran las batallas en las que participó {p}, y solo los puntos de {p}.</p><h3>Cómo leer la página</h3><ul><li><b>Resumen:</b> todos los puntos, cuántas batallas se ganaron y cómo se reparten entre ciudad propia, refuerzo y cuartel.</li><li><b>Puntos por oleada:</b> una barra por oleada. Toca una barra para ver debajo las batallas de esa oleada. Vuelve a tocar para ver todas.</li><li><b>Puntos por ciudad:</b> de dónde vienen los puntos. Toca una ciudad y las barras solo muestran sus puntos.</li><li><b>Todas las batallas:</b> cada ciudad y cada oleada en una tabla.</li><li><b>Clasificación:</b> la clasificación final del juego, con los mejores jugadores y alianzas. Toca «Todos» para ver a todos los jugadores, no solo los de {a}.</li><li><b>Historial:</b> los puestos de {a} y {p} en los últimos eventos. Debajo de la línea discontinua significa: fuera del top 10. Toca una fecha para ver el top 10 completo.</li></ul><p>Todas las horas en UTC, como en el juego. Datos del {stand}.</p>"
+      how: "<h3>Was zeigt Vikings?</h3><p>Die Punkte von {p} im Allianz-Event <b>Wikinger-Rache</b>, Kampf für Kampf. Dazu die Ranglisten des Events und die Plätze von {a} und {p} in den letzten Events. Die Zahlen stammen aus den Kampfberichten und Ranglisten im Spiel, die der Admin nach dem Event einträgt. Du musst nichts tun: Lade die Seite einfach neu, dann siehst du den neuesten Stand.</p><h3>Das Event</h3><ul><li><b>{N} Wellen:</b> Wikinger greifen die Städte der Allianz an, jede Welle stärker als die davor (Wikinger Lv. 1 bis {N}).</li><li><b>Held-Wellen</b> " + STAR + ": In den Wellen {hero} kommt ein Wikinger-Held. Er greift nur Mitglieder an, die gerade online sind. Diese Wellen bringen deutlich mehr Punkte.</li><li><b>König-Wellen</b> " + CROWN + ": In den Wellen {king} greift der Wikinger-König nur das Allianz-Hauptquartier (HQ) an.</li></ul><h3>Stufe und Truppen</h3><p>Die Wikinger-Rache gibt es in Stufen: Je höher die Stufe, desto mehr Wikinger und desto mehr Punkte. {lvl}Wie viele Wikinger in einer Welle kamen, steht unter den Balken, wenn du die Welle antippst. Die Zahl stammt aus der Tabelle von <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; mit ≈ ist sie hochgerechnet.</p><h3>Woher kommen die Punkte?</h3><p>Punkte gibt es für jede Verteidigung, an der man beteiligt ist:</p><ul><li><b>Eigene Stadt:</b> die Stadt von {p}. Hier gibt es mit Abstand die meisten Punkte.</li><li><b>Verstärkung:</b> Truppen in der Stadt eines anderen Mitglieds. Jede verstärkte Stadt ist ein eigener Kampf. Die Verstärker teilen sich höchstens die Hälfte der Punkte der Welle, je nachdem, wie viel sie zum Kampf beitragen.</li><li><b>Allianz-HQ:</b> die Verteidigung des Hauptquartiers gegen den König.</li></ul>{bounty}{maxhow}<p>Die Kampfberichte zeigen nur Kämpfe, an denen {p} beteiligt war, und jeweils nur die Punkte von {p}.</p><h3>So liest du die Seite</h3><ul><li><b>Überblick:</b> alle Punkte, wie viele Kämpfe gewonnen wurden und wie sich die Punkte auf eigene Stadt, Verstärkung und HQ verteilen.</li><li><b>Punkte je Welle:</b> ein Balken je Welle. Tippe auf einen Balken, dann stehen darunter die Kämpfe dieser Welle. Nochmal tippen zeigt wieder alle.</li><li><b>Punkte je Stadt:</b> wo die Punkte herkommen. Tippe auf eine Stadt, dann zeigen die Balken nur ihre Punkte.</li><li><b>Alle Kämpfe:</b> jede Stadt und jede Welle in einer Tabelle.</li><li><b>Rangliste:</b> der Endstand im Spiel, mit den besten Spielern und Allianzen. Mit „Alle“ siehst du alle Spieler, nicht nur die von {a}.</li><li><b>Verlauf:</b> die Plätze von {a} und {p} in den letzten Events. Unter der gestrichelten Linie heißt: nicht in den Top 10. Tippe auf ein Datum, dann siehst du die ganzen Top 10.</li></ul><p>Alle Zeiten in UTC, wie im Spiel. Datenstand: {stand}.</p>"
     }
   };
-  let LANG = (() => { const s = lsGet('crowth:lang'); if (s && Object.prototype.hasOwnProperty.call(I18N, s)) return s; const m = /^(de|fr|es)\b/i.exec(navigator.language || ''); return m ? m[1].toLowerCase() : 'en'; })();
-  const t = (k, v) => { const s = (I18N[LANG][k] != null ? I18N[LANG][k] : I18N.en[k] != null ? I18N.en[k] : I18N.de[k]) || k; return v ? s.replace(/\{(\w+)\}(\.?)/g, (m, x, dot) => { if (!Object.prototype.hasOwnProperty.call(v, x)) return m; const y = String(v[x]); return y + (dot && /\.$/.test(y) ? '' : dot); }) : s; };
+  const LANG = 'de';
+  const t = (k, v) => { const s = I18N.de[k] || k; return v ? s.replace(/\{(\w+)\}(\.?)/g, (m, x, dot) => { if (!Object.prototype.hasOwnProperty.call(v, x)) return m; const y = String(v[x]); return y + (dot && /\.$/.test(y) ? '' : dot); }) : s; };
 
   /* ---------- Zahlen und Daten (alle Zeiten UTC, wie im Spiel) ---------- */
-  const dec = (s) => (LANG !== 'en' ? s.replace('.', ',') : s);
-  const NLOC = { de: 'de-DE', en: 'en-US', fr: 'fr-FR', es: 'es-ES' }, DLOC = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES' };
+  const dec = (s) => s.replace('.', ',');
   const fmtC = (n) => { const a = Math.abs(n), r = (v, u) => dec(v >= 99.95 ? v.toFixed(0) : v >= 9.995 ? v.toFixed(1) : v.toFixed(2)) + u;
     return a >= 999.5e6 ? r(a / 1e9, 'B') : a >= 999.5e3 ? r(a / 1e6, 'M') : a >= 999.5 ? r(a / 1e3, 'K') : String(Math.round(a)); };
-  const fmtF = (n) => Math.round(n).toLocaleString(NLOC[LANG], { useGrouping: 'always' }).replace(/ /g, ' ');
-  const fmtP = (p) => { const a = Math.abs(p); return dec(a >= 10 ? a.toFixed(1) : a >= 0.05 || a === 0 ? a.toFixed(1) : '<0.1') + (LANG === 'en' ? '%' : ' %'); };
+  const fmtF = (n) => Math.round(n).toLocaleString('de-DE', { useGrouping: 'always' }).replace(/ /g, ' ');
+  const fmtP = (p) => { const a = Math.abs(p); return dec(a >= 10 ? a.toFixed(1) : a >= 0.05 || a === 0 ? a.toFixed(1) : '<0.1') + ' %'; };
   const DTF = {};
-  const dtf = (k, o) => { const key = LANG + k; if (!DTF[key]) DTF[key] = new Intl.DateTimeFormat(DLOC[LANG], Object.assign({ timeZone: 'UTC' }, o)); return DTF[key]; };
+  const dtf = (k, o) => { const key = LANG + k; if (!DTF[key]) DTF[key] = new Intl.DateTimeFormat('de-DE', Object.assign({ timeZone: 'UTC' }, o)); return DTF[key]; };
   const dLong = (s) => dtf('l', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(s * 1000));
   const dMid = (s) => dtf('y', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(s * 1000));
   const hm = (s) => dtf('t', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(s * 1000));
@@ -1197,7 +1072,7 @@ var VK_CFG = (function () {
   const isoT = (s) => new Date(s * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z').replace(/:00Z$/, 'Z');
   const parseIso = (s) => { const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?Z$/.exec(str(s)); return m && isDay(m[1]) && +m[2] < 24 && +m[3] < 60 && +(m[4] || 0) < 60 ? dayT(m[1]) + (+m[2]) * 3600 + (+m[3]) * 60 + (+(m[4] || 0)) : NaN; };
   const cleanName = (n) => { let s = String(n == null ? '' : n).replace(/[\u0000-\u001f\u007f‎‏‪-‮⁦-⁩]/g, '').trim(); if (/^'[=+\-@#]/.test(s)) s = s.slice(1); return s.slice(0, 64); };
-  const lst = (a) => { if (!a.length) return '–'; try { return new Intl.ListFormat(NLOC[LANG], { type: 'conjunction' }).format(a.map(String)); } catch (e) { return a.join(', '); } };
+  const lst = (a) => { if (!a.length) return '–'; try { return new Intl.ListFormat('de-DE', { type: 'conjunction' }).format(a.map(String)); } catch (e) { return a.join(', '); } };
   const cnt = (n) => (n === 1 ? t('cnt1') : t('cntN', { n: n }));
 
   /* ---------- Profilbilder (eingebettet, nach Namen; wer keins hat, bekommt den Anfangsbuchstaben) ---------- */
@@ -1247,6 +1122,16 @@ var VK_CFG = (function () {
   function troopsOf(ev, w) {
     if (!ev.level || ev.N !== 20) return null;
     return ev.level <= 20 ? { n: TROOPS[ev.level - 1][w - 1], est: false } : { n: Math.round(TROOPS[19][w - 1] * Math.pow(GROW, ev.level - 20)), est: true };
+  }
+  /* Höchstpunkte je Kampf. Eigene Stadt = Punkte der Stufe 1 je Welle × Stufenfaktor × Kopfgeld-Bonus; Verstärkung = die Hälfte davon
+     (alle Verstärker teilen sie); HQ = der König-Kampf (Welle 10: 138.000, Welle 20: 258.000 auf Stufe 1), den sich alle Verteidiger teilen.
+     Stufenfaktor: Stufe 1–11 je 0,05 mehr, Stufe 12 = 1,6, danach je 0,15 mehr (Tabelle kingshotdata.com bis Stufe 20; Stufe 21 = 2,95 ist an den Berichten vom 15.12.2026 geprüft). */
+  const SELF1 = [3000, 4200, 5400, 6600, 7800, 9000, 20400, 11400, 12600, 0, 15000, 16200, 17400, 37200, 19800, 21000, 44400, 23400, 24600, 0], HQ1 = { 10: 138000, 20: 258000 };
+  const lvFactor = (L) => (L <= 11 ? 1 + 0.05 * (L - 1) : 1.6 + 0.15 * (L - 12));
+  function maxOf(ev, lg, w, k) {
+    if (!(ev.N === 20 && ev.level >= 1 && lg.bo >= 0) || ev.hero.join() !== '7,14,17' || ev.king.join() !== '10,20') return 0;
+    const f = lvFactor(ev.level) * (1 + 0.05 * lg.bo);
+    return k === 'h' ? (HQ1[w] || 0) * f : (SELF1[w - 1] || 0) * f * (k === 'o' ? 1 : 0.5);
   }
   const tagOf = (v) => cleanName(v).replace(/^\[|\]$/g, '').trim().slice(0, 8);
   // rows of a ranking: [tag, name] or [tag, name, points]; the order is the rank
@@ -1365,9 +1250,9 @@ var VK_CFG = (function () {
   const LS_CACHE = 'vikings:cache:v1:' + (() => { try { return DATA_URL ? new URL(DATA_URL, location.href).href : ''; } catch (e) { return DATA_URL; } })();
   const S = { mode: 'loading', data: null, warnings: [], error: '', err: null, fetchedAt: 0, lastTry: 0, busy: false, preview: false, live: null, sig: '' };
   let FB = null, D = null, MC = new Map();
-  let ST = { ev: '', lg: '', w: 0, tg: null, rf: 'evo' };
+  let ST = { ev: '', lg: '', w: 0, tg: null, rf: 'evo', hm: 'p' };
   try { const v = JSON.parse(lsGet(VIEW_KEY) || 'null');
-    if (v && typeof v === 'object') ST = { ev: isDay(v.ev) ? v.ev : '', lg: typeof v.lg === 'string' ? v.lg.slice(0, 64) : '', w: Number.isInteger(v.w) && v.w >= 0 && v.w < 100 ? v.w : 0, tg: typeof v.tg === 'string' ? v.tg.slice(0, 64) : null, rf: v.rf === 'all' ? 'all' : 'evo' }; } catch (e) { /* alter Zustand: egal */ }
+    if (v && typeof v === 'object') ST = { ev: isDay(v.ev) ? v.ev : '', lg: typeof v.lg === 'string' ? v.lg.slice(0, 64) : '', w: Number.isInteger(v.w) && v.w >= 0 && v.w < 100 ? v.w : 0, tg: typeof v.tg === 'string' ? v.tg.slice(0, 64) : null, rf: v.rf === 'all' ? 'all' : 'evo', hm: v.hm === 'x' ? 'x' : 'p' }; } catch (e) { /* alter Zustand: egal */ }
   const save = () => lsSet(VIEW_KEY, JSON.stringify(ST));
   const curEv = () => D.EV.find((e) => e.date === ST.ev) || D.EV[D.EV.length - 1];
   const curLg = () => { const e = curEv(); return e.logs.find((l) => flat(l.p) === ST.lg) || e.logs[0]; };
@@ -1375,17 +1260,17 @@ var VK_CFG = (function () {
   function model(ev, lg) {
     const key = ev.date + '|' + flat(lg.p); let m = MC.get(key); if (m) return m;
     const me = flat(lg.p), kind = (n) => (isHQ(n) ? 'h' : flat(n) === me ? 'o' : 'a');
-    const W = []; for (let w = 1; w <= ev.N; w++) W.push({ w: w, ty: ev.king.indexOf(w) >= 0 ? 'k' : ev.hero.indexOf(w) >= 0 ? 'h' : 'p', tr: troopsOf(ev, w), tier: ev.N === 20 ? TIERS[w - 1] : '', o: 0, a: 0, h: 0, tot: 0, B: [] });
-    const byT = new Map();
-    lg.B.forEach((b) => { const k = kind(b.t), wv = W[b.w - 1]; wv[k] += b.p; wv.tot += b.p; wv.B.push({ t: b.t, p: b.p, k: k, lost: b.lost });
-      const tk = flat(b.t); let o = byT.get(tk); if (!o) byT.set(tk, (o = { key: tk, n: b.t, kind: k, tot: 0, cnt: 0, w: {}, best: 0, bw: 0 }));
-      o.tot += b.p; o.cnt++; o.w[b.w] = b.p; if (b.p > o.best) { o.best = b.p; o.bw = b.w; } });
+    const W = []; for (let w = 1; w <= ev.N; w++) W.push({ w: w, ty: ev.king.indexOf(w) >= 0 ? 'k' : ev.hero.indexOf(w) >= 0 ? 'h' : 'p', tr: troopsOf(ev, w), tier: ev.N === 20 ? TIERS[w - 1] : '', o: 0, a: 0, h: 0, tot: 0, mx: 0, B: [] });
+    const byT = new Map(), mxs = lg.B.map((b) => maxOf(ev, lg, b.w, kind(b.t))), hasMax = mxs.length > 0 && mxs.every((x) => x > 0);
+    lg.B.forEach((b, i) => { const k = kind(b.t), wv = W[b.w - 1], mx = hasMax ? mxs[i] : 0; wv[k] += b.p; wv.tot += b.p; wv.mx += mx; wv.B.push({ t: b.t, p: b.p, k: k, lost: b.lost, mx: mx });
+      const tk = flat(b.t); let o = byT.get(tk); if (!o) byT.set(tk, (o = { key: tk, n: b.t, kind: k, tot: 0, cnt: 0, w: {}, wm: {}, mx: 0, best: 0, bw: 0 }));
+      o.tot += b.p; o.cnt++; o.w[b.w] = b.p; o.wm[b.w] = mx; o.mx += mx; if (b.p > o.best) { o.best = b.p; o.bw = b.w; } });
     W.forEach((w) => w.B.sort((x, y) => y.p - x.p || x.t.localeCompare(y.t)));
     const T = Array.from(byT.values()).sort((a, b) => b.tot - a.tot || a.n.localeCompare(b.n));
     const total = sum(W.map((w) => w.tot)), n = lg.B.length, won = lg.B.filter((b) => !b.lost).length;
     const top = W.reduce((x, y) => (y.tot > x.tot ? y : x), W[0]);
     const types = ['p', 'h', 'k'].map((ty) => { const ws = W.filter((w) => w.ty === ty); return { ty: ty, ws: ws, tot: sum(ws.map((w) => w.tot)), n: sum(ws.map((w) => w.B.length)) }; }).filter((x) => x.ws.length);
-    m = { W: W, T: T, byT: byT, total: total, n: n, won: won, top: top, types: types, played: W.filter((w) => w.B.length).length,
+    m = { W: W, T: T, byT: byT, hasMax: hasMax, mx: sum(W.map((w) => w.mx)), total: total, n: n, won: won, top: top, types: types, played: W.filter((w) => w.B.length).length,
       own: sum(W.map((w) => w.o)), ally: sum(W.map((w) => w.a)), hq: sum(W.map((w) => w.h)), cities: T.filter((x) => x.kind === 'a').length };
     MC.set(key, m); return m;
   }
@@ -1445,7 +1330,7 @@ var VK_CFG = (function () {
     $('wSub').textContent = t('wSub', { n: ev.N });
     let html = '';
     if (sel) html += '<div class="vk-fil"><span class="vk-chip">' + av(sel.n, 26) + '<b>' + esc(nameOf(sel.n)) + '</b><button type="button" class="vk-x" data-clr="1" data-f="clr" aria-label="' + esc(t('filClr')) + '" title="' + esc(t('filClr')) + '">✕</button></span>' +
-      '<span class="vk-fs">' + esc(t('filSub', { v: fmtF(sel.tot), c: cnt(sel.cnt), w: sel.bw, b: fmtF(sel.best) })) + '</span></div>';
+      '<span class="vk-fs">' + esc(t('filSub', { v: fmtF(sel.tot), c: cnt(sel.cnt), w: sel.bw, b: fmtF(sel.best) }) + (sel.mx ? ' · ' + t('pcMax', { x: fmtP(100 * sel.tot / sel.mx) }) : '')) + '</span></div>';
     const vals = m.W.map((w) => (sel ? sel.w[w.w] || 0 : w.tot)), mx = Math.max.apply(null, vals.concat([1]));
     html += '<div class="vk-ws' + (ST.w ? ' one' : '') + '" style="--n:' + ev.N + '">' + m.W.map((w, i) => {
       const v = vals[i], on = ST.w === w.w;
@@ -1465,18 +1350,18 @@ var VK_CFG = (function () {
   function detailHtml(ev, lg, m, sel) {
     if (ST.w) {
       const w = m.W[ST.w - 1], mx = w.B.length ? w.B[0].p : 1;
-      const head = '<div class="vk-dh"><h3>' + TYI[w.ty] + esc(t('detWave', { n: w.w, ty: tyName(w.ty) })) + '</h3><span>' + esc(t('detWaveS', { n: w.w, c: cnt(w.B.length), v: fmtF(w.tot) }).replace(/^([^·]+· )/, (m) => m + (w.tr ? t('detTroops', { a: w.tr.est ? '≈ ' : '', n: w.tr.est ? fmtC(w.tr.n) : fmtF(w.tr.n), tier: w.tier || '–' }).replace(' (–)', '') + ' · ' : ''))) + '</span></div>';
+      const head = '<div class="vk-dh"><h3>' + TYI[w.ty] + esc(t('detWave', { n: w.w, ty: tyName(w.ty) })) + '</h3><span>' + esc(t('detWaveS', { n: w.w, c: cnt(w.B.length), v: fmtF(w.tot) }).replace(/^([^·]+· )/, (m) => m + (w.tr ? t('detTroops', { a: w.tr.est ? '≈ ' : '', n: w.tr.est ? fmtC(w.tr.n) : fmtF(w.tr.n), tier: w.tier || '–' }).replace(' (–)', '') + ' · ' : '')) + (m.hasMax && w.mx ? ' · ' + t('pcMax', { x: fmtP(100 * w.tot / w.mx) }) : '')) + '</span></div>';
       if (!w.B.length) return head + '<p class="vk-hint">' + esc(t('detEmpty', { n: w.w, p: lg.p })) + '</p>';
       return head + '<div class="vk-two">' + w.B.map((b) => { const k = flat(b.t), on = ST.tg === k;
         return '<button type="button" class="gw-row' + (on ? ' on' : '') + '" data-tg="' + esc(k) + '" data-f="d:' + esc(k) + '" aria-pressed="' + on + '">' + av(b.t, 32) +
-          '<span class="vk-n gw-rn"><b>' + esc(nameOf(b.t)) + '</b><small>' + esc(kindName(b.k)) + '</small></span><span class="vk-v"><b>' + fmtF(b.p) + '</b><small>' + fmtP(pct(b.p, w.tot)) + '</small></span>' +
+          '<span class="vk-n gw-rn"><b>' + esc(nameOf(b.t)) + '</b><small>' + esc(kindName(b.k) + (b.mx ? ' · ' + t('pcMax', { x: fmtP(100 * b.p / b.mx) }) : '')) + '</small></span><span class="vk-v"><b>' + fmtF(b.p) + '</b><small>' + fmtP(pct(b.p, w.tot)) + '</small></span>' +
           '<i class="gw-bar ' + b.k + '" style="' + barW(b.p / mx, 50) + '" aria-hidden="true"></i></button>'; }).join('') + '</div>';
     }
     if (sel) {
       const ws = m.W.filter((w) => sel.w[w.w]), mx = sel.best || 1;
-      return '<div class="vk-dh"><h3>' + esc(t('detCity', { n: nameOf(sel.n) })) + '</h3><span>' + esc(t('detCityS', { c: cnt(sel.cnt), v: fmtF(sel.tot) })) + '</span></div><div class="vk-two">' +
+      return '<div class="vk-dh"><h3>' + esc(t('detCity', { n: nameOf(sel.n) })) + '</h3><span>' + esc(t('detCityS', { c: cnt(sel.cnt), v: fmtF(sel.tot) }) + (sel.mx ? ' · ' + t('pcMax', { x: fmtP(100 * sel.tot / sel.mx) }) : '')) + '</span></div><div class="vk-two">' +
         ws.map((w) => '<button type="button" class="gw-row" data-w="' + w.w + '" data-f="dw:' + w.w + '"><span class="gw-rk">' + w.w + '</span><span class="vk-ty">' + TYI[w.ty] + '</span>' +
-          '<span class="vk-n gw-rn"><b>' + esc(t('waveN', { n: w.w })) + '</b><small>' + esc(tyName(w.ty)) + '</small></span><span class="vk-v"><b>' + fmtF(sel.w[w.w]) + '</b><small>' + fmtP(pct(sel.w[w.w], sel.tot)) + '</small></span>' +
+          '<span class="vk-n gw-rn"><b>' + esc(t('waveN', { n: w.w })) + '</b><small>' + esc(tyName(w.ty) + (sel.wm[w.w] ? ' · ' + t('pcMax', { x: fmtP(100 * sel.w[w.w] / sel.wm[w.w]) }) : '')) + '</small></span><span class="vk-v"><b>' + fmtF(sel.w[w.w]) + '</b><small>' + fmtP(pct(sel.w[w.w], sel.tot)) + '</small></span>' +
           '<i class="gw-bar ' + sel.kind + '" style="' + barW(sel.w[w.w] / mx, 72) + '" aria-hidden="true"></i></button>').join('') + '</div>';
     }
     const mx = Math.max.apply(null, m.types.map((x) => x.tot).concat([1]));
@@ -1497,20 +1382,24 @@ var VK_CFG = (function () {
       '<p class="vk-note">' + esc(t('rNote', { p: lg.p })) + '</p>';
   }
   function renderGrid() {
-    const ev = curEv(), lg = curLg(), m = model(ev, lg), host = $('hBody');
-    $('hSub').textContent = t('hSub');
+    const ev = curEv(), lg = curLg(), m = model(ev, lg), host = $('hBody'), px = ST.hm === 'x' && m.hasMax;
+    $('hSub').textContent = t(px ? 'hSubX' : 'hSub');
     if (!m.T.length) { host.innerHTML = '<p class="gw-msg">' + esc(t('noData')) + '</p>'; return; }
-    const cw = (w) => (ST.w === w ? ' cw' : '');
-    let h = '<div class="vk-hw"><table class="vk-hm"><caption class="sr">' + esc(t('hCap', { p: lg.p })) + '</caption><thead><tr><th class="vk-hl" scope="col">' + esc(t('hCity')) + '</th>' +
+    const cw = (w) => (ST.w === w ? ' cw' : ''), fx = (f) => Math.round(f * 100) + ' %';
+    const seg = m.hasMax ? '<div class="vk-seg" role="group" aria-label="' + esc(t('hmAria')) + '"><button type="button" data-hm="p" data-f="hm:p" aria-pressed="' + !px + '">' + esc(t('hmP')) + '</button>' +
+      '<button type="button" data-hm="x" data-f="hm:x" aria-pressed="' + px + '">' + esc(t('hmX')) + '</button></div>' : '';
+    let h = seg + '<div class="vk-hw"><table class="vk-hm"><caption class="sr">' + esc(t(px ? 'hCapX' : 'hCap', { p: lg.p })) + '</caption><thead><tr><th class="vk-hl" scope="col">' + esc(t('hCity')) + '</th>' +
       m.W.map((w) => '<th scope="col"><button type="button" class="vk-hb" data-w="' + w.w + '" data-f="hw:' + w.w + '" aria-pressed="' + (ST.w === w.w) + '" aria-label="' + esc(t('waveN', { n: w.w }) + ', ' + tyName(w.ty)) + '"><span>' + w.w + '</span>' + TYI[w.ty] + '</button></th>').join('') +
       '<th class="sm" scope="col">' + esc(t('hSum')) + '</th></tr></thead><tbody>';
     m.T.forEach((o) => { const rmx = o.best || 1, on = ST.tg === o.key;
       h += '<tr' + (on ? ' class="on"' : '') + '><th class="vk-hl" scope="row"><button type="button" class="vk-hn" data-tg="' + esc(o.key) + '" data-f="hr:' + esc(o.key) + '" aria-pressed="' + on + '">' + av(o.n, 26) + '<span>' + esc(nameOf(o.n)) + '</span></button></th>' +
         m.W.map((w) => { const v = o.w[w.w]; if (!v) return '<td class="z' + cw(w.w) + '">–</td>';
+          if (px) { const f = v / o.wm[w.w], a = 0.07 + 0.48 * Math.min(1, f);
+            return '<td class="' + cw(w.w).trim() + '" style="background:rgba(43,76,111,' + a.toFixed(3) + ')" title="' + esc(t('hTipX', { n: nameOf(o.n), w: w.w, v: fmtF(v), m: fmtF(o.wm[w.w]), x: fmtP(f * 100) })) + '">' + fx(f) + '</td>'; }
           const a = 0.07 + 0.48 * (v / rmx); return '<td class="' + cw(w.w).trim() + '" style="background:rgba(43,76,111,' + a.toFixed(3) + ')" title="' + esc(nameOf(o.n) + ' · ' + t('waveN', { n: w.w }) + ': ' + fmtF(v)) + '">' + fmtC(v) + '</td>'; }).join('') +
-        '<td class="sm">' + fmtF(o.tot) + '</td></tr>'; });
-    h += '</tbody><tfoot><tr><th class="vk-hl" scope="row">' + esc(t('hWave')) + '</th>' + m.W.map((w) => '<td class="' + cw(w.w).trim() + '">' + (w.tot ? fmtC(w.tot) : '–') + '</td>').join('') + '<td class="sm">' + fmtF(m.total) + '</td></tr></tfoot></table></div>' +
-      '<p class="vk-note">' + esc(t('hNote')) + '</p>';
+        '<td class="sm">' + (px ? fx(o.tot / o.mx) : fmtF(o.tot)) + '</td></tr>'; });
+    h += '</tbody><tfoot><tr><th class="vk-hl" scope="row">' + esc(t('hWave')) + '</th>' + m.W.map((w) => '<td class="' + cw(w.w).trim() + '">' + (w.tot ? (px ? fx(w.tot / w.mx) : fmtC(w.tot)) : '–') + '</td>').join('') + '<td class="sm">' + (px ? fx(m.total / m.mx) : fmtF(m.total)) + '</td></tr></tfoot></table></div>' +
+      '<p class="vk-note">' + esc(t(px ? 'hNoteX' : 'hNote')) + '</p>';
     host.innerHTML = h;
   }
   /* ---------- Ranglisten und Verlauf ---------- */
@@ -1648,7 +1537,7 @@ var VK_CFG = (function () {
   }
   function renderHow() {
     const ev = curEv(), lg = curLg();
-    $('howB').innerHTML = t('how', { a: esc(D.alliance), lvl: ev.level ? esc(t('lvlHow', { n: ev.level }) + (ev.level > 20 ? t('lvlAbove') : '')) : '', p: esc(lg.p), bounty: bountyHow(lg), N: ev.N, hero: esc(lst(ev.hero)), king: esc(lst(ev.king)), stand: '<span id="howStand">' + esc(standTxt()) + '</span>' });
+    $('howB').innerHTML = t('how', { a: esc(D.alliance), lvl: ev.level ? esc(t('lvlHow', { n: ev.level }) + (ev.level > 20 ? t('lvlAbove') : '')) : '', p: esc(lg.p), bounty: bountyHow(lg), maxhow: model(ev, lg).hasMax ? t('maxHow', { lvlMax: ev.level > 20 ? t('maxLvl', { n: ev.level }) : '' }) : '', N: ev.N, hero: esc(lst(ev.hero)), king: esc(lst(ev.king)), stand: '<span id="howStand">' + esc(standTxt()) + '</span>' });
     // the panel sits right under the page title; its sub-headings are second-level headings for assistive technology
     Array.prototype.forEach.call($('howB').querySelectorAll('h3'), (h) => h.setAttribute('aria-level', '2'));
   }
@@ -1668,7 +1557,9 @@ var VK_CFG = (function () {
   }
   function bindPage() {
     $('app').addEventListener('click', (ev) => {
-      const b = ev.target.closest('[data-w],[data-tg],[data-clr],[data-rf]'); if (!b || !D) return;
+      const b = ev.target.closest('[data-w],[data-tg],[data-clr],[data-rf],[data-hm]'); if (!b || !D) return;
+      if (b.hasAttribute('data-hm')) { const f = b.getAttribute('data-hm') === 'x' ? 'x' : 'p'; if (f === ST.hm) return; ST.hm = f; save(); keepFocus(renderGrid);
+        const L = $('vkLive'); L.textContent = ''; clearTimeout(announce.t); announce.t = setTimeout(() => { L.textContent = t(f === 'x' ? 'hmLiveX' : 'hmLiveP'); }, 60); return; }
       if (b.hasAttribute('data-rf')) { const f = b.getAttribute('data-rf') === 'all' ? 'all' : 'evo'; if (f === ST.rf) return; ST.rf = f; save(); keepFocus(renderRanking);
         const L = $('vkLive'), P = curEv().rk ? curEv().rk.P : []; L.textContent = ''; clearTimeout(announce.t); announce.t = setTimeout(() => { L.textContent = f === 'all' ? t('kFAll', { n: P.length }) : t('kFEvo', { a: D.alliance, n: P.filter(ours).length }); }, 60); return; }
       if (b.hasAttribute('data-clr')) ST.tg = null;
@@ -1692,9 +1583,6 @@ var VK_CFG = (function () {
   }
   const sigOf = (d) => hash(JSON.stringify([d.lastUpdated, d.alliance, d.source, d.note, d.EV, d.H]));
   function applyLang() {
-    document.documentElement.lang = LANG;
-    document.querySelectorAll('#langG button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
-    $('langG').setAttribute('aria-label', t('langAria'));
     $('reloadT').textContent = t('refresh'); $('retry').textContent = t('retry');
     $('lEv').textContent = t('lEv'); $('lLg').textContent = t('lLg');
     $('bar').setAttribute('aria-label', t('barAria'));
@@ -1977,12 +1865,6 @@ var VK_CFG = (function () {
     });
     $('retry').addEventListener('click', () => { if (!S.busy) load(true); });
     $('howBtn').addEventListener('click', () => { const o = $('how').hidden; $('how').hidden = !o; $('howBtn').setAttribute('aria-expanded', String(o)); });
-    $('langG').addEventListener('click', (ev) => {
-      const b = ev.target.closest('button[data-lang]'); if (!b || b.dataset.lang === LANG) return;
-      LANG = b.dataset.lang; lsSet('crowth:lang', LANG); applyLang();
-      if (S.data) { renderShell(S.data); renderAll(); } $('vkLive').textContent = ''; status();
-      b.focus();
-    });
     // on GitHub Pages the last step links straight to the repository's upload page
     const gh = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname), repo = (location.pathname.split('/')[1] || '');
     if (gh && repo && !/\.[a-z0-9]+$/i.test(repo)) {
