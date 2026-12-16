@@ -42,7 +42,7 @@
     Dasselbe Datum mit demselben Spieler ersetzt dessen Kämpfe; alles
     andere bleibt.
 
-  B) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 679)
+  B) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 670)
     const DATA_URL = 'vikings.json';
     Eine andere Adresse (https) oder '' (dann gelten nur die eingebetteten
     Daten) ist möglich. FETCH_TIMEOUT_MS und AUTO_REFRESH_MIN stehen darunter.
@@ -410,15 +410,7 @@ dialog:not([open]){display:none}
 .vk-hq{background:#fff var(--swirl-icon) center/86% no-repeat}
 .vk-sub{display:flex;flex-wrap:wrap;gap:2px 8px}
 /* overview: the share bar and four key figures */
-.vk-sh{display:flex;height:12px;margin:14px 0 4px;border-radius:7px;background:var(--track);overflow:hidden}
-.vk-sh i{display:block;height:100%;min-width:0}
-.vk-sh i+i{border-left:2px solid #fff}
-.vk-sh i.o,.vk-sw.o{background:var(--own)}.vk-sh i.a,.vk-sw.a{background:var(--ally)}.vk-sh i.h,.vk-sw.h{background:var(--hq)}
-.vk-shl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px}
-.vk-shl li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:0 7px;min-width:0}
-.vk-shl li span{font-size:12.5px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
-.vk-shl li b{grid-column:2;font:600 14px/1.3 var(--mono);font-variant-numeric:tabular-nums}
-.vk-shl li small{grid-column:2;font-size:11.5px}
+.vk-sw.o{background:var(--own)}.vk-sw.a{background:var(--ally)}.vk-sw.h{background:var(--hq)}
 .vk-sw{display:inline-block;flex:none;width:10px;height:10px;border-radius:3px}
 .vk-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
 @media (min-width:640px){.vk-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -565,10 +557,9 @@ div.gw-row:hover{background:none}
 .adm input[type=number]{width:96px}
 @media (max-width:640px),(pointer:coarse){.adm input,.adm textarea{font-size:16px}}
 @media (max-width:640px){.vk-col{height:140px}.vk-ws{gap:1px}.vk-w{padding:3px 0 4px;border-radius:7px}.vk-wn{font-size:10px}.vk-ws .vk-w:not([aria-pressed=true]) .vk-wv{visibility:hidden}.vk-sg{width:76%}.vk-hm td{min-width:38px}}
-@media (max-width:420px){.vk-shl li{grid-template-columns:minmax(0,1fr)}.vk-shl li .vk-sw{display:none}.vk-shl li b,.vk-shl li small{grid-column:1}.vk-shl li b{font-size:13px}}
 @media (max-width:420px){.vk-ol li{grid-template-columns:22px minmax(0,1fr) auto}.vk-ol .vk-tg{display:none}}
-@media (forced-colors:active){.vk-bump .ln,.vk-bump .dt,.vk-bump .oo{forced-color-adjust:none}.vk-bump .ln.s1,.vk-bump .dt.s1,.vk-bump .oo.s1{stroke:Highlight}.vk-bump .ln.s2,.vk-bump .dt.s2,.vk-bump .oo.s2{stroke:CanvasText;stroke-dasharray:6 3}.vk-bump .dt.s1{fill:Highlight}.vk-bump .dt.s2{fill:CanvasText}.vk-ln,.vk-dot{forced-color-adjust:none}.vk-ln.s1,.vk-dot.s1{background:Highlight;border-color:Highlight}.vk-ln.s2,.vk-dot.s2{background:CanvasText;border-color:CanvasText}.vk-sg,.vk-sh i,.vk-sw,.gw-bar{forced-color-adjust:none}.vk-sg.o,.vk-sh i.o,.vk-sw.o,.gw-bar.o{background:CanvasText}.vk-sg.a,.vk-sh i.a,.vk-sw.a,.gw-bar.a{background:GrayText}.vk-sg.h,.vk-sh i.h,.vk-sw.h,.gw-bar.h{background:Highlight}.vk-w[aria-pressed=true],.vk-hb[aria-pressed=true],.vk-hn[aria-pressed=true]{outline:2px solid CanvasText;outline-offset:-2px}.vk-hm td{forced-color-adjust:none}}
-@media print{.vk-sg,.vk-sh i,.vk-sw,.gw-bar,.vk-hm td,.vk-bc{-webkit-print-color-adjust:exact;print-color-adjust:exact}.vk-hw{overflow:visible}.vk-x{display:none}}
+@media (forced-colors:active){.vk-bump .ln,.vk-bump .dt,.vk-bump .oo{forced-color-adjust:none}.vk-bump .ln.s1,.vk-bump .dt.s1,.vk-bump .oo.s1{stroke:Highlight}.vk-bump .ln.s2,.vk-bump .dt.s2,.vk-bump .oo.s2{stroke:CanvasText;stroke-dasharray:6 3}.vk-bump .dt.s1{fill:Highlight}.vk-bump .dt.s2{fill:CanvasText}.vk-ln,.vk-dot{forced-color-adjust:none}.vk-ln.s1,.vk-dot.s1{background:Highlight;border-color:Highlight}.vk-ln.s2,.vk-dot.s2{background:CanvasText;border-color:CanvasText}.vk-sg,.vk-sw,.gw-bar{forced-color-adjust:none}.vk-sg.o,.vk-sw.o,.gw-bar.o{background:CanvasText}.vk-sg.a,.vk-sw.a,.gw-bar.a{background:GrayText}.vk-sg.h,.vk-sw.h,.gw-bar.h{background:Highlight}.vk-w[aria-pressed=true],.vk-hb[aria-pressed=true],.vk-hn[aria-pressed=true]{outline:2px solid CanvasText;outline-offset:-2px}.vk-hm td{forced-color-adjust:none}}
+@media print{.vk-sg,.vk-sw,.gw-bar,.vk-hm td,.vk-bc{-webkit-print-color-adjust:exact;print-color-adjust:exact}.vk-hw{overflow:visible}.vk-x{display:none}}
 </style>
 <script>
 /* Start-Wächter: Startet das Hauptscript nicht, erscheint eine Meldung statt einer leeren Seite. */
@@ -1312,12 +1303,9 @@ var VK_CFG = (function () {
     hero.hidden = false;
     hero.innerHTML = av(lg.p, hs, true) + '<span class="gw-en"><span class="gw-nm"><b>' + esc(lg.p) + '</b></span><span class="gw-cp">' + esc(t('hero', { ev: t('evName'), d: dLong(ev.start) })) + (ev.hasStart ? ' · ' + esc(t('from', { t: hm(ev.start) })) : '') + (ev.level ? ' · ' + esc(t('lvl', { n: ev.level })) : '') + '</span></span>';
     if (!m.n) { host.innerHTML = '<p class="gw-msg">' + esc(t('noData')) + '</p>'; return; }
-    const parts = [['o', m.own], ['a', m.ally], ['h', m.hq]].filter((x) => x[1] > 0);
     const won = m.n === 1 && m.won === 1 ? t('one') : m.won === m.n ? t('allWon', { n: fmtF(m.n) }) : t('someWon', { n: fmtF(m.n), w: fmtF(m.won) });
     const avg = m.total / m.n;
-    host.innerHTML = '<div class="gw-res"><div class="gw-big"><b>' + fmtF(m.total) + '</b><span class="gw-p">' + esc(t('pts')) + '</span></div><div class="gw-sub">' + esc(won) + '</div>' + rankPills(ev, lg) + bountyLine(lg, m) +
-      '<div class="vk-sh" aria-hidden="true">' + parts.map((x) => '<i class="' + x[0] + '" style="width:' + pct(x[1], m.total).toFixed(2) + '%"></i>').join('') + '</div>' +
-      '<ul class="vk-shl">' + parts.map((x) => '<li><i class="vk-sw ' + x[0] + '" aria-hidden="true"></i><span>' + esc(kindName(x[0])) + '</span><b>' + fmtF(x[1]) + '</b><small>' + fmtP(pct(x[1], m.total)) + '</small></li>').join('') + '</ul></div>' +
+    host.innerHTML = '<div class="gw-res"><div class="gw-big"><b>' + fmtF(m.total) + '</b><span class="gw-p">' + esc(t('pts')) + '</span></div><div class="gw-sub">' + esc(won) + '</div>' + rankPills(ev, lg) + bountyLine(lg, m) + '</div>' +
       '<dl class="vk-stats">' +
       '<div><dt>' + esc(t('stWaves')) + '</dt><dd>' + m.played + ' / ' + ev.N + '<small>' + esc(t('stWavesS')) + '</small></dd></div>' +
       '<div><dt>' + esc(t('stCities')) + '</dt><dd>' + m.cities + '<small>' + esc(t('stCitiesS')) + '</small></dd></div>' +
