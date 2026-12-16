@@ -1,6 +1,6 @@
 {
   "vikings": 1,
-  "lastUpdated": "2026-12-16T03:17Z",
+  "lastUpdated": "2026-12-16T03:29Z",
   "alliance": "EVO",
   "source": "In-game battle reports",
   "note": "",
@@ -19,7 +19,6 @@
           "battles": [
             {"w":1,"t":"Darkbone","p":2561},
             {"w":1,"t":"Queen Bob","p":1535},
-            {"w":1,"t":"Leon","p":618},
             {"w":1,"t":"Echsekutter","p":1536},
             {"w":1,"t":"Nol","p":1685},
             {"w":1,"t":"CoriFox","p":2009},
