@@ -400,7 +400,7 @@ dialog:not([open]){display:none}
 @media (forced-colors:active){.dt-m,.gw-big b{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}.es-pill.on,.gw-row.on,.pick.is-cur,.lang button[aria-pressed=true]{outline:2px solid CanvasText;outline-offset:-2px}.gw-rb,.gw-rp,.gw-rm{forced-color-adjust:none}.gw-sp path,.gw-sp line.gw-mk,.gw-sp .gw-hlg line{stroke:CanvasText}.gw-sp path.all{opacity:.7}.gw-sp circle{fill:Canvas;stroke:CanvasText}.gw-sp circle.on,.gw-sp .gw-hlg circle{fill:Highlight;stroke:CanvasText}.gw-sp rect.gw-band{fill:Highlight;opacity:.35}.gw-bar,.pill i,.pill.live i,.pill.off i,.pill.prev i{forced-color-adjust:none;background:CanvasText}.gw-rt{border:1px solid CanvasText}.gw-rm{background:CanvasText}.gw-rp{background:Highlight;border-color:Canvas}}
 /* ---- Vikings: additions to the Growth design (waves, cities, the table of battles, the ranking) ---- */
 :root{--own:#2b4c6f;--ally:#7090b4;--hq:#d4b46a}
-@media (min-width:900px){.grid>#sCard{grid-column:1;grid-row:1}.grid>#rCard{grid-column:2;grid-row:1}.grid>#wCard{grid-column:1/-1;grid-row:2}.grid>#kCard{grid-column:1/-1;grid-row:3}.grid>#hCard{grid-column:1/-1;grid-row:4}.grid>#vCard{grid-column:1/-1;grid-row:5}}
+@media (min-width:900px){.grid>#sCard{grid-column:1;grid-row:1}.grid>#rCard{grid-column:2;grid-row:1}.grid>#wCard{grid-column:1/-1;grid-row:2}.grid>#hCard{grid-column:1/-1;grid-row:3}.grid>#kCard{grid-column:1/-1;grid-row:4}.grid>#vCard{grid-column:1/-1;grid-row:5}}
 #kCard{background-position:85% 15%;background-size:900px auto}
 #vCard{background-position:15% 80%;background-size:900px auto}
 #rCard{background-position:10% 90%;background-size:760px auto}
@@ -619,13 +619,13 @@ window.addEventListener('error', function () {
       <h2 class="lbl" id="rHead"><span id="rHeadT">Punkte je Stadt</span><small id="rSub"></small></h2>
       <div id="rBody"></div>
     </section>
-    <section class="card" id="kCard" aria-labelledby="kHead" hidden>
-      <h2 class="lbl" id="kHead"><span id="kHeadT">Rangliste</span><small id="kSub"></small></h2>
-      <div id="kBody"></div>
-    </section>
     <section class="card" id="hCard" aria-labelledby="hHead">
       <h2 class="lbl" id="hHead"><span id="hHeadT">Alle Kämpfe</span><small id="hSub"></small></h2>
       <div id="hBody"></div>
+    </section>
+    <section class="card" id="kCard" aria-labelledby="kHead" hidden>
+      <h2 class="lbl" id="kHead"><span id="kHeadT">Rangliste</span><small id="kSub"></small></h2>
+      <div id="kBody"></div>
     </section>
     <section class="card" id="vCard" aria-labelledby="vHead" hidden>
       <h2 class="lbl" id="vHead"><span id="vHeadT">Verlauf</span><small id="vSub"></small></h2>
