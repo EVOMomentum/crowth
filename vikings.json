@@ -1,6 +1,6 @@
 {
   "vikings": 1,
-  "lastUpdated": "2026-12-16T03:10Z",
+  "lastUpdated": "2026-12-16T03:17Z",
   "alliance": "EVO",
   "source": "In-game battle reports",
   "note": "",
@@ -143,16 +143,6 @@
             {"w":19,"t":"CoriFox","p":16464},
             {"w":19,"t":"Momentum","p":108855},
             {"w":20,"t":"HQ","p":83850}
-          ],
-          "reports": [
-            {"w":1,"at":"2026-12-15T20:01:33Z","t":"Darkbone","xy":[526,749],"enemy":23245,"won":true,"def":[["Darkbone",0,11948],["Momentum",8964,2561],["sly",7388,1900],["Echsekutter",6893,1773]]},
-            {"w":1,"at":"2026-12-15T20:01:45Z","t":"Queen Bob","xy":[530,751],"enemy":23245,"won":true,"def":[["Queen Bob",1,13275],["Mike D",8387,1917],["Momentum",5370,1535],["DABOO",5285,1360],["Desperat",4202,1080]]},
-            {"w":1,"at":"2026-12-15T20:01:47Z","t":"Leon","xy":[528,758],"enemy":23245,"won":true,"def":[["Leon",18008,10620],["Momentum",2164,618],["RappasMu",1783,459],["Ege",1290,296]]},
-            {"w":1,"at":"2026-12-15T20:01:50Z","t":"Echsekutter","xy":[528,760],"enemy":23245,"won":true,"def":[["Echsekutter",5689,11948],["Momentum",5375,1536],["Nitrow",4404,1259],["CoriFox",4373,1083],["Darkbone",3404,875]]},
-            {"w":1,"at":"2026-12-15T20:01:58Z","t":"Nol","xy":[530,762],"enemy":23245,"won":true,"def":[["Nol",637,8850],["Momentum",5896,1685],["Gregor",5847,1449],["Dein",5491,1256],["Lily",5374,1229]]},
-            {"w":1,"at":"2026-12-15T20:01:59Z","t":"CoriFox","xy":[535,735],"enemy":23245,"won":true,"def":[["CoriFox",0,11505],["Momentum",7030,2009],["Wookie",6345,1631],["Darkbone",5199,1337],["Sir TrojanHombre",4671,1202]]},
-            {"w":1,"at":"2026-12-15T20:01:59Z","t":"Momentum","xy":[533,758],"enemy":23245,"won":true,"def":[["Momentum",5,13275],["Lord Nedd",7013,2004],["Gregor",5367,1329],["KTA",6226,1246],["CoriFox",4634,1148]]},
-            {"w":2,"at":"2026-12-15T20:02:33Z","t":"Darkbone","xy":[526,749],"enemy":42307,"won":true,"def":[["Darkbone",0,16727],["Momentum",16315,3585],["sly",13446,2659],["Echsekutter",12546,2482]]}
           ]
         }
       ],
