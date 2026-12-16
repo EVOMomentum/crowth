@@ -18,6 +18,7 @@ body:
         - Events
         - Grow
         - Lead
+        - My Alliance
         - Account
     validations:
       required: true
@@ -69,6 +70,12 @@ body:
         - "Lead · Alliance Helper"
         - "Lead · Discord Server"
         - "Lead · Notice Builder"
+        - "My Alliance · Scorecard"
+        - "My Alliance · Members"
+        - "My Alliance · Hunts"
+        - "My Alliance · Battles"
+        - "My Alliance · Analytics"
+        - "My Alliance · Daily Growth"
         - "Account · Billing & Plan"
         - "Account · Refer & Earn"
         - "Account · What's New"
@@ -103,7 +110,7 @@ body:
     id: beschreibung
     attributes:
       label: "Beschreibung · Description"
-      description: "Was soll besser werden und warum? Bei einem Fehler: Was hast du getan, was ist passiert, was hättest du erwartet? · What should improve and why? For a bug: what did you do, what happened, what did you expect?"
+      description: "Was soll besser werden und warum? Bei einem Fehler: Was hast du getan, was ist passiert, was hättest du erwartet? · What should improve and why? For a bug: what did you do, what happened, what did you expect? — Mehrere Teile (z. B. mehrere Events)? Eine Zeile pro Teil mit „- [ ]“ davor. · Several parts? One line per part starting with “- [ ]”."
       placeholder: "z. B. Bei Bear Trap fehlt eine Sortierung nach Uhrzeit. Vorschlag: …"
     validations:
       required: true
