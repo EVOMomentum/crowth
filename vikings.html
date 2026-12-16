@@ -1413,38 +1413,39 @@ var VK_CFG = (function () {
     const mine = P.filter(ours), me = P.find((x) => isMe(x, lg)), ar = rkOf(A, ours);
     // four key figures
     const st = [];
+    if (P.length) {
+      st.push([t('kStN', { a: al, n: P.length }), String(mine.length), t('kStNS')]);
+      st.push([lg.p, me ? t('kRank', { r: P.indexOf(me) + 1 }) : '–', me ? fmtF(me.p) + ' ' + t('pts') : t('kOut', { n: P.length })]);
+    }
     if (A.length) {
       st.push([t('kStA', { a: al }), ar ? t('kRank', { r: ar }) : '–', ar ? fmtF(A[ar - 1].p) + ' ' + t('pts') : t('kOut', { n: A.length })]);
       if (ar === 1 && A[1]) st.push([t('kStLead'), fmtF(A[0].p - A[1].p), t('kStLeadS', { n: tagTxt(A[1].tag) + ' ' + A[1].n })]);
       else if (ar > 1) st.push([t('kStGap'), fmtF(A[0].p - A[ar - 1].p), t('kStGapS', { n: tagTxt(A[0].tag) + ' ' + A[0].n })]);
     }
-    if (P.length) {
-      st.push([t('kStN', { a: al, n: P.length }), String(mine.length), t('kStNS')]);
-      st.push([lg.p, me ? t('kRank', { r: P.indexOf(me) + 1 }) : '–', me ? fmtF(me.p) + ' ' + t('pts') : t('kOut', { n: P.length })]);
-    }
     let h = '<dl class="vk-stats vk-kst">' + st.map((x) => '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>').join('') + '</dl><div class="vk-two">';
+    let hA = '', hP = '';
     if (A.length) {
       const mx = A[0].p || 1;
-      h += '<div class="vk-kc"><div class="vk-dh"><h3>' + esc(t('kAl')) + '</h3><span>' + esc(t('kTop', { n: A.length })) + '</span></div>' +
+      hA += '<div class="vk-kc"><div class="vk-dh"><h3>' + esc(t('kAl')) + '</h3><span>' + esc(t('kTop', { n: A.length })) + '</span></div>' +
         A.map((x, i) => { const e = ours(x); return '<div class="gw-row vk-kr' + (e ? ' me' : '') + '"><span class="gw-rk">' + (i + 1) + '</span>' + tagBadge(x.tag, e) +
           '<span class="vk-n gw-rn"><b>' + esc(x.n || tagTxt(x.tag)) + '</b><small>' + esc(tagTxt(x.tag)) + '</small></span><span class="vk-v"><b>' + fmtF(x.p) + '</b></span>' +
           '<i class="gw-bar' + (e ? '' : ' mu') + '" style="' + barW(x.p / mx, 74) + '" aria-hidden="true"></i></div>'; }).join('');
       if (P.length) {
         const by = new Map(); P.forEach((x) => { const k = x.tag.toLowerCase(); let o = by.get(k); if (!o) by.set(k, (o = { tag: x.tag, c: 0, p: 0 })); o.c++; o.p += x.p; });
         const G = Array.from(by.values()).sort((a, b) => b.c - a.c || b.p - a.p), gm = G[0].c;
-        h += '<div class="vk-dh vk-dh2"><h3>' + esc(t('kByA', { n: P.length })) + '</h3><span>' + esc(t('kByAs')) + '</span></div>' +
+        hA += '<div class="vk-dh vk-dh2"><h3>' + esc(t('kByA', { n: P.length })) + '</h3><span>' + esc(t('kByAs')) + '</span></div>' +
           G.map((g) => { const e = ours(g); return '<div class="gw-row vk-kr' + (e ? ' me' : '') + '">' + tagBadge(g.tag, e) +
             '<span class="vk-n gw-rn"><b>' + esc(names[g.tag.toLowerCase()] || tagTxt(g.tag)) + '</b><small>' + esc(tagTxt(g.tag)) + '</small></span><span class="vk-v"><b>' + g.c + '</b><small>' + fmtC(g.p) + '</small></span>' +
             '<i class="gw-bar' + (e ? '' : ' mu') + '" style="' + barW(g.c / gm, 50) + '" aria-hidden="true"></i></div>'; }).join('');
         // the alliance score is counted on its own: say so when the players of one alliance have more than the alliance itself
         const over = G.map((g) => ({ g: g, a: A.find((x) => x.tag.toLowerCase() === g.tag.toLowerCase()) })).filter((x) => x.a && x.g.p > x.a.p).sort((x, y) => y.g.p / y.a.p - x.g.p / x.a.p)[0];
-        if (over) h += '<p class="vk-note">' + esc(t('kNoteSum', { n: over.g.c, t: tagTxt(over.g.tag), p: P.length, s: fmtF(over.g.p), a: fmtF(over.a.p) })) + '</p>';
+        if (over) hA += '<p class="vk-note">' + esc(t('kNoteSum', { n: over.g.c, t: tagTxt(over.g.tag), p: P.length, s: fmtF(over.g.p), a: fmtF(over.a.p) })) + '</p>';
       }
-      h += '</div>';
+      hA += '</div>';
     }
     if (P.length) {
       const all = ST.rf === 'all' || !mine.length, rows = all ? P : mine, mx = P[0].p || 1;
-      h += '<div class="vk-kc"><div class="vk-dh"><h3>' + esc(t('kPl')) + '</h3><span>' + esc(t('kTop', { n: P.length })) + '</span></div>' +
+      hP += '<div class="vk-kc"><div class="vk-dh"><h3>' + esc(t('kPl')) + '</h3><span>' + esc(t('kTop', { n: P.length })) + '</span></div>' +
         (mine.length ? '<div class="vk-seg" role="group" aria-label="' + esc(t('kFil')) + '"><button type="button" data-rf="evo" data-f="rf:evo" aria-pressed="' + !all + '">' + esc(t('kFEvo', { a: al, n: mine.length })) + '</button>' +
           '<button type="button" data-rf="all" data-f="rf:all" aria-pressed="' + all + '">' + esc(t('kFAll', { n: P.length })) + '</button></div>' : '') +
         '<div class="vk-kl' + (all && rows.length > 30 ? ' cap' : '') + '">' + rows.map((x) => { const i = P.indexOf(x), e = ours(x), m = isMe(x, lg), an = names[x.tag.toLowerCase()];
@@ -1452,6 +1453,7 @@ var VK_CFG = (function () {
             '<span class="vk-n gw-rn"><b' + (x.n ? '' : ' class="vk-nn"') + '>' + esc(pName(x)) + '</b><small>' + esc(tagTxt(x.tag) + (an ? ' ' + an : '')) + '</small></span><span class="vk-v"><b>' + fmtF(x.p) + '</b></span>' +
             '<i class="gw-bar' + (e ? '' : ' mu') + '" style="' + barW(x.p / mx, 74) + '" aria-hidden="true"></i></div>'; }).join('') + '</div></div>';
     }
+    h += hP + hA;
     h += '</div><p class="vk-note">' + esc(t('kNote')) + '</p>';
     $('kBody').innerHTML = h;
   }
@@ -1507,10 +1509,10 @@ var VK_CFG = (function () {
       const a = r.aR == null ? '' : '<span class="vk-bd"><i class="vk-dot s1' + (r.aR ? '' : ' o') + '" aria-hidden="true"></i>' + esc(r.aR ? t('vSumA', { a: D.alliance, r: r.aR }) : t('vSumAo', { a: D.alliance, n: r.A.length })) + '</span>';
       const p = r.pR == null ? '' : '<span class="vk-bd"><i class="vk-dot s2' + (r.pR ? '' : ' o') + '" aria-hidden="true"></i>' + esc(r.pR ? t('vSumP', { p: lg.p, r: r.pR }) : t('vSumPo', { p: lg.p, n: r.P.length })) + '</span>';
       const top = r.P.length ? (r.evo.length ? t('vTopEvo', { a: D.alliance, n: r.P.length, l: lst(r.evo.map((y) => pName(y[0]) + ' (' + y[1] + ')')) }) : t('vNoEvo', { a: D.alliance, n: r.P.length })) : '';
-      return '<details class="vk-hd" data-d="' + r.date + '"' + (HOPEN.has(r.date) ? ' open' : '') + '><summary><span class="vk-hdd">' + esc(dMid(dayT(r.date))) + (r.last ? '<small>' + esc(t('vNow')) + '</small>' : '') + '</span>' + (a || p ? '<span class="vk-bds">' + a + p + '</span>' : '') +
+      return '<details class="vk-hd" data-d="' + r.date + '"' + (HOPEN.has(r.date) ? ' open' : '') + '><summary><span class="vk-hdd">' + esc(dMid(dayT(r.date))) + (r.last ? '<small>' + esc(t('vNow')) + '</small>' : '') + '</span>' + (a || p ? '<span class="vk-bds">' + p + a + '</span>' : '') +
         (top ? '<span class="vk-hdt">' + esc(top) + '</span>' : '') + '</summary><div class="vk-two">' +
-        (r.A.length ? '<div><h4>' + esc(t('kAl')) + '</h4><ol class="vk-ol">' + r.A.map((x, i) => li(x, i, r.pts)).join('') + '</ol></div>' : '') +
-        (r.P.length ? '<div><h4>' + esc(t('kPl')) + '</h4><ol class="vk-ol">' + r.P.map((x, i) => li(x, i, r.pts)).join('') + '</ol></div>' : '') + '</div></details>';
+        (r.P.length ? '<div><h4>' + esc(t('kPl')) + '</h4><ol class="vk-ol">' + r.P.map((x, i) => li(x, i, r.pts)).join('') + '</ol></div>' : '') +
+        (r.A.length ? '<div><h4>' + esc(t('kAl')) + '</h4><ol class="vk-ol">' + r.A.map((x, i) => li(x, i, r.pts)).join('') + '</ol></div>' : '') + '</div></details>';
     }).join('');
   }
   function renderHistory() {
@@ -1518,7 +1520,7 @@ var VK_CFG = (function () {
     card.hidden = !rows.length; if (!rows.length) { $('vBody').innerHTML = ''; HSIG = null; return; }
     const sig = [D, LANG, flat(lg.p)]; if (HSIG && HSIG.every((v, i) => v === sig[i])) return; HSIG = sig;
     $('vSub').textContent = rows.length === 1 ? t('vSub1') : t('vSubN', { n: rows.length });
-    const leg = '<p class="vk-leg"><span><i class="vk-ln s1" aria-hidden="true"></i>' + esc(t('vLegA', { a: D.alliance })) + '</span><span><i class="vk-ln s2" aria-hidden="true"></i>' + esc(t('vLegP', { p: lg.p })) + '</span><span><i class="vk-dot o" aria-hidden="true"></i>' + esc(t('vLegO', { n: 10 })) + '</span></p>';
+    const leg = '<p class="vk-leg"><span><i class="vk-ln s2" aria-hidden="true"></i>' + esc(t('vLegP', { p: lg.p })) + '</span><span><i class="vk-ln s1" aria-hidden="true"></i>' + esc(t('vLegA', { a: D.alliance })) + '</span><span><i class="vk-dot o" aria-hidden="true"></i>' + esc(t('vLegO', { n: 10 })) + '</span></p>';
     $('vBody').innerHTML = (rows.length > 1 ? leg + '<div id="vChart" class="vk-ch"></div>' : '') + '<div class="vk-hds">' + histList(rows, lg) + '</div><p class="vk-note">' + esc(t('vNote')) + '</p>';
     renderChart();
   }
