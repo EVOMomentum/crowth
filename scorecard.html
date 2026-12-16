@@ -647,6 +647,95 @@ dialog.sc-dlg{width:min(580px,calc(100vw - 28px));max-height:min(760px,calc(100v
 @media print{.sc-tw{overflow:visible}.sc-tools2,.sc-chips button{display:none}}
 .sc-kpi.is0:not([aria-pressed=true]) .sc-kv{color:#9fb1c3}
 .sc-kpi.is0:not([aria-pressed=true]) .sc-kl>:first-child{filter:grayscale(1);opacity:.5}
+
+/* ---- Auswahlleiste: Event-Menü mit Icons, Spieler Einzeln/Vergleich ---- */
+.ev-ps{padding:3px 32px 3px 8px}
+.ev-btn{display:inline-flex;align-items:center;gap:8px;min-height:26px;padding:0;border:0;background:none;font:600 12px/1.2 var(--sans);color:var(--text);cursor:pointer;white-space:nowrap}
+.ev-btn .sc-ic.sc-im{width:22px;height:22px}
+.ev-btn:focus-visible{outline:0}
+.ev-menu{position:absolute;z-index:40;top:calc(100% + 6px);left:-1px;min-width:calc(100% + 2px);width:max-content;max-width:min(340px,calc(100vw - 32px));margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(43,76,111,.5)}
+.ev-menu[hidden]{display:none}
+.ev-menu li{display:flex;align-items:center;gap:10px;min-height:42px;padding:5px 10px 5px 8px;border-radius:11px;font:600 13px/1.2 var(--sans);cursor:pointer}
+.ev-menu li .sc-ic.sc-im{width:26px;height:26px}
+.ev-menu li .en{flex:1;min-width:0}
+.ev-menu li .ev{flex:none;font-size:12px;font-weight:500;opacity:.75}
+.ev-menu li:hover,.ev-menu li:focus{background:var(--soft);outline:0}
+.ev-menu li:focus-visible{outline:2px solid var(--deep);outline-offset:-2px}
+.ev-menu li[aria-selected=true]{background:var(--sel)}
+@media (forced-colors:active){.ev-menu li[aria-selected=true]{outline:2px solid CanvasText;outline-offset:-2px}}
+
+/* Spielerkarte */
+#sCard{grid-area:s}
+.sc-grid{grid-template-areas:"s" "d" "t" "c" "p" "h" "m"}
+@media (min-width:900px){.sc-grid{grid-template-areas:"s t" "d d" "p c" "h h" "m m"}}
+@media (min-width:1100px){.sc-stats{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.phero{margin:0 0 4px;align-items:center}
+.phero .gw-ent{max-width:100%}
+.sc-who{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sc-chg{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600}
+.sc-chg svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phero .sc-full{width:auto;margin:0;padding:8px 18px}
+.sc-pev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:6px;margin:6px 0 0}
+.sc-pe{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"i n v" "i s v";align-items:center;column-gap:8px;min-width:0;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--text);text-align:left;cursor:pointer;font:500 12.5px/1.25 var(--sans)}
+.sc-pe .sc-ic{grid-area:i}
+.sc-pe .n{grid-area:n;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-pe small{grid-area:s;font-size:11px}
+.sc-pe .v{grid-area:v;font:600 13.5px/1.2 var(--mono)}
+.sc-pe .sc-ic.sc-im{width:24px;height:24px}
+.sc-pe:hover{border-color:var(--gold-bar)}
+.sc-pe.on{background:var(--sel);border-color:#a3843f}
+
+/* Vergleich */
+.sc-cchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.sc-cc{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:3px 4px 3px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:600;max-width:100%}
+.sc-cc b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;unicode-bidi:isolate}
+.sc-cx{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:var(--soft);color:var(--text);font-size:11px;cursor:pointer}
+.sc-cx:hover{background:var(--gold)}
+.sc-add{min-height:36px;padding:3px 14px;border:1px dashed #a3843f;border-radius:999px;background:#fff;font:600 12.5px/1.2 var(--sans);color:var(--text);cursor:pointer}
+.sc-add:hover{background:var(--sel)}
+.sc-evh{display:flex;align-items:center;gap:8px}
+.sc-evh .sc-ic.sc-im{width:26px;height:26px}
+.sc-cr{display:flex;flex-direction:column;gap:12px;margin:8px 0 0}
+.sc-crow{display:grid;grid-template-columns:10px minmax(0,1fr) auto;grid-template-areas:"d w v" ". r r" ". b b";align-items:center;column-gap:10px;row-gap:3px}
+.sc-crow .cmp-dot{grid-area:d}
+.sc-crow .who{grid-area:w;display:flex;align-items:center;gap:8px;min-width:0;font-weight:700;font-size:13.5px}
+.sc-crow .who b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:isolate}
+.sc-crow .v{grid-area:v;font:600 17px/1.2 var(--mono)}
+.sc-crow .r{grid-area:r;font-size:12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.sc-crow .b{grid-area:b;display:block;height:8px;border-radius:5px;background:var(--track);overflow:hidden}
+.sc-crow .b i{display:block;height:100%;border-radius:5px}
+.sc-cd{display:grid;gap:6px;margin:8px 0 0}
+.sc-cd .g{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+.sc-cd .bs{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:96px;border-bottom:1px solid var(--line)}
+.sc-cd .bs i{display:block;flex:1 1 0;max-width:16px;min-height:0;border-radius:3px 3px 0 0}
+.sc-cd .pw-dn{text-align:center}
+.sc-ct td,.sc-ct th{white-space:nowrap}
+.sc-ct th .dn{display:inline-flex;align-items:center;gap:6px}
+.sc-ct td .lb{display:inline-flex;align-items:center;gap:6px}
+.sc-ct td .lb .sc-ic.sc-im{width:24px;height:24px}
+.sc-ct td.best{background:var(--sel);font-weight:700}
+.sc-ct tr.cur td:first-child{font-weight:800}
+.cmp-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+
+/* Spielerwahl */
+.sc-gq{padding:0 18px 8px}
+.sc-gq .sc-q{width:100%;max-width:none;flex:none}
+.pk-sub{margin:12px 8px 2px}
+.sc-gdlg .pk-list,.sc-gdlg{overscroll-behavior:contain}
+.gw-row[disabled]{opacity:.45;cursor:not-allowed}
+.sc-ct{min-width:0}
+.sc-ct thead th{padding:8px 8px;vertical-align:bottom}
+.sc-ct thead th:first-child{padding-left:6px}
+.sc-ct td small{display:block;font:500 11px/1.2 var(--sans);opacity:.8}
+.sc-ct th:not(:first-child),.sc-ct td:not(:first-child){min-width:84px}
+.sc-ct th .dn{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.sc-ct td:first-child .lb span:last-child{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:559px){
+  .sc-ct td:first-child,.sc-ct th:first-child{max-width:116px;min-width:0;white-space:normal}
+  .sc-ct td .lb{gap:5px;font-size:12px;line-height:1.2}
+  .sc-ct td .lb .sc-ic.sc-im{width:20px;height:20px}
+  .sc-ct th:not(:first-child),.sc-ct td:not(:first-child){min-width:80px}
+}
 /* Original-Icons aus dem Spiel (freigestellt, quadratisch, 72 px): Alliance Brawl, Alliance Mobilization, Strongest Governor, Officer Project, Armament Competition und All Out */
 .sc-im-brawl{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAbdklEQVR42u2ceXQdV53nP7XX29/TvtjW4l3e7SS2s9hxVhyCw3RDAs12ThMgc2aaE4YwDN00vTHs3TT0TE9Dw3BIszRkOocEQgJxdjuJF3mTbdmyrcWSrO1J7z29tfb5o96T5ASMQ+SQnuEe3VM6papbv/rWb/n+fvdewe/b79u/17YAeAHoB7JAERgrn7v6zSKk8Dt67p3AT+Nhhaa6MM11IQCGx/NcSOZJT5sAHwAe/P8FoBDwV8AfAdcAe1obgy19P30rRHSIaKDJZYlcNmz7N44cnxwAbgceBfYDD5Q17A1t4hUG/zbgApDTFPHjrU2RRmAQaLllc71/1WQe+qegfxKSeQD+04dWAbQAv2htDi2LR5T3AqOAB3zs/xWAXOAXK1oijV/56DpGf3EXh793C4okoEgCt7brOJYArgSyAgENQgqeJHPvFqUyRsuxH+/k/BN38b3/voWO9iiiKPydKAreGwWQfIXGrQLGP/WutrrP/a+7YWIS8gUA7r25gYGkQUAREcWyhasSBBQIKgiCf+5tGxawaFmYsO6Ddc+713DPu9fw3X8+xr2f3/em1aCtwNpL/F0COoCPADz0/Kh/Nl+AfBHyRf7xs9tY2hDAcUEQAFkEXYKg7B+B4fESt69p4j+/awWCZSPkDeShSQB++Mv+yrO+CtwIKJeQJ1E28ysK0M3AY2X7fxE4Wu71wP3Az8r+wQJKwAngc5FIpK4kVpM+3AN11Re5Jl0VGc+YvpvSJAgqEJJBlfA8j6Fxg7NjWVY0ZWftNRFCzJfIyUFisQCiKNwvisIzgFmWbQjYDfxZmUIcBqaAxwGnTB/eOd9R7CyweMGCKFu2LOKee9bxy3/ew4/2DDNdsP1PVB1k6fI6lnc0sOGqRWxZW0V7exVVVQEUReLhTz/EHzxwBxzq9kfUZPacmADg+vW1UBWAhAZRFTwPsg5nX7jAy11J3ruzDbKGf9/aNnqeOYS4dj1trVWkM0X6+lLs60px+OB5TnePcub0OGOj0zPCf/I9K3nnx27ga1/bw9NPDzI8nK34Rmm+AHK++tU7xfvvv37mxHOf+ykAY0ta2LatjYaGhvIndsEyQZqC4RSk82DaPPzIKe744LXoyQxkC344D0oQKCtvTIeYCooEhgMZCwq236dK5WtC0FLH97/4BO+5fTFUh6Em7B/lJpBkEP3xpod7efqpXryhJNd01ND89i0zsu/e3cmttz7kAjVAal6c9N69/dz/gVXQMwiGNXP+7rvXksuZcPoUTExAoVCGtIy5JIImU90Y5czhQdasbPABAig4/rFaAV32/ZDjQrEMzGTpVXJkT58u3xOGyZzfAYyTIEsQCEI0QrS9lp13LOXn30xWUIFEAtrbGR6ekT91uRr0m1Ttjunp0oL/slQEw/QVxfQ4cT5LcCxJQyYN6aSvh4oKsuxrQkiDqA4RHbU6wrHnz7LyumUwmfHBqGhQVIGQ6n/9og1ZC3I22GWwKq0hwYtPnyUSUWlrrYKgOtsr39i2/Y90IcmJF/sYGMnRvjBGVDWhVIJSiTs/9CTZrFkEPjdfYf6hC8PTm4cVj+agAFjoURklIDKZzrOkQ8EVdERFf7VtWialyTSaUCRq94M5BK0SXPB8QIK6D6ouQckGy4GSjZcta085Ngm6BlMZph2V1Y0Og2cGkVUZRVNQdRU1EERPxMpW7iLm8kxMGIQ8keY6GccMlFWwRGqyAPCD+eRBPwW+cnY4T/MKrewOfMlTOQtiDYjFAlYhg2uVsPJp8kWZUi6Hkc9TyuU5nQwxmlvCihODLFi1EBI6RNTZI/YlBZjO+Zq7Y1M9uWKR3Mg4pmHh2K7/AgEZSZbRgzrheJiacIB8waa+9uKPdvhMhkLJAfiL+QSoB+DxlybYvr7O/9JlkDJ5CwaPkpwY4cKgQbIQZqIQwRo+T9KOc8ZoZ09uPWI+zmiumtHcI7w/fYrla0J+8J2qSHCxCELVLElOpZpwVRUjk6GYSmEbBgIiqq4iCILPoySRXCZLcnicYr6IHIxiWVFqay4G6KnOicqvyXlNVkUBb1lThJNP3IGQKYIG+15MA3C0N8Ph0ZV0TzSRLIQBaCp8A4BxNnGU+2ngHACjuWresuQlNlSfRVU8NNVDVT0KxYvdoKNIZXAUPvvZBMXhKVL9/XPkkWZErwAkq75Wlwol+vpyTObCvO2WemIxFcf0acKuP9vHz18cr/hdd95SDdfjs6eGs58WDJeSZaIXbWy3wJ7jaf7bM/dCaRmRqI/z9Su6uW/bGhJRjQm7g2/1NKMLdT6hOj7A0/3X8kTP9eA64JVldF6RVjk+qXzgfWNEYkcZf/EoniMiiSCKApHgxYAano5j+tEpGo3Tsa6G8+cnmbgwgpuLkVgYB+DYmSzAgTKpnNdc7GvApx96qJNN7ZBKAVoVX/hRP43LA6zdsgg9IKMFZLYthF1X+RrTOVyHcEZAC/i+a9XVy1iy2sCybCzTxnWcGcd6UV1k2k9PvvzAUTLjaSzbQyqzAEUWeOFollTWRpYEFtaprF9kYgRnmXo0GmTpUoXjxwc5fKaThUN+rWloogjw5JVIVicB/vIHF1i1KEDvSJHO3l7iYZmmhE59cwjbdrEtj3zBJFewKBo22VwRDxi/MEEsEUULaGgBjWA0eLGNv9LIA1HeH38QEEiPpmdO66rIMwcyvHwqXzF9DvcIvJRw2Lwsx8bFYcT6xRiGb1KbNrXT2Qkf+3YfLdVmZZhvXwkNAug7OVhqOzk4S+DSOd9h57LWr7zBsm3wQNM1MqlpYvggGUXjkg/SA7BWPwasIzOWQa34HlGg89w08bB60fWjqRKP7EsxlDTZtRm0+jYMw8IwLDZtamfBL0b50TNTFfMauFLZ/EqgvUzRI8ANAJbnEJYV8ERsR0EUQDYtFEcCyyI/nSUUDSIrMrlsntKvAMf1xIt6LJ1EE3OUPI22WhVB8HA9D9txUEQRQRQu6mEtREAJcqwPHtvdhzF+HD0QRJVcPNvgoc/fwE2b6yjXuT92pQDygPFy5nzZzbFtXNcjHAsjKzJGyfdBv64lrRruSvxPBFUF00SIRGf+psgiIV3E87xfFWmpjWqcK1Tz6FNZSqOHEVU/qk5mDJ762k1sWBkH+PJrLfGIlwmOO6dKeNnNNi3MkokoCmi6hiiKOLaNU3bQc1vBDXJHzc9p0U4iBAO4uSxiLDrHZF0WLwhgWq8GSBIFAppEQJWYKNWy+/kxzKkzF4H05N/vIB5RZrjdfGuQW+6vqcjvWDamYeJ5HrIiISsyCAKO7bwqetUqSf6o/ofk3RhiOIKbnESsrsG0vTJAHmsWB2erkHMdqeS/hqZIBOU8A9kW9jzbhWvmZq6pjml89zNbABYDf30lKopeudvleSxcT3016xQ8EMATBBAkbMvGthxAQFEVNEVBURREwX+07arYrsq2+G4CShFbUQk7BmHHQA8FCFcnyjxHJBJUaG3ScD13pnuChyiCKDqIooMrq+i6xencUno796LpGqYrMpKy2HVjKzdurAX488utCb0WDbIB47U6OcdxsK3ZSCfKEoIovkoXd1X9BEnTqI2rFI2yCfYPsWDHdhxj1vVdtzYxo1WvNDNBAFXyUCWPsOpy8FyE9MBZIkGfaY8kC/zjxzdUbvmn+QLoy2XNscp9AHjHZaud62KUTLyySflO1vN/PJkxo5F7F/wDSiSCHI1Sn9DJl3M+khdQIhGqOlbMpAxNNTo7NlaRKzqVhAPb9ZAkAXEOqVIlD0sO0Xng1MXhuDVa0aJ75wOgZcADW1fEef/Nzbz/5mZWt4XqgE+/1mhmma/gS4JASUzw1tqH2Zo4jByNIqq+yebm1IJS3adovHbrrDMvOWxeFWdxcxDT9hAAw3JRJBFZEmc0qALSoF1Lct8TM1qUTBv81Qc7KsNteL1EsQ3g7z66lkBMZ91dK8AsMdo3zQs/PsM3e6O4noQgWHjIyJ6DiIPryuCKgIPtSniOSLFgI0sBJFmbGbx56p+4u+EHROtWIEUkv7auB8n2p3BX+BOLiewIRqmR5hu3M/L0S4iaR8mw+cMb6/j+E4OMTjroqsh0wSAelrCdi9m5QJzesRR6chwByFmwbVWEeFi20zn7ZUB7PRp0FuDEoMHkQIapAZ/6hxMaOz+ymqvbRvFcu8xF5jKBCjOYHd51vYs4UCL1L2wM/CuL16xCilwsY93qJvr7/GkewkG0oVPEVi4l3rGUQjqLVfLN7e4b64iHZUqmSyrrzFR6JcHvsggBscSQWYc52Ith+dckMyb37WoR58PEzgMc7/WBKWZmfXR4qkBTIocgSjiehDszlFP25/ZMoJBlCUGAYrEwA04i9SAfuXMBgjarxJ5hI1aHqFuUID+exSuWzdK08M53k1iznFhDNVbJxCoZKLrGPTclaKxWGZ2yGJ2yUcv1e0nyj4rgUPI0CoaLZXvYjkc6Z3Hdmqp5AcgCOHY2TTCukezza93huP/FtywZQdFCWI6K5aivoEy+BimKTC6XY4f2de5r+gztvbeyiQd55ye/cbEzN2zkJr80QdGidcdyBuZM4Qij46iFMWpv30EwHpkBKRaWeeeOBBuWBukbMcgboMoCouBHNoCAaJAputiON9MX1OrzxoMOP905RkM0ztigCWYUzCgjRoioPkpL7z3sin6RZmWcKVagWlGqBA2FGkx1KXVnRLZJD3Pk8OO81HOA6za0ctvH/pUVK7aSFwO4todre4jNCVxBQDA9hFiQcGMUS4aC7YEogygjjE9BNkXrO26nqqmKqaxDyXTQFI87r43wlq1BRpJFciUbx/OwXRdJBVtwCWk2kl1CxUTFRDTyAOp8ZPN/CPS+dDJJdVSl54CfEA+fHqfnwHnGJvKMDZxB5VHElqV8b8ifDR3PnGbt2FPUL8rT1ubnu21t0H7DhwlWtUBhAEItCIwiVcfwXD/yeC2+FgkFi7blbZx58TSr1jTMhu+BPkyg4Y6bUPcd4sLRHtyg/543rI6xoDZAruCQzjqYlosH1EQVpFCsPPnhlJm5Mz8l1/I17salCT7/wXVMW+XyZmaM+rW3UrXiNkZ7uxk+c5yR3m5ylg9QIBghUduE6g3T19fNhz78M6CLnpd+zE0ffdQHKN9L0P0XkGPlCUINBAmhYEHBJ4cTU3nGu0ZnQbIMpiYLEAlStXkjuWPdnDt4YqZmFCqDZVoupuXh2TaqIuLJKp5jYzlgWw7FksWWj3f9Rgwutx703UNnUh949MVhrm1WcUMSy3f9Vxbd8B7C+XFWdKz3OUs+j1gyZwGqaeKJ71wH3M2iRSs5f75rdsRgi98nHvHn5hVxRnMq4JC3qI3qENPp7xqldVGc0UyGgYEMk5MFqg8NsPnt17Fu5zYG9h0hOz7FpCWglcdSFQFXC+GUCgiOjW3a2K6AZTukHW1eJg5nSr/AexriMnm9nqbV/4GN296JUCigCmAWC1jFIorrEQqoaKpMQA9xdu936e3sYdP222lYvR7Hk4mV9iO6BRItW1FVFWF6GCEwgQA4U1lEwwHThpIJlgWTRTzPo28kzbGecUYmCqRzFpYDw+NFersuoOkybesWI8WqcNNjZAsWeC6e5+J4Hq4g4gKFkomFytUrq7jnb44yMmWCv/LtdWvQMMBQskSipsTtO66lcL4ToW4VET2MHoziuS6WVULVZkuqgWIXoUQ99W3rkGSVROMS9pxyuSZ8mGJ2kkCkGmpuwx59eU7dw8QpWdhFvyeniqSnS8iySK5gksqYxCIq4ZCCovgE9PnHuujrHmX5+gUsXNFBPGdjTJwjmbEwS7NV0Nr6KlqqFX6yd5xDfhH/6/OlQUngHaMpo7Z/JM27/+CtWLaNYqYQ9RBaIIyqBVEUDUUOIEkqxUKS4vCLDA5OsnHnfYiihKKHGDt3mJDdgyQJhBo3glKFmB3FnDiFWzRxUgaZdImJiTwjk3kymRKp6SJTmdJMUpov2OTyFrouowd0ZFkiN11k8NwEqZyOrouEEjVEq2pobo7TsngBTQvryaSm+dS3evjEN89WPvrt8wWQWC547zVM5z0nuvbxgXffQyabo2jkUVQdWdGQFW3G42WzF/CGfs7gmMOam96P57oIooQaCPH0ww9RTReR9puQ9QTErkaePkDuRDdDaZtUpkhuukSxYJHOGuSLFqbl4HoemiajqxIlw2EyZSA6HrHqENV1USLxIJmsxHjSJDNto+sikhjj4IkMf/HNY3z4y4fZf2oaYB+wscxq5wWgCkhDQMfASGaFaZq8Zcd6plMpXCOLa06DncOVQQkopEYHGTr4GEPOEjZsvtUHznWJ1rdyeM+zdHZPEBzbS82qndhmiYzQwenuI2TH+xEcm1S2xHTexDQc8DzEsgCupqAHVcLRIIFwkILokjVVSiURFY91C2I0xRQcw2Lv4TE+9c1O/vo7nRw9M4nrenuAq4D/XQZnXgESyjL+BOjYd/j4inBiM1etaySfzZDPZkhPjpHPZRBEgdH+U1w4/RIFqZGV67dQKmQwjTxGqUisppHHH3uEdM5An96HGGvHNAqIsTamzp9jcvg8WVvEdjwkQUBWNBQtiB6MomoRgnqYoB4hHIixvCrOwlgeRXLpTdXw0LPd7Dk5wb1f389P9w9zfjxHGZA7gO/MWQzgzjdAlevF8pK7950cWoZe08hVyyOomo5lGliWwfTkKJMjA1iTPfSPWbQuaWU6dYFcZoz0uD9HHpE9nnr5CPmJCWqVQcRYm89lqpaiRuowho8iuw5KMIoejKPpYSRJIaDLBPUguqqjKjIjKZsDw4t5rn8DT/ddz8+fO8Le48cr8n4auAt44ldMOFwRgMTyPQuB94USmzkxHOZon0Vzs87y9kYcBGyzRDGX4Wz3EYZGMixfvQLTyGMaeXLpHKVClmh1AzGhxNmeU4yPpZAL59CqWog0rSfUuJpw42rUSB2aYGOWsiSiFnVxEESZsVSJ0+cn2dM1wI96lvDIqVUcGlmI7UJubB+mOQIQBl7+NUSwUiF159vEKr0W+OPG1u0kGtrp7Z/k+SMOTilJ+8JGaps6SE5lee6FX2JaHsvWbEMP1SFIYUQthKyHiCSqCTUspqGugQujQxw7fooLvWdBDlG/cDE1rWupWryV9vY23GAbA8k4z+zP8aPjmzly7FEOnp5gOJmnaC8CfQkRzaSmLkxq7HmKuTGAz/8GcOz5nFllTsHerairGqxHDwapqqmhkC/wrR/8ksH9X2D7zg9SW7/QpzW5aSZGh2hc2O7nQtaspjc3NtAQvpGGpnYO7X+SrkPP8ui3v0T/yUOsv2EnAPvOJTjYJXCmr4qR8Q0UhDZuijhEgxJBXWLYCSGKGoIgEYjoiKLym6avKuB48w3Q3IcYALISpq6pkYkRAVGUqIk0k5zYzb89+CVq6hcwWFhGxD7IwLmTdKzfgh4IoUizBYRiqYSVrydvisSa30bhnEbaepajXd/naNf32T/1J/QMRwmHFMJBleq4TtzLEQ8qKLK/nFh3IkhOAFHWCUQbkdXgr5PZmQPMZc/P/zYr7T389dCIooKm6+jBAJ7nEZUCtJfLLCcyC9k7eRcb5BKPPTvCUz0HkLQaNMUvuhmmQyZrcnrImynmC8IaNHERMcWvGJScGEtbYxevODNUwtUS0ZCMpoiMFUIkgnFESSEQqUeUlFfO5VXC+WsC5vUAVMnNbEuw5VJeRFVCyGGZmBCiJaKStaA1kiGp5zk9+qc4VhrrZC8whSlcbPoR0URWVERZBjykcDVJyzfPYKCA7RbLywFCQITWRRdINDSwONJLVIljezE6U3792rNdBGEmMJlzgPmt2+vaq6Hq/rocqzSNKKsEgxE214xxodBGUzBJR+yLnIjfTtfUZsaLS+emdbPq+IoVvzYWNcECoFCwIviL5iM0hEbZVP8zrm96nogMITlARBnn8GzRkUQigapHmFP7fd2bXqTf8j4X+GQgskhcdc3bidUsophKMZgB12qjOTjKguA4YRlaA+dYH3sWSbHJ2zHydjMQxfNCuI6CrgnIijLTA7JKya7HcGqBWpbEh9nZtptdi5/g5pb9VMsqYSVNyqziufGdPD58G4FAgPb2dlKpFF3PfwWjmAb4S+ahvZ4Ndf1Ac6J+pbzlzq/QtHg7+WyeQ4fHWRI5xtXVe9i18GFsQSZv+HQjX3Lpym3l0ORWenPLGCs2EVCLBCV/UVTBCeHldZqj4yyu7md901FW6nuJalnAYtqAajnPU6O72D+5nc6p67j1Rt8pd+7+Gp27Z5LzPwc++7sGSAD+trLmpmnJdrbc9XmCDVvJpwfJjHVD6hzvbf0xHdUnfQdrRokF01iOwtn0Yg6ObaDP2MikUYcouDQHB1isd7K2ppslsX4U0WailKBK9Remnsmv5PGB7QzKdxKrX+PbUd93ePbxL5DNjAAcAa7D3//qvRkA0vCXfP8QeCtAY+t1rN75BerbryefHuT8iX2s1w9xXfNLdFSfxBYkCnaQoFwgqBQZz9WTMquRBIeGwDARtUTOClGyNXTZICBNcya/kr1TN/JyahsLWq711ffog/Qd/AaZ8S7Ka5f+GHiu7JytNxtAlfYN4N0Ayza8i2tu/hQZZS3ZZDfZiROs1w9xQ8sLrKz258szRgzJc9HFEg4SBTuEJHjEtGkU0aZveiFPp3bycmobU1YNt2xq50xPN4d+dl8FGPA3CD83R4Y3NUCVqZQnK/PebZv+hJaN/5FIzUqyyW7GznWztXE/mxoO01F1ioiYpeD4K1GDUp6iG+X45HKOTa7khQubKcSXccumdkb6XuLQU19i+OxzcxPRv/8V7/CmAkjl1+/4i+Jv674ZYNXV72XLLZ9kOtZM57M9pCaybGg6zo6WfSxL9APQk2rlyfNXcXx8EUpkObfeVo+SHuS5Rz5D7/HHK+P+A/CnlyCx1psJILkM0KUmIDXgeaBDC8RZd82HWL/lPgB2H51gYip3EUAbGo6waNmtPhvv/j90Pfm32GYB4BHgfZd4ca/MfazLKWO8EQDNBalSJ7oUUKvLZdsOgGu2f4L1W+6jKKgcOHAQgKuvvgrPnuJ8z5M8/+gDlftOATuA/Bwg5i3XutIAzS2DSHP6pcZdWPYdtwHc/Pb/QfPKtwMw2v1DfvmTT8y9tp1Xbz7x5hy9ObmWM5/AXIlWKckqQKCcPIUv0d9aXj3iheMLvETdssoL9wO3XuK+EBAs+z+ZK/zfI4QrNOYrTe9Sz7mzrFEwu4v6UilOpabzhmiMcIXHrgAlXobpcRnAVEzJfaPMQrrC41cc6FzHKbwGoDwuXpHlvtF+RnqDnuPN0YLLBWouML8zByz8jp4pzol4c33UFQ3Z/14AeiVQ8hz+5L7ZQrbwJpFhLkBvai7z+/b79tra/wWxBtZdevXJHQAAAABJRU5ErkJggg==) center/contain no-repeat}
 .sc-im-gov{background:url(data:image/png;base64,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) center/contain no-repeat}
@@ -691,13 +780,19 @@ window.addEventListener('error', function () {
   <div id="content" hidden>
     <section class="bar" id="bar" aria-label="Season und Anzeige">
       <div class="ctl" id="ctlSea" hidden><span class="ctl-l" id="lSea">Season</span><div class="gw-seg"><span class="gw-ps"><span class="gw-pv" id="seaV" aria-hidden="true"></span><select class="gw-sel" id="seaSel" aria-labelledby="lSea"></select></span></div></div>
-      <div class="ctl" id="ctlView"><span class="ctl-l" id="lView">Mitglieder</span><div class="gw-seg" id="viewSeg" role="group" aria-labelledby="lView"></div></div>
+      <div class="ctl" id="ctlEv"><span class="ctl-l" id="lEv">Event</span><div class="gw-seg"><span class="gw-ps ev-ps"><button type="button" class="ev-btn" id="evBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="evMenu" aria-labelledby="lEv evV"><span id="evI"></span><span id="evV"></span></button><ul class="ev-menu" id="evMenu" role="listbox" aria-labelledby="lEv" hidden></ul></span></div></div>
+      <div class="ctl" id="ctlPl"><span class="ctl-l" id="lPl">Spieler</span><div class="gw-seg" id="plSeg" role="group" aria-labelledby="lPl"></div></div>
+      <div class="ctl" id="ctlView"><span class="ctl-l" id="lView">Anzeige</span><div class="gw-seg" id="viewSeg" role="group" aria-labelledby="lView"></div></div>
     </section>
     <section aria-labelledby="kHdT">
       <h2 class="lbl" id="kHd"><span id="kHdT">Season</span><small id="kHdS"></small></h2>
       <div class="sc-kpis" id="kpis"></div>
     </section>
     <div class="sc-grid">
+      <section class="card" id="sCard" aria-labelledby="sHdT">
+        <h2 class="lbl"><span id="sHdT">Spieler</span><small id="sHdS"></small></h2>
+        <div id="sBody" aria-live="polite"></div>
+      </section>
       <section class="card" id="dCard" aria-labelledby="dHdT">
         <h2 class="lbl" id="dHd"><span id="dHdT"></span><small id="dHdS"></small></h2>
         <div id="dBody"></div>
@@ -769,6 +864,12 @@ window.addEventListener('error', function () {
     </div>
   </details>
 </footer>
+<dialog id="gDlg" class="wdlg sc-gdlg" aria-labelledby="gdT">
+  <div class="pk-head"><h2 id="gdT">Spieler wählen</h2><button type="button" class="pk-x" id="gdX" aria-label="Schließen">✕</button></div>
+  <div class="sc-gq"><input type="search" class="sc-q" id="gdQ" autocomplete="off"></div>
+  <div class="pk-list" id="gdB"></div>
+  <div class="pk-foot" id="gdF" hidden><span id="gdN" role="status"></span><button type="button" class="gw-more" id="gdD">Fertig</button></div>
+</dialog>
 <dialog id="pDlg" class="wdlg sc-dlg" aria-labelledby="pdT">
   <div class="pk-head"><h2 id="pdT">Mitglied</h2><button type="button" class="pk-x" id="pdX" aria-label="Schließen">✕</button></div>
   <div class="pk-list" id="pdB"></div>
@@ -1166,10 +1267,11 @@ var SC_CFG = (function () {
       noData: "Es liegen noch keine Daten vor.",
       view: "Mitglieder", viewCur: "Aktuelle", viewAll: "Mit Ausgetretenen", viewCurT: "Nur Mitglieder, die jetzt in der Allianz sind", viewAllT: "Auch Spieler, die inzwischen ausgetreten sind ({n})",
       sea: "Season {n}", stand: "Stand {d}",
-      interim: "Zwischenstand", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season und Anzeige", rankS: "Platz {r}", hiT: "Seasons im Vergleich", hiCap: "Summe der Allianz je Season in der gewählten Disziplin und Ansicht. Tippen wechselt die Season.",
+      interim: "Zwischenstand", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season, Event, Spieler und Anzeige", rankS: "Platz {r}", hiT: "Seasons im Vergleich", hiCap: "Summe der Allianz je Season in der gewählten Disziplin und Ansicht. Tippen wechselt die Season.",
       noneSea: "In dieser Season gibt es für diese Disziplin noch keine Punkte (noch nicht gespielt oder nicht im Export).", dlgNoYet: "In dieser Season noch keine Punkte in dieser Disziplin.",
       m_brawl: "Alliance Brawl", m_mob: "Alliance Mobilization", m_gov: "Strongest Governor",
       m_officer: "Officer Project", m_armament: "Armament Competition", m_allout: "All Out",
+      lEv: "Event", lPl: "Spieler", lShow: "Anzeige", plOne: "Einzeln", plCmp: "Vergleich", sPlayer: "Spieler", sChange: "Spieler wechseln", sAll: "Alle Events", sEvents: "Alle Events im Überblick", cmpT: "Vergleich", cmpAdd: "Spieler hinzufügen", cmpHint: "Wähle zwei bis vier Spieler, um sie zu vergleichen.", cmpMax: "Höchstens vier Spieler.", cmpRm: "{n} entfernen", cmpEvT: "Event", pkT: "Spieler wählen", pkDone: "Fertig", pkSel: "{a} von {b} gewählt", pkNone: "Ohne Punkte", pkNoHit: "Kein Treffer.",
       dayE: "Ausgabe {n}", daysTE: "Punkte der Allianz je Ausgabe", daysAltE: "Säulen: Punkte der Allianz je Ausgabe", activeE: "{n} in den Top 100", daysCapE: "Gold hinterlegt: die stärkste Ausgabe. Darunter: Mitglieder in den Top 100 des Königreichs.", dlgDaysE: "Punkte je Ausgabe", dlgMedDayE: "Gold: Median der Allianz bei der Ausgabe",
       paNoneT: "Nicht in den Top 100 bei {m}", dlgNoT: "Nicht in den Top 100 des Königreichs.", top100: "Erfasst sind nur die Top 100 des Königreichs je Ausgabe (gespeichert etwa zwei Stunden vor Ende) und nur aktuelle Mitglieder. Wer darunter lag, steht hier ohne Punkte, nicht mit null.", edPart: "Erst {n} von {m} Ausgaben erfasst: Die Summe ist deshalb niedriger und nicht mit anderen Seasons vergleichbar.",
       kN: "{n} mit Punkten", kVs: "ggü. Zyklus davor", kPrev: "davor {v}", kPart: "Erst {n} von {m} Ausgaben", kNoCmp: "kein Vergleich möglich", kNone: "keine Punkte",
@@ -1204,10 +1306,11 @@ var SC_CFG = (function () {
       noData: "There is no data yet.",
       view: "Members", viewCur: "Current", viewAll: "With former members", viewCurT: "Only members who are in the alliance now", viewAllT: "Also players who have left since ({n})",
       sea: "Season {n}", stand: "As of {d}",
-      interim: "interim figures", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season and display", rankS: "Rank {r}", hiT: "Seasons compared", hiCap: "Alliance total per season for the chosen discipline and view. Tap to switch season.",
+      interim: "interim figures", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season, event, players and display", rankS: "Rank {r}", hiT: "Seasons compared", hiCap: "Alliance total per season for the chosen discipline and view. Tap to switch season.",
       noneSea: "This discipline has no points in this season yet (not played yet, or not in the export).", dlgNoYet: "No points in this discipline in this season yet.",
       m_brawl: "Alliance Brawl", m_mob: "Alliance Mobilization", m_gov: "Strongest Governor",
       m_officer: "Officer Project", m_armament: "Armament Competition", m_allout: "All Out",
+      lEv: "Event", lPl: "Players", lShow: "Show", plOne: "Single", plCmp: "Compare", sPlayer: "Player", sChange: "Change player", sAll: "All events", sEvents: "All events at a glance", cmpT: "Comparison", cmpAdd: "Add player", cmpHint: "Pick two to four players to compare them.", cmpMax: "At most four players.", cmpRm: "Remove {n}", cmpEvT: "Event", pkT: "Choose player", pkDone: "Done", pkSel: "{a} of {b} chosen", pkNone: "Without points", pkNoHit: "No match.",
       dayE: "Edition {n}", daysTE: "Alliance points per edition", daysAltE: "Columns: alliance points per edition", activeE: "{n} in the top 100", daysCapE: "Gold background: the strongest edition. Below: members in the kingdom’s top 100.", dlgDaysE: "Points per edition", dlgMedDayE: "Gold: alliance median in that edition",
       paNoneT: "Not in the top 100 of {m}", dlgNoT: "Not in the kingdom’s top 100.", top100: "Only the kingdom’s top 100 per edition are recorded (saved about two hours before the end), and only current members. Anyone below that is shown here without points, not with zero.", edPart: "Only {n} of {m} editions recorded so far: the total is therefore lower and not comparable with other seasons.",
       kN: "{n} with points", kVs: "vs. previous cycle", kPrev: "before {v}", kPart: "Only {n} of {m} editions so far", kNoCmp: "no comparison possible", kNone: "no points",
@@ -1242,10 +1345,11 @@ var SC_CFG = (function () {
       noData: "Il n’y a pas encore de données.",
       view: "Membres", viewCur: "Actuels", viewAll: "Avec anciens membres", viewCurT: "Seulement les membres actuellement dans l’alliance", viewAllT: "Aussi les joueurs partis depuis ({n})",
       sea: "Season {n}", stand: "Au {d}",
-      interim: "valeurs intermédiaires", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season et affichage", rankS: "Rang {r}", hiT: "Comparaison des Seasons", hiCap: "Total de l’alliance par Season pour la discipline et la vue choisies. Touche pour changer de Season.",
+      interim: "valeurs intermédiaires", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season, événement, joueurs et affichage", rankS: "Rang {r}", hiT: "Comparaison des Seasons", hiCap: "Total de l’alliance par Season pour la discipline et la vue choisies. Touche pour changer de Season.",
       noneSea: "Cette discipline n’a pas encore de points dans cette Season (pas encore jouée ou absente de l’export).", dlgNoYet: "Pas encore de points dans cette discipline pour cette Season.",
       m_brawl: "Alliance Brawl", m_mob: "Alliance Mobilization", m_gov: "Strongest Governor",
       m_officer: "Officer Project", m_armament: "Armament Competition", m_allout: "All Out",
+      lEv: "Événement", lPl: "Joueurs", lShow: "Affichage", plOne: "Seul", plCmp: "Comparer", sPlayer: "Joueur", sChange: "Changer de joueur", sAll: "Tous les événements", sEvents: "Tous les événements en un coup d’œil", cmpT: "Comparaison", cmpAdd: "Ajouter un joueur", cmpHint: "Choisissez deux à quatre joueurs à comparer.", cmpMax: "Quatre joueurs au maximum.", cmpRm: "Retirer {n}", cmpEvT: "Événement", pkT: "Choisir un joueur", pkDone: "Terminé", pkSel: "{a} sur {b} choisis", pkNone: "Sans points", pkNoHit: "Aucun résultat.",
       dayE: "Édition {n}", daysTE: "Points de l’alliance par édition", daysAltE: "Colonnes : points de l’alliance par édition", activeE: "{n} dans le top 100", daysCapE: "Fond doré : l’édition la plus forte. En dessous : membres dans le top 100 du royaume.", dlgDaysE: "Points par édition", dlgMedDayE: "Or : médiane de l’alliance à cette édition",
       paNoneT: "Pas dans le top 100 de {m}", dlgNoT: "Pas dans le top 100 du royaume.", top100: "Seuls les 100 premiers du royaume par édition sont relevés (enregistrés environ deux heures avant la fin), et seulement les membres actuels. Qui était en dessous apparaît ici sans points, pas avec zéro.", edPart: "Seulement {n} éditions sur {m} relevées : le total est donc plus bas et non comparable aux autres Seasons.",
       kN: "{n} avec des points", kVs: "vs cycle précédent", kPrev: "avant {v}", kPart: "Seulement {n} éditions sur {m}", kNoCmp: "comparaison impossible", kNone: "aucun point",
@@ -1280,10 +1384,11 @@ var SC_CFG = (function () {
       noData: "Todavía no hay datos.",
       view: "Miembros", viewCur: "Actuales", viewAll: "Con ex miembros", viewCurT: "Solo los miembros que están ahora en la alianza", viewAllT: "También los jugadores que se han ido ({n})",
       sea: "Season {n}", stand: "A {d}",
-      interim: "valores parciales", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season y vista", rankS: "Puesto {r}", hiT: "Seasons en comparación", hiCap: "Total de la alianza por Season en la disciplina y la vista elegidas. Toca para cambiar de Season.",
+      interim: "valores parciales", lSea: "Season", seaOpt: "Season {n} · {d}", barAria: "Season, evento, jugadores y vista", rankS: "Puesto {r}", hiT: "Seasons en comparación", hiCap: "Total de la alianza por Season en la disciplina y la vista elegidas. Toca para cambiar de Season.",
       noneSea: "Esta disciplina aún no tiene puntos en esta Season (todavía no se jugó o no está en la exportación).", dlgNoYet: "Aún no hay puntos en esta disciplina en esta Season.",
       m_brawl: "Alliance Brawl", m_mob: "Alliance Mobilization", m_gov: "Strongest Governor",
       m_officer: "Officer Project", m_armament: "Armament Competition", m_allout: "All Out",
+      lEv: "Evento", lPl: "Jugadores", lShow: "Vista", plOne: "Individual", plCmp: "Comparar", sPlayer: "Jugador", sChange: "Cambiar jugador", sAll: "Todos los eventos", sEvents: "Todos los eventos de un vistazo", cmpT: "Comparación", cmpAdd: "Añadir jugador", cmpHint: "Elige de dos a cuatro jugadores para compararlos.", cmpMax: "Como máximo cuatro jugadores.", cmpRm: "Quitar {n}", cmpEvT: "Evento", pkT: "Elegir jugador", pkDone: "Hecho", pkSel: "{a} de {b} elegidos", pkNone: "Sin puntos", pkNoHit: "Sin resultados.",
       dayE: "Edición {n}", daysTE: "Puntos de la alianza por edición", daysAltE: "Columnas: puntos de la alianza por edición", activeE: "{n} en el top 100", daysCapE: "Fondo dorado: la edición más fuerte. Debajo: miembros en el top 100 del reino.", dlgDaysE: "Puntos por edición", dlgMedDayE: "Oro: mediana de la alianza en esa edición",
       paNoneT: "No está en el top 100 de {m}", dlgNoT: "No está en el top 100 del reino.", top100: "Solo se registran los 100 mejores del reino por edición (guardados unas dos horas antes del final) y solo miembros actuales. Quien quedó por debajo aparece aquí sin puntos, no con cero.", edPart: "Solo {n} de {m} ediciones registradas por ahora: el total es por tanto más bajo y no es comparable con otras Seasons.",
       kN: "{n} con puntos", kVs: "vs ciclo anterior", kPrev: "antes {v}", kPart: "Solo {n} de {m} ediciones", kNoCmp: "sin comparación posible", kNone: "sin puntos",
@@ -1445,7 +1550,7 @@ var SC_CFG = (function () {
   }
 
   /* ---------- Rechnen: alles je Season und Ansicht (aktuelle Mitglieder oder mit Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', view: lsGet('crowth:sc:view') === 'all' ? 'all' : 'cur', sea: 0, metric: 'brawl', sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, err: '', warn: [], base: null, lastTry: 0 };
+  const S = { data: null, mode: 'loading', view: lsGet('crowth:sc:view') === 'all' ? 'all' : 'cur', sea: 0, metric: 'brawl', pm: lsGet('crowth:sc:pm') === 'compare' ? 'compare' : 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, err: '', warn: [], base: null, lastTry: 0 };
   let ALL = null, D = null, C = null, CS = {}, ROSTER = [];
   const inView = (p) => S.view === 'all' || !p.gone;
   const hasPts = (p) => MET.some((M) => p.m[M.k] && p.m[M.k].t > 0);
@@ -1506,12 +1611,13 @@ var SC_CFG = (function () {
   }
   function renderBar() {
     const nGone = D.P.filter((p) => p.gone).length, many = ALL.SE.length > 1;
-    $('ctlView').hidden = !nGone; $('ctlSea').hidden = !many; $('bar').hidden = !nGone && !many;
+    $('ctlView').hidden = !nGone; $('ctlSea').hidden = !many; $('bar').hidden = false;
     $('bar').setAttribute('aria-label', t('barAria'));
-    $('lSea').textContent = t('lSea'); $('lView').textContent = t('view');
+    $('lSea').textContent = t('lSea'); $('lView').textContent = t('lShow'); $('lEv').textContent = t('lEv'); $('lPl').textContent = t('lPl');
     fillSel('seaSel', ALL.SE.slice().reverse().map((x) => [String(x.n), Number.isFinite(x.stamp) ? t('seaOpt', { n: x.n, d: fmtDay(x.stamp) }) : t('sea', { n: x.n })]), String(D.season)); fitSel($('seaSel'), 'seaV');
     $('viewSeg').innerHTML = [['cur', 'viewCur', 'viewCurT'], ['all', 'viewAll', 'viewAllT']].map((a) =>
       '<button type="button" class="es-pill' + (S.view === a[0] ? ' on' : '') + '" data-v="' + a[0] + '" aria-pressed="' + (S.view === a[0]) + '" title="' + esc(t(a[2], { n: nGone })) + '">' + esc(t(a[1])) + '</button>').join('');
+    renderEv(); renderPl();
   }
   /* the newest season is still running when a discipline has no points yet that the season before had (e.g. Mobilization not played yet) */
   function interim() {
@@ -1541,7 +1647,7 @@ var SC_CFG = (function () {
   }
 
   let PL = null;
-  const plotW = () => Math.max(300, Math.min(760, Math.round($('dBody').clientWidth || 640)));   // 1 viewBox unit = 1 pixel, so the labels keep their size on a phone
+  const plotW = () => Math.max(300, Math.min(1180, Math.round($('dBody').clientWidth || 640)));   // 1 viewBox unit = 1 pixel, so the labels keep their size on a phone
   function plotSvg(c) {
     const rows = c.rows, W = plotW(), H = 250, L = 44, Rr = 8, T = 12, B = 16;
     const all = []; rows.forEach((x) => { all.push(x.v); if (x.l) all.push(x.l); });
@@ -1588,7 +1694,7 @@ var SC_CFG = (function () {
     const c = C[S.metric]; $('tHdS').textContent = c.M.n;
     if (!c.n) { $('tBody').innerHTML = ''; return; }
     const list = S.topAll ? c.rows : c.rows.slice(0, 10), mx = c.rows[0].v;
-    let h = list.map((x) => '<button type="button" class="gw-row" data-k="' + esc(x.p.key) + '"><span class="gw-rk mono">' + (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i>' : x.r) + '</span>' + av(x.p, 28) +
+    let h = list.map((x) => '<button type="button" class="gw-row' + (selOn(x.p.key) ? ' on' : '') + '" data-k="' + esc(x.p.key) + '" aria-pressed="' + selOn(x.p.key) + '"><span class="gw-rk mono">' + (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i>' : x.r) + '</span>' + av(x.p, 28) +
       '<span class="gw-rn">' + esc(x.p.name) + goneB(x.p) + '</span><span class="gw-rv mono">' + fmtC(x.v) + '</span>' + (dl(x.v, x.l) || '<span class="sc-dl"></span>') +
       '<i class="gw-bar" style="width:calc((100% - 92px)*' + (x.v / mx).toFixed(4) + ')"></i></button>').join('');
     if (c.rows.length > 10) h += '<button type="button" class="gw-more" id="topMore" aria-expanded="' + S.topAll + '"><span>' + esc(S.topAll ? t('topLess') : t('topAll', { n: c.rows.length })) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>';
@@ -1694,6 +1800,154 @@ var SC_CFG = (function () {
     if (!dlg.open) { if (typeof dlg.showModal === 'function') { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); dlg.classList.add('nomodal'); } } else { dlg.setAttribute('open', ''); dlg.classList.add('nomodal'); } }
     $('pdB').scrollTop = 0;
   }
+  /* ---------- Auswahlleiste: Event-Menü (mit Icons), Spieler Einzeln/Vergleich ---------- */
+  const CMPC = ['#2b4c6f', '#c9a24b', '#2f8f83', '#9c4f8a'];
+  const byKey = (k) => ROSTER.find((p) => p.key === k);
+  function curPk() {
+    if (S.pk && byKey(S.pk)) return S.pk;
+    const c = C[S.metric]; return c && c.n ? c.rows[0].p.key : (ROSTER[0] ? ROSTER[0].key : '');
+  }
+  const selOn = (k) => (S.pm === 'compare' ? S.cmp.indexOf(k) >= 0 : k === curPk());
+  const metricOf = (k) => MET.find((M) => M.k === k) || MET[0];
+  const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+  function renderEv() {
+    if (!C) return;
+    const k = S.metric;
+    $('evI').innerHTML = ic(k); $('evV').textContent = t('m_' + k);
+    $('evMenu').innerHTML = MET.map((M) => { const c = C[M.k];
+      return '<li role="option" tabindex="-1" data-m="' + M.k + '" aria-selected="' + (M.k === k) + '">' + ic(M.k) + '<span class="en">' + esc(t('m_' + M.k)) + '</span><span class="ev mono">' + (c.n ? fmtC(c.sum) : '–') + '</span></li>'; }).join('');
+  }
+  function renderPl() {
+    $('plSeg').innerHTML = [['single', 'plOne'], ['compare', 'plCmp']].map((a) =>
+      '<button type="button" class="es-pill' + (S.pm === a[0] ? ' on' : '') + '" data-p="' + a[0] + '" aria-pressed="' + (S.pm === a[0]) + '">' + esc(t(a[1])) + '</button>').join('');
+  }
+  function evOpen(open, focus) {
+    const m = $('evMenu'); m.hidden = !open; $('evBtn').setAttribute('aria-expanded', String(open));
+    if (open) {
+      m.style.left = '-1px'; m.style.maxWidth = '';
+      const vw = document.documentElement.clientWidth, r = m.getBoundingClientRect();
+      if (r.right > vw - 12) m.style.left = Math.min(-1, -1 - (r.right - (vw - 12))) + 'px';
+      const r2 = m.getBoundingClientRect(); if (r2.left < 12) { m.style.maxWidth = Math.max(180, vw - 24) + 'px'; m.style.left = (12 - $('evBtn').parentElement.getBoundingClientRect().left) + 'px'; }
+      const o = m.querySelector('[aria-selected=true]') || m.firstElementChild; if (o) o.focus();
+    }
+    else if (focus) $('evBtn').focus();
+  }
+  function setMode(v) {
+    if (v === S.pm) return;
+    S.pm = v; lsSet('crowth:sc:pm', v);
+    if (v === 'compare' && S.cmp.filter(byKey).length < 2) { const a = curPk(), o = C[S.metric].rows.map((x) => x.p.key).filter((k) => k !== a)[0]; S.cmp = [a, o].filter(Boolean); }
+    renderPl(); renderPlayer(); renderTop();
+  }
+
+  /* ---------- Spieler: Einzelkarte und Vergleich ---------- */
+  function singleHtml() {
+    const p = byKey(curPk()), M = metricOf(S.metric);
+    const ent = '<button type="button" class="gw-ent" id="sChg" aria-haspopup="dialog">' + av(p, 72, 'xl') + '<span class="sc-who"><span class="gw-nm"><b>' + esc(p.name) + '</b>' + goneB(p) + '</span><span class="sc-chg">' + esc(t('sChange')) + chevron + '</span></span></button>';
+    const evs = '<h5 class="sc-h3">' + esc(t('sEvents')) + '</h5><div class="sc-pev" role="group" aria-label="' + esc(t('sEvents')) + '">' + MET.map((m) => { const c = C[m.k], x = c.map.get(p.key);
+      return '<button type="button" class="sc-pe' + (m.k === S.metric ? ' on' : '') + '" data-m="' + m.k + '" aria-pressed="' + (m.k === S.metric) + '">' + ic(m.k) + '<span class="n">' + esc(t('m_' + m.k)) + '</span><span class="v mono">' + (x ? fmtC(x.v) : '–') + '</span><small>' + (x ? esc(t('rankS', { r: x.r })) : NB) + '</small></button>'; }).join('') + '</div>';
+    return '<div class="phero">' + ent + '<button type="button" class="gw-more sc-full" id="sFull">' + esc(t('sAll')) + '</button></div>' + metricBlock(p, M) + evs;
+  }
+  function compareHtml() {
+    S.cmp = S.cmp.filter(byKey);
+    const keys = S.cmp, M = metricOf(S.metric), c = C[M.k];
+    const chips = keys.map((k, i) => { const p = byKey(k);
+      return '<span class="sc-cc"><i class="cmp-dot" style="background:' + CMPC[i] + '"></i>' + av(p, 24) + '<b>' + esc(p.name) + '</b><button type="button" class="sc-cx" data-k="' + esc(k) + '" aria-label="' + esc(t('cmpRm', { n: p.name })) + '">✕</button></span>'; }).join('');
+    const add = keys.length < 4 ? '<button type="button" class="sc-add" id="cAdd">+ ' + esc(t('cmpAdd')) + '</button>' : '';
+    let h = '<div class="sc-cchips">' + chips + add + '</div>';
+    if (keys.length < 2) return h + '<p class="gw-msg">' + esc(t('cmpHint')) + '</p>';
+    const ps = keys.map((k, i) => ({ p: byKey(k), x: c.map.get(k), col: CMPC[i] }));
+    const mx = Math.max.apply(null, [1].concat(ps.map((o) => (o.x ? o.x.v : 0))));
+    h += '<h3 class="sc-h3 sc-evh">' + ic(M.k) + '<span>' + esc(t('m_' + M.k)) + '</span></h3><div class="sc-cr">' + ps.map((o) =>
+      '<div class="sc-crow"><i class="cmp-dot" style="background:' + o.col + '"></i><span class="who">' + av(o.p, 24) + '<b>' + esc(o.p.name) + '</b></span><span class="v mono">' + (o.x ? fmtC(o.x.v) : '–') + '</span>' +
+      '<span class="r">' + (o.x ? (o.x.r <= 3 ? '<i class="pw-medal">' + MEDAL[o.x.r - 1] + '</i> ' : '') + esc(t('rank', { r: o.x.r, n: c.n })) + (o.x.l ? ' · ' + dl(o.x.v, o.x.l) : '') : esc(t(c.zero ? 'dlgNoYet' : (M.top ? 'dlgNoT' : 'dlgNo')))) + '</span>' +
+      '<span class="b" aria-hidden="true"><i style="width:' + (o.x ? Math.max(1.5, o.x.v / mx * 100).toFixed(1) : 0) + '%;background:' + o.col + '"></i></span></div>').join('') + '</div>';
+    if (M.nd && ps.some((o) => o.x && o.x.d)) {
+      const dm = Math.max.apply(null, [1].concat(ps.map((o) => (o.x && o.x.d ? Math.max.apply(null, o.x.d) : 0))));
+      h += '<h5 class="sc-h3">' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '</h5><div class="sc-cd" style="grid-template-columns:repeat(' + M.nd + ',minmax(0,1fr))" role="img" aria-label="' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays') + ': ' + ps.map((o) => o.p.name + ' ' + (o.x && o.x.d ? o.x.d.map((v, i) => edLabel(M, i) + ' ' + fmtC(v)).join(', ') : '–')).join('; ')) + '">' +
+        Array.from({ length: M.nd }, (_, i) => '<span class="g"><span class="bs">' + ps.map((o) => { const v = o.x && o.x.d ? o.x.d[i] : 0; return '<i style="height:' + (v > 0 ? Math.max(2, v / dm * 100).toFixed(1) : 0) + '%;background:' + o.col + '" title="' + esc(o.p.name + ': ' + (v ? fmtC(v) : '–')) + '"></i>'; }).join('') + '</span><span class="pw-dn">' + esc(edLabel(M, i)) + '</span></span>').join('') + '</div>';
+    }
+    h += '<h5 class="sc-h3">' + esc(t('sEvents')) + '</h5><div class="sc-tw"><table class="sc-t sc-ct"><thead><tr><th scope="col">' + esc(t('cmpEvT')) + '</th>' +
+      ps.map((o) => '<th scope="col"><span class="dn"><i class="cmp-dot" style="background:' + o.col + '"></i>' + esc(o.p.name) + '</span></th>').join('') + '</tr></thead><tbody>' +
+      MET.map((m) => { const cc = C[m.k], vs = ps.map((o) => cc.map.get(o.p.key)), best = Math.max.apply(null, vs.map((x) => (x ? x.v : -1))), many = vs.filter(Boolean).length > 1;
+        return '<tr' + (m.k === S.metric ? ' class="cur"' : '') + '><td><span class="lb">' + ic(m.k) + '<span>' + esc(t('m_' + m.k)) + '</span></span></td>' +
+          vs.map((x) => (x ? '<td class="mono' + (many && x.v === best ? ' best' : '') + '">' + fmtC(x.v) + '<small>' + esc(t('rankS', { r: x.r })) + '</small></td>' : '<td class="na">–<small>' + NB + '</small></td>')).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+    return h;
+  }
+  function renderPlayer() {
+    if (!D || !C) return;
+    const cmp = S.pm === 'compare';
+    $('sHdT').textContent = t(cmp ? 'cmpT' : 'sPlayer'); $('sHdS').textContent = t('m_' + S.metric) + (D.season ? ' · ' + t('sea', { n: D.season }) : '');
+    $('sBody').innerHTML = !ROSTER.length ? '<p class="gw-msg">' + esc(t('tbNone')) + '</p>' : cmp ? compareHtml() : singleHtml();
+  }
+  function toCard() {
+    const el = $('sCard'), r = el.getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight * 0.55) el.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function toggleCmp(k) {
+    const i = S.cmp.indexOf(k);
+    if (i >= 0) S.cmp.splice(i, 1); else if (S.cmp.length < 4) S.cmp.push(k); else { $('srLive').textContent = t('cmpMax'); return false; }
+    renderPlayer(); renderTop(); return true;
+  }
+  function selectPlayer(k) {
+    if (!byKey(k)) return;
+    if (S.pm === 'compare') { if (toggleCmp(k)) toCard(); return; }
+    S.pk = k; renderPlayer(); renderTop(); toCard();
+  }
+
+  /* ---------- Spieler wählen (Dialog) ---------- */
+  let GM = 'single';
+  function showDlg(dlg) { if (dlg.open) return; if (typeof dlg.showModal === 'function') { try { dlg.showModal(); return; } catch (e) { /* weiter */ } } dlg.setAttribute('open', ''); dlg.classList.add('nomodal'); }
+  function hideDlg(dlg) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  function renderPicker() {
+    const q = flat($('gdQ').value), c = C[S.metric], sel = GM === 'compare' ? S.cmp : [curPk()], full = GM === 'compare' && S.cmp.length >= 4;
+    const hit = (p) => !q || flat(p.name).indexOf(q) >= 0;
+    const row = (p, x) => { const on = sel.indexOf(p.key) >= 0;
+      return '<button type="button" class="gw-row' + (on ? ' on' : '') + '" data-k="' + esc(p.key) + '" aria-pressed="' + on + '"' + (full && !on ? ' disabled' : '') + '><span class="gw-rk mono">' + (x ? (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i>' : x.r) : '') + '</span>' + av(p, 28) + '<span class="gw-rn">' + esc(p.name) + goneB(p) + '</span><span class="gw-rv mono' + (x ? '' : ' na') + '">' + (x ? fmtC(x.v) : '–') + '</span></button>'; };
+    const withV = c.rows.filter((x) => hit(x.p)), none = ROSTER.filter((p) => !c.map.has(p.key) && hit(p)).sort(byName);
+    let h = withV.map((x) => row(x.p, x)).join('');
+    if (none.length) h += '<h3 class="sc-h3 pk-sub">' + esc(t('pkNone')) + '<small>' + none.length + '</small></h3>' + none.map((p) => row(p, null)).join('');
+    const l = $('gdB'), top = l.scrollTop; l.innerHTML = h || '<p class="gw-msg">' + esc(t('pkNoHit')) + '</p>'; l.scrollTop = top;
+    $('gdN').textContent = t('pkSel', { a: S.cmp.length, b: 4 });
+  }
+  function openPicker() {
+    GM = S.pm;
+    $('gdT').textContent = t('pkT'); $('gdX').setAttribute('aria-label', t('dlgClose')); $('gdQ').value = ''; $('gdQ').setAttribute('placeholder', t('tbQ')); $('gdQ').setAttribute('aria-label', t('tbQ'));
+    $('gdD').textContent = t('pkDone'); $('gdF').hidden = GM !== 'compare';
+    renderPicker(); showDlg($('gDlg')); $('gdB').scrollTop = 0;
+  }
+
+  function bindBar() {
+    $('evBtn').addEventListener('click', () => evOpen($('evMenu').hidden, false));
+    $('evBtn').addEventListener('keydown', (ev) => { if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); evOpen(true); } });
+    $('evMenu').addEventListener('click', (ev) => { const o = ev.target.closest('li[data-m]'); if (!o) return; evOpen(false, true); if (o.dataset.m !== S.metric) setMetric(o.dataset.m); });
+    $('evMenu').addEventListener('keydown', (ev) => {
+      const li = Array.from($('evMenu').children), i = li.indexOf(document.activeElement);
+      if (ev.key === 'ArrowDown') { ev.preventDefault(); li[(i + 1) % li.length].focus(); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); li[(i - 1 + li.length) % li.length].focus(); }
+      else if (ev.key === 'Home') { ev.preventDefault(); li[0].focus(); }
+      else if (ev.key === 'End') { ev.preventDefault(); li[li.length - 1].focus(); }
+      else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (li[i]) { const m = li[i].dataset.m; evOpen(false, true); if (m !== S.metric) setMetric(m); } }
+      else if (ev.key === 'Escape') { ev.preventDefault(); evOpen(false, true); }
+      else if (ev.key === 'Tab') evOpen(false, false);
+    });
+    document.addEventListener('click', (ev) => { if (!$('evMenu').hidden && !ev.target.closest('.ev-ps')) evOpen(false, false); });
+    $('plSeg').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-p]'); if (b) setMode(b.dataset.p); });
+    $('sBody').addEventListener('click', (ev) => {
+      if (ev.target.closest('#sChg') || ev.target.closest('#cAdd')) { openPicker(); return; }
+      if (ev.target.closest('#sFull')) { const k = curPk(); if (k) openPlayer(k); return; }
+      const x = ev.target.closest('.sc-cx'); if (x) { toggleCmp(x.dataset.k); return; }
+      const e = ev.target.closest('.sc-pe'); if (e && e.dataset.m !== S.metric) setMetric(e.dataset.m);
+    });
+    $('gdQ').addEventListener('input', renderPicker);
+    $('gdB').addEventListener('click', (ev) => {
+      const b = ev.target.closest('.gw-row[data-k]'); if (!b || b.disabled) return;
+      if (GM === 'compare') { toggleCmp(b.dataset.k); renderPicker(); } else { S.pk = b.dataset.k; hideDlg($('gDlg')); renderPlayer(); renderTop(); }
+    });
+    $('gdX').addEventListener('click', () => hideDlg($('gDlg'))); $('gdD').addEventListener('click', () => hideDlg($('gDlg')));
+    $('gDlg').addEventListener('click', (ev) => { if (ev.target === $('gDlg')) hideDlg($('gDlg')); });
+  }
+
 
   /* ---------- Status, Hinweise, Laden ---------- */
   function renderStatus() {
@@ -1722,7 +1976,7 @@ var SC_CFG = (function () {
     renderStatic();
     if (!D) return;
     $('boot').hidden = true; $('fatal').hidden = true; $('content').hidden = false;
-    renderBar(); renderKpis(); renderDetail(); renderTop(); renderChange(); renderPart(); renderHist(); renderTable(); renderStatus(); renderAdmin();
+    renderBar(); renderKpis(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderHist(); renderTable(); renderStatus(); renderAdmin();
   }
   function fatal(msg) { $('boot').hidden = true; $('content').hidden = true; const f = $('fatal'); f.hidden = false; f.textContent = msg; }
   function show(all, mode) { ALL = all; S.data = all; S.mode = mode; markGone(ALL.SE); selectSeason(); calc(); try { renderAll(); } catch (e) { fatal(t('fatalBoot')); if (window.console) console.error(e); } }
@@ -1978,9 +2232,9 @@ var SC_CFG = (function () {
   async function copyText(txt) { try { await navigator.clipboard.writeText(txt); return true; } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) { ok = false; } ta.remove(); return ok; } }
 
   /* ---------- Ereignisse ---------- */
-  function setMetric(k) { S.metric = k; S.sort = k; S.dir = -1; S.topAll = false; renderKpis(); renderDetail(); renderTop(); renderChange(); renderPart(); renderHist(); renderTable(); }
+  function setMetric(k) { S.metric = k; S.sort = k; S.dir = -1; S.topAll = false; renderEv(); renderKpis(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderHist(); renderTable(); }
   function setSeason(n) { if (!ALL || n === S.sea || !ALL.SE.some((x) => x.n === n)) return; S.sea = n; S.topAll = false; S.tAll = false; selectSeason(); calc(); renderAll(); }
-  const openFrom = (ev, sel) => { const b = ev.target.closest(sel); if (b && b.dataset.k) openPlayer(b.dataset.k); return !!b; };
+  const openFrom = (ev, sel) => { const b = ev.target.closest(sel); if (b && b.dataset.k) selectPlayer(b.dataset.k); return !!b; };
   function plotAt(ev) {
     const sv = ev.target.closest && ev.target.closest('.sc-sv'); if (!sv || !PL) return null;
     const r = sv.getBoundingClientRect(), x = (ev.clientX - r.left) * (PL.W / r.width), i = Math.floor((x - PL.L) / PL.step);
@@ -2009,11 +2263,12 @@ var SC_CFG = (function () {
     $('pBody').addEventListener('click', (ev) => openFrom(ev, '.sc-chips button'));
     $('mBody').addEventListener('click', (ev) => {
       if (ev.target.closest('#tabMore')) { S.tAll = !S.tAll; renderTable(); return; }
-      const h = ev.target.closest('thead button[data-s]'); if (h) { const k = h.dataset.s; if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === 'name' ? 1 : -1; } if (k !== 'name' && k !== S.metric) { S.metric = k; S.topAll = false; renderKpis(); renderDetail(); renderTop(); renderChange(); renderPart(); renderHist(); } renderTable(); return; }
+      const h = ev.target.closest('thead button[data-s]'); if (h) { const k = h.dataset.s; if (S.sort === k) S.dir = -S.dir; else { S.sort = k; S.dir = k === 'name' ? 1 : -1; } if (k !== 'name' && k !== S.metric) { S.metric = k; S.topAll = false; renderEv(); renderKpis(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderHist(); } renderTable(); return; }
       openFrom(ev, '.sc-nm');
     });
     const dB = $('dBody'); dB.addEventListener('pointermove', plotTip); dB.addEventListener('pointerleave', () => { const tip = $('plotTip'), hi = $('plotHi'); if (tip) tip.hidden = true; if (hi) hi.setAttribute('visibility', 'hidden'); });
-    dB.addEventListener('click', (ev) => { const a = plotAt(ev); if (a) openPlayer(PL.rows[a.i].p.key); });
+    dB.addEventListener('click', (ev) => { const a = plotAt(ev); if (a) selectPlayer(PL.rows[a.i].p.key); });
+    bindBar();
     $('pdX').addEventListener('click', () => $('pDlg').close ? $('pDlg').close() : $('pDlg').removeAttribute('open'));
     $('pDlg').addEventListener('click', (ev) => { if (ev.target === $('pDlg')) $('pDlg').close(); });
     $('pDlg').addEventListener('close', () => { PK = null; });
