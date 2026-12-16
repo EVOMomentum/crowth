@@ -1,0 +1,119 @@
+name: "💡 Idee / Verbesserung · Idea"
+description: "Eine Idee, Verbesserung oder einen Fehler zu einem StratForge-Tool festhalten · An idea, improvement or bug for a StratForge tool"
+labels: ["idee"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ein Ticket pro Idee.** Oben einen kurzen Titel eintragen, z. B. „Bear Trap: Rally-Leiter nach Uhrzeit sortieren“. Alles hier ist für jeden sichtbar.
+        *One ticket per idea. Put a short title above. Everything here is public.*
+  - type: dropdown
+    id: thema
+    attributes:
+      label: "Thema · Group"
+      description: "Die Gruppe im StratForge-Menü · The group in the StratForge menu"
+      options:
+        - Scout
+        - Fight
+        - Events
+        - Grow
+        - Lead
+        - Account
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: "Tool"
+      description: "Das Tool, um das es geht · The tool it is about"
+      options:
+        - "Scout · Directory"
+        - "Scout · Leaderboards"
+        - "Scout · Movers"
+        - "Scout · Compare"
+        - "Scout · Target Finder"
+        - "Scout · Player Locator"
+        - "Scout · Alt Records (archive)"
+        - "Scout · Radar"
+        - "Scout · Watchlist"
+        - "Scout · Hall of Kings"
+        - "Fight · KvK War Room"
+        - "Fight · Castle War Room"
+        - "Fight · Territory Control"
+        - "Fight · Kingdom Map"
+        - "Fight · Rally Sync"
+        - "Fight · Battle Optimizer"
+        - "Events · Event Guides"
+        - "Events · This week"
+        - "Events · Events & Rewards"
+        - "Events · Caravan Finder"
+        - "Events · Bear Trap"
+        - "Events · Viking Vengeance"
+        - "Events · Alliance Championship"
+        - "Events · Flamedragon Tyrant"
+        - "Events · Swordland War Room"
+        - "Events · Tri-Alliance Clash"
+        - "Events · Event Shop Advisor"
+        - "Grow · Heroes & Tier List"
+        - "Grow · Calculators"
+        - "Grow · KvK Prep Optimizer"
+        - "Grow · KvK Prep Goal Planner"
+        - "Grow · Research Planner"
+        - "Grow · Island Planner"
+        - "Grow · Truegold Tech Tree"
+        - "Grow · Spend Optimizer"
+        - "Grow · Transfer Planner"
+        - "Grow · Gift Codes"
+        - "Grow · News & Events"
+        - "Lead · Recruitment Center"
+        - "Lead · Alliance Helper"
+        - "Lead · Discord Server"
+        - "Lead · Notice Builder"
+        - "Account · Billing & Plan"
+        - "Account · Refer & Earn"
+        - "Account · What's New"
+        - "Account · Settings"
+        - "Allgemein / mehrere Tools · General"
+        - "Anderes (in der Beschreibung nennen) · Other"
+    validations:
+      required: true
+  - type: dropdown
+    id: art
+    attributes:
+      label: "Art · Type"
+      options:
+        - "Bug · Fehler"
+        - "Verbesserung · Improvement"
+        - "Neue Funktion · New feature"
+        - "Frage · Question"
+    validations:
+      required: true
+  - type: dropdown
+    id: prio
+    attributes:
+      label: "Priorität · Priority"
+      options:
+        - "Hoch · High"
+        - "Mittel · Medium"
+        - "Niedrig · Low"
+      default: 1
+    validations:
+      required: true
+  - type: textarea
+    id: beschreibung
+    attributes:
+      label: "Beschreibung · Description"
+      description: "Was soll besser werden und warum? Bei einem Fehler: Was hast du getan, was ist passiert, was hättest du erwartet? · What should improve and why? For a bug: what did you do, what happened, what did you expect?"
+      placeholder: "z. B. Bei Bear Trap fehlt eine Sortierung nach Uhrzeit. Vorschlag: …"
+    validations:
+      required: true
+  - type: textarea
+    id: anlagen
+    attributes:
+      label: "Anlagen · Attachments"
+      description: "Screenshots oder Dateien hier hineinziehen oder einfügen (optional) · Drag and drop or paste screenshots or files here (optional)"
+  - type: input
+    id: von
+    attributes:
+      label: "Idee von · Idea by"
+      description: "Name im Spiel, falls die Idee von jemand anderem stammt (optional). Wer das Ticket eingibt, speichert GitHub automatisch. · In-game name if someone else had the idea (optional)."

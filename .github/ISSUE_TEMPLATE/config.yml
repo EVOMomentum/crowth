@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "📋 Ideenpool ansehen · View the idea pool"
+    url: https://evomomentum.github.io/crowth/ideen.html
+    about: "Alle Ideen nach Thema, Tool, Status und Priorität · All ideas by group, tool, status and priority"
