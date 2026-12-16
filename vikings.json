@@ -15,6 +15,7 @@
       "logs": [
         {
           "player": "Momentum",
+          "bounty": 10,
           "battles": [
             {"w":1,"t":"Darkbone","p":2561},
             {"w":1,"t":"Queen Bob","p":1535},
