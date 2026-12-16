@@ -6399,8 +6399,8 @@ var CROWTH_CFG = (function () {
     });
     $('aApply').addEventListener('click', applyAdmin);
     // the admin area shows only with #admin at the end of the address (hidden, not locked: publishing needs the GitHub account)
-    const admVis = () => { const on = /^#admin$/i.test(location.hash); $('adm').hidden = !on; if (on) $('adm').scrollIntoView({ block: 'nearest' }); };
-    admVis(); window.addEventListener('hashchange', admVis);
+    // the admin area is switched off: it can no longer be opened (data.json is updated by uploading the file)
+    $('adm').hidden = true;
     $('adm').addEventListener('toggle', () => { if ($('adm').open) { fillAvPick(); freshTime(); } });
     $('aAvSet').addEventListener('click', readAvatar);
     $('aAvDel').addEventListener('click', () => { const k = $('aAvP').value, e = S.data && S.data.E.find((x) => flat(x.n) === k); if (!e || !e.av) { msg('Für diesen Spieler steht kein Bild in data.json.', true); return; } setAvatar(''); });
