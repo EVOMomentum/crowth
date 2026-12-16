@@ -23,7 +23,9 @@
     vikings.json = die Daten: je Event (Datum) und Spieler die Kämpfe aus
                    den Kampfberichten (Welle, Stadt, Punkte) und die
                    geöffneten Berichte mit allen Verteidigern.
-                   Die Stadt "HQ" ist das Allianz-Hauptquartier.
+                   Die Stadt "HQ" ist das Allianz-Hauptquartier. "level" ist die
+                   Stufe des Events; mit ihr zeigt die Seite die Wikinger je Welle
+                   (Tabelle von kingshotdata.com, über Stufe 20 hochgerechnet).
     Beide Dateien liegen am besten neben crowth.html (gleicher Ordner).
 
   A) EIN NEUES EVENT EINTRAGEN (nach jeder Wikinger-Rache)
@@ -42,7 +44,7 @@
     Wikingern und Punkten) stehen unter "reports" in vikings.json und
     werden von Hand eingetragen; beim Ersetzen der Kämpfe bleiben sie.
 
-  B) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 621)
+  B) DATA_URL UMSTELLEN (genau eine Zeile, aktuell Zeile 623)
     const DATA_URL = 'vikings.json';
     Eine andere Adresse (https) oder '' (dann gelten nur die eingebetteten
     Daten) ist möglich. FETCH_TIMEOUT_MS und AUTO_REFRESH_MIN stehen darunter.
@@ -598,7 +600,7 @@ window.addEventListener('error', function () {
       <ol class="adm-steps">
         <li>Im Spiel die Post öffnen und die Kampfberichte der Wikinger-Rache durchgehen.</li>
         <li>Je Kampf eine Zeile ins Feld unten schreiben: <b>Welle; Stadt; Punkte</b>, zum Beispiel „1; Darkbone; 2561“. Für das Allianz-Hauptquartier „HQ“ als Stadt. Punkte mit oder ohne Tausenderpunkt.</li>
-        <li>Datum, Uhrzeit der ersten Welle (UTC) und den Spieler prüfen, von dem die Berichte sind.</li>
+        <li>Datum, Uhrzeit der ersten Welle (UTC), die Stufe des Events und den Spieler prüfen, von dem die Berichte sind. Mit der Stufe zeigt die Seite die Truppenzahl je Welle (Tabelle von kingshotdata.com).</li>
         <li>„Übernehmen (Vorschau)“ tippen. Unter „Hinweise zu den Daten“ steht, was auffällt: Zeilen, die nicht passen, doppelte Kämpfe, unbekannte Namen.</li>
         <li>„vikings.json herunterladen“ tippen.</li>
         <li id="aUp">Die Datei dort hochladen, wo vikings.html liegt, und die alte ersetzen.</li>
@@ -608,7 +610,7 @@ window.addEventListener('error', function () {
       <label for="aIn">Kämpfe (eine Zeile je Kampf)</label>
       <textarea id="aIn" rows="8" spellcheck="false" placeholder="1; Darkbone; 2561&#10;1; Queen Bob; 1535&#10;10; HQ; 45105"></textarea>
       <div class="row"><label>Datum (UTC) <input type="date" id="aDate"></label><label>Erste Welle um (UTC) <input type="time" id="aTime"></label><label>Berichte von <input type="text" id="aPl" maxlength="40" placeholder="Momentum" autocomplete="off"></label></div>
-      <div class="row"><label>Wellen <input type="number" id="aN" min="1" max="99" step="1" inputmode="numeric" value="20"></label><label>Held-Wellen <input type="text" id="aHero" placeholder="7, 14, 17" autocomplete="off"></label><label>König-Wellen (HQ) <input type="text" id="aKing" placeholder="10, 20" autocomplete="off"></label></div>
+      <div class="row"><label>Stufe <input type="number" id="aLv" min="1" max="99" step="1" inputmode="numeric" placeholder="21"></label><label>Wellen <input type="number" id="aN" min="1" max="99" step="1" inputmode="numeric" value="20"></label><label>Held-Wellen <input type="text" id="aHero" placeholder="7, 14, 17" autocomplete="off"></label><label>König-Wellen (HQ) <input type="text" id="aKing" placeholder="10, 20" autocomplete="off"></label></div>
       <div class="row"><button class="abtn pri" id="aApply" type="button">Übernehmen (Vorschau)</button><button class="abtn" id="aDel" type="button">Eintrag entfernen</button><button class="abtn" id="aExit" type="button">Vorschau beenden</button></div>
       <h3>Veröffentlichen</h3>
       <div class="row"><button class="abtn pri" id="aDl" type="button">vikings.json herunterladen</button><button class="abtn" id="aJson" type="button">JSON kopieren</button></div>
@@ -636,6 +638,7 @@ const FALLBACK_DATA = /* FALLBACK_DATA:START */
     {
       "date": "2026-12-15",
       "start": "2026-12-15T20:01Z",
+      "level": 21,
       "waves": 20,
       "heroWaves": [7,14,17],
       "kingWaves": [10,20],
@@ -819,6 +822,7 @@ var VK_CFG = (function () {
   const CROWN = '<svg class="vk-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5l4.6 4.2L12 4.5l4.4 7.2L21 7.5 19.2 19H4.8z"/></svg>';
   const I18N = {
     de: {
+      lvl: "Stufe {n}", detTroops: "{a}{n} Wikinger ({tier})", lvlHow: "Dieses Event lief auf Stufe {n}. ", lvlAbove: "Das ist eine Stufe über der höchsten in der Tabelle (Stufe 20); bei den hohen Stufen bringt jede Stufe rund 40 % mehr Wikinger. ",
       loading: "Lade Daten …", live: "Live", offline: "Offline-Modus", preview: "Vorschau, nicht veröffentlicht",
       standAgo: "Stand {d} ({a})", refresh: "Aktualisieren", retry: "Erneut versuchen",
       offNotice: "Offline-Modus – Datenstand: {d}", lastTry: "Letzter Versuch: {t} UTC.",
@@ -858,9 +862,10 @@ var VK_CFG = (function () {
       bDef: "Verteidiger", bKills: "Besiegt", bPts: "Punkte", bCity: "Stadt", bSum: "Summe",
       selW: "Welle {n}: {v} Punkte", selT: "{n}: {v} Punkte", selAll: "Alle Wellen und Städte",
       noData: "Noch keine Kämpfe eingetragen.",
-      how: "<h3>Was zeigt Vikings?</h3><p>Die Punkte von {p} im Allianz-Event <b>Wikinger-Rache</b>, Kampf für Kampf. Die Zahlen stammen aus den Kampfberichten im Spiel, die der Admin nach dem Event einträgt. Du musst nichts tun: Lade die Seite einfach neu, dann siehst du den neuesten Stand.</p><h3>Das Event</h3><ul><li><b>{N} Wellen:</b> Wikinger greifen die Städte der Allianz an, jede Welle stärker als die davor (Wikinger Lv. 1 bis {N}).</li><li><b>Held-Wellen</b> " + STAR + ": In den Wellen {hero} kommt ein Wikinger-Held. Diese Wellen bringen deutlich mehr Punkte.</li><li><b>König-Wellen</b> " + CROWN + ": In den Wellen {king} greift der Wikinger-König nur das Allianz-Hauptquartier (HQ) an.</li></ul><h3>Woher kommen die Punkte?</h3><p>Punkte gibt es für jede Verteidigung, an der man beteiligt ist:</p><ul><li><b>Eigene Stadt:</b> die Stadt von {p}. Hier gibt es mit Abstand die meisten Punkte.</li><li><b>Verstärkung:</b> Truppen in der Stadt eines anderen Mitglieds. Jede verstärkte Stadt ist ein eigener Kampf mit eigenen Punkten.</li><li><b>Allianz-HQ:</b> die Verteidigung des Hauptquartiers gegen den König.</li></ul><p>Die Kampfberichte zeigen nur Kämpfe, an denen {p} beteiligt war, und jeweils nur die Punkte von {p}. Was die anderen Verteidiger bekommen haben, steht nur in den geöffneten Berichten.</p><h3>So liest du die Seite</h3><ul><li><b>Überblick:</b> alle Punkte, wie viele Kämpfe gewonnen wurden und wie sich die Punkte auf eigene Stadt, Verstärkung und HQ verteilen.</li><li><b>Punkte je Welle:</b> ein Balken je Welle. Tippe auf einen Balken, dann stehen darunter die Kämpfe dieser Welle. Nochmal tippen zeigt wieder alle.</li><li><b>Punkte je Stadt:</b> wo die Punkte herkommen. Tippe auf eine Stadt, dann zeigen die Balken nur ihre Punkte.</li><li><b>Alle Kämpfe:</b> jede Stadt und jede Welle in einer Tabelle.</li><li><b>Geöffnete Kampfberichte:</b> einzelne Berichte mit allen Verteidigern der Stadt, ihren besiegten Wikingern und Punkten.</li></ul><p>Alle Zeiten in UTC, wie im Spiel. Datenstand: {stand}.</p>"
+      how: "<h3>Was zeigt Vikings?</h3><p>Die Punkte von {p} im Allianz-Event <b>Wikinger-Rache</b>, Kampf für Kampf. Die Zahlen stammen aus den Kampfberichten im Spiel, die der Admin nach dem Event einträgt. Du musst nichts tun: Lade die Seite einfach neu, dann siehst du den neuesten Stand.</p><h3>Das Event</h3><ul><li><b>{N} Wellen:</b> Wikinger greifen die Städte der Allianz an, jede Welle stärker als die davor (Wikinger Lv. 1 bis {N}).</li><li><b>Held-Wellen</b> " + STAR + ": In den Wellen {hero} kommt ein Wikinger-Held. Er greift nur Mitglieder an, die gerade online sind. Diese Wellen bringen deutlich mehr Punkte.</li><li><b>König-Wellen</b> " + CROWN + ": In den Wellen {king} greift der Wikinger-König nur das Allianz-Hauptquartier (HQ) an.</li></ul><h3>Stufe und Truppen</h3><p>Die Wikinger-Rache gibt es in Stufen: Je höher die Stufe, desto mehr Wikinger und desto mehr Punkte. {lvl}Wie viele Wikinger in einer Welle kamen, steht unter den Balken, wenn du die Welle antippst. Die Zahl stammt aus den geöffneten Berichten oder aus der Tabelle von <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; mit ≈ ist sie hochgerechnet.</p><h3>Woher kommen die Punkte?</h3><p>Punkte gibt es für jede Verteidigung, an der man beteiligt ist:</p><ul><li><b>Eigene Stadt:</b> die Stadt von {p}. Hier gibt es mit Abstand die meisten Punkte.</li><li><b>Verstärkung:</b> Truppen in der Stadt eines anderen Mitglieds. Jede verstärkte Stadt ist ein eigener Kampf. Die Verstärker teilen sich höchstens die Hälfte der Punkte der Welle, je nachdem, wie viel sie zum Kampf beitragen.</li><li><b>Allianz-HQ:</b> die Verteidigung des Hauptquartiers gegen den König.</li></ul><p>Die Kampfberichte zeigen nur Kämpfe, an denen {p} beteiligt war, und jeweils nur die Punkte von {p}. Was die anderen Verteidiger bekommen haben, steht nur in den geöffneten Berichten.</p><h3>So liest du die Seite</h3><ul><li><b>Überblick:</b> alle Punkte, wie viele Kämpfe gewonnen wurden und wie sich die Punkte auf eigene Stadt, Verstärkung und HQ verteilen.</li><li><b>Punkte je Welle:</b> ein Balken je Welle. Tippe auf einen Balken, dann stehen darunter die Kämpfe dieser Welle. Nochmal tippen zeigt wieder alle.</li><li><b>Punkte je Stadt:</b> wo die Punkte herkommen. Tippe auf eine Stadt, dann zeigen die Balken nur ihre Punkte.</li><li><b>Alle Kämpfe:</b> jede Stadt und jede Welle in einer Tabelle.</li><li><b>Geöffnete Kampfberichte:</b> einzelne Berichte mit allen Verteidigern der Stadt, ihren besiegten Wikingern und Punkten.</li></ul><p>Alle Zeiten in UTC, wie im Spiel. Datenstand: {stand}.</p>"
     },
     en: {
+      lvl: "Level {n}", detTroops: "{a}{n} Vikings ({tier})", lvlHow: "This event ran at level {n}. ", lvlAbove: "That is one level above the highest in the table (level 20); at the high levels each level brings about 40% more Vikings. ",
       loading: "Loading data …", live: "Live", offline: "Offline mode", preview: "Preview, not published",
       standAgo: "Updated {d} ({a})", refresh: "Refresh", retry: "Try again",
       offNotice: "Offline mode – data as of {d}", lastTry: "Last attempt: {t} UTC.",
@@ -881,8 +886,8 @@ var VK_CFG = (function () {
       stWaves: "Waves", stWavesS: "with a battle", stCities: "Cities reinforced", stCitiesS: "members", stAvg: "Avg per battle", stAvgS: "{n} battles", stTop: "Strongest wave", stTopV: "Wave {w}",
       wHead: "Points per wave", wSub: "{n} waves · Vikings Lv. 1–{n}",
       waveN: "Wave {n}", waveAria: "Wave {n}, {ty}: {v} points, {c}",
-      tyP: "Viking Raider", tyH: "Viking Hero", tyK: "Viking King", tyPs: "Raider", tyHs: "Hero", tyKs: "King",
-      tyRowP: "Raider waves", tyRowH: "Hero waves", tyRowK: "King waves",
+      tyP: "Viking Marauder", tyH: "Viking Hero", tyK: "Viking King", tyPs: "Marauder", tyHs: "Hero", tyKs: "King",
+      tyRowP: "Marauder waves", tyRowH: "Hero waves", tyRowK: "King waves",
       legH: "Hero wave", legK: "King wave: attacks the HQ only",
       cnt1: "1 battle", cntN: "{n} battles", wv1: "1 wave", wvN: "{n} waves",
       detNone: "Tap a wave to see its battles, or a city to see only its points.",
@@ -900,9 +905,10 @@ var VK_CFG = (function () {
       bDef: "Defender", bKills: "Defeated", bPts: "Points", bCity: "City", bSum: "Total",
       selW: "Wave {n}: {v} points", selT: "{n}: {v} points", selAll: "All waves and cities",
       noData: "No battles yet.",
-      how: "<h3>What does Vikings show?</h3><p>The points of {p} in the alliance event <b>Viking Vengeance</b>, battle by battle. The numbers come from the in-game battle reports, which the admin enters after the event. You don't need to do anything: just reload the page to see the latest data.</p><h3>The event</h3><ul><li><b>{N} waves:</b> Vikings attack the alliance's cities, each wave stronger than the one before (Vikings Lv. 1 to {N}).</li><li><b>Hero waves</b> " + STAR + ": in waves {hero} a Viking Hero comes along. These waves bring far more points.</li><li><b>King waves</b> " + CROWN + ": in waves {king} the Viking King attacks only the alliance headquarters (HQ).</li></ul><h3>Where do the points come from?</h3><p>Every defense you take part in gives points:</p><ul><li><b>Own city:</b> the city of {p}. By far the most points come from here.</li><li><b>Reinforcement:</b> troops in another member's city. Every reinforced city is a battle of its own with its own points.</li><li><b>Alliance HQ:</b> defending the headquarters against the King.</li></ul><p>The battle reports only list battles {p} took part in, and only the points of {p}. What the other defenders got is only in the opened reports.</p><h3>Reading the page</h3><ul><li><b>Overview:</b> all points, how many battles were won and how the points split between own city, reinforcement and HQ.</li><li><b>Points per wave:</b> one bar per wave. Tap a bar to list the battles of that wave below it. Tap again to see all.</li><li><b>Points per city:</b> where the points come from. Tap a city and the bars show only its points.</li><li><b>All battles:</b> every city and every wave in one table.</li><li><b>Opened battle reports:</b> single reports with every defender of the city, the Vikings they defeated and their points.</li></ul><p>All times in UTC, as in the game. Data as of {stand}.</p>"
+      how: "<h3>What does Vikings show?</h3><p>The points of {p} in the alliance event <b>Viking Vengeance</b>, battle by battle. The numbers come from the in-game battle reports, which the admin enters after the event. You don't need to do anything: just reload the page to see the latest data.</p><h3>The event</h3><ul><li><b>{N} waves:</b> Vikings attack the alliance's cities, each wave stronger than the one before (Vikings Lv. 1 to {N}).</li><li><b>Hero waves</b> " + STAR + ": in waves {hero} a Viking Hero comes along. It only attacks members who are online. These waves bring far more points.</li><li><b>King waves</b> " + CROWN + ": in waves {king} the Viking King attacks only the alliance headquarters (HQ).</li></ul><h3>Level and troops</h3><p>Viking Vengeance comes in levels: the higher the level, the more Vikings and the more points. {lvl}How many Vikings came in a wave shows under the bars when you tap the wave. The number comes from the opened reports or from the table on <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; with ≈ it is extrapolated.</p><h3>Where do the points come from?</h3><p>Every defense you take part in gives points:</p><ul><li><b>Own city:</b> the city of {p}. By far the most points come from here.</li><li><b>Reinforcement:</b> troops in another member's city. Every reinforced city is a battle of its own. The reinforcers share at most half of the wave's points, depending on how much they add to the fight.</li><li><b>Alliance HQ:</b> defending the headquarters against the King.</li></ul><p>The battle reports only list battles {p} took part in, and only the points of {p}. What the other defenders got is only in the opened reports.</p><h3>Reading the page</h3><ul><li><b>Overview:</b> all points, how many battles were won and how the points split between own city, reinforcement and HQ.</li><li><b>Points per wave:</b> one bar per wave. Tap a bar to list the battles of that wave below it. Tap again to see all.</li><li><b>Points per city:</b> where the points come from. Tap a city and the bars show only its points.</li><li><b>All battles:</b> every city and every wave in one table.</li><li><b>Opened battle reports:</b> single reports with every defender of the city, the Vikings they defeated and their points.</li></ul><p>All times in UTC, as in the game. Data as of {stand}.</p>"
     },
     fr: {
+      lvl: "Niveau {n}", detTroops: "{a}{n} Vikings ({tier})", lvlHow: "Cet événement s’est joué au niveau {n}. ", lvlAbove: "C’est un niveau au-dessus du plus haut du tableau (niveau 20) ; aux niveaux élevés, chaque niveau apporte environ 40 % de Vikings en plus. ",
       loading: "Chargement …", live: "En direct", offline: "Mode hors ligne", preview: "Aperçu, non publié",
       standAgo: "Mis à jour {d} ({a})", refresh: "Actualiser", retry: "Réessayer",
       offNotice: "Mode hors ligne – données du {d}", lastTry: "Dernier essai : {t} UTC.",
@@ -942,9 +948,10 @@ var VK_CFG = (function () {
       bDef: "Défenseur", bKills: "Vaincus", bPts: "Points", bCity: "Ville", bSum: "Total",
       selW: "Vague {n} : {v} points", selT: "{n} : {v} points", selAll: "Toutes les vagues et villes",
       noData: "Pas encore de combats.",
-      how: "<h3>Que montre Vikings ?</h3><p>Les points de {p} pendant l’événement d’alliance <b>Vengeance viking</b>, combat par combat. Les chiffres viennent des rapports de combat du jeu, que l’admin saisit après l’événement. Tu n’as rien à faire : recharge simplement la page pour voir les dernières données.</p><h3>L’événement</h3><ul><li><b>{N} vagues :</b> des Vikings attaquent les villes de l’alliance, chaque vague plus forte que la précédente (Vikings niv. 1 à {N}).</li><li><b>Vagues de héros</b> " + STAR + " : dans les vagues {hero}, un héros viking arrive. Ces vagues rapportent bien plus de points.</li><li><b>Vagues du roi</b> " + CROWN + " : dans les vagues {king}, le roi viking n’attaque que le quartier général de l’alliance (QG).</li></ul><h3>D’où viennent les points ?</h3><p>Chaque défense à laquelle on participe rapporte des points :</p><ul><li><b>Sa ville :</b> la ville de {p}. C’est de loin là qu’il y a le plus de points.</li><li><b>Renfort :</b> des troupes dans la ville d’un autre membre. Chaque ville renforcée est un combat à part avec ses propres points.</li><li><b>QG de l’alliance :</b> la défense du quartier général contre le roi.</li></ul><p>Les rapports de combat ne montrent que les combats auxquels {p} a participé, et seulement les points de {p}. Ce qu’ont obtenu les autres défenseurs n’apparaît que dans les rapports ouverts.</p><h3>Lire la page</h3><ul><li><b>Aperçu :</b> tous les points, combien de combats ont été gagnés et la répartition entre sa ville, les renforts et le QG.</li><li><b>Points par vague :</b> une barre par vague. Touche une barre pour voir les combats de cette vague en dessous. Touche à nouveau pour tout revoir.</li><li><b>Points par ville :</b> d’où viennent les points. Touche une ville et les barres ne montrent que ses points.</li><li><b>Tous les combats :</b> chaque ville et chaque vague dans un tableau.</li><li><b>Rapports de combat ouverts :</b> des rapports avec tous les défenseurs de la ville, les Vikings vaincus et leurs points.</li></ul><p>Toutes les heures en UTC, comme dans le jeu. Données du {stand}.</p>"
+      how: "<h3>Que montre Vikings ?</h3><p>Les points de {p} pendant l’événement d’alliance <b>Vengeance viking</b>, combat par combat. Les chiffres viennent des rapports de combat du jeu, que l’admin saisit après l’événement. Tu n’as rien à faire : recharge simplement la page pour voir les dernières données.</p><h3>L’événement</h3><ul><li><b>{N} vagues :</b> des Vikings attaquent les villes de l’alliance, chaque vague plus forte que la précédente (Vikings niv. 1 à {N}).</li><li><b>Vagues de héros</b> " + STAR + " : dans les vagues {hero}, un héros viking arrive. Il n’attaque que les membres en ligne. Ces vagues rapportent bien plus de points.</li><li><b>Vagues du roi</b> " + CROWN + " : dans les vagues {king}, le roi viking n’attaque que le quartier général de l’alliance (QG).</li></ul><h3>Niveau et troupes</h3><p>La Vengeance viking se joue par niveaux : plus le niveau est haut, plus il y a de Vikings et de points. {lvl}Le nombre de Vikings d’une vague s’affiche sous les barres quand tu touches la vague. Il vient des rapports ouverts ou du tableau de <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a> ; avec ≈, il est extrapolé.</p><h3>D’où viennent les points ?</h3><p>Chaque défense à laquelle on participe rapporte des points :</p><ul><li><b>Sa ville :</b> la ville de {p}. C’est de loin là qu’il y a le plus de points.</li><li><b>Renfort :</b> des troupes dans la ville d’un autre membre. Chaque ville renforcée est un combat à part. Les renforts se partagent au plus la moitié des points de la vague, selon leur part dans le combat.</li><li><b>QG de l’alliance :</b> la défense du quartier général contre le roi.</li></ul><p>Les rapports de combat ne montrent que les combats auxquels {p} a participé, et seulement les points de {p}. Ce qu’ont obtenu les autres défenseurs n’apparaît que dans les rapports ouverts.</p><h3>Lire la page</h3><ul><li><b>Aperçu :</b> tous les points, combien de combats ont été gagnés et la répartition entre sa ville, les renforts et le QG.</li><li><b>Points par vague :</b> une barre par vague. Touche une barre pour voir les combats de cette vague en dessous. Touche à nouveau pour tout revoir.</li><li><b>Points par ville :</b> d’où viennent les points. Touche une ville et les barres ne montrent que ses points.</li><li><b>Tous les combats :</b> chaque ville et chaque vague dans un tableau.</li><li><b>Rapports de combat ouverts :</b> des rapports avec tous les défenseurs de la ville, les Vikings vaincus et leurs points.</li></ul><p>Toutes les heures en UTC, comme dans le jeu. Données du {stand}.</p>"
     },
     es: {
+      lvl: "Nivel {n}", detTroops: "{a}{n} vikingos ({tier})", lvlHow: "Este evento se jugó en el nivel {n}. ", lvlAbove: "Es un nivel por encima del más alto de la tabla (nivel 20); en los niveles altos, cada nivel trae alrededor de un 40 % más de vikingos. ",
       loading: "Cargando datos …", live: "En vivo", offline: "Modo sin conexión", preview: "Vista previa, sin publicar",
       standAgo: "Actualizado {d} ({a})", refresh: "Actualizar", retry: "Reintentar",
       offNotice: "Modo sin conexión – datos del {d}", lastTry: "Último intento: {t} UTC.",
@@ -984,7 +991,7 @@ var VK_CFG = (function () {
       bDef: "Defensor", bKills: "Derrotados", bPts: "Puntos", bCity: "Ciudad", bSum: "Total",
       selW: "Oleada {n}: {v} puntos", selT: "{n}: {v} puntos", selAll: "Todas las oleadas y ciudades",
       noData: "Todavía no hay batallas.",
-      how: "<h3>¿Qué muestra Vikings?</h3><p>Los puntos de {p} en el evento de alianza <b>Venganza vikinga</b>, batalla a batalla. Las cifras vienen de los informes de batalla del juego, que el admin introduce después del evento. No tienes que hacer nada: vuelve a cargar la página para ver los datos más recientes.</p><h3>El evento</h3><ul><li><b>{N} oleadas:</b> los vikingos atacan las ciudades de la alianza, cada oleada más fuerte que la anterior (vikingos nv. 1 a {N}).</li><li><b>Oleadas de héroe</b> " + STAR + ": en las oleadas {hero} llega un héroe vikingo. Estas oleadas dan muchos más puntos.</li><li><b>Oleadas del rey</b> " + CROWN + ": en las oleadas {king} el rey vikingo solo ataca el cuartel general de la alianza.</li></ul><h3>¿De dónde vienen los puntos?</h3><p>Cada defensa en la que participas da puntos:</p><ul><li><b>Ciudad propia:</b> la ciudad de {p}. Aquí es, con diferencia, donde hay más puntos.</li><li><b>Refuerzo:</b> tropas en la ciudad de otro miembro. Cada ciudad reforzada es una batalla aparte con sus propios puntos.</li><li><b>Cuartel de la alianza:</b> la defensa del cuartel general contra el rey.</li></ul><p>Los informes de batalla solo muestran las batallas en las que participó {p}, y solo los puntos de {p}. Lo que obtuvieron los demás defensores solo aparece en los informes abiertos.</p><h3>Cómo leer la página</h3><ul><li><b>Resumen:</b> todos los puntos, cuántas batallas se ganaron y cómo se reparten entre ciudad propia, refuerzo y cuartel.</li><li><b>Puntos por oleada:</b> una barra por oleada. Toca una barra para ver debajo las batallas de esa oleada. Vuelve a tocar para ver todas.</li><li><b>Puntos por ciudad:</b> de dónde vienen los puntos. Toca una ciudad y las barras solo muestran sus puntos.</li><li><b>Todas las batallas:</b> cada ciudad y cada oleada en una tabla.</li><li><b>Informes de batalla abiertos:</b> informes con todos los defensores de la ciudad, los vikingos derrotados y sus puntos.</li></ul><p>Todas las horas en UTC, como en el juego. Datos del {stand}.</p>"
+      how: "<h3>¿Qué muestra Vikings?</h3><p>Los puntos de {p} en el evento de alianza <b>Venganza vikinga</b>, batalla a batalla. Las cifras vienen de los informes de batalla del juego, que el admin introduce después del evento. No tienes que hacer nada: vuelve a cargar la página para ver los datos más recientes.</p><h3>El evento</h3><ul><li><b>{N} oleadas:</b> los vikingos atacan las ciudades de la alianza, cada oleada más fuerte que la anterior (vikingos nv. 1 a {N}).</li><li><b>Oleadas de héroe</b> " + STAR + ": en las oleadas {hero} llega un héroe vikingo. Solo ataca a los miembros conectados. Estas oleadas dan muchos más puntos.</li><li><b>Oleadas del rey</b> " + CROWN + ": en las oleadas {king} el rey vikingo solo ataca el cuartel general de la alianza.</li></ul><h3>Nivel y tropas</h3><p>La Venganza vikinga tiene niveles: cuanto más alto el nivel, más vikingos y más puntos. {lvl}Cuántos vikingos llegaron en una oleada aparece bajo las barras al tocar la oleada. La cifra viene de los informes abiertos o de la tabla de <a href='https://kingshotdata.com/events/viking-vengeance-level-stats/' target='_blank' rel='noopener'>kingshotdata.com</a>; con ≈ está extrapolada.</p><h3>¿De dónde vienen los puntos?</h3><p>Cada defensa en la que participas da puntos:</p><ul><li><b>Ciudad propia:</b> la ciudad de {p}. Aquí es, con diferencia, donde hay más puntos.</li><li><b>Refuerzo:</b> tropas en la ciudad de otro miembro. Cada ciudad reforzada es una batalla aparte. Los refuerzos se reparten como mucho la mitad de los puntos de la oleada, según lo que aporten al combate.</li><li><b>Cuartel de la alianza:</b> la defensa del cuartel general contra el rey.</li></ul><p>Los informes de batalla solo muestran las batallas en las que participó {p}, y solo los puntos de {p}. Lo que obtuvieron los demás defensores solo aparece en los informes abiertos.</p><h3>Cómo leer la página</h3><ul><li><b>Resumen:</b> todos los puntos, cuántas batallas se ganaron y cómo se reparten entre ciudad propia, refuerzo y cuartel.</li><li><b>Puntos por oleada:</b> una barra por oleada. Toca una barra para ver debajo las batallas de esa oleada. Vuelve a tocar para ver todas.</li><li><b>Puntos por ciudad:</b> de dónde vienen los puntos. Toca una ciudad y las barras solo muestran sus puntos.</li><li><b>Todas las batallas:</b> cada ciudad y cada oleada en una tabla.</li><li><b>Informes de batalla abiertos:</b> informes con todos los defensores de la ciudad, los vikingos derrotados y sus puntos.</li></ul><p>Todas las horas en UTC, como en el juego. Datos del {stand}.</p>"
     }
   };
   let LANG = (() => { const s = lsGet('crowth:lang'); if (s && Object.prototype.hasOwnProperty.call(I18N, s)) return s; const m = /^(de|fr|es)\b/i.exec(navigator.language || ''); return m ? m[1].toLowerCase() : 'en'; })();
@@ -1051,6 +1058,16 @@ var VK_CFG = (function () {
          logs:[{ player, battles:[{w, t, p}], reports:[{w, at, t, xy:[x,y], enemy, won, def:[[Name, besiegt, Punkte], …]}] }] }] }
      Ein Log = die Kampfberichte eines Spielers: jeder Kampf, an dem er beteiligt war, mit seinen Punkten.
      Die Stadt "HQ" ist das Allianz-Hauptquartier. Ein verlorener Kampf hat "won": false. */
+  /* Wikinger je Welle und Stufe (Stufe 1–20, Wellen 1–20) und die Truppenstufe je Welle, nach kingshotdata.com (Viking Vengeance Level Stats).
+     Über Stufe 20 hochgerechnet: In den hohen Stufen bringt jede Stufe das 1,3975-Fache (Stufe 20 → 21 passt auf ±0,01 % zu den Berichten vom 15.12.2026). */
+  const TROOPS = [[300,546,840,1271,1895,2572,3657,4749,5885,7704,9477,12145,16223,22535,38966,62051,89972,124908,173601,241494],[332,609,937,1417,2118,2874,4085,5309,6578,8609,10594,13576,18135,25192,43560,69368,100587,139645,194081,269986],[371,681,1045,1585,2367,3212,4566,5935,7353,9627,11843,15176,20274,28166,48703,77557,112457,156124,216984,301846],[417,761,1169,1772,2647,3592,5108,6635,8221,10763,13242,16970,22666,31489,54449,86708,125727,174545,242590,337463],[466,851,1309,1983,2958,4015,5708,7418,9190,12032,14805,18970,25342,35206,60875,96941,140563,195142,271216,377285],[523,952,1463,2217,3309,4489,6385,8292,10276,13454,16551,21212,28332,39359,68057,108379,157149,218168,303221,421806],[583,1065,1637,2479,3699,5021,7137,9272,11487,15040,18505,23713,31678,44004,76089,121168,175693,243913,339002,471579],[651,1190,1830,2772,4136,5612,7982,10367,12847,16816,20688,26512,35415,49197,85067,135467,196424,272696,379002,527225],[728,1331,2048,3099,4624,6274,8923,11590,14361,18801,23131,29639,39594,55002,95106,151450,219604,304873,423725,589439],[814,1488,2291,3465,5170,7015,9976,12958,16055,21021,25860,33138,44269,61493,106330,169322,245516,340850,473725,658991],[912,1664,2560,3873,5779,7844,11154,14487,17952,23501,28911,37049,49492,68749,118875,189305,274488,381070,529624,736753],[1142,2080,3200,4844,7225,9805,13942,18107,22439,29374,36137,46310,61860,85931,148587,236616,343090,476309,661990,920889],[1596,2908,4471,6769,10096,13703,19485,25305,31359,41048,50499,64716,86445,120082,207638,330652,479438,665602,925077,1286864],[2232,4064,6252,9462,14111,19150,27229,35363,43818,57366,70570,90435,120801,167806,290156,462059,669976,930124,1292717,1798282],[3119,5681,8737,13222,19718,26760,38050,49416,61235,80165,98615,126376,168812,234495,405472,645690,936234,1299773,1806463,2512949],[4360,7938,12211,18477,27554,37397,53175,69055,85572,112022,137806,176601,235900,327687,566613,902299,1308308,1816323,2524381,3511635],[6092,11093,17066,25823,38506,52260,74306,96500,119580,156544,192574,246786,329652,457915,791797,1260888,1828251,2538156,3527611,4907212],[8516,15503,23848,36088,53809,73030,103839,134850,167105,218760,269105,344863,460663,639897,1106468,1761985,2554825,3546860,4929536,6857412],[11902,21664,33330,50431,75194,102056,145108,188443,233517,305697,376052,481917,643737,894204,1546195,2462225,3570151,4956435,6888610,9582651],[16632,30274,46576,70474,105077,142615,202778,263332,326323,427188,525503,673443,899570,1249574,2160678,3440751,4988986,6926200,9626247,13390944]];
+  const TIERS = ["T1-T2","T2","T2-T3","T2-T3","T3","T3-T4","T3-T4","T4","T4-T5","T4-T5","T5","T5-T6","T5-T6","T6","T6-T7","T7-T8","T8","T8-T9","T8-T9","T9-T10"], GROW = 1.3975;
+  // Wikinger in Welle w: aus einem geöffneten Bericht, sonst aus der Tabelle (über Stufe 20 hochgerechnet: est)
+  function troopsOf(ev, w) {
+    for (const l of ev.logs) for (const r of l.R) if (r.w === w && r.enemy) return { n: r.enemy, est: false };
+    if (!ev.level || ev.N !== 20) return null;
+    return ev.level <= 20 ? { n: TROOPS[ev.level - 1][w - 1], est: false } : { n: Math.round(TROOPS[19][w - 1] * Math.pow(GROW, ev.level - 20)), est: true };
+  }
   const waveList = (a, N) => (Array.isArray(a) ? Array.from(new Set(a.map(Number).filter((x) => Number.isInteger(x) && x >= 1 && x <= N))).sort((x, y) => x - y) : []);
   function normalize(raw) {
     const W = [];
@@ -1064,6 +1081,7 @@ var VK_CFG = (function () {
       if (!(N >= 1 && N <= 99)) { if (e.waves != null) W.push('Event ' + date + ': Die Zahl der Wellen ist ungültig; es gelten 20.'); N = 20; }
       const st = e.start ? parseIso(e.start) : NaN;
       if (e.start && !Number.isFinite(st)) W.push('Event ' + date + ': Der Beginn „' + str(e.start) + '“ ist ungültig und wurde weggelassen.');
+      let lv = 0; if (e.level != null) { lv = Math.round(Number(e.level)); if (!(lv >= 1 && lv <= 99)) { W.push('Event ' + date + ': Die Stufe „' + str(e.level) + '“ ist ungültig und wurde weggelassen.'); lv = 0; } }
       const hero = waveList(e.heroWaves, N), king = waveList(e.kingWaves, N).filter((x) => hero.indexOf(x) < 0);
       const logs = [], ls = new Set();
       (Array.isArray(e.logs) ? e.logs : []).forEach((l) => {
@@ -1094,7 +1112,7 @@ var VK_CFG = (function () {
       });
       if (!logs.length) { W.push('Das Event vom ' + date + ' hat keine Kämpfe; übersprungen.'); return; }
       seen.add(date);
-      EV.push({ date: date, start: Number.isFinite(st) ? st : dayT(date), hasStart: Number.isFinite(st), N: N, hero: hero, king: king, logs: logs });
+      EV.push({ date: date, start: Number.isFinite(st) ? st : dayT(date), hasStart: Number.isFinite(st), level: lv, N: N, hero: hero, king: king, logs: logs });
     });
     if (!EV.length) throw new Error('Die Datei enthält kein gültiges Event.');
     EV.sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -1108,6 +1126,7 @@ var VK_CFG = (function () {
     d.EV.forEach((e, i) => {
       L.push('    {', '      "date": ' + q(e.date) + ',');
       if (e.hasStart) L.push('      "start": ' + q(isoT(e.start)) + ',');
+      if (e.level) L.push('      "level": ' + e.level + ',');
       L.push('      "waves": ' + e.N + ',', '      "heroWaves": ' + q(e.hero) + ',', '      "kingWaves": ' + q(e.king) + ',', '      "logs": [');
       e.logs.forEach((l, j) => {
         L.push('        {', '          "player": ' + q(l.p) + ',', '          "battles": [');
@@ -1142,7 +1161,7 @@ var VK_CFG = (function () {
   function model(ev, lg) {
     const key = ev.date + '|' + flat(lg.p); let m = MC.get(key); if (m) return m;
     const me = flat(lg.p), kind = (n) => (isHQ(n) ? 'h' : flat(n) === me ? 'o' : 'a');
-    const W = []; for (let w = 1; w <= ev.N; w++) W.push({ w: w, ty: ev.king.indexOf(w) >= 0 ? 'k' : ev.hero.indexOf(w) >= 0 ? 'h' : 'p', o: 0, a: 0, h: 0, tot: 0, B: [] });
+    const W = []; for (let w = 1; w <= ev.N; w++) W.push({ w: w, ty: ev.king.indexOf(w) >= 0 ? 'k' : ev.hero.indexOf(w) >= 0 ? 'h' : 'p', tr: troopsOf(ev, w), tier: ev.N === 20 ? TIERS[w - 1] : '', o: 0, a: 0, h: 0, tot: 0, B: [] });
     const byT = new Map();
     lg.B.forEach((b) => { const k = kind(b.t), wv = W[b.w - 1]; wv[k] += b.p; wv.tot += b.p; wv.B.push({ t: b.t, p: b.p, k: k, lost: b.lost });
       const tk = flat(b.t); let o = byT.get(tk); if (!o) byT.set(tk, (o = { key: tk, n: b.t, kind: k, tot: 0, cnt: 0, w: {}, best: 0, bw: 0 }));
@@ -1186,7 +1205,7 @@ var VK_CFG = (function () {
     const big = host.clientWidth >= 480, hs = big ? 88 : host.clientWidth >= 300 ? 72 : 64;
     $('sSub').textContent = dMid(ev.start);
     hero.hidden = false;
-    hero.innerHTML = av(lg.p, hs, true) + '<span class="gw-en"><span class="gw-nm"><b>' + esc(lg.p) + '</b></span><span class="gw-cp">' + esc(t('hero', { ev: t('evName'), d: dLong(ev.start) })) + (ev.hasStart ? ' · ' + esc(t('from', { t: hm(ev.start) })) : '') + '</span></span>';
+    hero.innerHTML = av(lg.p, hs, true) + '<span class="gw-en"><span class="gw-nm"><b>' + esc(lg.p) + '</b></span><span class="gw-cp">' + esc(t('hero', { ev: t('evName'), d: dLong(ev.start) })) + (ev.hasStart ? ' · ' + esc(t('from', { t: hm(ev.start) })) : '') + (ev.level ? ' · ' + esc(t('lvl', { n: ev.level })) : '') + '</span></span>';
     if (!m.n) { host.innerHTML = '<p class="gw-msg">' + esc(t('noData')) + '</p>'; return; }
     const parts = [['o', m.own], ['a', m.ally], ['h', m.hq]].filter((x) => x[1] > 0);
     const won = m.n === 1 && m.won === 1 ? t('one') : m.won === m.n ? t('allWon', { n: fmtF(m.n) }) : t('someWon', { n: fmtF(m.n), w: fmtF(m.won) });
@@ -1225,7 +1244,7 @@ var VK_CFG = (function () {
   function detailHtml(ev, lg, m, sel) {
     if (ST.w) {
       const w = m.W[ST.w - 1], mx = w.B.length ? w.B[0].p : 1;
-      const head = '<div class="vk-dh"><h3>' + TYI[w.ty] + esc(t('detWave', { n: w.w, ty: tyName(w.ty) })) + '</h3><span>' + esc(t('detWaveS', { n: w.w, c: cnt(w.B.length), v: fmtF(w.tot) })) + '</span></div>';
+      const head = '<div class="vk-dh"><h3>' + TYI[w.ty] + esc(t('detWave', { n: w.w, ty: tyName(w.ty) })) + '</h3><span>' + esc(t('detWaveS', { n: w.w, c: cnt(w.B.length), v: fmtF(w.tot) }).replace(/^([^·]+· )/, (m) => m + (w.tr ? t('detTroops', { a: w.tr.est ? '≈ ' : '', n: w.tr.est ? fmtC(w.tr.n) : fmtF(w.tr.n), tier: w.tier || '–' }).replace(' (–)', '') + ' · ' : ''))) + '</span></div>';
       if (!w.B.length) return head + '<p class="vk-hint">' + esc(t('detEmpty', { n: w.w, p: lg.p })) + '</p>';
       return head + '<div class="vk-two">' + w.B.map((b) => { const k = flat(b.t), on = ST.tg === k;
         return '<button type="button" class="gw-row' + (on ? ' on' : '') + '" data-tg="' + esc(k) + '" data-f="d:' + esc(k) + '" aria-pressed="' + on + '">' + av(b.t, 32) +
@@ -1290,7 +1309,7 @@ var VK_CFG = (function () {
   }
   function renderHow() {
     const ev = curEv(), lg = curLg();
-    $('howB').innerHTML = t('how', { p: esc(lg.p), N: ev.N, hero: esc(lst(ev.hero)), king: esc(lst(ev.king)), stand: '<span id="howStand">' + esc(standTxt()) + '</span>' });
+    $('howB').innerHTML = t('how', { lvl: ev.level ? esc(t('lvlHow', { n: ev.level }) + (ev.level > 20 ? t('lvlAbove') : '')) : '', p: esc(lg.p), N: ev.N, hero: esc(lst(ev.hero)), king: esc(lst(ev.king)), stand: '<span id="howStand">' + esc(standTxt()) + '</span>' });
     // the panel sits right under the page title; its sub-headings are second-level headings for assistive technology
     Array.prototype.forEach.call($('howB').querySelectorAll('h3'), (h) => h.setAttribute('aria-level', '2'));
   }
@@ -1507,6 +1526,8 @@ var VK_CFG = (function () {
   }
   function applyAdmin() {
     if (!S.data) { msg('Es sind noch keine Daten geladen. Bitte kurz warten oder die Seite neu laden.', true); return; }
+    const lvIn = str($('aLv').value), lvl = lvIn ? parseInt(lvIn, 10) : 0;
+    if (lvIn && !(lvl >= 1 && lvl <= 99)) { msg('Die Stufe ist ungültig (1 bis 99) oder das Feld leer lassen.', true); return; }
     const text = $('aIn').value, date = $('aDate').value, tm = $('aTime').value, pl = cleanName($('aPl').value), N = parseInt($('aN').value, 10);
     if (!text.trim()) { msg('Bitte zuerst die Kämpfe eintragen: eine Zeile je Kampf, „Welle; Stadt; Punkte“.', true); return; }
     if (!isDay(date)) { msg('Bitte das Datum des Events eintragen (UTC).', true); return; }
@@ -1522,8 +1543,8 @@ var VK_CFG = (function () {
     const tmOk = /^\d{2}:\d{2}$/.test(tm), start = tmOk ? dayT(date) + (+tm.slice(0, 2)) * 3600 + (+tm.slice(3)) * 60 : NaN;
     const EV2 = JSON.parse(JSON.stringify(S.data.EV)), had = EV2.find((e) => e.date === date);
     let ev = had, kept = 0, replaced = false;
-    if (!ev) { ev = { date: date, start: Number.isFinite(start) ? start : dayT(date), hasStart: Number.isFinite(start), N: N, hero: hero, king: king, logs: [] }; EV2.push(ev); }
-    else { ev.N = N; ev.hero = hero; ev.king = king; if (Number.isFinite(start)) { ev.start = start; ev.hasStart = true; }
+    if (!ev) { ev = { date: date, start: Number.isFinite(start) ? start : dayT(date), hasStart: Number.isFinite(start), level: lvl, N: N, hero: hero, king: king, logs: [] }; EV2.push(ev); }
+    else { ev.N = N; ev.hero = hero; ev.king = king; if (lvl) ev.level = lvl; if (Number.isFinite(start)) { ev.start = start; ev.hasStart = true; }
       ev.logs.forEach((l) => { l.B = l.B.filter((b) => b.w <= N); l.R = l.R.filter((r) => r.w <= N); }); }
     const old = ev.logs.find((l) => flat(l.p) === flat(pl));
     if (old) { replaced = true; kept = old.R.length; old.p = pl; old.B = B; } else ev.logs.push({ p: pl, B: B, R: [] });
@@ -1536,6 +1557,7 @@ var VK_CFG = (function () {
     if (unk.length) warn.push('Unbekannte Namen (Tippfehler?): ' + names(unk) + '. Für sie gibt es kein Profilbild und keine früheren Einträge.');
     if (!B.some((b) => flat(b.t) === flat(pl))) warn.push('Kein Kampf um die eigene Stadt von ' + pl + '. Stimmt der Spielername?');
     if (!Number.isFinite(start) && !(had && had.hasStart)) warn.push('Ohne Uhrzeit der ersten Welle: Die Seite zeigt nur das Datum.');
+    if (!lvl && !(had && had.level)) warn.push('Ohne Stufe: Die Seite zeigt keine Truppenzahlen je Welle.');
     if (!hero.length && !king.length) warn.push('Keine Held- und König-Wellen eingetragen. Bei der Wikinger-Rache sind das meist 7, 14, 17 und 10, 20.');
     const empty = []; for (let w = 1; w <= N; w++) if (!B.some((b) => b.w === w)) empty.push(w);
     if (empty.length) warn.push('Ohne Kampf: ' + (empty.length === 1 ? 'Welle ' : 'Wellen ') + empty.join(', ') + '. Fehlt da etwas?');
@@ -1564,7 +1586,7 @@ var VK_CFG = (function () {
     if (!S.data || $('aDate').value) return;
     const ev = curEv(), lg = curLg();
     $('aDate').value = dayOf(Date.now() / 1000); $('aPl').value = lg.p; $('aN').value = String(ev.N);
-    $('aHero').value = ev.hero.join(', '); $('aKing').value = ev.king.join(', ');
+    $('aHero').value = ev.hero.join(', '); $('aKing').value = ev.king.join(', '); if (ev.level) $('aLv').value = String(ev.level);
     if (ev.hasStart) $('aTime').value = new Date(ev.start * 1000).toISOString().slice(11, 16);
   }
   function bindShell() {
