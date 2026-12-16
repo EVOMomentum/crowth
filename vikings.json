@@ -8,6 +8,7 @@
     {
       "date": "2026-12-15",
       "start": "2026-12-15T20:01Z",
+      "level": 21,
       "waves": 20,
       "heroWaves": [7,14,17],
       "kingWaves": [10,20],
