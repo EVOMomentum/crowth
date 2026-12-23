@@ -788,14 +788,9 @@ dialog.sc-dlg{width:min(580px,calc(100vw - 28px));max-height:min(760px,calc(100v
 @media print{.vt{display:none}}
 
 /* EVO im Königreich */
-#kCard{grid-area:k}
+#kCard{grid-area:t}   /* gleicher Platz wie die Top 10: es ist immer nur eine der beiden Karten sichtbar */
 .sc-keds{margin:0 0 10px}
 .sc-kst{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-.sc-grid[data-tab=all]{grid-template-areas:"d" "t" "c" "k" "p" "h" "m"}
-@media (min-width:900px){
-  .sc-grid[data-tab=all]{grid-template-areas:"d d" "t c" "k p" "h h" "m m"}
-  .sc-grid[data-tab=all]:has(#kCard[hidden]){grid-template-areas:"d d" "t c" "p h" "m m"}
-}
 
 /* EVO im Königreich: dritte Kachel (Median der Top 100) */
 .sc-kst.n3 div:last-child{grid-column:1/-1}
@@ -805,7 +800,7 @@ dialog.sc-dlg{width:min(580px,calc(100vw - 28px));max-height:min(760px,calc(100v
    Darunter stehen die Karten in einer Spalte in der Reihenfolge der Bereiche (display:contents). */
 .sc-cols,.sc-col{display:contents}
 @media (min-width:900px){
-  .sc-grid[data-tab=all],.sc-grid[data-tab=all]:has(#kCard[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"d" "x" "m";grid-template-rows:none}
+  .sc-grid[data-tab=all]{grid-template-columns:minmax(0,1fr);grid-template-areas:"d" "x" "m";grid-template-rows:none}
   .sc-grid[data-tab=all] .sc-cols{display:grid;grid-area:x;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
   .sc-grid[data-tab=all] .sc-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 }
@@ -963,13 +958,13 @@ window.addEventListener('error', function () {
         <h2 class="lbl"><span id="tHdT">Top 10</span><small id="tHdS"></small></h2>
         <div id="tBody" class="sc-top"></div>
       </section>
-      <section class="card" id="cCard2" aria-labelledby="cHdT">
-        <h2 class="lbl"><span id="cHdT">Veränderung</span><small id="cHdS"></small></h2>
-        <div id="cBody"></div>
-      </section>
       <section class="card" id="kCard" aria-labelledby="kHdT" hidden>
         <h2 class="lbl"><span id="kHdT">EVO im Königreich</span><small id="kHdS"></small></h2>
         <div id="kBody"></div>
+      </section>
+      <section class="card" id="cCard2" aria-labelledby="cHdT">
+        <h2 class="lbl"><span id="cHdT">Veränderung</span><small id="cHdS"></small></h2>
+        <div id="cBody"></div>
       </section>
       <section class="card" id="pCard2" aria-labelledby="pHdT">
         <h2 class="lbl"><span id="pHdT">Teilnahme</span><small id="pHdS"></small></h2>
@@ -1579,7 +1574,7 @@ var SC_CFG = (function () {
       legCur: "aktuell", legSum: "Summe", legPrev: "Zyklus davor", legUp: "mehr als davor", legDn: "weniger als davor", legMed: "Median",
       tipCur: "Aktuell", tipSum: "Summe", tipPrev: "Zyklus davor", tipRank: "Platz",
       topT: "Top 10", topAll: "Alle {n} anzeigen", topLess: "Weniger anzeigen",
-      chT: "Veränderung", chUp: "Größte Zuwächse", chDn: "Größte Rückgänge", chNone: "Kein Vergleich möglich: Aus dem Zyklus davor liegen für {m} keine Punkte vor.",
+      chT: "Veränderung", chUp: "Größte Zuwächse", chDn: "Größte Rückgänge", chNone: "Kein Vergleich möglich: Der Zyklus davor ist für {m} nicht oder nur teilweise erfasst.",
       chFew: "Zu wenige Mitglieder mit Punkten in beiden Zyklen.", chNote: "Verglichen werden Mitglieder mit Punkten in beiden Zyklen.",
       chNew: "{n} neu mit Punkten (zuvor keine)", chGone: "{n} ohne Punkte (zuvor mit)", chNoneRow: "Keine",
       paT: "Teilnahme", paNone: "Ohne Punkte in {m}", paAll: "Alle haben Punkte.",       tbT: "Mitglieder", tbQ: "Name suchen", tbNone: "Keine Treffer.",
@@ -1619,7 +1614,7 @@ var SC_CFG = (function () {
       legCur: "current", legSum: "total", legPrev: "previous cycle", legUp: "more than before", legDn: "less than before", legMed: "median",
       tipCur: "Current", tipSum: "Total", tipPrev: "Previous cycle", tipRank: "Place",
       topT: "Top 10", topAll: "Show all {n}", topLess: "Show fewer",
-      chT: "Change", chUp: "Biggest gains", chDn: "Biggest drops", chNone: "No comparison possible: there are no points for {m} in the previous cycle.",
+      chT: "Change", chUp: "Biggest gains", chDn: "Biggest drops", chNone: "No comparison possible: the previous cycle is not recorded for {m}, or only in part.",
       chFew: "Too few members with points in both cycles.", chNote: "Compares members with points in both cycles.",
       chNew: "{n} new with points (none before)", chGone: "{n} without points (had some before)", chNoneRow: "None",
       paT: "Participation", paNone: "No points in {m}", paAll: "Everybody has points.",       tbT: "Members", tbQ: "Search name", tbNone: "No matches.",
@@ -1659,7 +1654,7 @@ var SC_CFG = (function () {
       legCur: "actuel", legSum: "total", legPrev: "cycle précédent", legUp: "plus qu’avant", legDn: "moins qu’avant", legMed: "médiane",
       tipCur: "Actuel", tipSum: "Total", tipPrev: "Cycle précédent", tipRank: "Place",
       topT: "Top 10", topAll: "Afficher les {n}", topLess: "Afficher moins",
-      chT: "Évolution", chUp: "Plus fortes hausses", chDn: "Plus fortes baisses", chNone: "Comparaison impossible : pas de points pour {m} au cycle précédent.",
+      chT: "Évolution", chUp: "Plus fortes hausses", chDn: "Plus fortes baisses", chNone: "Comparaison impossible : le cycle précédent n’est pas relevé pour {m}, ou seulement en partie.",
       chFew: "Trop peu de membres avec des points aux deux cycles.", chNote: "Compare les membres avec des points aux deux cycles.",
       chNew: "{n} nouveaux avec des points (aucun avant)", chGone: "{n} sans points (en avaient avant)", chNoneRow: "Aucun",
       paT: "Participation", paNone: "Sans points en {m}", paAll: "Tout le monde a des points.",       tbT: "Membres", tbQ: "Chercher un nom", tbNone: "Aucun résultat.",
@@ -1699,7 +1694,7 @@ var SC_CFG = (function () {
       legCur: "actual", legSum: "total", legPrev: "ciclo anterior", legUp: "más que antes", legDn: "menos que antes", legMed: "mediana",
       tipCur: "Actual", tipSum: "Total", tipPrev: "Ciclo anterior", tipRank: "Puesto",
       topT: "Top 10", topAll: "Mostrar los {n}", topLess: "Mostrar menos",
-      chT: "Cambio", chUp: "Mayores subidas", chDn: "Mayores caídas", chNone: "Sin comparación posible: no hay puntos de {m} en el ciclo anterior.",
+      chT: "Cambio", chUp: "Mayores subidas", chDn: "Mayores caídas", chNone: "Sin comparación posible: el ciclo anterior no está registrado para {m}, o solo en parte.",
       chFew: "Muy pocos miembros con puntos en ambos ciclos.", chNote: "Compara miembros con puntos en ambos ciclos.",
       chNew: "{n} nuevos con puntos (antes ninguno)", chGone: "{n} sin puntos (antes tenían)", chNoneRow: "Ninguno",
       paT: "Participación", paNone: "Sin puntos en {m}", paAll: "Todos tienen puntos.",       tbT: "Miembros", tbQ: "Buscar nombre", tbNone: "Sin resultados.",
@@ -2056,8 +2051,9 @@ var SC_CFG = (function () {
   }
 
   function renderTop() {
-    const c = C[S.metric]; $('tHdS').textContent = c.M.n + (c.hasK ? ' · ' + t('rkA') : '');
-    if (!c.n) { $('tBody').innerHTML = ''; return; }
+    const c = C[S.metric]; $('tHdS').textContent = c.M.n;
+    $('tCard2').hidden = c.hasK;   // Events mit Königreich-Platz: „EVO im Königreich“ steht an dieser Stelle (sonst zweimal fast dieselbe Liste)
+    if (!c.n || c.hasK) { $('tBody').innerHTML = ''; return; }
     const list = S.topAll ? c.rows : c.rows.slice(0, 10), mx = c.rows[0].v, hasL = c.rows.some((x) => x.l);
     let h = list.map((x) => '<button type="button" class="gw-row' + (selOn(x.p.key) ? ' on' : '') + '" data-k="' + esc(x.p.key) + '"' + (S.tab === 'pl' ? ' aria-pressed="' + selOn(x.p.key) + '"' : '') + '><span class="gw-rk mono">' + (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i>' : x.r) + '</span>' + av(x.p, 28) +
       '<span class="gw-rn">' + nmB(x.p) + '</span><span class="gw-rv mono">' + fmtC(x.v) + '</span>' + (dl(x.v, x.l) || (hasL ? '<span class="sc-dl"></span>' : '')) +
@@ -2213,12 +2209,12 @@ var SC_CFG = (function () {
     fn();
     if (at) { const b = Array.from(el.querySelectorAll('button')).find((x) => x.getAttribute(at.name) === at.value); if (b) b.focus({ preventScroll: true }); }
   }
-  /* Allianz-Ansicht, ab 900 px: Karten auf zwei Spalten verteilen. Reihenfolge Top 10, Veränderung, Königreich, Teilnahme, Seasons; jede Karte kommt in die
+  /* Allianz-Ansicht, ab 900 px: Karten auf zwei Spalten verteilen. Reihenfolge Top 10 oder Königreich (nur eine von beiden ist sichtbar), Veränderung, Teilnahme, Seasons; jede Karte kommt in die
      jeweils kürzere Spalte. Gemessen wird einmal beim Aufbau; wer eine Liste aufklappt, verschiebt danach nichts mehr. */
   const COLQ = window.matchMedia ? window.matchMedia('(min-width:900px)') : null;
   function balanceCols() {
     const L = $('colL'), R = $('colR'); if (!L || !R) return;
-    const cs = ['tCard2', 'cCard2', 'kCard', 'pCard2', 'hCard'].map($).filter(Boolean);
+    const cs = ['tCard2', 'kCard', 'cCard2', 'pCard2', 'hCard'].map($).filter(Boolean);
     cs.forEach((e) => L.appendChild(e));   // zuerst alle in eine Spalte, so haben sie alle die Spaltenbreite
     if (!COLQ || !COLQ.matches || S.tab !== 'all') return;
     const vis = cs.filter((e) => !e.hidden), hs = vis.map((e) => e.offsetHeight + 16);

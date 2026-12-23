@@ -1,0 +1,113 @@
+</head>
+<body>
+<header class="hdr">
+  <div class="topbar">
+    <div class="tb-in">
+      <div class="brand"><img src="{{BRAND}}" onerror="this.style.visibility='hidden'" alt="" width="180" height="180" decoding="async"></div>
+      <div class="ttl"><h1 class="dt-m">Scorecard</h1><p class="dt-s" id="ally">By [EVO] Momentum</p></div>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="hbtn how-btn" id="howBtn" type="button" aria-expanded="false" aria-controls="how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg><span id="howT">So funktioniert’s</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="pill loading" id="pill" hidden><i></i><span id="pillT">Lade Daten …</span></div><span class="sr" id="srLive" role="status" aria-live="polite"></span>
+    <div class="lang" role="group" id="langG" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button><button type="button" data-lang="de" aria-pressed="true" lang="de">DE</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button><button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
+  </div>
+</header>
+<section class="wrap how" id="how" hidden aria-labelledby="howT"><div class="adm"><div class="adm-in" id="howB"></div></div></section>
+<div class="notice" id="notice" hidden>
+  <div class="notice-in"><b id="noticeT">Offline-Modus</b><span id="noticeR"></span><button id="retry" type="button">Erneut versuchen</button></div>
+</div>
+<main class="wrap" id="app">
+  <div class="fatal" id="fatal" hidden></div>
+  <noscript><div class="fatal"><b>Die Scorecard braucht JavaScript.</b> Bitte JavaScript im Browser erlauben. <span lang="en">(The scorecard needs JavaScript.)</span></div></noscript>
+  <p class="boot" id="boot">Die Scorecard wird geladen …</p>
+  <div id="content" hidden>
+    <div class="vt" id="vt" role="group" aria-label="Ansicht"></div>
+    <section class="bar" id="bar" aria-label="Season, Event und Spieler">
+      <div class="ctl" id="ctlSea" hidden><span class="ctl-l" id="lSea">Season</span><div class="gw-seg"><span class="gw-ps"><span class="gw-pv" id="seaV" aria-hidden="true"></span><select class="gw-sel" id="seaSel" aria-labelledby="lSea"></select></span></div></div>
+      <div class="ctl" id="ctlEv"><span class="ctl-l" id="lEv">Event</span><div class="gw-seg"><span class="gw-ps ev-ps"><button type="button" class="ev-btn" id="evBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="evMenu" aria-labelledby="lEv evV"><span id="evI"></span><span id="evV"></span></button><ul class="ev-menu" id="evMenu" role="listbox" aria-labelledby="lEv" hidden></ul></span></div></div>
+      <div class="ctl" id="ctlPl"><span class="ctl-l" id="lPl">Spieler</span><div class="gw-seg" id="plSeg" role="group" aria-labelledby="lPl"></div></div>
+    </section>
+    <div class="sc-grid">
+      <section class="card" id="sCard" aria-labelledby="sHdT">
+        <h2 class="lbl"><span id="sHdT">Spieler</span><small id="sHdS"></small></h2>
+        <div id="sBody" aria-live="polite"></div>
+      </section>
+      <section class="card" id="dCard" aria-labelledby="dHdT">
+        <h2 class="lbl" id="dHd"><span id="dHdT"></span><small id="dHdS"></small></h2>
+        <div id="dBody"></div>
+      </section>
+      <div class="sc-cols" id="cols"><div class="sc-col" id="colL">
+      <section class="card" id="tCard2" aria-labelledby="tHdT">
+        <h2 class="lbl"><span id="tHdT">Top 10</span><small id="tHdS"></small></h2>
+        <div id="tBody" class="sc-top"></div>
+      </section>
+      <section class="card" id="kCard" aria-labelledby="kHdT" hidden>
+        <h2 class="lbl"><span id="kHdT">EVO im Königreich</span><small id="kHdS"></small></h2>
+        <div id="kBody"></div>
+      </section>
+      <section class="card" id="cCard2" aria-labelledby="cHdT">
+        <h2 class="lbl"><span id="cHdT">Veränderung</span><small id="cHdS"></small></h2>
+        <div id="cBody"></div>
+      </section>
+      <section class="card" id="pCard2" aria-labelledby="pHdT">
+        <h2 class="lbl"><span id="pHdT">Teilnahme</span><small id="pHdS"></small></h2>
+        <div id="pBody"></div>
+      </section>
+      <section class="card" id="hCard" aria-labelledby="hHdT" hidden>
+        <h2 class="lbl"><span id="hHdT">Seasons im Vergleich</span><small id="hHdS"></small></h2>
+        <div id="hBody"></div>
+      </section>
+      </div><div class="sc-col" id="colR"></div></div>
+    </div>
+  </div>
+</main>
+<footer class="wrap foot">
+  <p id="fText"></p><p id="fStamp"></p>
+  <details class="adm" id="adm" lang="de" hidden>
+    <summary>Für Admins <span id="aCount"></span></summary>
+    <div class="adm-in">
+      <dl>
+        <dt>Datenquelle</dt><dd id="aSrc">–</dd>
+        <dt>Zustand</dt><dd id="aMode">–</dd>
+        <dt>Letzter Fehler</dt><dd id="aErr">–</dd>
+        <dt>Hinweise zu den Daten</dt><dd><ul id="aWarn"><li>Keine</li></ul></dd>
+      </dl>
+      <h3>Neue Season einspielen</h3>
+      <ol class="adm-steps">
+        <li>Den Scorecard-Export der Season als CSV herunterladen (Dateiname z.&nbsp;B. „scorecard-EVO-season-25-updated-2027-01-02-2210-utc.csv“). Er darf mitten in der Season sein: Was noch nicht gespielt ist, bleibt leer.</li>
+        <li>Unten bei „Datei“ die CSV wählen. Season und Stand füllen sich aus dem Dateinamen. Steht dort kein Stand („…-updated-JJJJ-MM-TT-HHMM-utc“), bitte Datum und Uhrzeit (UTC) selbst eintragen. Bitte kurz prüfen.</li>
+        <li>„Übernehmen (Vorschau)“ tippen. Unter „Hinweise zu den Daten“ steht, was auffällt: ob die Season neu ist oder eine vorhandene ersetzt, leere Disziplinen, Summen, die nicht stimmen, neue oder fehlende Namen. Weitere Seasons lassen sich gleich danach einspielen; sie sammeln sich in der Vorschau.</li>
+        <li>„scorecard.json herunterladen“ tippen.</li>
+        <li id="aUp">Die Datei dort hochladen, wo scorecard.html liegt, und die alte ersetzen.</li>
+      </ol>
+      <p><b>Wichtig:</b> Die Datei muss genau „scorecard.json“ heißen. Hat das iPhone sie umbenannt (z.&nbsp;B. „scorecard-1.json“ oder „scorecard (1).json“), vorher in der Dateien-App umbenennen. Nach ein bis zwei Minuten sehen alle die neuen Daten, wenn sie die Seite neu laden.</p>
+      <p class="adm-more">Dieselbe Season erneut einspielen ersetzt sie; alle anderen Seasons bleiben. So lassen sich auch ältere Seasons nachtragen. Die Datei enthält danach alle Seasons. Spieler mit Status „Left“ (oder die in der jüngsten Season fehlen) stehen als „ausgetreten“ in den Listen und zählen immer mit, in jeder Season. Wer „Joined later“ ist (noch nicht in der Allianz), wird nicht als „ohne Punkte“ gezählt. Die Spalten mit der Spieler-ID und zur Combat Power werden nicht gelesen und nirgends gespeichert.</p>
+      <label>Datei <input type="file" id="aFile" accept=".csv,.txt,text/csv,text/plain"></label>
+      <label for="aIn">oder Inhalt einfügen</label>
+      <textarea id="aIn" rows="6" spellcheck="false" placeholder="Name,FID,Status,Brawl day 1,…&#10;Sparty,…,Left,1729835,…"></textarea>
+      <div class="row"><label>Season <input type="number" id="aSea" min="1" max="999" step="1" inputmode="numeric"></label><label>Stand der Scorecard (UTC) <input type="datetime-local" id="aStamp"></label></div>
+      <div class="row"><button class="abtn pri" id="aApply" type="button">Übernehmen (Vorschau)</button><button class="abtn" id="aExit" type="button">Vorschau beenden</button></div>
+      <h3>Event-Scores einspielen (Officer Project, Armament Competition, All Out, Viking Vengeance)</h3>
+      <ol class="adm-steps">
+        <li>Die Event-Scores des Königreichs als JSON bereithalten (API „event-scores“; eine Antwort je Ausgabe, mehrere als Liste). Gelesen werden Officer Project, Armament Competition, All Out und (nur der Platz) Strongest Governor, aus der Rangliste „overall“. Außerdem kann hier die vikings.json der Vikings-Seite eingelesen werden (Viking Vengeance, Top 100 des Königreichs).</li>
+        <li>Unten bei „Event-Datei“ die JSON wählen und „Event-Scores übernehmen (Vorschau)“ tippen. Das Datum der Ausgabe legt die Season fest. Die Season muss vorher in der Datei stehen. Unter „Hinweise zu den Daten“ steht, was zugeordnet wurde und wer nicht gefunden wurde.</li>
+        <li>Danach wie oben: „scorecard.json herunterladen“ und hochladen.</li>
+      </ol>
+      <p class="adm-more">Die API liefert nur die Top 100 des Königreichs je Ausgabe (gespeichert etwa zwei Stunden vor Ende). Wer darunter lag, bekommt keine Punkte, nicht null. Es zählen nur Mitglieder der jeweiligen Season, auch wenn sie inzwischen ein anderes Allianz-Kürzel tragen. Neue Ausgaben kommen zu den vorhandenen dazu; dieselbe Ausgabe erneut einspielen ersetzt sie. Spieler-IDs werden nicht gelesen. Das Scorecard-CSV einer Season erneut einspielen behält diese Punkte.</p>
+      <label>Event-Datei <input type="file" id="eFile" accept=".json,.txt,application/json,text/plain"></label>
+      <label for="eIn">oder Inhalt einfügen</label>
+      <textarea id="eIn" rows="4" spellcheck="false" placeholder="[{&quot;slug&quot;:&quot;officer_project&quot;,&quot;date_key&quot;:&quot;2026-12-13_2026-12-14&quot;,&quot;begin_ts&quot;:…,&quot;boards&quot;:[{&quot;key&quot;:&quot;overall&quot;,&quot;rows&quot;:[…]}]},…]"></textarea>
+      <div class="row"><button class="abtn pri" id="eApply" type="button">Event-Scores übernehmen (Vorschau)</button><button class="abtn" id="eExit" type="button">Vorschau beenden</button></div>
+      <h3>Veröffentlichen</h3>
+      <div class="row"><button class="abtn pri" id="aDl" type="button">scorecard.json herunterladen</button><button class="abtn" id="aJson" type="button">JSON kopieren</button></div>
+      <p class="msg" id="aMsg" role="status"></p>
+    </div>
+  </details>
+</footer>
+<dialog id="gDlg" class="wdlg sc-gdlg" aria-labelledby="gdT">
+  <div class="pk-head"><h2 id="gdT">Spieler wählen</h2><button type="button" class="pk-x" id="gdX" aria-label="Schließen">✕</button></div>
+  <div class="sc-gq"><input type="search" class="sc-q" id="gdQ" autocomplete="off"></div>
+  <div class="pk-list" id="gdB"></div>
+  <div class="pk-foot" id="gdF" hidden><span id="gdN" role="status"></span><button type="button" class="gw-more" id="gdD">Fertig</button></div>
+</dialog>
