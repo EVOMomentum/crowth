@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!--
+  ==================================================================
+  SCORECARD · Admin-Anleitung (Mitglieder sehen diesen Text nicht)
+  ==================================================================
+
+  WAS IST DIE SCORECARD?
+    Die dritte Schwesterseite von Crowth und Prep Week, im selben Momentum-
+    Design. Sie zeigt die Scorecard-Exporte der Seasons auf einen Blick
+    (Season oben wählbar, „Seasons im Vergleich“ zeigt den Verlauf):
+    Alliance Brawl (6 Tage), Alliance Mobilization, Strongest Governor,
+    Kingdom of Power (Vorbereitung mit 5 Tagen, Kampf), Castle Battle,
+    Bear Hunt, Tri-Alliance Clash, Swordland Showdown, Alliance Championship,
+    Weekly Contribution, Officer Project, Armament Competition und All Out,
+    jeweils mit dem Vergleich zum Zyklus davor (Castle Battle ohne Zyklus davor,
+    dafür mit dem Platz im Königreich). Die Prep-Tage zeigt auch Prep Week.
+    Man sieht
+    die Summe der Allianz, die Top 10, die Verteilung aller Mitglieder, die
+    größten Zuwächse und Rückgänge, wer keine Punkte hat, und kann jedes
+    Mitglied antippen (Platz, Lage zum Median, Tage).
+    Deutsch, Englisch, Französisch und Spanisch (Umschalter oben rechts;
+    die Wahl gilt auch für Crowth und Prep Week). Alle Zeiten in UTC.
+    Combat Power zeigt diese Seite nicht (die Spalten stehen erst in den
+    neueren Exporten); die Entwicklung der Combat Power zeigt Crowth. Die Spalten
+    zu Combat Power und zu Preparation (Status, Platz, Anteil) werden beim Einlesen
+    übersprungen und nirgends gespeichert.
+
+  AUFBAU
+    scorecard.html = die App. Für neue Scorecards muss sie NICHT geändert
+                     werden. Enthält Schrift, Momentum-Grafiken und die
+                     Profilbilder (alles eingebettet, nichts wird nachgeladen).
+    scorecard.json = die Daten: je Season und Spieler die Punkte der drei
+                     Disziplinen (Tage, Gesamt, Zyklus davor). Alle Seasons
+                     stehen in einer Datei. Enthält keine Spieler-IDs.
+    Beide Dateien liegen am besten neben crowth.html (gleicher Ordner).
+
+  A) EINE NEUE SCORECARD EINSPIELEN (nach jeder Season oder zwischendurch)
+    1. Die Seite mit #admin am Ende der Adresse öffnen und unten
+       "Für Admins" aufklappen.
+    2. Den Scorecard-Export (CSV) wählen. Season-Nummer und Stand füllen sich
+       aus dem Dateinamen (z. B. scorecard-EVO-season-25-updated-2027-01-02-
+       2210-utc.csv). Prüfen.
+    3. "Übernehmen (Vorschau)" tippen und die Hinweise lesen.
+    4. "scorecard.json herunterladen" und die Datei hochladen, wo
+       scorecard.html liegt (alte ersetzen). Sie muss genau
+       "scorecard.json" heißen.
+    Dieselbe Season erneut einspielen ersetzt sie, alle anderen Seasons
+    bleiben (so lassen sich auch ältere Seasons nachtragen). Die Seite zeigt
+    beim Öffnen die jüngste Season. Steht im Dateinamen kein Stand
+    ("…-updated-JJJJ-MM-TT-HHMM-utc"), den Stand bitte selbst eintragen.
+    Spieler mit Status "Left" sind ausgetreten (ebenso, wer in der jüngsten
+    Season fehlt, in jeder Season). Sie zählen immer mit und tragen in den
+    Listen die Marke "ausgetreten". "Joined later" = noch nicht in der
+    Allianz (wird nicht als "ohne Punkte" gezählt), "No score on record" =
+    dabei, aber ohne Punkte. Leere Zellen heißen: keine Punkte.
+    Passt die Summe der Tage nicht zum Gesamtwert, gilt der Gesamtwert aus
+    dem Export; die Seite weist unter "Hinweise zu den Daten" darauf hin.
+
+  B) DATA_URL UMSTELLEN (genau eine Zeile)
+    const DATA_URL = 'scorecard.json';
+    Eine andere Adresse (https) oder '' (dann gelten nur die eingebetteten
+    Daten) ist möglich. FETCH_TIMEOUT_MS und AUTO_REFRESH_MIN stehen darunter.
+
+  C) OFFLINE-KOPIE
+    Zwischen den Markierungen FALLBACK_DATA:START und FALLBACK_DATA:END
+    steht eine Kopie von scorecard.json. Sie erscheint, wenn die Datei nicht
+    geladen werden kann. Zum Auffrischen alles dazwischen ersetzen
+    ("Für Admins" → "JSON kopieren").
+
+  D) PROFILBILDER
+    Die Bilder stecken im Block "crowthAvatars" am Ende der Datei (eine sehr
+    lange Zeile; nicht von Hand ändern), dieselben wie in Crowth und
+    Prep Week. Wer kein Bild hat, bekommt seinen Anfangsbuchstaben.
+  ==================================================================
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#2b4c6f">
+<title>Scorecard</title>
+<meta name="claude:search" content="Interactive scorecard dashboard for a strategy-game alliance: season totals, medians, top 10 lists, kingdom places and player cards for fifteen events such as Alliance Brawl, Strongest Governor, Bear Hunt, Castle Battle and Viking Vengeance. Switch between an alliance view and a player view, compare up to five players and pick one season or all of them. Blue and gold design, available in four languages.">
+<meta name="description" content="Scorecard – Alliance Brawl, Alliance Mobilization, Strongest Governor, Kingdom of Power (preparation and battle), Castle Battle, Viking Vengeance, Bear Hunt, Tri-Alliance Clash, Swordland Showdown, Alliance Championship, Weekly Contribution, Officer Project, Armament Competition and All Out of the alliance, compared with the previous cycle. Die Allianz-Scorecard auf einen Blick.">
+<!-- link preview (Discord, WhatsApp, …): the logo must be a real file next to scorecard.html, the address must be absolute -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="By [EVO] Momentum">
+<meta property="og:title" content="Scorecard · [EVO] Momentum">
+<meta property="og:description" content="The alliance scorecard at a glance: Alliance Brawl, Alliance Mobilization, Strongest Governor, Kingdom of Power (preparation and battle), Castle Battle, Viking Vengeance, Bear Hunt, Tri-Alliance Clash, Swordland Showdown, Alliance Championship, Weekly Contribution, Officer Project, Armament Competition and All Out, compared with the previous cycle. Free to open, no login. (DE · EN · FR · ES)">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://evomomentum.github.io/crowth/scorecard.html">
+<meta property="og:image" content="https://evomomentum.github.io/crowth/crowth-logo.jpeg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Momentum Logo">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="64x64" href="{{FAVICON}}">
