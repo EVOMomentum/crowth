@@ -12,35 +12,28 @@
     const old = first && Number.isFinite(D.stamp) && D.stamp < Date.parse(first + 'T00:00:00Z');
     return '<p class="gw-msg">' + esc(old ? t('noneOld', { d: dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(first + 'T00:00:00Z')) }) : t(c.zero ? 'noneSea' : 'noneAll')) + '</p>';
   };
-  function fitSel(n, vid) { const o = n.options[n.selectedIndex], v = $(vid); if (o && v) v.textContent = o.textContent; }
-  function fillSel(id, opts, val) { const n = $(id), sig = JSON.stringify(opts); if (n.dataset.sig !== sig) { n.innerHTML = opts.map((o) => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + '</option>').join(''); n.dataset.sig = sig; } n.value = val; }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (D && $('seaSel').options.length) fitSel($('seaSel'), 'seaV'); });
-
   function renderStatic() {
     document.documentElement.lang = LANG;
     $('howT').textContent = t('how'); $('retry').textContent = t('retry');
     $('boot').textContent = t('booting');
     document.querySelectorAll('#langG button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG))); glideSync($('langG'), 'button[aria-pressed=true]');
     $('ally').textContent = 'By ' + tag();
-    $('tHdT').textContent = t('topT'); $('cHdT').textContent = t('chT'); $('pHdT').textContent = t('paT'); $('hHdT').textContent = t('hiT');
+    $('tHdT').textContent = t('topT'); $('cHdT').textContent = t('chT'); $('pHdT').textContent = t('paT');
     const open = !$('how').hidden; if (open && D) $('howB').innerHTML = t('how_h', { tag: tag(), sp: D.all ? t('spAll') : t('spSea', { n: D.season || '–' }), stand: Number.isFinite(D.stamp) ? fmtStamp(D.stamp) : '–' });
   }
   function renderBar() {
-    const many = ALL.SE.length > 1;
-    $('ctlSea').hidden = !many; $('bar').hidden = false;
-    $('bar').setAttribute('aria-label', t('barAria'));
-    $('lSea').textContent = t('lSea'); $('lEv').textContent = t('lEv'); $('lPl').textContent = t('lPl');
-    fillSel('seaSel', [['all', t('seaAll')]].concat(ALL.SE.slice().reverse().map((x) => [String(x.n), seaName(x)])), D.all ? 'all' : String(D.season)); fitSel($('seaSel'), 'seaV');
+    $('lEv').textContent = t('lEv'); $('lPl').textContent = t('lPl');
     renderEv(); renderPl(); renderTab();
   }
   /* Zeitraum einer Season: Die Events wiederholen sich alle 28 Tage, Montag bis Sonntag (UTC); Season 25 beginnt am 7.12.2026, die übrigen folgen daraus.
-     Passt der Stand des Exports nicht dazu (Rhythmus im Spiel geändert), steht wie früher nur der Stand da. */
+     Passt der Stand des Exports nicht dazu (Rhythmus im Spiel geändert), steht nur der Stand da. */
   const SEA_ANCHOR = { n: 25, ms: Date.UTC(2026, 11, 7) }, SEA_LEN = 28 * 864e5;
-  function seaName(x) {
-    if (!Number.isFinite(x.stamp)) return t('sea', { n: x.n });
-    const f = (ms) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(ms)), a = SEA_ANCHOR.ms + (x.n - SEA_ANCHOR.n) * SEA_LEN;
-    return x.stamp >= a && x.stamp < a + SEA_LEN + 7 * 864e5 ? t('sea', { n: x.n }) + ' · ' + f(a) + ' – ' + f(a + SEA_LEN - 864e5) : t('seaOpt', { n: x.n, d: f(x.stamp) });
+  function seaSpan() {
+    if (D.all || !Number.isFinite(D.stamp)) return '';
+    const f = (ms) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(ms)).replace(/ /g, NB), a = SEA_ANCHOR.ms + (D.season - SEA_ANCHOR.n) * SEA_LEN;
+    return D.stamp >= a && D.stamp < a + SEA_LEN + 7 * 864e5 ? f(a) + ' – ' + f(a + SEA_LEN - 864e5) : t('seaStand', { d: f(D.stamp) });
   }
+  const seaT = () => (D.all ? t('seaAll') : D.season ? t('sea', { n: D.season }).replace(/ /g, NB) : '');   // „Season 25“ bzw. „Alle Seasons“ für die Unterzeilen der Karten
   /* the newest season is still running when a discipline has no points yet that the season before had (e.g. Mobilization not played yet) */
   function interim() {
     const i = D.all ? ALL.SE.length - 1 : ALL.SE.findIndex((x) => x.n === D.season); if (i < 1 || i !== ALL.SE.length - 1) return false;
@@ -54,7 +47,7 @@
   /* Tage, an denen die Werte entstanden sind (nur Events, deren Datum bekannt ist: Ausgaben aus Ranglisten, Kampfberichten und Export; Strongest Governor von–bis) */
   const evDays = (M) => {
     const a = !D.all && D.ev && D.ev[M.k]; if (!a || !a.length) return '';
-    const f = (d) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(d + 'T00:00:00Z')).replace(/ /g, '\u00a0');   // ein Datum bricht nicht um
+    const f = (d) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(d + 'T00:00:00Z')).replace(/ /g, NB);   // ein Datum bricht nicht um
     return M.k === 'gov' && a.length === 2 ? f(a[0]) + ' – ' + f(a[1]) : a.map(f).join(', ');
   };
   /* Events, die über die ganze Season laufen: solange sie läuft, ist der Wert ein Zwischenstand */
@@ -65,7 +58,7 @@
   const kmVals = (c) => (c.km ? c.km.filter((v) => v > 0) : []);
   const kmText = (c, sp) => { const a = kmVals(c), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? fmtC(lo) : fmtC(lo) + (sp ? ' – ' : '–') + fmtC(hi); };
   /* Säulen je Tag oder Ausgabe, mit Punkten sind sie Schalter: Antippen zeigt die Liste darunter (Top 10 bzw. „EVO im Königreich“)
-     für diesen Tag, noch einmal antippen wieder die Summe. Gold heißt wie überall: ausgewählt. */
+     für diesen Tag, noch einmal antippen wieder die Summe. Grün heißt wie überall: ausgewählt. */
   const dayKey = () => D.season + ':' + S.metric;
   const daySel = (c) => (D.all || !c.days ? -1 : c.hasK ? (S.kKey === dayKey() ? S.kEd : -1) : S.dKey === dayKey() ? S.dSel : -1);
   function daysHtml(c) {
@@ -79,6 +72,17 @@
         return (b ? '<button type="button" class="pw-d' + (i === sel ? ' on' : '') + '" data-d="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="' + esc([lb(i), fmtC(d.sum), act(d)].filter(Boolean).join(', ')) + '">' : '<span class="pw-d">') +
           '<span class="pw-dv">' + (open ? '–' : fmtC(d.sum)) + '</span><span class="pw-col"><i class="pw-bar" style="height:' + (open ? 0 : Math.max(2, d.sum / mx * 100)).toFixed(1) + '%"></i></span><span class="pw-dn">' + esc(lb(i)) + '</span>' + (E ? '' : '<span class="pw-dd">' + esc(act(d)) + '</span>') + (b ? '</button>' : '</span>');
       }).join('') + '</div><p class="sc-cap">' + esc(t('daysCap' + E, { l: ln })) + '</p>' + (sel >= 0 ? '<button type="button" class="es-pill sc-go" data-go="1">' + esc(t('daysGo', { l: ln, d: lb(sel) })) + ' ↓</button>' : '');
+  }
+
+  /* Reihe der Seasons direkt unter der Überschrift des Events: S22 … Alle, darunter die Summe der Allianz oder (mit p) die Punkte und der Platz des Mitglieds.
+     Ohne Punkte in der Season (oder Mitglied nicht dabei): blass und kein Schalter. val = false: nur die Namen (Vergleich). Höchstens die letzten fünf Seasons */
+  function seaRow(M, p, val) {
+    const SE = ALL.SE.slice(-5); if (ALL.SE.length < 2) return '';
+    let all = 0; ALL.SE.forEach((s) => { const c = CS[s.n].C[M.k], x = p && c.map.get(p.key); all += p ? (x ? x.v : 0) : c.sum; });
+    const cell = (n, name, short, v, r, extra, ok) => { const on = n === (D.all ? ALLSEA : D.season), B = ok || on ? 'button' : 'span', num = val === false ? '' : v > 0 ? fmtC(v) : '–';
+      return '<' + B + (B === 'button' ? ' type="button" data-sea="' + n + '" aria-pressed="' + on + '" aria-label="' + esc(name + (val === false ? '' : ': ' + (v > 0 ? num + (r ? ', ' + r : '') + (extra ? ', ' + extra : '') : t('kNone')))) + '"' : '') + ' class="sc-hc' + (on ? ' on' : '') + (B === 'span' ? ' no' : '') + '"><b>' + esc(short) + '</b>' + (val === false ? '' : '<span class="mono">' + num + '</span>') + (p ? '<small>' + (r ? esc(r) : NB) + '</small>' : '') + '</' + B + '>'; };
+    return '<div class="sc-hs" role="group" aria-label="' + esc(t('lSea')) + '" style="--n:' + (SE.length + 1) + '">' + SE.map((s) => { const c = CS[s.n].C[M.k], x = p && c.map.get(p.key);
+      return cell(s.n, t('sea', { n: s.n }), 'S' + s.n, p ? (x ? x.v : 0) : c.sum, x ? t('rkS', { r: x.r }) : '', x && x.kb ? t('rkKs', { r: x.kb }) : '', c.n > 0 && (!p || CS[s.n].R.some((q) => q.key === p.key))); }).join('') + cell(ALLSEA, t('seaAll'), t('seaAllS'), all, '', '', true) + '</div>';
   }
 
   /* Alle Seasons: Summe der Allianz je Season (statt je Tag / Ausgabe) */
@@ -131,17 +135,16 @@
 
   function renderDetail() {
     const c = C[S.metric];
-    $('dHdT').innerHTML = '<span class="ev">' + ic(c.M.k) + esc(c.M.n) + '</span>'; $('dHdS').textContent = D.all ? t('seaAll') : D.season ? t('sea', { n: D.season }) + (evDays(c.M) ? '\n' + evDays(c.M) : '') : '';
-    if (!c.n) { $('dBody').innerHTML = noneMsg(c); return; }
+    if (!c.n) { $('dBody').innerHTML = seaRow(c.M) + noneMsg(c); return; }
     const prev = (v) => (v != null && c.lastN ? t('stPrev', { v: fmtC(v) }) : '');
-    $('dBody').innerHTML = '<div class="sc-stats">' + tile('sum', t('stSum'), fmtC(c.sum), prev(c.lastN ? c.lastSum : null)) + tile('n', t('stN'), String(c.n), t('stOf', { n: ROSTER.length })) + tile('med', t('stMed'), fmtC(c.med), prev(c.lmed)) +
+    $('dBody').innerHTML = seaRow(c.M) + '<div class="sc-stats">' + tile('sum', t('stSum'), fmtC(c.sum), prev(c.lastN ? c.lastSum : null)) + tile('n', t('stN'), String(c.n), t('stOf', { n: ROSTER.length })) + tile('med', t('stMed'), fmtC(c.med), prev(c.lmed)) +
       tile('avg', t('stAvg'), fmtC(c.avg), prev(c.lavg)) + tile('top', t('stTop'), fmtP(c.top * 100), t('stTopS')) + tile('best', t('stBest'), fmtC(c.best.v), c.best.p.name) + '</div>' +
       (c.hasK ? partNote(c) : topNote(c)) + runNote(c) + (D.all ? seasonBars(c) : c.days ? '<h3 class="sc-h3">' + esc(t('daysT' + (c.M.ed ? 'E' : ''))) + '</h3>' + daysHtml(c) : '') +
       groupsHtml(c);
   }
 
   function renderTop() {
-    const c = C[S.metric], day = c.hasK ? -1 : daySel(c); $('tHdS').textContent = c.M.n + (day >= 0 ? ' · ' + edLabel(c.M, day) : '');
+    const c = C[S.metric], day = c.hasK ? -1 : daySel(c); $('tHdS').textContent = c.M.n + ' · ' + seaT() + (day >= 0 ? ' · ' + edLabel(c.M, day) : '');
     $('tCard2').hidden = c.hasK;   // Events mit Königreich-Platz: „EVO im Königreich“ steht an dieser Stelle (sonst zweimal fast dieselbe Liste)
     if (!c.n || c.hasK) { $('tBody').innerHTML = ''; return; }
     let rows = c.rows;
@@ -167,7 +170,7 @@
     const c = C[S.metric], card = $('kCard'); card.hidden = !c.hasK;
     if (!c.hasK) return;
     const key = dayKey(); if (S.kKey !== key) { S.kKey = key; S.kEd = -1; S.kAll = false; }
-    $('kHdT').textContent = t('kcT', { a: D.alliance }); $('kHdS').textContent = c.M.n + ' · ' + t('sea', { n: D.season });
+    $('kHdT').textContent = t('kcT', { a: D.alliance }); $('kHdS').textContent = c.M.n + ' · ' + seaT();
     const eds = kcEds(c); let ed = S.kEd;
     if (ed < 0 || ed >= eds.length) ed = kcLast(eds);
     const rows = eds[ed] || [], best = rows[0];
@@ -187,7 +190,7 @@
   }
   function renderChange() {
     const c = C[S.metric]; $('cCard2').hidden = !!D.all; if (D.all) return;   // Alle Seasons: kein Zyklus davor, die Karte entfällt
-    $('cHdS').textContent = c.M.n;
+    $('cHdS').textContent = c.M.n + ' · ' + seaT();
     const both = c.rows.filter((x) => x.l);
     if (!c.n) { $('cBody').innerHTML = noneMsg(c); return; }
     if (!c.lastN) { $('cBody').innerHTML = '<p class="gw-msg">' + esc(t('chNone', { m: c.M.n })) + '</p>'; return; }
@@ -206,22 +209,9 @@
     $('cBody').innerHTML = mix + runNote(c) + '<div class="sc-two">' + col('chUp', ups) + col('chDn', dns) + '</div><p class="sc-note">' + esc(t('chNote')) + '</p>';
   }
 
-  function renderHist() {
-    const k = S.metric, rows = ALL.SE.slice().reverse().map((s) => ({ s: s, c: CS[s.n].C[k] }));
-    $('hCard').hidden = ALL.SE.length < 2; if (ALL.SE.length < 2) return;
-    $('hHdS').textContent = C[k].M.n;
-    const mx = Math.max.apply(null, rows.map((r) => r.c.sum)) || 1;
-    $('hBody').innerHTML = '<div class="sc-hl">' + rows.map((r) => {
-      const c = r.c, on = r.s.n === D.season, sn = t('sea', { n: r.s.n });
-      return '<button type="button" class="sc-hr' + (on ? ' on' : '') + '" data-n="' + r.s.n + '" aria-pressed="' + on + '" aria-label="' + esc(sn + ': ' + (c.n ? fmtC(c.sum) + ', ' + t('kN', { n: c.n }) : t('kNone'))) + '">' +
-        '<span class="hn"><b>' + esc(sn) + '</b><small>' + esc(c.n ? t('kN', { n: c.n }) : t('kNone')) + '</small></span><span class="hv mono">' + (c.n ? fmtC(c.sum) : '–') + '</span><span class="hd">' + (c.n ? dl(c.sum, c.lastSum) : '') + '</span>' +
-        '<span class="hb" aria-hidden="true"><i style="width:' + (c.n ? Math.max(1.5, c.sum / mx * 100).toFixed(1) : 0) + '%"></i></span></button>';
-    }).join('') + '</div><p class="sc-cap">' + esc(t('hiCap')) + '</p>';
-  }
-
   function renderPart() {
     const c = C[S.metric], N = ROSTER.length;
-    $('pHdS').textContent = N + ' ' + t('view');
+    $('pHdS').textContent = seaT() + ' · ' + N + NB + t('view');
     const row = (M) => { const k = C[M.k]; return '<button type="button" class="sc-pr" data-m="' + M.k + '" data-on="' + (M.k === S.metric ? 1 : 0) + '" aria-pressed="' + (M.k === S.metric) + '"><span class="sc-prh"><span class="sc-pn1">' + ic(M.k) + '<span>' + esc(t('m_' + M.k)) + '</span></span>' +
       (k.zero ? '<b class="z">' + esc(t('kNone')) + '</b>' : '<b class="mono"><span>' + (N === 100 ? '' : k.n) + '</span><span>' + pct0(N ? k.n / N : 0) + '</span></b>') + '</span><span class="sc-prb" aria-hidden="true"><i style="width:' + (N ? (k.n / N * 100).toFixed(1) : 0) + '%"></i></span></button>'; };
     let h = '<div class="sc-prs">' + MET.filter((M) => !isRk(M)).map(row).join('') + '</div><h3 class="sc-h3">' + esc(t('paR')) + '</h3><div class="sc-prs">' + MET.filter(isRk).map(row).join('') + '</div><p class="sc-cap">' + esc(t('paRs')) + '</p>';
@@ -253,16 +243,6 @@
     const tg = k.na ? 'div' : 'button';   /* noch nicht erfasst: dorthin führt kein Tipp */
     return '<div class="sc-rk">' + al + '<' + tg + (k.na ? '' : ' type="button" data-rk="k"') + (k.r ? ' class="is-k"' : '') + '><span>' + esc(t('rkK')) + '</span> ' + kv + '</' + tg + '></div>';
   }
-  /* the same member in every season (rank within that season's roster, in the chosen view) */
-  function histStrip(p, M) {
-    if (ALL.SE.length < 2) return '';
-    const cells = ALL.SE.slice(-6).map((s) => {
-      const c = CS[s.n].C[M.k], x = c.map.get(p.key);
-      const on = s.n === D.season, B = CS[s.n].R.some((q) => q.key === p.key) ? 'button' : 'span';   /* war das Mitglied in der Season nicht dabei, gibt es nichts zu öffnen */
-      return '<' + B + (B === 'button' ? ' type="button" data-hs="' + s.n + '" aria-pressed="' + on + '" aria-label="' + esc(t('sea', { n: s.n }) + ': ' + (x ? fmtC(x.v) + ', ' + t('rkAs', { r: x.r }) : t('kNone'))) + '"' : '') + ' class="sc-hc' + (on ? ' on' : '') + '"><b>S' + s.n + '</b><span class="mono">' + (x ? fmtC(x.v) : '–') + '</span><small>' + (x ? esc(t('rkAs', { r: x.r })) : NB) + '</small>' + (x && x.kb ? '<small class="sc-kb">' + esc(t('rkKs', { r: x.kb })) + '</small>' : '') + '</' + B + '>';
-    });
-    return '<h4 class="sc-h3">' + esc(t('hiT')) + '</h4><div class="sc-hs">' + cells.join('') + '</div>';
-  }
   /* Säule eines Tages oder einer Ausgabe in der Spieler-Ansicht: Schalter, außer die Ausgabe ist noch nicht erfasst */
   const dayOpen = (M, i) => M.ed && !(D.ev && D.ev[M.k] && D.ev[M.k][i]);
   const dayBtn = (M, i, v) => (dayOpen(M, i) ? ['<span class="pw-d">', '</span>'] : ['<button type="button" class="pw-d' + (S.pd === i ? ' on' : '') + '" data-pd="' + i + '" aria-pressed="' + (S.pd === i) + '"' + (v ? ' aria-label="' + esc(edLabel(M, i) + ', ' + v) + '"' : '') + '>', '</button>']);
@@ -274,8 +254,8 @@
       (kr ? '<span>' + esc(t('rkK') + ': ' + t('rkKv', { r: kr })) + '</span>' : '') + (c.days[i].med ? '<span>' + esc(t('dlgMed', { v: fmtC(c.days[i].med) })) + '</span>' : '') + '</p>';
   }
   function metricBlock(p, M) {
-    const c = C[M.k], x = c.map.get(p.key), m = p.m[M.k], h = '<section class="sc-pm"><h3>' + ic(M.k) + '<span>' + esc(M.n) + '</span></h3>';
-    if (!x) return h + '<p class="gw-msg">' + (c.zero ? esc(t('dlgNoYet')) : esc(t(isRk(M) ? 'dlgNoT' : 'dlgNo')) + (m && m.l > 0 ? ' ' + esc(t('dlgWas', { v: fmtC(m.l) })) : '')) + '</p>' + histStrip(p, M) + '</section>';
+    const c = C[M.k], x = c.map.get(p.key), m = p.m[M.k], h = seaRow(M, p) + '<section class="sc-pm">';
+    if (!x) return h + '<p class="gw-msg">' + (p.stub ? esc(t('dlgNotIn', { n: D.season })) : c.zero ? esc(t('dlgNoYet')) : esc(t(isRk(M) ? 'dlgNoT' : 'dlgNo')) + (m && m.l > 0 ? ' ' + esc(t('dlgWas', { v: fmtC(m.l) })) : '')) + '</p></section>';
     const pos = (v) => (c.p95 > c.p5 ? Math.max(0, Math.min(100, (v - c.p5) / (c.p95 - c.p5) * 100)) : 50);
     const q1 = pos(c.q1), q3 = pos(c.q3);
     let o = h + '<div class="gw-big"><b class="mono" title="' + fmtF(x.v) + '">' + fmtC(x.v) + '</b></div>' + rankTiles(M, c, x);
@@ -285,8 +265,8 @@
     if (kmVals(c).length) o += '<p class="gw-rl sc-kml">' + esc(kmVals(c).length > 1 ? t('dlgKMedE', { v: kmText(c, true) }) : t('dlgKMed', { v: kmText(c, true) })) + '</p>';
     if (M.nd && x.d) {
       const mx = Math.max.apply(null, x.d.concat(c.days.map((d) => d.med), c.km || [])) || 1;
-      o += '<h4 class="sc-h3">' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '</h4><div class="pw-days all sc-days" role="group" aria-label="' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '" style="grid-template-columns:repeat(' + M.nd + ',minmax(0,1fr))">' +
+      o += '<h3 class="sc-h3">' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '</h3><div class="pw-days all sc-days" role="group" aria-label="' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '" style="grid-template-columns:repeat(' + M.nd + ',minmax(0,1fr))">' +
         x.d.map((v, i) => { const [B0, B1] = dayBtn(M, i, fmtC(v)); return B0 + '<span class="pw-dv">' + (v ? fmtC(v) : '–') + '</span><span class="pw-col"><i class="pw-bar" style="height:' + (v / mx * 100).toFixed(1) + '%"></i>' + (c.days[i].med ? '<i class="pw-md" style="bottom:' + (c.days[i].med / mx * 100).toFixed(1) + '%"></i>' : '') + (c.km && c.km[i] > 0 ? '<i class="pw-km" style="bottom:' + (c.km[i] / mx * 100).toFixed(1) + '%"></i>' : '') + '</span><span class="pw-dn">' + esc(edLabel(M, i)) + '</span>' + (M.ed && x.kr ? '<span class="pw-dk" title="' + esc(x.kr[i] ? t('rkKs', { r: x.kr[i] }) : t('rkOut')) + '">' + (x.kr[i] ? '#' + x.kr[i] : '') + '</span>' : '') + B1; }).join('') + '</div>' + (S.pd >= 0 && S.pd < M.nd ? dayLine(M, c, x, S.pd) : '') + '<p class="sc-cap">' + esc(t('pdCap')) + ' ' + esc(t(M.ed ? 'dlgMedDayE' : 'dlgMedDay')) + (kmVals(c).length ? ' · ' + esc(t('dlgKMedCap')) : '') + (M.ed && x.kr ? ' · ' + esc(t('rkCap')) : '') + '</p>';
     }
-    return o + histStrip(p, M) + '</section>';
+    return o + '</section>';
   }
