@@ -383,3 +383,5 @@ dialog.sc-dlg{width:min(580px,calc(100vw - 28px));max-height:min(760px,calc(100v
 }
 @media print{.card::before{display:none}}
 .adm{background:#fff}
+/* Event-Karte: nur das Icon des Events, ohne Wirbel davor */
+#dHd::before{content:none}
