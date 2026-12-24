@@ -30,8 +30,16 @@
     $('ctlSea').hidden = !many; $('bar').hidden = false;
     $('bar').setAttribute('aria-label', t('barAria'));
     $('lSea').textContent = t('lSea'); $('lEv').textContent = t('lEv'); $('lPl').textContent = t('lPl');
-    fillSel('seaSel', [['all', t('seaAll')]].concat(ALL.SE.slice().reverse().map((x) => [String(x.n), Number.isFinite(x.stamp) ? t('seaOpt', { n: x.n, d: dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(x.stamp)) }) : t('sea', { n: x.n })])), D.all ? 'all' : String(D.season)); fitSel($('seaSel'), 'seaV');
+    fillSel('seaSel', [['all', t('seaAll')]].concat(ALL.SE.slice().reverse().map((x) => [String(x.n), seaName(x)])), D.all ? 'all' : String(D.season)); fitSel($('seaSel'), 'seaV');
     renderEv(); renderPl(); renderTab();
+  }
+  /* Zeitraum einer Season: Die Events wiederholen sich alle 28 Tage, Montag bis Sonntag (UTC); Season 25 beginnt am 7.12.2026, die übrigen folgen daraus.
+     Passt der Stand des Exports nicht dazu (Rhythmus im Spiel geändert), steht wie früher nur der Stand da. */
+  const SEA_ANCHOR = { n: 25, ms: Date.UTC(2026, 11, 7) }, SEA_LEN = 28 * 864e5;
+  function seaName(x) {
+    if (!Number.isFinite(x.stamp)) return t('sea', { n: x.n });
+    const f = (ms) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(ms)), a = SEA_ANCHOR.ms + (x.n - SEA_ANCHOR.n) * SEA_LEN;
+    return x.stamp >= a && x.stamp < a + SEA_LEN + 7 * 864e5 ? t('sea', { n: x.n }) + ' · ' + f(a) + ' – ' + f(a + SEA_LEN - 864e5) : t('seaOpt', { n: x.n, d: f(x.stamp) });
   }
   /* the newest season is still running when a discipline has no points yet that the season before had (e.g. Mobilization not played yet) */
   function interim() {
