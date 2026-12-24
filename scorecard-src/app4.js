@@ -393,7 +393,8 @@
     bindBar();
     $('langG').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-lang]'); if (!b || !I18N[b.dataset.lang]) return; LANG = b.dataset.lang; lsSet('crowth:lang', LANG); if (ALL) { renderAll(); } else renderStatic(); });
     $('howBtn').addEventListener('click', () => { const open = $('how').hidden; $('how').hidden = !open; $('howBtn').setAttribute('aria-expanded', String(open)); renderStatic(); });
-    let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (D && PL && !$('content').hidden && plotW() !== PL.W) renderDetail(); if (D && !$('content').hidden) balanceCols(); glideAll(true); }, 150); });
+    let rt = 0, rw = innerWidth; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth === rw) return; rw = innerWidth;   /* nur bei neuer Breite: am Handy ändert die Adressleiste ständig die Höhe */
+      if (D && PL && !$('content').hidden && plotW() !== PL.W) renderDetail(); if (D && !$('content').hidden) balanceCols(); glideAll(true); }, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => glideAll(true));
     $('retry').addEventListener('click', () => load(true));
     $('aFile').addEventListener('change', () => { const f = $('aFile').files && $('aFile').files[0]; if (!f) return; metaFromName(f.name); const rd = new FileReader(); rd.onload = () => { $('aIn').value = String(rd.result || ''); aMsg('Datei „' + f.name + '“ gelesen. Season und Stand bitte prüfen, dann „Übernehmen (Vorschau)“.', false); }; rd.onerror = () => aMsg('Die Datei konnte nicht gelesen werden.', true); rd.readAsText(f); });
