@@ -526,8 +526,14 @@ button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
 .sc-stats dd{margin:0;font:600 17px/1.25 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .sc-stats dd small{display:block;margin-top:1px;font:500 11.5px/1.3 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sc-days{margin-top:6px}
-.sc-days .pw-d{cursor:default}
+.sc-days span.pw-d{cursor:default}
+.sc-days button.pw-d{-webkit-tap-highlight-color:transparent}
 .sc-days .pw-d.on{border-color:#a3843f}
+.sc-days button.pw-d:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
+.sc-go{display:inline-flex;align-items:center;min-height:36px;margin:8px 0 2px;white-space:normal;text-align:left}
+.sc-dx{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin:0 0 6px}
+#tCard2:focus,#kCard:focus{outline:0}
+#tCard2,#kCard{scroll-margin-top:10px}
 .sc-cap{margin:6px 2px 0;font-size:11.5px;line-height:1.4}
 .sc-plot{position:relative;margin-top:6px}
 .sc-sv{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y;cursor:pointer}
@@ -1565,12 +1571,12 @@ var SC_CFG = (function () {
       m_bear: "Bear Hunt", m_clash: "Tri-Alliance Clash", m_sword: "Swordland Showdown", m_champ: "Alliance Championship", m_contrib: "Weekly Contribution",
       m_officer: "Officer Project", m_armament: "Armament Competition", m_allout: "All Out",
       rkKv: "Platz {r}", rkA: "In der Allianz", rkAsub: "unter den Mitgliedern mit Punkten", rkK: "Im Königreich", rkAs: "Allianz {r}", rkKs: "Königreich {r}", rkKo: "Königreich >100", rkOut: "Nicht in den Top 100", rkOutS: "der Rangliste des Königreichs", rkNaS: "für dieses Event nicht erfasst", rkBest: "Beste Ausgabe: {e}", rkTop: "Top 100 des Königreichs", rkCap: "Zahl unter der Ausgabe: Platz im Königreich (nur Top 100).", pkT: "Spieler von {tag}", lEv: "Event", lPl: "Spieler", plOne: "Einzeln", plCmp: "Vergleich", sPlayer: "Spieler", sChange: "Spieler wechseln", sEvents: "Alle Events im Überblick", cmpT: "Vergleich", cmpAdd: "Spieler hinzufügen", cmpHint: "Wähle zwei bis fünf Spieler, um sie zu vergleichen.", cmpMax: "Höchstens fünf Spieler.", cmpRm: "{n} entfernen", cmpEvT: "Event", pkDone: "Fertig", pkSel: "{a} von {b} gewählt", pkNone: "Ohne Punkte", pkNoHit: "Kein Treffer.",
-      dayE: "Ausgabe {n}", daysTE: "Punkte der Allianz je Ausgabe", daysAltE: "Säulen: Punkte der Allianz je Ausgabe", daysCapE: "Gold hinterlegt: die stärkste Ausgabe.", dlgDaysE: "Punkte je Ausgabe", dlgMedDayE: "Gold: Median der Allianz bei der Ausgabe",
+      dayE: "Ausgabe {n}", daysTE: "Punkte der Allianz je Ausgabe", daysAltE: "Säulen: Punkte der Allianz je Ausgabe", daysCapE: "Tippe auf eine Ausgabe: „{l}“ zeigt dann diese Ausgabe.", dlgDaysE: "Punkte je Ausgabe", dlgMedDayE: "Gold: Median der Allianz bei der Ausgabe",
       paNoneT: "Nicht in den Top 100 bei {m}", dlgNoT: "Nicht in den Top 100 des Königreichs.", top100: "Erfasst sind nur die Top 100 des Königreichs je Ausgabe (gespeichert etwa zwei Stunden vor Ende) und nur Mitglieder der jeweiligen Season. Wer darunter lag, steht hier ohne Punkte, nicht mit null.", edPart: "Erst {n} von {m} Ausgaben erfasst: Die Summe ist deshalb niedriger und nicht mit anderen Seasons vergleichbar.",
       kN: "{n} mit Punkten", kNone: "keine Punkte",
       stSum: "Summe", stN: "Mit Punkten", stMed: "Median", stKMed: "Median Königreich", stKMedS: "Top 100 des Königreichs", dlgKMed: "Median Königreich (Top 100): {v}", dlgKMedE: "Median Königreich (Top 100) je Ausgabe: {v}", dlgKMedCap: "Violett gestrichelt: Median der Top 100 im Königreich", stAvg: "Durchschnitt", stTop: "Top-10-Anteil", stBest: "Bestwert",
       stPrev: "davor {v}", stOf: "von {n} Mitgliedern", stTopS: "der Summe", noneAll: "Niemand hat Punkte in dieser Disziplin.", noneOld: "Für diese Season gibt es hier keine Punkte: Die Rangliste wird erst seit dem {d} erfasst.",
-      daysT: "Punkte der Allianz je Tag", daysAlt: "Säulen: Punkte der Allianz je Tag", day: "Tag {n}", active: "{n} aktiv", daysCap: "Gold hinterlegt: der stärkste Tag. Darunter: Mitglieder mit Punkten an dem Tag.",
+      daysT: "Punkte der Allianz je Tag", daysAlt: "Säulen: Punkte der Allianz je Tag", day: "Tag {n}", active: "{n} aktiv", daysCap: "Tippe auf einen Tag: „{l}“ zeigt dann die besten Spieler dieses Tages. „Aktiv“ heißt: mit Punkten an dem Tag.", daysGo: "{l} für {d} ansehen", daysSum: "Auswahl aufheben, wieder die Summe zeigen",
       plotT: "Alle Mitglieder", plotAlt: "Grafik: jedes Mitglied mit Punkten als Punkt, von den meisten zu den wenigsten Punkten. Die Liste unten enthält dieselben Werte.",
       plotCap: "Von links (meiste Punkte) nach rechts. Die Höhe ist logarithmisch: gleiche Abstände bedeuten gleiche Verhältnisse. Tippen öffnet das Mitglied.",
       legCur: "aktuell", legSum: "Summe", legPrev: "Zyklus davor", legUp: "mehr als davor", legDn: "weniger als davor", legMed: "Median",
@@ -1605,12 +1611,12 @@ var SC_CFG = (function () {
       m_bear: "Bear Hunt", m_clash: "Tri-Alliance Clash", m_sword: "Swordland Showdown", m_champ: "Alliance Championship", m_contrib: "Weekly Contribution",
       m_officer: "Officer Project", m_armament: "Armament Competition", m_allout: "All Out",
       rkKv: "Place {r}", rkA: "In the alliance", rkAsub: "among members with points", rkK: "In the kingdom", rkAs: "Alliance {r}", rkKs: "Kingdom {r}", rkKo: "Kingdom >100", rkOut: "Not in the top 100", rkOutS: "of the kingdom ranking", rkNaS: "not recorded for this event", rkBest: "Best edition: {e}", rkTop: "Kingdom top 100", rkCap: "Number below each edition: place in the kingdom (top 100 only).", pkT: "Players of {tag}", lEv: "Event", lPl: "Players", plOne: "Single", plCmp: "Compare", sPlayer: "Player", sChange: "Change player", sEvents: "All events at a glance", cmpT: "Comparison", cmpAdd: "Add player", cmpHint: "Pick two to five players to compare them.", cmpMax: "At most five players.", cmpRm: "Remove {n}", cmpEvT: "Event", pkDone: "Done", pkSel: "{a} of {b} chosen", pkNone: "Without points", pkNoHit: "No match.",
-      dayE: "Edition {n}", daysTE: "Alliance points per edition", daysAltE: "Columns: alliance points per edition", daysCapE: "Gold background: the strongest edition.", dlgDaysE: "Points per edition", dlgMedDayE: "Gold: alliance median in that edition",
+      dayE: "Edition {n}", daysTE: "Alliance points per edition", daysAltE: "Columns: alliance points per edition", daysCapE: "Tap an edition: “{l}” then shows that edition.", dlgDaysE: "Points per edition", dlgMedDayE: "Gold: alliance median in that edition",
       paNoneT: "Not in the top 100 of {m}", dlgNoT: "Not in the kingdom’s top 100.", top100: "Only the kingdom’s top 100 per edition are recorded (saved about two hours before the end), and only members of that season. Anyone below that is shown here without points, not with zero.", edPart: "Only {n} of {m} editions recorded so far: the total is therefore lower and not comparable with other seasons.",
       kN: "{n} with points", kNone: "no points",
       stSum: "Total", stN: "With points", stMed: "Median", stKMed: "Kingdom median", stKMedS: "Kingdom top 100", dlgKMed: "Kingdom median (top 100): {v}", dlgKMedE: "Kingdom median (top 100) per edition: {v}", dlgKMedCap: "Purple dashed: median of the kingdom’s top 100", stAvg: "Average", stTop: "Top 10 share", stBest: "Best",
       stPrev: "before {v}", stOf: "of {n} members", stTopS: "of the total", noneAll: "Nobody has points in this discipline.", noneOld: "No points for this season: this ranking has only been recorded since {d}.",
-      daysT: "Alliance points per day", daysAlt: "Columns: alliance points per day", day: "Day {n}", active: "{n} active", daysCap: "Gold background: the strongest day. Below: members with points that day.",
+      daysT: "Alliance points per day", daysAlt: "Columns: alliance points per day", day: "Day {n}", active: "{n} active", daysCap: "Tap a day: “{l}” then shows the best players of that day. “Active” means: with points that day.", daysGo: "See {l} for {d}", daysSum: "clear selection, show the total again",
       plotT: "All members", plotAlt: "Chart: every member with points as a dot, from most to fewest points. The list below holds the same values.",
       plotCap: "From the left (most points) to the right. The height is logarithmic: equal distances mean equal ratios. Tap to open a member.",
       legCur: "current", legSum: "total", legPrev: "previous cycle", legUp: "more than before", legDn: "less than before", legMed: "median",
@@ -1645,12 +1651,12 @@ var SC_CFG = (function () {
       m_bear: "Bear Hunt", m_clash: "Tri-Alliance Clash", m_sword: "Swordland Showdown", m_champ: "Alliance Championship", m_contrib: "Weekly Contribution",
       m_officer: "Officer Project", m_armament: "Armament Competition", m_allout: "All Out",
       rkKv: "Place {r}", rkA: "Dans l’alliance", rkAsub: "parmi les membres avec des points", rkK: "Dans le royaume", rkAs: "Alliance {r}", rkKs: "Royaume {r}", rkKo: "Royaume >100", rkOut: "Pas dans le top 100", rkOutS: "du classement du royaume", rkNaS: "non relevé pour cet événement", rkBest: "Meilleure édition : {e}", rkTop: "Top 100 du royaume", rkCap: "Nombre sous chaque édition : place dans le royaume (top 100 seulement).", pkT: "Joueurs de {tag}", lEv: "Événement", lPl: "Joueurs", plOne: "Seul", plCmp: "Comparer", sPlayer: "Joueur", sChange: "Changer de joueur", sEvents: "Tous les événements en un coup d’œil", cmpT: "Comparaison", cmpAdd: "Ajouter un joueur", cmpHint: "Choisis deux à cinq joueurs à comparer.", cmpMax: "Cinq joueurs au maximum.", cmpRm: "Retirer {n}", cmpEvT: "Événement", pkDone: "Terminé", pkSel: "{a} sur {b} choisis", pkNone: "Sans points", pkNoHit: "Aucun résultat.",
-      dayE: "Édition {n}", daysTE: "Points de l’alliance par édition", daysAltE: "Colonnes : points de l’alliance par édition", daysCapE: "Fond doré : l’édition la plus forte.", dlgDaysE: "Points par édition", dlgMedDayE: "Or : médiane de l’alliance à cette édition",
+      dayE: "Édition {n}", daysTE: "Points de l’alliance par édition", daysAltE: "Colonnes : points de l’alliance par édition", daysCapE: "Touche une édition : « {l} » montre alors cette édition.", dlgDaysE: "Points par édition", dlgMedDayE: "Or : médiane de l’alliance à cette édition",
       paNoneT: "Pas dans le top 100 de {m}", dlgNoT: "Pas dans le top 100 du royaume.", top100: "Seuls les 100 premiers du royaume par édition sont relevés (enregistrés environ deux heures avant la fin), et seulement les membres de la Season concernée. Qui était en dessous apparaît ici sans points, pas avec zéro.", edPart: "Seulement {n} éditions sur {m} relevées : le total est donc plus bas et non comparable aux autres Seasons.",
       kN: "{n} avec des points", kNone: "aucun point",
       stSum: "Total", stN: "Avec des points", stMed: "Médiane", stKMed: "Médiane du royaume", stKMedS: "Top 100 du royaume", dlgKMed: "Médiane du royaume (top 100) : {v}", dlgKMedE: "Médiane du royaume (top 100) par édition : {v}", dlgKMedCap: "Violet en pointillés : médiane du top 100 du royaume", stAvg: "Moyenne", stTop: "Part du top 10", stBest: "Meilleur",
       stPrev: "avant {v}", stOf: "sur {n} membres", stTopS: "du total", noneAll: "Personne n’a de points dans cette discipline.", noneOld: "Pas de points pour cette Season : ce classement n’est relevé que depuis le {d}.",
-      daysT: "Points de l’alliance par jour", daysAlt: "Colonnes : points de l’alliance par jour", day: "Jour {n}", active: "{n} actifs", daysCap: "Fond doré : le jour le plus fort. En dessous : membres avec des points ce jour-là.",
+      daysT: "Points de l’alliance par jour", daysAlt: "Colonnes : points de l’alliance par jour", day: "Jour {n}", active: "{n} actifs", daysCap: "Touche un jour : « {l} » montre alors les meilleurs joueurs de ce jour. « Actifs » veut dire : avec des points ce jour-là.", daysGo: "Voir {l} pour {d}", daysSum: "annuler le choix, revenir au total",
       plotT: "Tous les membres", plotAlt: "Graphique : chaque membre avec des points est un point, du plus au moins de points. La liste ci-dessous contient les mêmes valeurs.",
       plotCap: "De gauche (le plus de points) à droite. La hauteur est logarithmique : des écarts égaux signifient des rapports égaux. Toucher ouvre le membre.",
       legCur: "actuel", legSum: "total", legPrev: "cycle précédent", legUp: "plus qu’avant", legDn: "moins qu’avant", legMed: "médiane",
@@ -1685,12 +1691,12 @@ var SC_CFG = (function () {
       m_bear: "Bear Hunt", m_clash: "Tri-Alliance Clash", m_sword: "Swordland Showdown", m_champ: "Alliance Championship", m_contrib: "Weekly Contribution",
       m_officer: "Officer Project", m_armament: "Armament Competition", m_allout: "All Out",
       rkKv: "Puesto {r}", rkA: "En la alianza", rkAsub: "entre los miembros con puntos", rkK: "En el reino", rkAs: "Alianza {r}", rkKs: "Reino {r}", rkKo: "Reino >100", rkOut: "No está en el top 100", rkOutS: "de la clasificación del reino", rkNaS: "no registrado para este evento", rkBest: "Mejor edición: {e}", rkTop: "Top 100 del reino", rkCap: "Número bajo cada edición: puesto en el reino (solo top 100).", pkT: "Jugadores de {tag}", lEv: "Evento", lPl: "Jugadores", plOne: "Individual", plCmp: "Comparar", sPlayer: "Jugador", sChange: "Cambiar jugador", sEvents: "Todos los eventos de un vistazo", cmpT: "Comparación", cmpAdd: "Añadir jugador", cmpHint: "Elige de dos a cinco jugadores para compararlos.", cmpMax: "Como máximo cinco jugadores.", cmpRm: "Quitar {n}", cmpEvT: "Evento", pkDone: "Hecho", pkSel: "{a} de {b} elegidos", pkNone: "Sin puntos", pkNoHit: "Sin resultados.",
-      dayE: "Edición {n}", daysTE: "Puntos de la alianza por edición", daysAltE: "Columnas: puntos de la alianza por edición", daysCapE: "Fondo dorado: la edición más fuerte.", dlgDaysE: "Puntos por edición", dlgMedDayE: "Oro: mediana de la alianza en esa edición",
+      dayE: "Edición {n}", daysTE: "Puntos de la alianza por edición", daysAltE: "Columnas: puntos de la alianza por edición", daysCapE: "Toca una edición: «{l}» muestra entonces esa edición.", dlgDaysE: "Puntos por edición", dlgMedDayE: "Oro: mediana de la alianza en esa edición",
       paNoneT: "No está en el top 100 de {m}", dlgNoT: "No está en el top 100 del reino.", top100: "Solo se registran los 100 mejores del reino por edición (guardados unas dos horas antes del final) y solo miembros de esa Season. Quien quedó por debajo aparece aquí sin puntos, no con cero.", edPart: "Solo {n} de {m} ediciones registradas por ahora: el total es por tanto más bajo y no es comparable con otras Seasons.",
       kN: "{n} con puntos", kNone: "sin puntos",
       stSum: "Total", stN: "Con puntos", stMed: "Mediana", stKMed: "Mediana del reino", stKMedS: "Top 100 del reino", dlgKMed: "Mediana del reino (top 100): {v}", dlgKMedE: "Mediana del reino (top 100) por edición: {v}", dlgKMedCap: "Violeta discontinuo: mediana del top 100 del reino", stAvg: "Promedio", stTop: "Cuota del top 10", stBest: "Mejor",
       stPrev: "antes {v}", stOf: "de {n} miembros", stTopS: "del total", noneAll: "Nadie tiene puntos en esta disciplina.", noneOld: "No hay puntos en esta Season: esta clasificación solo se registra desde el {d}.",
-      daysT: "Puntos de la alianza por día", daysAlt: "Columnas: puntos de la alianza por día", day: "Día {n}", active: "{n} activos", daysCap: "Fondo dorado: el día más fuerte. Debajo: miembros con puntos ese día.",
+      daysT: "Puntos de la alianza por día", daysAlt: "Columnas: puntos de la alianza por día", day: "Día {n}", active: "{n} activos", daysCap: "Toca un día: «{l}» muestra entonces los mejores jugadores de ese día. «Activos» significa: con puntos ese día.", daysGo: "Ver {l} de {d}", daysSum: "quitar la selección, volver al total",
       plotT: "Todos los miembros", plotAlt: "Gráfico: cada miembro con puntos es un punto, de más a menos puntos. La lista de abajo contiene los mismos valores.",
       plotCap: "De izquierda (más puntos) a derecha. La altura es logarítmica: distancias iguales significan proporciones iguales. Tocar abre el miembro.",
       legCur: "actual", legSum: "total", legPrev: "ciclo anterior", legUp: "más que antes", legDn: "menos que antes", legMed: "mediana",
@@ -1867,7 +1873,7 @@ var SC_CFG = (function () {
   }
 
   /* ---------- Rechnen: alles je Season und für „Alle Seasons“ (immer mit den Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', sea: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, err: '', warn: [], base: null, lastTry: 0 };
+  const S = { data: null, mode: 'loading', sea: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, err: '', warn: [], base: null, lastTry: 0 };
   let ALL = null, D = null, C = null, CS = {}, ROSTER = [];
   const hasPts = (p) => MET.some((M) => p.m[M.k] && p.m[M.k].t > 0);
   const rosterOf = (P) => P.filter((p) => p.ps !== 'later' || hasPts(p));   // alle, auch die Ausgetretenen; „Joined later“ nur mit Punkten
@@ -1999,12 +2005,21 @@ var SC_CFG = (function () {
   /* Median der Top 100 im Königreich: eine Zahl oder die Spanne über die Ausgaben (je Ausgabe nicht mit der Summe der Allianz-Mitglieder vergleichbar) */
   const kmVals = (c) => (c.km ? c.km.filter((v) => v > 0) : []);
   const kmText = (c, sp) => { const a = kmVals(c), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? fmtC(lo) : fmtC(lo) + (sp ? ' – ' : '–') + fmtC(hi); };
+  /* Säulen je Tag oder Ausgabe. Gibt es mindestens zwei mit Punkten, sind sie Schalter: Antippen zeigt die Liste darunter (Top 10 bzw. „EVO im Königreich“)
+     für diesen Tag, noch einmal antippen wieder die Summe. Gold heißt wie überall: ausgewählt. */
+  const dayKey = () => D.season + ':' + S.metric;
+  const daySel = (c) => (D.all || !c.days ? -1 : c.hasK ? (S.kKey === dayKey() ? S.kEd : -1) : S.dKey === dayKey() ? S.dSel : -1);
   function daysHtml(c) {
     const E = c.M.ed ? 'E' : '', lb = (i) => edLabel(c.M, i);
     const mx = Math.max.apply(null, c.days.map((d) => d.sum)); if (!(mx > 0)) return '';
-    const cmp = c.days.filter((d) => d.sum > 0).length > 1, best = cmp ? c.days.findIndex((d) => d.sum === mx) : -1;
-    return '<div class="pw-days all sc-days' + (c.days.length < 3 ? ' few' : '') + '" style="grid-template-columns:repeat(' + c.days.length + ',minmax(0,1fr))" role="img" aria-label="' + esc(t('daysAlt' + E) + ': ' + c.days.map((d, i) => lb(i) + ' ' + fmtC(d.sum)).join(', ')) + '">' +
-      c.days.map((d, i) => { const open = E && !(D.ev && D.ev[c.M.k] && D.ev[c.M.k][i]);   /* Ausgabe noch nicht erfasst: kein „0“ */ return '<span class="pw-d' + (i === best ? ' on' : '') + '"><span class="pw-dv">' + (open ? '–' : fmtC(d.sum)) + '</span><span class="pw-col"><i class="pw-bar" style="height:' + (open ? 0 : Math.max(2, d.sum / mx * 100)).toFixed(1) + '%"></i></span><span class="pw-dn">' + esc(lb(i)) + '</span>' + (E ? '' : '<span class="pw-dd">' + esc(t('active', { n: d.n })) + '</span>') + '</span>'; }).join('') + '</div>' + (cmp ? '<p class="sc-cap">' + esc(t('daysCap' + E)) + '</p>' : '');
+    const tap = c.days.filter((d) => d.sum > 0).length > 1, sel = tap ? daySel(c) : -1, ln = c.hasK ? t('kcT', { a: D.alliance }) : t('topT');
+    const act = (d) => (E ? '' : t('active', { n: d.n }));
+    return '<div class="pw-days all sc-days' + (c.days.length < 3 ? ' few' : '') + '" style="grid-template-columns:repeat(' + c.days.length + ',minmax(0,1fr))" ' + (tap ? 'role="group" aria-label="' + esc(t('daysT' + E)) + '"' : 'role="img" aria-label="' + esc(t('daysAlt' + E) + ': ' + c.days.map((d, i) => lb(i) + ' ' + fmtC(d.sum)).join(', ')) + '"') + '>' +
+      c.days.map((d, i) => {
+        const open = E && !(D.ev && D.ev[c.M.k] && D.ev[c.M.k][i]), b = tap && d.sum > 0;   /* open = Ausgabe noch nicht erfasst: kein „0“ */
+        return (b ? '<button type="button" class="pw-d' + (i === sel ? ' on' : '') + '" data-d="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="' + esc([lb(i), fmtC(d.sum), act(d)].filter(Boolean).join(', ')) + '">' : '<span class="pw-d">') +
+          '<span class="pw-dv">' + (open ? '–' : fmtC(d.sum)) + '</span><span class="pw-col"><i class="pw-bar" style="height:' + (open ? 0 : Math.max(2, d.sum / mx * 100)).toFixed(1) + '%"></i></span><span class="pw-dn">' + esc(lb(i)) + '</span>' + (E ? '' : '<span class="pw-dd">' + esc(act(d)) + '</span>') + (b ? '</button>' : '</span>');
+      }).join('') + '</div>' + (tap ? '<p class="sc-cap">' + esc(t('daysCap' + E, { l: ln })) + '</p>' + (sel >= 0 ? '<button type="button" class="es-pill sc-go" data-go="1">' + esc(t('daysGo', { l: ln, d: lb(sel) })) + ' ↓</button>' : '') : '');
   }
 
   /* Alle Seasons: Summe der Allianz je Season (statt je Tag / Ausgabe) */
@@ -2061,15 +2076,17 @@ var SC_CFG = (function () {
   }
 
   function renderTop() {
-    const c = C[S.metric]; $('tHdS').textContent = c.M.n;
+    const c = C[S.metric], day = c.hasK ? -1 : daySel(c); $('tHdS').textContent = c.M.n + (day >= 0 ? ' · ' + edLabel(c.M, day) : '');
     $('tCard2').hidden = c.hasK;   // Events mit Königreich-Platz: „EVO im Königreich“ steht an dieser Stelle (sonst zweimal fast dieselbe Liste)
     if (!c.n || c.hasK) { $('tBody').innerHTML = ''; return; }
-    const list = S.topAll ? c.rows : c.rows.slice(0, 10), mx = c.rows[0].v, hasL = c.rows.some((x) => x.l);
+    let rows = c.rows;
+    if (day >= 0) { rows = c.rows.filter((x) => x.d && x.d[day] > 0).map((x) => ({ p: x.p, v: x.d[day], l: null })).sort((a, b) => b.v - a.v || cmpS(a.p.name, b.p.name)); rows.forEach((x, i) => { x.r = i && rows[i - 1].v === x.v ? rows[i - 1].r : i + 1; }); }   /* ein Tag: eigene Reihenfolge, ohne Vergleich zum Zyklus davor */
+    const list = S.topAll ? rows : rows.slice(0, 10), mx = rows.length ? rows[0].v : 1, hasL = rows.some((x) => x.l);
     let h = list.map((x) => '<button type="button" class="gw-row' + (selOn(x.p.key) ? ' on' : '') + '" data-k="' + esc(x.p.key) + '"' + (S.tab === 'pl' ? ' aria-pressed="' + selOn(x.p.key) + '"' : '') + '><span class="gw-rk mono">' + (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i>' : x.r) + '</span>' + av(x.p, 28) +
       '<span class="gw-rn">' + nmB(x.p) + '</span><span class="gw-rv mono">' + fmtC(x.v) + '</span>' + (dl(x.v, x.l) || (hasL ? '<span class="sc-dl"></span>' : '')) +
       '<i class="gw-bar" style="width:calc((100% - 92px)*' + (x.v / mx).toFixed(4) + ')"></i></button>').join('');
-    if (c.rows.length > 10) h += '<button type="button" class="gw-more" id="topMore" aria-expanded="' + S.topAll + '"><span>' + esc(S.topAll ? t('topLess') : t('topAll', { n: c.rows.length })) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>';
-    $('tBody').innerHTML = h;
+    if (rows.length > 10) h += '<button type="button" class="gw-more" id="topMore" aria-expanded="' + S.topAll + '"><span>' + esc(S.topAll ? t('topLess') : t('topAll', { n: rows.length })) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>';
+    $('tBody').innerHTML = (day >= 0 ? '<button type="button" class="es-pill on sc-dx" data-dx="1" aria-label="' + esc(edLabel(c.M, day) + ': ' + t('daysSum')) + '">' + esc(edLabel(c.M, day)) + ' <span aria-hidden="true">✕</span></button>' : '') + h;
   }
 
   /* EVO im Königreich: Platz der Mitglieder in der Rangliste des Königreichs (nur Events mit Königreich-Platz), je Ausgabe */
@@ -2083,7 +2100,7 @@ var SC_CFG = (function () {
   function renderKc() {
     const c = C[S.metric], card = $('kCard'); card.hidden = !c.hasK;
     if (!c.hasK) return;
-    const key = D.season + ':' + S.metric; if (S.kKey !== key) { S.kKey = key; S.kEd = -1; S.kAll = false; }
+    const key = dayKey(); if (S.kKey !== key) { S.kKey = key; S.kEd = -1; S.kAll = false; }
     $('kHdT').textContent = t('kcT', { a: D.alliance }); $('kHdS').textContent = c.M.n + ' · ' + t('sea', { n: D.season });
     const eds = kcEds(c); let ed = S.kEd;
     if (ed < 0 || ed >= eds.length) { ed = eds.length - 1; for (let i = eds.length - 1; i >= 0; i--) if (eds[i].length) { ed = i; break; } }
@@ -2760,8 +2777,14 @@ var SC_CFG = (function () {
   async function copyText(txt) { try { await navigator.clipboard.writeText(txt); return true; } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) { ok = false; } ta.remove(); return ok; } }
 
   /* ---------- Ereignisse ---------- */
-  function setMetric(k) { S.metric = k; S.sort = k; S.dir = -1; S.topAll = false; renderEv(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); renderHist(); balanceCols(); }
-  function setSeason(n) { if (!ALL || n === S.sea || !(n === ALLSEA ? ALL.SE.length > 1 : ALL.SE.some((x) => x.n === n))) return; S.sea = n; S.topAll = false; S.tAll = false; selectSeason(); calc(); renderAll(); }
+  function setMetric(k) { S.metric = k; S.dSel = -1; S.kKey = ''; S.sort = k; S.dir = -1; S.topAll = false; renderEv(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); renderHist(); balanceCols(); }
+  /* Tag oder Ausgabe wählen (-1 = Summe): Säulen und die Liste darunter zeigen dasselbe */
+  function setDay(n) {
+    const c = C[S.metric];
+    if (c.hasK) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; } else { S.dKey = dayKey(); S.dSel = n; S.topAll = false; }
+    keepFocus($('dBody'), renderDetail); if (c.hasK) renderKc(); else renderTop();
+  }
+  function setSeason(n) { if (!ALL || n === S.sea || !(n === ALLSEA ? ALL.SE.length > 1 : ALL.SE.some((x) => x.n === n))) return; S.sea = n; S.dSel = -1; S.kKey = ''; S.topAll = false; S.tAll = false; selectSeason(); calc(); renderAll(); }
   const openFrom = (ev, sel) => { const b = ev.target.closest(sel); if (b && b.dataset.k) selectPlayer(b.dataset.k); return !!b; };
   function plotAt(ev) {
     const sv = ev.target.closest && ev.target.closest('.sc-sv'); if (!sv || !PL) return null;
@@ -2785,16 +2808,19 @@ var SC_CFG = (function () {
     $('seaSel').addEventListener('change', (ev) => setSeason(ev.target.value === 'all' ? ALLSEA : +ev.target.value));
     $('pBody').addEventListener('toggle', (ev) => { if (ev.target.classList && ev.target.classList.contains('sc-fold')) S.nonOpen = ev.target.open; }, true);
     $('hBody').addEventListener('click', (ev) => { const b = ev.target.closest('.sc-hr'); if (!b) return; const n = +b.dataset.n; if (n !== S.sea) { setSeason(n); $('bar').scrollIntoView({ block: 'start' }); } });
-    $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; renderTop(); return; } openFrom(ev, '.gw-row'); });
+    $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('[data-dx]')) { setDay(-1); const b = $('tBody').querySelector('button'); if (b) b.focus({ preventScroll: true }); return; } if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; renderTop(); return; } openFrom(ev, '.gw-row'); });
     $('cBody').addEventListener('click', (ev) => openFrom(ev, '.sc-ch'));
     $('kBody').addEventListener('click', (ev) => {
-      const e = ev.target.closest('button[data-e]'); if (e) { S.kEd = +e.dataset.e; renderKc(); const b = $('kBody').querySelector('[data-e="' + e.dataset.e + '"]'); if (b) b.focus(); return; }
+      const e = ev.target.closest('button[data-e]'); if (e) { setDay(+e.dataset.e); const b = $('kBody').querySelector('[data-e="' + e.dataset.e + '"]'); if (b) b.focus({ preventScroll: true }); return; }
       if (ev.target.closest('#kMore')) { S.kAll = !S.kAll; renderKc(); const m = $('kMore'); if (m) m.focus(); return; }
       openFrom(ev, '.gw-row');
     });
     $('pBody').addEventListener('click', (ev) => openFrom(ev, '.sc-chips button'));
     const dB = $('dBody'); dB.addEventListener('pointermove', plotTip); dB.addEventListener('pointerleave', () => { const tip = $('plotTip'), hi = $('plotHi'); if (tip) tip.hidden = true; if (hi) hi.setAttribute('visibility', 'hidden'); });
-    dB.addEventListener('click', (ev) => { const a = plotAt(ev); if (a) selectPlayer(PL.rows[a.i].p.key); });
+    dB.addEventListener('click', (ev) => {
+      const d = ev.target.closest('button[data-d]'); if (d) { const n = +d.dataset.d; setDay(n === daySel(C[S.metric]) ? -1 : n); return; }
+      if (ev.target.closest('[data-go]')) { const k = $(C[S.metric].hasK ? 'kCard' : 'tCard2'); k.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); k.tabIndex = -1; k.focus({ preventScroll: true }); return; }
+      const a = plotAt(ev); if (a) selectPlayer(PL.rows[a.i].p.key); });
     bindBar();
     $('langG').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-lang]'); if (!b || !I18N[b.dataset.lang]) return; LANG = b.dataset.lang; lsSet('crowth:lang', LANG); if (ALL) { renderAll(); } else renderStatic(); });
     $('howBtn').addEventListener('click', () => { const open = $('how').hidden; $('how').hidden = !open; $('howBtn').setAttribute('aria-expanded', String(open)); renderStatic(); });
