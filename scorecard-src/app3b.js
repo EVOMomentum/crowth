@@ -5,7 +5,7 @@
     if (S.pk && byKey(S.pk)) return S.pk;
     const c = C[S.metric]; return c && c.n ? c.rows[0].p.key : (ROSTER[0] ? ROSTER[0].key : '');
   }
-  const selOn = (k) => S.tab === 'pl' && (S.pm === 'compare' ? S.cmp.indexOf(k) >= 0 : k === curPk());
+  const selOn = (k) => (S.tab !== 'pl' ? k === S.hl : S.pm === 'compare' ? S.cmp.indexOf(k) >= 0 : k === curPk());   // S.hl = Mitglied, dessen Platz in der Spieler-Ansicht angetippt wurde
   const metricOf = (k) => MET.find((M) => M.k === k) || MET[0];
   const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
@@ -22,6 +22,7 @@
   }
   /* Hauptansicht: Allianz | Spieler */
   const VT = [['all', 'tabAll', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'], ['pl', 'tabPl', '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>']];
+  const calm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches);   // Bewegung reduzieren
   /* Tastatur: Wird eine Schaltergruppe neu aufgebaut, bleibt der Fokus auf dem gleichen Schalter (sonst springt er an den Seitenanfang) */
   function keepFocus(el, fn) {
     const a = document.activeElement, at = a && el.contains(a) ? Array.from(a.attributes).find((x) => /^data-/.test(x.name)) : null;
@@ -47,23 +48,26 @@
     if (best) vis.forEach((e, i) => { if (best.m & (1 << i)) R.appendChild(e); });
   }
   /* Goldene Pille unter dem gewählten Schalter: sitzt hinter den Schaltern und gleitet beim Wechsel zum neuen Platz (translate/width per CSS-Übergang),
-     dabei läuft kurz die Dehnen-und-Stauchen-Animation (scale). instant = ohne Übergang (erste Platzierung, Fenstergröße, Schrift geladen). */
-  function glideSync(host, onSel, instant) {
+     dabei läuft kurz die Dehnen-und-Stauchen-Animation (scale). instant = ohne Übergang (erste Platzierung, Fenstergröße, Schrift geladen).
+     key = Name der Gruppe: Die Karten werden bei jeder Auswahl neu aufgebaut, deshalb steht die letzte Lage in GL und die neue Pille startet von dort. */
+  const GL = {};
+  function glideSync(host, onSel, instant, key) {
     if (!host) return;
-    let g = host.querySelector(':scope > .glide');
-    if (!g) { g = document.createElement('span'); g.className = 'glide'; g.setAttribute('aria-hidden', 'true'); host.insertBefore(g, host.firstChild); host.classList.add('has-glide'); }
+    let g = host.querySelector(':scope > .glide'), was = g && g.dataset.x != null ? { x: +g.dataset.x, y: +g.dataset.y, w: +g.dataset.w, h: +g.dataset.h } : null;
+    if (!g) { g = document.createElement('span'); g.className = 'glide'; g.setAttribute('aria-hidden', 'true'); host.insertBefore(g, host.firstChild); host.classList.add('has-glide'); if (key && GL[key]) was = GL[key]; }
     const on = host.querySelector(onSel);
-    if (!on || !on.offsetWidth) { g.style.opacity = '0'; delete g.dataset.x; return; }
-    const hb = host.getBoundingClientRect(), b = on.getBoundingClientRect(), x = b.left - hb.left - host.clientLeft, y = b.top - hb.top - host.clientTop;
-    const first = g.dataset.x == null, moved = !first && (Math.abs(+g.dataset.x - x) > 0.5 || Math.abs(+g.dataset.w - b.width) > 0.5);
-    if (first || instant) g.classList.add('nt');
+    if (!on || !on.offsetWidth) { g.style.opacity = '0'; delete g.dataset.x; if (key) delete GL[key]; return; }
+    const hb = host.getBoundingClientRect(), b = on.getBoundingClientRect(), now = { x: b.left - hb.left - host.clientLeft, y: b.top - hb.top - host.clientTop, w: b.width, h: b.height };
+    const put = (o) => { [['--gx', o.x], ['--gy', o.y], ['--gw', o.w], ['--gh', o.h]].forEach((a) => g.style.setProperty(a[0], a[1].toFixed(2) + 'px')); };
+    const moved = was && !instant && ['x', 'y', 'w'].some((k) => Math.abs(was[k] - now[k]) > 0.5);
     g.style.opacity = '1'; g.style.borderRadius = getComputedStyle(on).borderRadius;
-    g.style.setProperty('--gx', x.toFixed(2) + 'px'); g.style.setProperty('--gy', y.toFixed(2) + 'px'); g.style.setProperty('--gw', b.width.toFixed(2) + 'px'); g.style.setProperty('--gh', b.height.toFixed(2) + 'px');
-    if (first || instant) { void g.offsetWidth; g.classList.remove('nt'); }
-    else if (moved) { g.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); }
-    g.dataset.x = x; g.dataset.w = b.width;
+    g.classList.add('nt'); put(moved ? was : now); void g.offsetWidth; g.classList.remove('nt');
+    if (moved) { put(now); g.classList.remove('go'); void g.offsetWidth; g.classList.add('go'); }
+    Object.assign(g.dataset, now); if (key) GL[key] = now;
   }
-  const glideAll = (instant) => { glideSync($('vt'), '.vt-b.on', instant); glideSync($('langG'), 'button[aria-pressed=true]', instant); };
+  /* Pillen und Säulen in den Karten; der Schlüssel enthält Season und Event, damit nichts zwischen zwei verschiedenen Events hin und her gleitet */
+  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#cBody .sc-cgs', '.es-pill.on', 'c' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#sBody .sc-hs', '.sc-hc.on', 'h' + S.metric]].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
+  const glideAll = (instant) => { glideSync($('vt'), '.vt-b.on', instant); glideSync($('langG'), 'button[aria-pressed=true]', instant); glideIn(instant); };
   function renderTab() {
     const vt = $('vt'); vt.setAttribute('aria-label', t('tabAria'));
     const have = vt.querySelectorAll('.vt-b');
@@ -76,16 +80,24 @@
   function setTab(v) {
     if (v !== 'all' && v !== 'pl') return;
     const was = S.tab; S.tab = v;
-    renderTab(); renderPlayer(); renderTop(); balanceCols();
+    renderTab(); renderDetail(); renderPlayer(); renderTop(); renderKc(); balanceCols(); glideIn();
     if (v !== was) { const el = $('vt'); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: 'auto' }); }
   }
+  /* Das Menü wächst aus der Pille heraus und zieht sich beim Schließen dorthin zurück: Ursprung der Bewegung (--ox) ist die Mitte der Pille, auch wenn das Menü auf schmalen Bildschirmen nach links rückt */
+  const evIsOpen = () => $('evBtn').getAttribute('aria-expanded') === 'true';
+  let evT = 0;
   function evOpen(open, focus) {
-    const m = $('evMenu'); m.hidden = !open; $('evBtn').setAttribute('aria-expanded', String(open));
+    const m = $('evMenu'), was = evIsOpen(); clearTimeout(evT); $('evBtn').setAttribute('aria-expanded', String(open)); m.classList.remove('in', 'out'); m.inert = !open;
+    if (open) m.hidden = false;
+    else if (!was || calm()) m.hidden = true;
+    else { m.classList.add('out'); evT = setTimeout(() => { m.hidden = true; m.classList.remove('out'); }, 150); }
     if (open) {
       m.style.left = '-1px'; m.style.maxWidth = '';
       const vw = document.documentElement.clientWidth, r = m.getBoundingClientRect();
       if (r.right > vw - 12) m.style.left = Math.min(-1, -1 - (r.right - (vw - 12))) + 'px';
       const r2 = m.getBoundingClientRect(); if (r2.left < 12) { m.style.maxWidth = Math.max(180, vw - 24) + 'px'; m.style.left = (12 - $('evBtn').parentElement.getBoundingClientRect().left) + 'px'; }
+      const pl = $('evBtn').parentElement.getBoundingClientRect(), r3 = m.getBoundingClientRect();
+      m.style.setProperty('--ox', Math.max(0, Math.min(r3.width, pl.left + pl.width / 2 - r3.left)).toFixed(1) + 'px'); m.classList.add('in');
       const o = m.querySelector('[aria-selected=true]') || m.firstElementChild; if (o) o.focus();
     }
     else if (focus) $('evBtn').focus();
@@ -94,7 +106,7 @@
     if (v === S.pm) return;
     S.pm = v;
     if (v === 'compare' && S.cmp.filter(byKey).length < 2) { const a = curPk(), o = C[S.metric].rows.map((x) => x.p.key).filter((k) => k !== a)[0]; S.cmp = [a, o].filter(Boolean); }
-    renderPl(); renderPlayer(); renderTop();
+    renderPl(); renderPlayer(); renderTop(); glideIn();
   }
 
   /* ---------- Spieler: Einzelkarte und Vergleich ---------- */
@@ -116,18 +128,20 @@
     const ps = keys.map((k, i) => ({ p: byKey(k), x: c.map.get(k), col: CMPC[i] }));
     const mx = Math.max.apply(null, [1].concat(ps.map((o) => (o.x ? o.x.v : 0))));
     h += '<h3 class="sc-h3 sc-evh">' + ic(M.k) + '<span>' + esc(t('m_' + M.k)) + '</span></h3><div class="sc-cr">' + ps.map((o) =>
-      '<div class="sc-crow"><i class="cmp-dot" style="background:' + o.col + '"></i><span class="who">' + av(o.p, 24) + '<b>' + esc(o.p.name) + '</b>' + goneB(o.p) + '</span><span class="v mono">' + (o.x ? fmtC(o.x.v) : '–') + '</span>' +
+      '<button type="button" class="sc-crow" data-ck="' + esc(o.p.key) + '"><i class="cmp-dot" style="background:' + o.col + '"></i><span class="who">' + av(o.p, 24) + '<b>' + esc(o.p.name) + '</b>' + goneB(o.p) + '</span><span class="v mono">' + (o.x ? fmtC(o.x.v) : '–') + '</span>' +
       '<span class="r">' + (o.x ? (o.x.r <= 3 ? '<i class="pw-medal">' + MEDAL[o.x.r - 1] + '</i> ' : '') + esc(t('rkA') + ': ' + t('rank', { r: o.x.r, n: c.n })) + (kShort(M, c, o.x) ? ' · <b class="sc-kb">' + esc(t('rkK') + ': ' + (kInfo(M, c, o.x).out ? t('rkOut') : t('rkKv', { r: kInfo(M, c, o.x).r }))) + '</b>' : '') + (o.x.l ? ' · ' + dl(o.x.v, o.x.l) : '') : esc(t(c.zero ? 'dlgNoYet' : (isRk(M) ? 'dlgNoT' : 'dlgNo')))) + '</span>' +
-      '<span class="b" aria-hidden="true"><i style="width:' + (o.x ? Math.max(1.5, o.x.v / mx * 100).toFixed(1) : 0) + '%;background:' + o.col + '"></i></span></div>').join('') + '</div>';
+      '<span class="b" aria-hidden="true"><i style="width:' + (o.x ? Math.max(1.5, o.x.v / mx * 100).toFixed(1) : 0) + '%;background:' + o.col + '"></i></span></button>').join('') + '</div>';
     if (M.nd && ps.some((o) => o.x && o.x.d)) {
       const dm = Math.max.apply(null, [1].concat(ps.map((o) => (o.x && o.x.d ? Math.max.apply(null, o.x.d) : 0))));
-      h += '<h4 class="sc-h3">' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '</h4><div class="sc-cd" style="grid-template-columns:repeat(' + M.nd + ',minmax(0,1fr))" role="img" aria-label="' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays') + ': ' + ps.map((o) => o.p.name + ' ' + (o.x && o.x.d ? o.x.d.map((v, i) => edLabel(M, i) + ' ' + fmtC(v)).join(', ') : '–')).join('; ')) + '">' +
-        Array.from({ length: M.nd }, (_, i) => '<span class="g"><span class="bs">' + ps.map((o) => { const v = o.x && o.x.d ? o.x.d[i] : 0; return '<i style="height:' + (v > 0 ? Math.max(2, v / dm * 100).toFixed(1) : 0) + '%;background:' + o.col + '" title="' + esc(o.p.name + ': ' + (v ? fmtC(v) : '–')) + '"></i>'; }).join('') + '</span><span class="pw-dn">' + esc(edLabel(M, i)) + '</span></span>').join('') + '</div>';
+      h += '<h4 class="sc-h3">' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '</h4><div class="sc-cd" style="grid-template-columns:repeat(' + M.nd + ',minmax(0,1fr))" role="group" aria-label="' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '">' +
+        Array.from({ length: M.nd }, (_, i) => { const dv = (o) => (o.x && o.x.d ? o.x.d[i] : 0), [B0, B1] = dayBtn(M, i, ps.map((o) => o.p.name + ' ' + (dv(o) ? fmtC(dv(o)) : '–')).join(', '));
+          return B0 + '<span class="bs" aria-hidden="true">' + ps.map((o) => '<i style="height:' + (dv(o) > 0 ? Math.max(2, dv(o) / dm * 100).toFixed(1) : 0) + '%;background:' + o.col + '"></i>').join('') + '</span><span class="pw-dn">' + esc(edLabel(M, i)) + '</span>' + B1; }).join('') + '</div>' +
+        (S.pd >= 0 && S.pd < M.nd && !dayOpen(M, S.pd) ? '<p class="sc-pdl"><b>' + esc(edLabel(M, S.pd)) + '</b>' + ps.map((o) => ({ o: o, v: o.x && o.x.d ? o.x.d[S.pd] : 0 })).sort((a, b) => b.v - a.v).map((q) => '<span><i class="cmp-dot" style="background:' + q.o.col + '"></i> ' + esc(q.o.p.name) + ' ' + (q.v ? fmtC(q.v) : '–') + '</span>').join('') + '</p>' : '') + '<p class="sc-cap">' + esc(t('cdCap')) + '</p>';
     }
     h += '<h4 class="sc-h3">' + esc(t('sEvents')) + '</h4><div class="sc-tw"><table class="sc-t sc-ct"><thead><tr><th scope="col">' + esc(t('cmpEvT')) + '</th>' +
       ps.map((o) => '<th scope="col"><span class="dn"><i class="cmp-dot" style="background:' + o.col + '"></i>' + esc(o.p.name) + goneB(o.p) + '</span></th>').join('') + '</tr></thead><tbody>' +
       MET.map((m) => { const cc = C[m.k], vs = ps.map((o) => cc.map.get(o.p.key)), best = Math.max.apply(null, vs.map((x) => (x ? x.v : -1))), many = vs.filter(Boolean).length > 1;
-        return '<tr' + (m.k === S.metric ? ' class="cur"' : '') + '><td><span class="lb">' + ic(m.k) + '<span>' + esc(t('m_' + m.k)) + '</span></span></td>' +
+        return '<tr' + (m.k === S.metric ? ' class="cur"' : '') + '><td><button type="button" class="lb" data-m="' + m.k + '" aria-pressed="' + (m.k === S.metric) + '">' + ic(m.k) + '<span>' + esc(t('m_' + m.k)) + '</span></button></td>' +
           vs.map((x) => (x ? '<td class="mono' + (many && x.v === best ? ' best' : '') + '">' + fmtC(x.v) + '<small>' + esc(t('rkAs', { r: x.r })) + '</small>' + (kShort(m, cc, x) ? '<small class="sc-kb">' + esc(kShort(m, cc, x)) + '</small>' : '') + '</td>' : '<td class="na">–</td>')).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
     return h;
   }
@@ -137,6 +151,17 @@
     $('sHdT').textContent = t(cmp ? 'cmpT' : 'sPlayer'); $('sHdS').textContent = t('m_' + S.metric) + (D.all ? ' · ' + t('seaAll') : D.season ? ' · ' + t('sea', { n: D.season }) + (evDays(metricOf(S.metric)) ? ' · ' + evDays(metricOf(S.metric)) : '') : '');
     $('sBody').innerHTML = (cmp && S.full && S.tab === 'pl' ? '<p class="sc-note" role="status">' + esc(t('cmpMax')) + '</p>' : '') + (!ROSTER.length ? '<p class="gw-msg">' + esc(t('tbNone')) + '</p>' : cmp ? compareHtml() : singleHtml());
     S.full = false;
+  }
+  /* Tipp auf den Platz: in die Allianz-Ansicht, zur Liste mit diesem Mitglied (gold). a = Platz in der Allianz, k = Platz im Königreich */
+  function rankGo(w) {
+    const k = curPk(), c = C[S.metric], x = c.map.get(k); if (!x) return;
+    resetSel(); S.hl = k;
+    if (w === 'k') { S.kKey = dayKey(); S.kEd = c.M.ed && x.kb ? x.ki : -1; S.kAll = true; }
+    else if (c.hasK) S.grp = groupAt(c, x.v);
+    else S.topAll = c.rows.indexOf(x) >= 10;
+    setTab('all');
+    const host = $(w === 'k' ? 'kBody' : c.hasK ? 'dBody' : 'tBody'), row = host.querySelector('[data-k].on');
+    if (row) go(row, 'center'); else go($(w === 'k' ? 'kCard' : 'dCard'));
   }
   function toCard() {
     const el = $('sCard'), r = el.getBoundingClientRect();
@@ -149,6 +174,7 @@
   }
   function selectPlayer(k) {
     if (!byKey(k)) return;
+    S.hl = '';
     if (S.tab === 'all') {            /* aus der Allianz-Ansicht: zum Spieler springen */
       if (S.pm === 'compare') { if (S.cmp.indexOf(k) < 0) { if (S.cmp.length < 5) S.cmp.push(k); else S.full = true; } }
       else S.pk = k;
@@ -181,7 +207,7 @@
   }
 
   function bindBar() {
-    $('evBtn').addEventListener('click', () => evOpen($('evMenu').hidden, false));
+    $('evBtn').addEventListener('click', () => evOpen(!evIsOpen(), false));
     $('evBtn').addEventListener('keydown', (ev) => { if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); evOpen(true); } });
     $('evMenu').addEventListener('click', (ev) => { const o = ev.target.closest('li[data-m]'); if (!o) return; evOpen(false, true); if (o.dataset.m !== S.metric) setMetric(o.dataset.m); });
     $('evMenu').addEventListener('keydown', (ev) => {
@@ -194,13 +220,17 @@
       else if (ev.key === 'Escape') { ev.preventDefault(); evOpen(false, true); }
       else if (ev.key === 'Tab') evOpen(false, false);
     });
-    document.addEventListener('click', (ev) => { if (!$('evMenu').hidden && !ev.target.closest('.ev-ps')) evOpen(false, false); });
-    $('vt').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-t]'); if (b) setTab(b.dataset.t); });
+    document.addEventListener('click', (ev) => { if (evIsOpen() && !ev.target.closest('.ev-ps')) evOpen(false, false); });
+    $('vt').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-t]'); if (b) { S.hl = ''; setTab(b.dataset.t); } });
     $('plSeg').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-p]'); if (b) setMode(b.dataset.p); });
     $('sBody').addEventListener('click', (ev) => {
       if (ev.target.closest('#sChg') || ev.target.closest('#cAdd')) { openPicker(); return; }
       const x = ev.target.closest('.sc-cx'); if (x) { toggleCmp(x.dataset.k); return; }
-      const e = ev.target.closest('.sc-pe'); if (e && e.dataset.m !== S.metric) setMetric(e.dataset.m);
+      const sB = $('sBody'), rk = ev.target.closest('[data-rk]'); if (rk) { rankGo(rk.dataset.rk); return; }
+      const pd = ev.target.closest('[data-pd]'); if (pd) { S.pd = S.pd === +pd.dataset.pd ? -1 : +pd.dataset.pd; keepFocus(sB, renderPlayer); glideIn(); return; }
+      const hs = ev.target.closest('[data-hs]'); if (hs) { const n = +hs.dataset.hs; S.pk = curPk(); keepFocus(sB, () => setSeason(n === S.sea ? ALLSEA : n)); return; }
+      const ck = ev.target.closest('[data-ck]'); if (ck) { S.pk = ck.dataset.ck; setMode('single'); toCard(); return; }
+      const e = ev.target.closest('button[data-m]'); if (e) { if (e.dataset.m !== S.metric) keepFocus(sB, () => setMetric(e.dataset.m)); toCard(); }
     });
     $('gdQ').addEventListener('input', renderPicker);
     $('gdB').addEventListener('click', (ev) => {

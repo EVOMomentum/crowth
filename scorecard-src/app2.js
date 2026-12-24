@@ -157,7 +157,9 @@
   }
 
   /* ---------- Rechnen: alles je Season und für „Alle Seasons“ (immer mit den Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', sea: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, err: '', warn: [], base: null, lastTry: 0 };
+  const S = { data: null, mode: 'loading', sea: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, grp: -1, mark: '', cg: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
+  /* Auswahl innerhalb einer Ansicht zurücksetzen (neue Season, neues Event, neue Daten): Tag, Gruppe, Markierung, aufgeklappte Listen */
+  const resetSel = () => { S.dSel = -1; S.kKey = ''; S.kAll = false; S.topAll = false; S.tAll = false; S.grp = -1; S.mark = ''; S.cg = ''; S.kInf = false; S.pd = -1; S.hl = ''; };
   let ALL = null, D = null, C = null, CS = {}, ROSTER = [];
   const hasPts = (p) => MET.some((M) => p.m[M.k] && p.m[M.k].t > 0);
   const rosterOf = (P) => P.filter((p) => p.ps !== 'later' || hasPts(p));   // alle, auch die Ausgetretenen; „Joined later“ nur mit Punkten
@@ -165,12 +167,12 @@
     const R = rosterOf(P), out = {}, PR = prev ? rosterOf(prev.P) : [];
     MET.forEach((M) => {
       const rows = [], lv = [], part = M.eds && ((ev && ev[M.k]) || []).length < M.eds;   // Season mit weniger Ausgaben als eine volle: kein Vergleich mit dem Zyklus davor (Äpfel mit Birnen)
-      let lastSum = 0, lastN = 0, neu = 0, gone = 0;
+      let lastSum = 0, lastN = 0, gone = [];   // gone = im Zyklus davor mit Punkten, jetzt ohne
       R.forEach((p) => {
         const m = p.m[M.k]; if (!m) return;
         const tt = m.t > 0 ? m.t : 0, ll = !part && m.l > 0 ? m.l : 0;
         if (ll) { lastSum += ll; lastN++; lv.push(ll); }
-        if (tt) { rows.push({ p: p, v: tt, l: ll || null, d: m.d, kr: m.kr || null }); if (!ll) neu++; } else if (ll) gone++;
+        if (tt) { rows.push({ p: p, v: tt, l: ll || null, d: m.d, kr: m.kr || null }); } else if (ll) gone.push({ p: p, l: ll });
       });
       // Summe, Median und Schnitt „davor“ aus der Vorseason in der Datei (wenn sie Werte hat und vollständig ist), sonst aus den Zyklus-davor-Werten der Spieler
       const full = !M.eds || ((prev && prev.ev && prev.ev[M.k]) || []).length >= M.eds;
@@ -178,7 +180,7 @@
       if (before.length) {
         const have = new Set(rows.map((x) => x.p.key));
         lv.length = 0; before.forEach((p) => lv.push(p.m[M.k].t)); lastSum = sum(lv); lastN = lv.length;
-        gone = before.filter((p) => !have.has(p.key)).length;
+        gone = before.filter((p) => !have.has(p.key)).map((p) => ({ p: p, l: p.m[M.k].t }));
       }
       rows.sort((a, b) => b.v - a.v || cmpS(a.p.name, b.p.name));
       rows.forEach((x) => { x.kb = 0; x.ki = -1; if (x.kr) x.kr.forEach((v, i) => { if (v > 0 && (!x.kb || v < x.kb)) { x.kb = v; x.ki = i; } }); });   // bester Platz im Königreich und in welcher Ausgabe
@@ -186,7 +188,7 @@
       const asc = rows.map((x) => x.v).reverse(), total = sum(asc), n = asc.length;
       lv.sort((a, b) => a - b);
       const km = kg && kg[M.k] && kg[M.k].some((v) => v > 0) ? kg[M.k] : null;   // Median der Top 100 des Königreichs je Ausgabe
-      const c = { M: M, km: km, hasK: rows.some((x) => x.kb > 0), part: !!part, got: ev && ev[M.k] ? ev[M.k].length : 0, rows: rows, n: n, sum: total, lastSum: lastSum, lastN: lastN, neu: neu, gone: gone, map: new Map(rows.map((x) => [x.p.key, x])),
+      const c = { M: M, km: km, hasK: rows.some((x) => x.kb > 0), part: !!part, got: ev && ev[M.k] ? ev[M.k].length : 0, rows: rows, n: n, sum: total, lastSum: lastSum, lastN: lastN, gone: gone, map: new Map(rows.map((x) => [x.p.key, x])),
         zero: !P.some((p) => p.m[M.k] && p.m[M.k].t > 0),   // in der ganzen Season hat niemand Punkte (noch nicht gespielt oder nicht im Export)
         delta: lastSum > 0 && n ? (total - lastSum) / lastSum : null, lmed: lv.length ? pctl(lv, 0.5) : null, lavg: lastN ? lastSum / lastN : null };
       if (n) { c.med = pctl(asc, 0.5); c.q1 = pctl(asc, 0.25); c.q3 = pctl(asc, 0.75); c.p5 = pctl(asc, 0.05); c.p95 = pctl(asc, 0.95); c.avg = total / n; c.top = sum(rows.slice(0, 10).map((x) => x.v)) / total; c.best = rows[0]; }
