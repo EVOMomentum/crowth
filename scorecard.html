@@ -664,6 +664,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 @media print{.ev-c,.ev-menu{display:none}}
 #sBody .phero,#sBody .sc-cchips{margin-bottom:12px}
 main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand hinaus */
+.sc-pe:active{scale:.98 .94}
 /* das offene Menü liegt über den Karten darunter */
 #dCard,#sCard{z-index:2}
 .vt + .bar[hidden] + .sc-grid{margin-top:16px}
@@ -857,16 +858,18 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
   transition:translate .4s cubic-bezier(.3,1.3,.45,1),width .4s cubic-bezier(.3,1.3,.45,1),height .25s ease,opacity .2s}
 .glide.nt{transition:none}
 .glide.go{animation:glidesq .42s cubic-bezier(.3,.9,.4,1)}
+.sc-pev>.glide.go{animation-name:glidewd}   /* breite Kacheln: weniger strecken */
+@keyframes glidewd{0%{scale:1 1}26%{scale:1.015 .84}60%{scale:.995 1.06}100%{scale:1 1}}
 @keyframes glidesq{0%{scale:1 1}26%{scale:1.14 .88}60%{scale:.97 1.05}100%{scale:1 1}}
 .has-glide .vt-b.on{background:transparent;border-color:transparent}
 /* Pillen, Säulen und Seasons in den Karten: gleiche gleitende Pille */
-.has-glide>.es-pill,.has-glide>.sc-hc{background:transparent}
-.has-glide>.es-pill.on,.has-glide>.sc-hc.on,.has-glide>.pw-d.on,.has-glide>.pw-d.on:hover{background:transparent;border-color:transparent}
+.has-glide>.es-pill,.has-glide>.sc-hc,.has-glide>.sc-pe{background:transparent}
+.has-glide>.es-pill.on,.has-glide>.sc-hc.on,.has-glide>.sc-pe.on,.has-glide>.pw-d.on,.has-glide>.pw-d.on:hover{background:transparent;border-color:transparent}
 .has-glide.lang button[aria-pressed=true]{background:transparent;box-shadow:none}
-.vt-b,.es-pill,.lang button{transition:scale .34s cubic-bezier(.3,1.7,.5,1),border-color .15s,background-color .15s}
-.vt-b:active,.es-pill:active,.lang button:active{scale:.93 .88;transition-duration:.08s,.15s,.15s}
-@media (prefers-reduced-motion:reduce){.glide,.glide.go{transition:none;animation:none}.vt-b,.es-pill,.lang button{transition:none}.vt-b:active,.es-pill:active,.lang button:active{scale:1}}
-@media print{.glide{display:none}.has-glide>.es-pill.on,.has-glide>.sc-hc.on,.has-glide>.pw-d.on{background:var(--sel);border-color:var(--sel-line);-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.vt-b,.es-pill,.lang button,button.sc-hc,.sc-pe{transition:scale .34s cubic-bezier(.3,1.7,.5,1),border-color .15s,background-color .15s}
+.vt-b:active,.es-pill:active,.lang button:active,button.sc-hc:active{scale:.93 .88;transition-duration:.08s,.15s,.15s}
+@media (prefers-reduced-motion:reduce){.glide,.glide.go{transition:none;animation:none}.vt-b,.es-pill,.lang button,button.sc-hc,.sc-pe{transition:none}.vt-b:active,.es-pill:active,.lang button:active,button.sc-hc:active,.sc-pe:active{scale:1}}
+@media print{.glide{display:none}.has-glide>.es-pill.on,.has-glide>.sc-hc.on,.has-glide>.sc-pe.on,.has-glide>.pw-d.on{background:var(--sel);border-color:var(--sel-line);-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .sc-rk.one{grid-template-columns:minmax(0,1fr)}
 
 /* Name und Marke „ausgetreten“ in Listen: nur der Name kürzt sich */
@@ -2341,7 +2344,7 @@ var SC_CFG = (function () {
     Object.assign(g.dataset, now); if (key) GL[key] = now;
   }
   /* Pillen und Säulen in den Karten; der Schlüssel enthält Season und Event, damit nichts zwischen zwei verschiedenen Events hin und her gleitet */
-  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#cBody .sc-cgs', '.es-pill.on', 'c' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#dBody .sc-hs', '.sc-hc.on', 'sd'], ['#sBody .sc-hs', '.sc-hc.on', 'sp']].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
+  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#cBody .sc-cgs', '.es-pill.on', 'c' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#dBody .sc-hs', '.sc-hc.on', 'sd'], ['#sBody .sc-hs', '.sc-hc.on', 'sp'], ['#sBody .sc-pev', '.sc-pe.on', 'ev']].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
   const glideAll = (instant) => { glideSync($('vt'), '.vt-b.on', instant); glideSync($('langG'), 'button[aria-pressed=true]', instant); glideIn(instant); };
   function renderTab() {
     const vt = $('vt'); vt.setAttribute('aria-label', t('tabAria'));
@@ -2894,6 +2897,7 @@ var SC_CFG = (function () {
 
   /* ---------- Ereignisse ---------- */
   function setMetric(k) {
+    if (S.tab === 'pl') S.pk = curPk();   // das gezeigte Mitglied bleibt, auch wenn es nicht selbst gewählt war (sonst käme der Beste des neuen Events)
     S.metric = k; resetSel(); S.sort = k; S.dir = -1;
     const n = seaFor(k); if (n !== S.sea) { S.sea = n; selectSeason(); calc(); renderAll(); $('srLive').textContent = t('m_' + k) + ', ' + seaT(); return; }   // das Event hat in der gezeigten Season keine Punkte
     renderEv(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); balanceCols(); glideIn();

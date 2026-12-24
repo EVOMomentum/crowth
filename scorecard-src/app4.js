@@ -359,6 +359,7 @@
 
   /* ---------- Ereignisse ---------- */
   function setMetric(k) {
+    if (S.tab === 'pl') S.pk = curPk();   // das gezeigte Mitglied bleibt, auch wenn es nicht selbst gewählt war (sonst käme der Beste des neuen Events)
     S.metric = k; resetSel(); S.sort = k; S.dir = -1;
     const n = seaFor(k); if (n !== S.sea) { S.sea = n; selectSeason(); calc(); renderAll(); $('srLive').textContent = t('m_' + k) + ', ' + seaT(); return; }   // das Event hat in der gezeigten Season keine Punkte
     renderEv(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); balanceCols(); glideIn();
