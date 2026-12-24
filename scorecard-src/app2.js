@@ -157,7 +157,7 @@
   }
 
   /* ---------- Rechnen: alles je Season und für „Alle Seasons“ (immer mit den Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', sea: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, err: '', warn: [], base: null, lastTry: 0 };
+  const S = { data: null, mode: 'loading', sea: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, err: '', warn: [], base: null, lastTry: 0 };
   let ALL = null, D = null, C = null, CS = {}, ROSTER = [];
   const hasPts = (p) => MET.some((M) => p.m[M.k] && p.m[M.k].t > 0);
   const rosterOf = (P) => P.filter((p) => p.ps !== 'later' || hasPts(p));   // alle, auch die Ausgetretenen; „Joined later“ nur mit Punkten

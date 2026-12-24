@@ -64,12 +64,21 @@
   /* Median der Top 100 im Königreich: eine Zahl oder die Spanne über die Ausgaben (je Ausgabe nicht mit der Summe der Allianz-Mitglieder vergleichbar) */
   const kmVals = (c) => (c.km ? c.km.filter((v) => v > 0) : []);
   const kmText = (c, sp) => { const a = kmVals(c), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? fmtC(lo) : fmtC(lo) + (sp ? ' – ' : '–') + fmtC(hi); };
+  /* Säulen je Tag oder Ausgabe. Gibt es mindestens zwei mit Punkten, sind sie Schalter: Antippen zeigt die Liste darunter (Top 10 bzw. „EVO im Königreich“)
+     für diesen Tag, noch einmal antippen wieder die Summe. Gold heißt wie überall: ausgewählt. */
+  const dayKey = () => D.season + ':' + S.metric;
+  const daySel = (c) => (D.all || !c.days ? -1 : c.hasK ? (S.kKey === dayKey() ? S.kEd : -1) : S.dKey === dayKey() ? S.dSel : -1);
   function daysHtml(c) {
     const E = c.M.ed ? 'E' : '', lb = (i) => edLabel(c.M, i);
     const mx = Math.max.apply(null, c.days.map((d) => d.sum)); if (!(mx > 0)) return '';
-    const cmp = c.days.filter((d) => d.sum > 0).length > 1, best = cmp ? c.days.findIndex((d) => d.sum === mx) : -1;
-    return '<div class="pw-days all sc-days' + (c.days.length < 3 ? ' few' : '') + '" style="grid-template-columns:repeat(' + c.days.length + ',minmax(0,1fr))" role="img" aria-label="' + esc(t('daysAlt' + E) + ': ' + c.days.map((d, i) => lb(i) + ' ' + fmtC(d.sum)).join(', ')) + '">' +
-      c.days.map((d, i) => { const open = E && !(D.ev && D.ev[c.M.k] && D.ev[c.M.k][i]);   /* Ausgabe noch nicht erfasst: kein „0“ */ return '<span class="pw-d' + (i === best ? ' on' : '') + '"><span class="pw-dv">' + (open ? '–' : fmtC(d.sum)) + '</span><span class="pw-col"><i class="pw-bar" style="height:' + (open ? 0 : Math.max(2, d.sum / mx * 100)).toFixed(1) + '%"></i></span><span class="pw-dn">' + esc(lb(i)) + '</span>' + (E ? '' : '<span class="pw-dd">' + esc(t('active', { n: d.n })) + '</span>') + '</span>'; }).join('') + '</div>' + (cmp ? '<p class="sc-cap">' + esc(t('daysCap' + E)) + '</p>' : '');
+    const tap = c.days.filter((d) => d.sum > 0).length > 1, sel = tap ? daySel(c) : -1, ln = c.hasK ? t('kcT', { a: D.alliance }) : t('topT');
+    const act = (d) => (E ? '' : t('active', { n: d.n }));
+    return '<div class="pw-days all sc-days' + (c.days.length < 3 ? ' few' : '') + '" style="grid-template-columns:repeat(' + c.days.length + ',minmax(0,1fr))" ' + (tap ? 'role="group" aria-label="' + esc(t('daysT' + E)) + '"' : 'role="img" aria-label="' + esc(t('daysAlt' + E) + ': ' + c.days.map((d, i) => lb(i) + ' ' + fmtC(d.sum)).join(', ')) + '"') + '>' +
+      c.days.map((d, i) => {
+        const open = E && !(D.ev && D.ev[c.M.k] && D.ev[c.M.k][i]), b = tap && d.sum > 0;   /* open = Ausgabe noch nicht erfasst: kein „0“ */
+        return (b ? '<button type="button" class="pw-d' + (i === sel ? ' on' : '') + '" data-d="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="' + esc([lb(i), fmtC(d.sum), act(d)].filter(Boolean).join(', ')) + '">' : '<span class="pw-d">') +
+          '<span class="pw-dv">' + (open ? '–' : fmtC(d.sum)) + '</span><span class="pw-col"><i class="pw-bar" style="height:' + (open ? 0 : Math.max(2, d.sum / mx * 100)).toFixed(1) + '%"></i></span><span class="pw-dn">' + esc(lb(i)) + '</span>' + (E ? '' : '<span class="pw-dd">' + esc(act(d)) + '</span>') + (b ? '</button>' : '</span>');
+      }).join('') + '</div>' + (tap ? '<p class="sc-cap">' + esc(t('daysCap' + E, { l: ln })) + '</p>' + (sel >= 0 ? '<button type="button" class="es-pill sc-go" data-go="1">' + esc(t('daysGo', { l: ln, d: lb(sel) })) + ' ↓</button>' : '') : '');
   }
 
   /* Alle Seasons: Summe der Allianz je Season (statt je Tag / Ausgabe) */
@@ -126,15 +135,17 @@
   }
 
   function renderTop() {
-    const c = C[S.metric]; $('tHdS').textContent = c.M.n;
+    const c = C[S.metric], day = c.hasK ? -1 : daySel(c); $('tHdS').textContent = c.M.n + (day >= 0 ? ' · ' + edLabel(c.M, day) : '');
     $('tCard2').hidden = c.hasK;   // Events mit Königreich-Platz: „EVO im Königreich“ steht an dieser Stelle (sonst zweimal fast dieselbe Liste)
     if (!c.n || c.hasK) { $('tBody').innerHTML = ''; return; }
-    const list = S.topAll ? c.rows : c.rows.slice(0, 10), mx = c.rows[0].v, hasL = c.rows.some((x) => x.l);
+    let rows = c.rows;
+    if (day >= 0) { rows = c.rows.filter((x) => x.d && x.d[day] > 0).map((x) => ({ p: x.p, v: x.d[day], l: null })).sort((a, b) => b.v - a.v || cmpS(a.p.name, b.p.name)); rows.forEach((x, i) => { x.r = i && rows[i - 1].v === x.v ? rows[i - 1].r : i + 1; }); }   /* ein Tag: eigene Reihenfolge, ohne Vergleich zum Zyklus davor */
+    const list = S.topAll ? rows : rows.slice(0, 10), mx = rows.length ? rows[0].v : 1, hasL = rows.some((x) => x.l);
     let h = list.map((x) => '<button type="button" class="gw-row' + (selOn(x.p.key) ? ' on' : '') + '" data-k="' + esc(x.p.key) + '"' + (S.tab === 'pl' ? ' aria-pressed="' + selOn(x.p.key) + '"' : '') + '><span class="gw-rk mono">' + (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i>' : x.r) + '</span>' + av(x.p, 28) +
       '<span class="gw-rn">' + nmB(x.p) + '</span><span class="gw-rv mono">' + fmtC(x.v) + '</span>' + (dl(x.v, x.l) || (hasL ? '<span class="sc-dl"></span>' : '')) +
       '<i class="gw-bar" style="width:calc((100% - 92px)*' + (x.v / mx).toFixed(4) + ')"></i></button>').join('');
-    if (c.rows.length > 10) h += '<button type="button" class="gw-more" id="topMore" aria-expanded="' + S.topAll + '"><span>' + esc(S.topAll ? t('topLess') : t('topAll', { n: c.rows.length })) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>';
-    $('tBody').innerHTML = h;
+    if (rows.length > 10) h += '<button type="button" class="gw-more" id="topMore" aria-expanded="' + S.topAll + '"><span>' + esc(S.topAll ? t('topLess') : t('topAll', { n: rows.length })) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>';
+    $('tBody').innerHTML = (day >= 0 ? '<button type="button" class="es-pill on sc-dx" data-dx="1" aria-label="' + esc(edLabel(c.M, day) + ': ' + t('daysSum')) + '">' + esc(edLabel(c.M, day)) + ' <span aria-hidden="true">✕</span></button>' : '') + h;
   }
 
   /* EVO im Königreich: Platz der Mitglieder in der Rangliste des Königreichs (nur Events mit Königreich-Platz), je Ausgabe */
@@ -148,7 +159,7 @@
   function renderKc() {
     const c = C[S.metric], card = $('kCard'); card.hidden = !c.hasK;
     if (!c.hasK) return;
-    const key = D.season + ':' + S.metric; if (S.kKey !== key) { S.kKey = key; S.kEd = -1; S.kAll = false; }
+    const key = dayKey(); if (S.kKey !== key) { S.kKey = key; S.kEd = -1; S.kAll = false; }
     $('kHdT').textContent = t('kcT', { a: D.alliance }); $('kHdS').textContent = c.M.n + ' · ' + t('sea', { n: D.season });
     const eds = kcEds(c); let ed = S.kEd;
     if (ed < 0 || ed >= eds.length) { ed = eds.length - 1; for (let i = eds.length - 1; i >= 0; i--) if (eds[i].length) { ed = i; break; } }

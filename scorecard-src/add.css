@@ -20,8 +20,14 @@
 .sc-stats dd{margin:0;font:600 17px/1.25 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .sc-stats dd small{display:block;margin-top:1px;font:500 11.5px/1.3 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sc-days{margin-top:6px}
-.sc-days .pw-d{cursor:default}
+.sc-days span.pw-d{cursor:default}
+.sc-days button.pw-d{-webkit-tap-highlight-color:transparent}
 .sc-days .pw-d.on{border-color:#a3843f}
+.sc-days button.pw-d:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
+.sc-go{display:inline-flex;align-items:center;min-height:36px;margin:8px 0 2px;white-space:normal;text-align:left}
+.sc-dx{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin:0 0 6px}
+#tCard2:focus,#kCard:focus{outline:0}
+#tCard2,#kCard{scroll-margin-top:10px}
 .sc-cap{margin:6px 2px 0;font-size:11.5px;line-height:1.4}
 .sc-plot{position:relative;margin-top:6px}
 .sc-sv{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y;cursor:pointer}

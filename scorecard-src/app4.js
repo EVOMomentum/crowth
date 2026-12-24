@@ -355,8 +355,14 @@
   async function copyText(txt) { try { await navigator.clipboard.writeText(txt); return true; } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) { ok = false; } ta.remove(); return ok; } }
 
   /* ---------- Ereignisse ---------- */
-  function setMetric(k) { S.metric = k; S.sort = k; S.dir = -1; S.topAll = false; renderEv(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); renderHist(); balanceCols(); }
-  function setSeason(n) { if (!ALL || n === S.sea || !(n === ALLSEA ? ALL.SE.length > 1 : ALL.SE.some((x) => x.n === n))) return; S.sea = n; S.topAll = false; S.tAll = false; selectSeason(); calc(); renderAll(); }
+  function setMetric(k) { S.metric = k; S.dSel = -1; S.kKey = ''; S.sort = k; S.dir = -1; S.topAll = false; renderEv(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); renderHist(); balanceCols(); }
+  /* Tag oder Ausgabe wählen (-1 = Summe): Säulen und die Liste darunter zeigen dasselbe */
+  function setDay(n) {
+    const c = C[S.metric];
+    if (c.hasK) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; } else { S.dKey = dayKey(); S.dSel = n; S.topAll = false; }
+    keepFocus($('dBody'), renderDetail); if (c.hasK) renderKc(); else renderTop();
+  }
+  function setSeason(n) { if (!ALL || n === S.sea || !(n === ALLSEA ? ALL.SE.length > 1 : ALL.SE.some((x) => x.n === n))) return; S.sea = n; S.dSel = -1; S.kKey = ''; S.topAll = false; S.tAll = false; selectSeason(); calc(); renderAll(); }
   const openFrom = (ev, sel) => { const b = ev.target.closest(sel); if (b && b.dataset.k) selectPlayer(b.dataset.k); return !!b; };
   function plotAt(ev) {
     const sv = ev.target.closest && ev.target.closest('.sc-sv'); if (!sv || !PL) return null;
@@ -380,16 +386,19 @@
     $('seaSel').addEventListener('change', (ev) => setSeason(ev.target.value === 'all' ? ALLSEA : +ev.target.value));
     $('pBody').addEventListener('toggle', (ev) => { if (ev.target.classList && ev.target.classList.contains('sc-fold')) S.nonOpen = ev.target.open; }, true);
     $('hBody').addEventListener('click', (ev) => { const b = ev.target.closest('.sc-hr'); if (!b) return; const n = +b.dataset.n; if (n !== S.sea) { setSeason(n); $('bar').scrollIntoView({ block: 'start' }); } });
-    $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; renderTop(); return; } openFrom(ev, '.gw-row'); });
+    $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('[data-dx]')) { setDay(-1); const b = $('tBody').querySelector('button'); if (b) b.focus({ preventScroll: true }); return; } if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; renderTop(); return; } openFrom(ev, '.gw-row'); });
     $('cBody').addEventListener('click', (ev) => openFrom(ev, '.sc-ch'));
     $('kBody').addEventListener('click', (ev) => {
-      const e = ev.target.closest('button[data-e]'); if (e) { S.kEd = +e.dataset.e; renderKc(); const b = $('kBody').querySelector('[data-e="' + e.dataset.e + '"]'); if (b) b.focus(); return; }
+      const e = ev.target.closest('button[data-e]'); if (e) { setDay(+e.dataset.e); const b = $('kBody').querySelector('[data-e="' + e.dataset.e + '"]'); if (b) b.focus({ preventScroll: true }); return; }
       if (ev.target.closest('#kMore')) { S.kAll = !S.kAll; renderKc(); const m = $('kMore'); if (m) m.focus(); return; }
       openFrom(ev, '.gw-row');
     });
     $('pBody').addEventListener('click', (ev) => openFrom(ev, '.sc-chips button'));
     const dB = $('dBody'); dB.addEventListener('pointermove', plotTip); dB.addEventListener('pointerleave', () => { const tip = $('plotTip'), hi = $('plotHi'); if (tip) tip.hidden = true; if (hi) hi.setAttribute('visibility', 'hidden'); });
-    dB.addEventListener('click', (ev) => { const a = plotAt(ev); if (a) selectPlayer(PL.rows[a.i].p.key); });
+    dB.addEventListener('click', (ev) => {
+      const d = ev.target.closest('button[data-d]'); if (d) { const n = +d.dataset.d; setDay(n === daySel(C[S.metric]) ? -1 : n); return; }
+      if (ev.target.closest('[data-go]')) { const k = $(C[S.metric].hasK ? 'kCard' : 'tCard2'); k.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); k.tabIndex = -1; k.focus({ preventScroll: true }); return; }
+      const a = plotAt(ev); if (a) selectPlayer(PL.rows[a.i].p.key); });
     bindBar();
     $('langG').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-lang]'); if (!b || !I18N[b.dataset.lang]) return; LANG = b.dataset.lang; lsSet('crowth:lang', LANG); if (ALL) { renderAll(); } else renderStatic(); });
     $('howBtn').addEventListener('click', () => { const open = $('how').hidden; $('how').hidden = !open; $('howBtn').setAttribute('aria-expanded', String(open)); renderStatic(); });
