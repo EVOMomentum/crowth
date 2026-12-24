@@ -425,9 +425,16 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
 .sc-pdl span{display:inline-flex;align-items:center;gap:5px}
 .sc-kmx{margin:0 6px 10px}
 /* Event-Menü: wächst aus der Pille heraus (Ursprung --ox, gesetzt in evOpen) und geht dorthin zurück */
-.ev-menu{transform-origin:var(--ox,40px) 0}
-.ev-menu.in{animation:menuin .26s cubic-bezier(.2,1.15,.4,1)}
-.ev-menu.out{pointer-events:none;animation:menuout .15s ease-in forwards}
-@keyframes menuin{from{opacity:0;scale:.86;translate:0 -8px}}
-@keyframes menuout{to{opacity:0;scale:.92;translate:0 -6px}}
-@media (prefers-reduced-motion:reduce){.ev-menu.in,.ev-menu.out{animation:none}.sc-st,.sc-rk>button,.sc-gr svg{transition:none}.sc-st:active,.sc-rk>button:active{scale:1}}
+.ev-menu,.wdlg,#how>.adm{transform-origin:var(--ox,40px) var(--oy,0)}
+.ev-menu{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.ev-menu.up{top:auto;bottom:calc(100% + 4px)}
+main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: über dem Kopf der Seite */
+.ev-menu.in,.wdlg.in,#how>.adm.in{animation:popin .3s cubic-bezier(.2,1.12,.35,1)}
+.ev-menu.out,.wdlg.out,#how>.adm.out{pointer-events:none;animation:popout .15s ease-in forwards}
+#how>.adm.in{--s0:.92}
+@keyframes popin{from{opacity:0;scale:var(--s0,.7);translate:0 calc(var(--dy,-1)*6px)}55%{opacity:1}}
+@keyframes popout{to{opacity:0;scale:.86;translate:0 calc(var(--dy,-1)*4px)}}
+.wdlg.in::backdrop{animation:fadein .22s ease-out}
+.wdlg.out::backdrop{animation:fadein .15s ease-in reverse forwards}
+@keyframes fadein{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ev-menu.in,.wdlg.in,.wdlg.in::backdrop,#how>.adm.in{animation:none}.sc-st,.sc-rk>button,.sc-gr svg{transition:none}.sc-st:active,.sc-rk>button:active{scale:1}}

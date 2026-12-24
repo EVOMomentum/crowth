@@ -421,7 +421,9 @@
     });
     bindBar();
     $('langG').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-lang]'); if (!b || !I18N[b.dataset.lang]) return; LANG = b.dataset.lang; lsSet('crowth:lang', LANG); if (ALL) { renderAll(); } else renderStatic(); });
-    $('howBtn').addEventListener('click', () => { const open = $('how').hidden; $('how').hidden = !open; $('howBtn').setAttribute('aria-expanded', String(open)); renderStatic(); });
+    $('howBtn').addEventListener('click', () => { const h = $('how'), open = $('howBtn').getAttribute('aria-expanded') !== 'true'; $('howBtn').setAttribute('aria-expanded', String(open));
+      if (!open) { popOut(h.firstElementChild, () => { h.hidden = true; }); return; }
+      clearTimeout(popT.get(h.firstElementChild)); h.hidden = false; renderStatic(); popFrom(h.firstElementChild, $('howBtn')); });
     let rt = 0, rw = innerWidth; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth === rw) return; rw = innerWidth;   /* nur bei neuer Breite: am Handy ändert die Adressleiste ständig die Höhe */
       if (D && !$('content').hidden) balanceCols(); glideAll(true); }, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => glideAll(true));

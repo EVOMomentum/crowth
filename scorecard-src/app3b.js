@@ -22,7 +22,7 @@
     $('evS').textContent = seaT() + (D.all ? '' : ' · ' + (evDays(metricOf(k)) || seaSpan()));
     /* Summe der Season, die sich beim Antippen öffnet; ist es eine andere als die gezeigte, steht sie dabei */
     $('evMenu').innerHTML = MET.map((M) => { const n = M.k === k ? S.sea : seaFor(M.k), c = n === ALLSEA ? { n: 1, sum: ALL.SE.reduce((a, s) => a + CS[s.n].C[M.k].sum, 0) } : CS[n].C[M.k];
-      return '<li role="option" tabindex="-1" data-m="' + M.k + '" aria-selected="' + (M.k === k) + '">' + ic(M.k) + '<span class="en">' + esc(t('m_' + M.k)) + '</span><span class="ev mono">' + (n !== S.sea ? '<i>S' + n + '</i> ' : '') + (c.n ? fmtC(c.sum) : '–') + '</span></li>'; }).join('');
+      return '<li role="option" tabindex="' + (M.k === k ? 0 : -1) + '" data-m="' + M.k + '" aria-selected="' + (M.k === k) + '">' + ic(M.k) + '<span class="en">' + esc(t('m_' + M.k)) + '</span><span class="ev mono">' + (n !== S.sea ? '<i>S' + n + '</i> ' : '') + (c.n ? fmtC(c.sum) : '–') + '</span></li>'; }).join('');
   }
   function renderPl() {
     keepFocus($('plSeg'), () => { $('plSeg').innerHTML = [['single', 'plOne'], ['compare', 'plCmp']].map((a) =>
@@ -92,24 +92,35 @@
     renderTab(); renderDetail(); renderPlayer(); renderTop(); renderKc(); balanceCols(); glideIn();
     if (v !== was) { const el = $('vt'); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: 'auto' }); }
   }
-  /* Das Menü wächst aus der Überschrift heraus und zieht sich beim Schließen dorthin zurück: Ursprung der Bewegung (--ox) ist der Pfeil neben dem Namen, auch wenn das Menü auf schmalen Bildschirmen nach links rückt */
+  /* Menü, Spielerauswahl und Anleitung wachsen aus dem Schalter heraus, der sie öffnet, und ziehen sich beim Schließen dorthin zurück.
+     popFrom() setzt den Ursprung der Bewegung (--ox, --oy) auf die Mitte dieses Schalters; die Bewegung selbst steht in add.css (Klassen in / out). */
+  const OUT = 150;   // Dauer beim Schließen in ms, wie in add.css
+  function popFrom(el, btn) {
+    el.classList.remove('in', 'out');
+    const a = btn.getBoundingClientRect(), r = el.getBoundingClientRect(), lim = (v, m) => Math.max(0, Math.min(m, v)).toFixed(1) + 'px';
+    el.style.setProperty('--ox', lim(a.left + a.width / 2 - r.left, r.width)); el.style.setProperty('--oy', lim(a.top + a.height / 2 - r.top, r.height));
+    el.style.setProperty('--dy', a.top + a.height / 2 > r.top + r.height ? '1' : '-1'); el.classList.add('in');
+  }
+  const popT = new Map();
+  /* schließen: erst zurückziehen, dann done() */
+  function popOut(el, done) {
+    clearTimeout(popT.get(el)); el.classList.remove('in', 'out'); if (calm()) { done(); return; }
+    el.classList.add('out'); popT.set(el, setTimeout(() => { done(); el.classList.remove('out'); }, OUT));
+  }
   const evIsOpen = () => $('evBtn').getAttribute('aria-expanded') === 'true';
-  let evT = 0;
   function evOpen(open, focus) {
-    const m = $('evMenu'), was = evIsOpen(); clearTimeout(evT); $('evBtn').setAttribute('aria-expanded', String(open)); m.classList.remove('in', 'out'); m.inert = !open;
-    if (open) m.hidden = false;
-    else if (!was || calm()) m.hidden = true;
-    else { m.classList.add('out'); evT = setTimeout(() => { m.hidden = true; m.classList.remove('out'); }, 150); }
-    if (open) {
-      m.style.left = '0px'; m.style.maxWidth = '';
-      const vw = document.documentElement.clientWidth, r = m.getBoundingClientRect();
-      if (r.right > vw - 12) m.style.left = -(r.right - (vw - 12)) + 'px';
-      const r2 = m.getBoundingClientRect(); if (r2.left < 12) { m.style.maxWidth = Math.max(180, vw - 24) + 'px'; m.style.left = (12 - $('evHd').getBoundingClientRect().left) + 'px'; }
-      const pl = $('evC').getBoundingClientRect(), r3 = m.getBoundingClientRect();
-      m.style.setProperty('--ox', Math.max(0, Math.min(r3.width, pl.left + pl.width / 2 - r3.left)).toFixed(1) + 'px'); m.classList.add('in');
-      const o = m.querySelector('[aria-selected=true]') || m.firstElementChild; if (o) o.focus();
-    }
-    else if (focus) $('evBtn').focus();
+    const m = $('evMenu'), was = evIsOpen(); $('evBtn').setAttribute('aria-expanded', String(open)); m.inert = !open;
+    if (!open) { if (was) popOut(m, () => { m.hidden = true; m.classList.remove('up'); }); if (focus) $('evBtn').focus(); return; }
+    clearTimeout(popT.get(m)); m.classList.remove('in', 'out'); m.hidden = false;
+    m.style.left = '0px'; m.style.maxWidth = m.style.maxHeight = ''; m.classList.remove('up');
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight, hd = $('evHd').getBoundingClientRect(), r = m.getBoundingClientRect();
+    if (r.right > vw - 12) m.style.left = -(r.right - (vw - 12)) + 'px';
+    const r2 = m.getBoundingClientRect(); if (r2.left < 12) { m.style.maxWidth = Math.max(180, vw - 24) + 'px'; m.style.left = (12 - hd.left) + 'px'; }
+    /* Höhe: bis zum Bildschirmrand, der Rest scrollt im Menü. Ist unten zu wenig Platz, geht es nach oben auf */
+    const below = vh - hd.bottom - 16, above = hd.top - 16, up = r.height > below && below < 260 && above > below;
+    m.classList.toggle('up', up); if (r.height > (up ? above : below)) m.style.maxHeight = Math.max(200, up ? above : below) + 'px';
+    popFrom(m, $('evC'));
+    const o = m.querySelector('[aria-selected=true]') || m.firstElementChild; if (o) { o.focus({ preventScroll: true }); m.scrollTop = o.offsetTop - (m.clientHeight - o.offsetHeight) / 2; }
   }
   function setMode(v) {
     if (v === S.pm) return;
@@ -195,7 +206,11 @@
   /* ---------- Spieler wählen (Dialog) ---------- */
   let GM = 'single';
   function showDlg(dlg) { if (dlg.open) return; if (typeof dlg.showModal === 'function') { try { dlg.showModal(); return; } catch (e) { /* weiter */ } } dlg.setAttribute('open', ''); dlg.classList.add('nomodal'); }
-  function hideDlg(dlg) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  /* after = was nach dem Schließen kommt; der Fokus geht zurück auf den Schalter (er kann inzwischen neu gebaut sein, deshalb über die id) */
+  function hideDlg(dlg) {
+    if (!dlg.open || dlg.classList.contains('out')) return;
+    popOut(dlg, () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); const b = $(dlg.dataset.from) || $('evBtn'); b.focus({ preventScroll: true }); });
+  }
   function renderPicker() {
     const q = flat($('gdQ').value), c = C[S.metric], sel = GM === 'compare' ? S.cmp : [curPk()], full = GM === 'compare' && S.cmp.length >= 5;
     const hit = (p) => !q || flat(p.name).indexOf(q) >= 0;
@@ -207,11 +222,12 @@
     const l = $('gdB'), top = l.scrollTop; l.innerHTML = h || '<p class="gw-msg">' + esc(t('pkNoHit')) + '</p>'; l.scrollTop = top;
     $('gdN').textContent = t('pkSel', { a: S.cmp.length, b: 5 });
   }
-  function openPicker() {
+  function openPicker(btn) {
     GM = S.pm;
     $('gdT').textContent = t('pkT', { tag: tag() }); $('gdX').setAttribute('aria-label', t('dlgClose')); $('gdQ').value = ''; $('gdQ').setAttribute('placeholder', t('tbQ')); $('gdQ').setAttribute('aria-label', t('tbQ'));
     $('gdD').textContent = t('pkDone'); $('gdF').hidden = GM !== 'compare';
-    renderPicker(); showDlg($('gDlg')); $('gdB').scrollTop = 0;
+    const dlg = $('gDlg'); clearTimeout(popT.get(dlg)); dlg.classList.remove('in', 'out'); dlg.dataset.from = btn.id;
+    renderPicker(); showDlg(dlg); $('gdB').scrollTop = 0; popFrom(dlg, btn);
   }
 
   function bindBar() {
@@ -232,7 +248,7 @@
     $('vt').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-t]'); if (b) { S.hl = ''; setTab(b.dataset.t); } });
     $('plSeg').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-p]'); if (b) setMode(b.dataset.p); });
     $('sBody').addEventListener('click', (ev) => {
-      if (ev.target.closest('#sChg') || ev.target.closest('#cAdd')) { openPicker(); return; }
+      const op = ev.target.closest('#sChg,#cAdd'); if (op) { openPicker(op); return; }
       const x = ev.target.closest('.sc-cx'); if (x) { toggleCmp(x.dataset.k); return; }
       const sB = $('sBody'), rk = ev.target.closest('[data-rk]'); if (rk) { rankGo(rk.dataset.rk); return; }
       const pd = ev.target.closest('[data-pd]'); if (pd) { S.pd = S.pd === +pd.dataset.pd ? -1 : +pd.dataset.pd; keepFocus(sB, renderPlayer); glideIn(); return; }
@@ -243,9 +259,10 @@
     $('gdQ').addEventListener('input', renderPicker);
     $('gdB').addEventListener('click', (ev) => {
       const b = ev.target.closest('.gw-row[data-k]'); if (!b || b.disabled) return;
-      if (GM === 'compare') { toggleCmp(b.dataset.k); renderPicker(); } else { S.pk = b.dataset.k; hideDlg($('gDlg')); renderPlayer(); renderTop(); const sc = $('sChg'); if (sc) sc.focus({ preventScroll: true }); }
+      if (GM === 'compare') { toggleCmp(b.dataset.k); renderPicker(); } else { S.pk = b.dataset.k; renderPlayer(); renderTop(); hideDlg($('gDlg')); }
     });
     $('gdX').addEventListener('click', () => hideDlg($('gDlg'))); $('gdD').addEventListener('click', () => hideDlg($('gDlg')));
     $('gDlg').addEventListener('click', (ev) => { if (ev.target === $('gDlg')) hideDlg($('gDlg')); });
+    $('gDlg').addEventListener('cancel', (ev) => { ev.preventDefault(); hideDlg($('gDlg')); });   // Esc und Zurück-Geste
   }
 
