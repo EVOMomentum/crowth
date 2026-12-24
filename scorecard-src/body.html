@@ -23,18 +23,19 @@
   <p class="boot" id="boot">Die Scorecard wird geladen …</p>
   <div id="content" hidden>
     <div class="vt" id="vt" role="group" aria-label="Ansicht"></div>
-    <section class="bar" id="bar" aria-label="Season, Event und Spieler">
-      <div class="ctl" id="ctlSea" hidden><span class="ctl-l" id="lSea">Season</span><div class="gw-seg"><span class="gw-ps"><span class="gw-pv" id="seaV" aria-hidden="true"></span><select class="gw-sel" id="seaSel" aria-labelledby="lSea"></select></span></div></div>
-      <div class="ctl" id="ctlEv"><span class="ctl-l" id="lEv">Event</span><div class="gw-seg"><span class="gw-ps ev-ps"><button type="button" class="ev-btn" id="evBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="evMenu" aria-labelledby="lEv evV"><span id="evI"></span><span id="evV"></span></button><ul class="ev-menu" id="evMenu" role="listbox" aria-labelledby="lEv" hidden></ul></span></div></div>
+    <div class="bar" id="bar" hidden>
       <div class="ctl" id="ctlPl"><span class="ctl-l" id="lPl">Spieler</span><div class="gw-seg" id="plSeg" role="group" aria-labelledby="lPl"></div></div>
-    </section>
+    </div>
     <div class="sc-grid">
-      <section class="card" id="sCard" aria-labelledby="sHdT">
-        <h2 class="lbl"><span id="sHdT">Spieler</span><small id="sHdS"></small></h2>
+      <section class="card" id="sCard" aria-labelledby="evV">
         <div id="sBody" aria-live="polite"></div>
       </section>
-      <section class="card" id="dCard" aria-labelledby="dHdT">
-        <h2 class="lbl" id="dHd"><span id="dHdT"></span><small id="dHdS"></small></h2>
+      <section class="card" id="dCard" aria-labelledby="evV">
+        <!-- Überschrift = Auswahl des Events. Es gibt sie einmal, renderTab() setzt sie in die sichtbare Karte (Allianz oder Spieler) -->
+        <div class="ev-ps" id="evHd"><span class="sr" id="lEv">Event</span>
+          <h2><button type="button" class="ev-btn" id="evBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="evMenu" aria-labelledby="lEv evV" aria-describedby="evS"><span id="evI"></span><span class="ev-t"><span class="ev-n"><span id="evV"></span><i class="ev-c" id="evC" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></i></span><small id="evS"></small></span></button></h2>
+          <ul class="ev-menu" id="evMenu" role="listbox" aria-labelledby="lEv" hidden></ul>
+        </div>
         <div id="dBody"></div>
       </section>
       <div class="sc-cols" id="cols"><div class="sc-col" id="colL">
@@ -53,10 +54,6 @@
       <section class="card" id="pCard2" aria-labelledby="pHdT">
         <h2 class="lbl"><span id="pHdT">Teilnahme</span><small id="pHdS"></small></h2>
         <div id="pBody"></div>
-      </section>
-      <section class="card" id="hCard" aria-labelledby="hHdT" hidden>
-        <h2 class="lbl"><span id="hHdT">Seasons im Vergleich</span><small id="hHdS"></small></h2>
-        <div id="hBody"></div>
       </section>
       </div><div class="sc-col" id="colR"></div></div>
     </div>

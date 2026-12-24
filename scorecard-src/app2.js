@@ -157,7 +157,7 @@
   }
 
   /* ---------- Rechnen: alles je Season und für „Alle Seasons“ (immer mit den Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', sea: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, grp: -1, mark: '', cg: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
+  const S = { data: null, mode: 'loading', sea: 0, want: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, grp: -1, mark: '', cg: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
   /* Auswahl innerhalb einer Ansicht zurücksetzen (neue Season, neues Event, neue Daten): Tag, Gruppe, Markierung, aufgeklappte Listen */
   const resetSel = () => { S.dSel = -1; S.kKey = ''; S.kAll = false; S.topAll = false; S.tAll = false; S.grp = -1; S.mark = ''; S.cg = ''; S.kInf = false; S.pd = -1; S.hl = ''; };
   let ALL = null, D = null, C = null, CS = {}, ROSTER = [];
@@ -209,6 +209,14 @@
       MET.forEach((M) => { const m = p.m[M.k]; if (!m || !(m.t > 0)) return; const o = q.m[M.k] || (q.m[M.k] = { t: 0, l: null, d: null, kr: null }); o.t += m.t; });
     }));
     return P;
+  }
+  /* Season und Event gehören zusammen: Hat das gewählte Event in der Season keine Punkte, öffnet sich die jüngste Season, in der es welche hat.
+     S.want = zuletzt selbst gewählte Season; sie kommt wieder, sobald ein Event dort Punkte hat. */
+  const seaHas = (n, k) => (n === ALLSEA ? ALL.SE.length > 1 : !!(CS[n] && CS[n].C[k].n));
+  function seaFor(k) {
+    if (S.want && seaHas(S.want, k)) return S.want;
+    for (let i = ALL.SE.length - 1; i >= 0; i--) if (seaHas(ALL.SE[i].n, k)) return ALL.SE[i].n;
+    return S.sea;
   }
   function selectSeason() {
     const last = ALL.SE[ALL.SE.length - 1];

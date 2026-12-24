@@ -10,7 +10,13 @@ brand = re.search(r'<div class="brand"><img src="(data:image/webp;base64,[^"]+)"
 favicon = re.search(r'<link rel="icon"[^>]*href="(data:[^"]+)"', pw).group(1)
 avatars = re.search(r'<script id="crowthAvatars" type="application/json">(.*?)</script>', pw, re.S).group(1)
 # header comment of the stylesheet describes Prep Week: replace by our own
-css = re.sub(r'^\s*/\* VOICE.*?\*/', '/* VOICE   the Growth page\'s quiet ledger, for the whole scorecard of a Season\n   IDEA    the same Momentum design as Crowth and Prep Week: band with the turning emblem, tiles per discipline, everything can be tapped\n   PICTURE members in up to five groups by points, tap a group for the names; gold always means: selected\n   COLOUR  Momentum: white ground, pale band (#f3f7fa), deep blue ink (#2b4c6f), champagne gold (#e2c98f)\n   LAYOUT  laptop: discipline and top 10 side by side, table below; phone: one column */', css, count=1, flags=re.S)
+css = re.sub(r'^\s*/\* VOICE.*?\*/', '/* VOICE   the Growth page\'s quiet ledger, for the whole scorecard of a Season\n   IDEA    the same Momentum design as Crowth and Prep Week: band with the turning emblem, tiles per discipline, everything can be tapped\n   PICTURE members in up to five groups by points, tap a group for the names; green always means: selected\n   COLOUR  Momentum: white ground, pale band (#f3f7fa), deep blue ink (#2b4c6f), aurora green (#3df5a6)\n   LAYOUT  laptop: discipline and top 10 side by side, table below; phone: one column */', css, count=1, flags=re.S)
+# Auswahlfarbe der Scorecard: Polarlicht-Grün statt Champagner-Gold (prepweek.html bleibt, wie es ist). Die Namen --gold und --gold-bar kommen von dort
+for a, z in [('--gold:#e2c98f', '--gold:#3df5a6'), ('--gold-bar:#d4b46a', '--gold-bar:#14c784'), ('--band-fill:rgba(226,201,143,.55)', '--band-fill:rgba(61,245,166,.45)'), ('--sel:#e2c98f', '--sel:#3df5a6;--sel-line:#0c8a5c;--sel-soft:#e9fdf4'),
+             ('--warn:#fbf3df', '--warn:#eefdf6'), ('--warn-line:#e2c98f', '--warn-line:#14c784')]:
+    assert css.count(a) == 1, a
+    css = css.replace(a, z)
+css = css.replace('#a3843f', 'var(--sel-line)')
 add = open(f'{B}/add.css', encoding='utf-8').read() + open(f'{B}/icons.css', encoding='utf-8').read()
 
 head = open(f'{B}/head.html', encoding='utf-8').read().replace('{{FAVICON}}', favicon)

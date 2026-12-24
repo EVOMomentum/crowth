@@ -24,6 +24,8 @@ Grundgestaltung, Logo und Profilbilder übernimmt `build.py` aus `prepweek.html`
 
 ## Bedienung
 
-- Gold heißt immer „ausgewählt“, noch einmal tippen hebt die Auswahl auf. Die Auswahl steht in `S` (app2.js), `resetSel()` setzt sie bei neuem Event oder neuer Season zurück.
-- Kacheln haben `data-st` und lösen `statGo()` aus (app4.js), Gruppen `data-g`, Tage und Ausgaben `data-d`, Seasons `data-sea`, Plätze in der Spieler-Ansicht `data-rk`.
-- Die gleitende goldene Pille kommt aus `glideSync()`/`glideIn()`, das Event-Menü wächst in `evOpen()` aus seiner Pille (beides app3b.js). Bei „Bewegung reduzieren“ entfällt die Animation.
+- Grün (`--sel`, Polarlicht-Grün #3DF5A6, gesetzt in build.py) heißt immer „ausgewählt“, noch einmal tippen hebt die Auswahl auf. Die Auswahl steht in `S` (app2.js), `resetSel()` setzt sie bei neuem Event oder neuer Season zurück.
+- Kacheln haben `data-st` und lösen `statGo()` aus (app4.js), Gruppen `data-g`, Tage und Ausgaben `data-d`, Seasons `data-sea` (Reihe aus `seaRow()`), Plätze in der Spieler-Ansicht `data-rk`.
+- Die Überschrift `#evHd` ist die Auswahl des Events. Es gibt sie einmal; `renderTab()` setzt sie in die sichtbare Karte (Allianz oder Spieler).
+- Hat das gewählte Event in der Season keine Punkte, nimmt `seaFor()` (app2.js) die jüngste Season mit Punkten. `S.want` merkt sich die selbst gewählte Season.
+- Die gleitende grüne Pille kommt aus `glideSync()`/`glideIn()`, das Event-Menü wächst in `evOpen()` aus der Überschrift (beides app3b.js). Bei „Bewegung reduzieren“ entfällt die Animation.

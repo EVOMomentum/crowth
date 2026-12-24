@@ -3,13 +3,11 @@
 :root{--up:#085c42;--dn:#b3261e}
 .sc-ic{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sc-ic.sc-im{width:32px;height:32px;stroke:none}
-.lbl .ev{display:inline-flex;align-items:center;gap:8px}
-.lbl .ev .sc-ic.sc-im{width:38px;height:38px}
 .sc-dl{display:inline-flex;align-items:center;gap:2px;font:700 12px/1.2 var(--sans);white-space:nowrap}
 .sc-dl.up{color:var(--up)}.sc-dl.dn{color:var(--dn)}.sc-dl.eq{color:var(--text)}
 .sc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;grid-template-areas:"d" "t" "c" "p" "h" "m"}
 @media (min-width:900px){.sc-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"d t" "p c" "h h" "m m"}}
-#dCard{grid-area:d}#tCard2{grid-area:t}#cCard2{grid-area:c}#pCard2{grid-area:p}#hCard{grid-area:h}#mCard{grid-area:m}
+#dCard{grid-area:d}#tCard2{grid-area:t}#cCard2{grid-area:c}#pCard2{grid-area:p}
 .card[hidden]{display:none}
 .sc-h3{margin:18px 0 4px;font:800 12px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
 .sc-h3 small{margin-left:6px;font:500 11.5px/1.3 var(--sans);letter-spacing:0;text-transform:none}
@@ -19,7 +17,7 @@
 .sc-st::after{content:"";position:absolute;top:13px;right:12px;width:6px;height:6px;border-right:1.8px solid currentColor;border-top:1.8px solid currentColor;transform:rotate(45deg);opacity:.5}
 .sc-st[aria-expanded]::after{transform:rotate(135deg);top:11px}
 .sc-st[aria-expanded=true]::after{transform:rotate(-45deg);top:14px}
-.sc-st[aria-expanded=true]{border-color:#a3843f}
+.sc-st[aria-expanded=true]{border-color:var(--sel-line)}
 .sc-st:hover{border-color:var(--gold-bar)}
 .sc-st:active{scale:.97}
 .sc-st .k{display:block;margin:0 14px 3px 0;font:800 10.5px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
@@ -28,7 +26,7 @@
 .sc-days{margin-top:6px}
 .sc-days span.pw-d{cursor:default}
 .sc-days button.pw-d{-webkit-tap-highlight-color:transparent}
-.sc-days .pw-d.on{border-color:#a3843f}
+.sc-days .pw-d.on{border-color:var(--sel-line)}
 .sc-days .pw-d.on:hover{background:var(--sel)}
 .sc-days button.pw-d:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
 .sc-go{display:inline-flex;align-items:center;min-height:36px;margin:8px 0 2px;white-space:normal;text-align:left}
@@ -50,8 +48,8 @@
 .sc-gr[aria-expanded=true] svg{rotate:180deg}
 .sc-gr:focus-visible{outline:2px solid var(--deep);outline-offset:-2px;border-radius:12px}
 .sc-chips.sc-gl{margin:8px 0 14px}
-.sc-mark{display:flex;align-items:center;gap:10px;flex:1 0 100%;margin:2px 0;font:700 12px/1.3 var(--sans);color:#6b5320}
-.sc-mark::before,.sc-mark::after{content:"";flex:1 1 0;height:0;border-top:2px dashed #a3843f}
+.sc-mark{display:flex;align-items:center;gap:10px;flex:1 0 100%;margin:2px 0;font:700 12px/1.3 var(--sans);color:#0a5a3b}
+.sc-mark::before,.sc-mark::after{content:"";flex:1 1 0;height:0;border-top:2px dashed var(--sel-line)}
 /* Mehr oder weniger als im Zyklus davor */
 .sc-mix{display:flex;gap:2px;height:36px;margin:8px 0 10px}
 .sc-mix i{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:22px;font:700 13px/1 var(--mono);color:#fff;cursor:pointer;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -90,7 +88,7 @@
 .sc-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:36px;padding:3px 11px 3px 5px;border:1px solid var(--line);border-radius:999px;background:#fff;font:600 12px/1.2 var(--sans);color:var(--text)}
 button.sc-chip{cursor:pointer}
 button.sc-chip:hover{border-color:var(--gold-bar)}
-.sc-chip.on{background:var(--sel);border-color:#a3843f}
+.sc-chip.on{background:var(--sel);border-color:var(--sel-line)}
 .sc-chip .cn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:isolate}
 .sc-chip .sc-gone{margin-left:0}
 .sc-chip .cv{flex:none;font:600 11.5px/1.2 var(--mono)}
@@ -112,7 +110,7 @@ button.sc-chip:hover{border-color:var(--gold-bar)}
 /* bis zu zehn Disziplinen: Auf dem Laptop dürfen die Spaltenköpfe umbrechen, damit die Tabelle ohne Scrollen passt (auf dem Handy scrollt sie wie bisher) */
 .sc-t:not(.sc-ct) thead th{white-space:normal}.sc-t:not(.sc-ct) thead .lb{flex-direction:column;align-items:flex-end;gap:2px;text-align:right}.sc-t:not(.sc-ct) thead .lb>span:last-child{line-height:1.15}.sc-t:not(.sc-ct) thead th:not(:first-child){min-width:94px}
 .sc-t thead .lb .sc-ic.sc-im{width:28px;height:28px}
-.sc-t td.sel,.sc-t th.sel{background:#fbf6ea}
+.sc-t td.sel,.sc-t th.sel{background:var(--sel-soft)}
 .sc-t td.na{opacity:.55}
 .sc-t td small{display:block;margin-top:1px}
 .sc-nm{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;padding:0;border:0;background:none;font:600 13px/1.3 var(--sans);color:var(--text);text-align:left;cursor:pointer}
@@ -121,50 +119,55 @@ button.sc-chip:hover{border-color:var(--gold-bar)}
 .sc-rn{display:inline-block;min-width:24px;margin-right:4px;font-size:11.5px}
 dialog.sc-dlg{width:min(580px,calc(100vw - 28px));max-height:min(760px,calc(100vh - 40px));max-height:min(760px,calc(100dvh - 40px))}
 .sc-dlg .pk-list{max-height:none;padding:0 18px 16px}
-.sc-pm{padding:14px 0 10px;border-top:1px solid var(--line)}
+.sc-pm{padding:2px 0 10px;border-top:1px solid var(--line)}
 .sc-pm:first-of-type{border-top:0}
-.sc-pm>h3{display:flex;align-items:center;gap:7px;margin:0 0 6px;font:800 13px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
-.sc-pm>h3 .sc-ic.sc-im{width:30px;height:30px}
 .sc-pm .gw-big b{font-size:26px;line-height:32px}
 .sc-pm .pw-days{margin-top:10px}
 /* Seasons im Vergleich (card) and the same member across seasons (player card) */
-.sc-hl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-@media (min-width:700px){.sc-hl{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
-.sc-hr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"n v d" "b b b";align-items:center;gap:8px 12px;width:100%;padding:11px 14px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--text);text-align:left;font:inherit;cursor:pointer}
-.sc-hr:hover{border-color:var(--gold-bar)}
-.sc-hr.on{border-color:#a3843f;background:var(--sel)}
-.sc-hr .hn{grid-area:n;display:flex;flex-direction:column;min-width:0}
-.sc-hr .hn b{font:800 13px/1.25 var(--disp);letter-spacing:.05em;text-transform:uppercase}
-.sc-hr .hn small{font-size:11.5px;line-height:1.35}
-.sc-hr .hv{grid-area:v;font:600 18px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:var(--deep)}
-.sc-hr .hd{grid-area:d;min-width:60px;text-align:right}
-.sc-hr .hb{grid-area:b;display:block;height:8px;border-radius:5px;background:var(--track);overflow:hidden}
-.sc-hr .hb i{display:block;height:100%;border-radius:5px;background:var(--text);opacity:.55}
-.sc-hr.on .hb i{opacity:1}
-.sc-hs{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px;margin:6px 0 0}
-.sc-hc{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:8px 4px 7px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center}
-.sc-hc.on{border-color:#a3843f;background:var(--sel)}
+.sc-hs{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px;margin:0 0 14px}
+.sc-hc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:48px;padding:7px 2px 6px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center}
+.sc-hc.on{border-color:var(--sel-line);background:var(--sel)}
 button.sc-hc{color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.sc-hc:hover{border-color:var(--gold-bar)}
-.sc-hc b{font:800 11px/1.2 var(--disp);letter-spacing:.06em}
-.sc-hc .mono{font:600 14px/1.3 var(--mono);font-variant-numeric:tabular-nums}
-.sc-hc small{font-size:11px;line-height:1.3;white-space:nowrap}
+.sc-hc b{font:800 13px/1.2 var(--disp);letter-spacing:.02em}
+.sc-hc .mono{font:600 clamp(11px,3.1vw,13px)/1.3 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc-hc.no{border-style:dashed;background:transparent}
+.sc-hc.no b,.sc-hc.no .mono{opacity:.62}
+.sc-hc small{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
 @media (max-width:640px){.sc-t{font-size:12.5px}}
 @media (forced-colors:active){.sc-gr .gb i{background:CanvasText;forced-color-adjust:none}.sc-gr.on,.sc-chip.on{outline:2px solid CanvasText;outline-offset:-2px}}
 @media print{.sc-tw{overflow:visible}.sc-tools2,.sc-fold .sc-chip{display:none}}
 
 /* ---- Auswahlleiste: Event-Menü mit Icons, Spieler Einzeln/Vergleich ---- */
-.ev-ps{padding:2px 32px 2px 8px}
-.ev-btn{display:inline-flex;align-items:center;gap:8px;min-height:26px;padding:0;border:0;background:none;font:600 12px/1.2 var(--sans);color:var(--text);cursor:pointer;white-space:nowrap}
-.ev-btn .sc-ic.sc-im{width:26px;height:26px}
-#evI{display:inline-flex}
-.ev-btn:focus-visible{outline:0}
-.ev-menu{position:absolute;z-index:40;top:calc(100% + 6px);left:-1px;min-width:calc(100% + 2px);width:max-content;max-width:min(340px,calc(100vw - 32px));margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(43,76,111,.5)}
+.ev-ps{position:relative;margin:0 0 12px}
+.ev-ps h2{margin:0;font:inherit}
+.ev-btn{display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% + 12px);min-height:52px;margin:-6px -6px 0;padding:4px 10px 4px 6px;border:1px solid transparent;border-radius:14px;background:none;color:var(--text);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s,border-color .15s}
+.ev-btn:hover{background:var(--soft)}
+.ev-btn .sc-ic.sc-im{width:40px;height:40px}
+#evI{display:inline-flex;flex:none}
+.ev-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ev-n{display:flex;align-items:center;gap:8px;font:800 16px/1.2 var(--disp);letter-spacing:.5px;text-transform:uppercase}
+.ev-t small{font:600 12px/1.35 var(--sans)}
+.ev-c{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;background:#fff;transition:rotate .22s ease,background-color .15s,border-color .15s}
+.ev-c svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ev-btn:hover .ev-c{border-color:var(--gold-bar)}
+.ev-btn[aria-expanded=true] .ev-c{background:var(--sel);border-color:var(--sel-line);rotate:180deg}
+.ev-btn:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
+@media (min-width:640px){.ev-n{font-size:18px}.ev-btn .sc-ic.sc-im{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.ev-btn,.ev-c{transition:none}}
+@media print{.ev-c,.ev-menu{display:none}}
+#sBody .phero,#sBody .sc-cchips{margin-bottom:12px}
+main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand hinaus */
+/* das offene Menü liegt über den Karten darunter */
+#dCard,#sCard{z-index:2}
+.vt + .bar[hidden] + .sc-grid{margin-top:16px}
+.ev-menu{position:absolute;z-index:40;top:calc(100% + 4px);left:0;width:max-content;max-width:min(340px,calc(100vw - 32px));margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(43,76,111,.5)}
 .ev-menu[hidden]{display:none}
 .ev-menu li{display:flex;align-items:center;gap:10px;min-height:42px;padding:5px 10px 5px 8px;border-radius:11px;font:600 13px/1.2 var(--sans);cursor:pointer}
 .ev-menu li .sc-ic.sc-im{width:26px;height:26px}
 .ev-menu li .en{flex:1;min-width:0}
 .ev-menu li .ev{flex:none;font-size:12px;font-weight:500;opacity:.75}
+.ev-menu li .ev i{margin-right:4px;padding:1px 6px;border-radius:999px;background:var(--track);font:700 10.5px/1.3 var(--sans)}
 .ev-menu li:hover,.ev-menu li:focus{background:var(--soft);outline:0}
 .ev-menu li:focus-visible{outline:2px solid var(--deep);outline-offset:-2px}
 .ev-menu li[aria-selected=true]{background:var(--sel)}
@@ -191,7 +194,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .sc-pe .v{grid-area:v;font:600 13.5px/1.2 var(--mono)}
 .sc-pe .sc-ic.sc-im{width:24px;height:24px}
 .sc-pe:hover{border-color:var(--gold-bar)}
-.sc-pe.on{background:var(--sel);border-color:#a3843f}
+.sc-pe.on{background:var(--sel);border-color:var(--sel-line)}
 
 /* Vergleich */
 .sc-cchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
@@ -199,10 +202,8 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .sc-cc b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;unicode-bidi:isolate}
 .sc-cx{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:var(--soft);color:var(--text);font-size:11px;cursor:pointer}
 .sc-cx:hover{background:var(--gold)}
-.sc-add{min-height:36px;padding:3px 14px;border:1px dashed #a3843f;border-radius:999px;background:#fff;font:600 12.5px/1.2 var(--sans);color:var(--text);cursor:pointer}
+.sc-add{min-height:36px;padding:3px 14px;border:1px dashed var(--sel-line);border-radius:999px;background:#fff;font:600 12.5px/1.2 var(--sans);color:var(--text);cursor:pointer}
 .sc-add:hover{background:var(--sel)}
-.sc-evh{display:flex;align-items:center;gap:8px}
-.sc-evh .sc-ic.sc-im{width:26px;height:26px}
 .sc-cr{display:flex;flex-direction:column;gap:12px;margin:8px 0 0}
 .sc-crow{width:100%;padding:4px 6px;border:0;border-radius:10px;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;display:grid;grid-template-columns:10px minmax(0,1fr) auto;grid-template-areas:"d w v" ". r r" ". b b";align-items:center;column-gap:10px;row-gap:3px}
 .sc-crow .cmp-dot{grid-area:d}
@@ -215,7 +216,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .sc-cd{display:grid;gap:6px;margin:8px 0 0}
 .sc-cd .pw-d{align-items:stretch;gap:4px;padding:6px 3px}
 .sc-cd span.pw-d{cursor:default}
-.sc-cd .glide{background:#fff;box-shadow:inset 0 0 0 1.5px #a3843f}   /* weiß statt gold: eine der Spielerfarben ist selbst gold */
+.sc-cd .glide{background:#fff;box-shadow:inset 0 0 0 1.5px var(--sel-line)}   /* weiß statt grün, damit die Farben der Spieler gut lesbar bleiben */
 .sc-cd .bs{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:96px;border-bottom:1px solid var(--line)}
 .sc-cd .bs i{display:block;flex:1 1 0;max-width:16px;min-height:0;border-radius:3px 3px 0 0}
 .sc-cd .pw-dn{text-align:center}
@@ -224,7 +225,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .sc-ct td .lb{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .sc-ct td .lb:hover{text-decoration:underline;text-underline-offset:3px}
 .sc-ct td .lb .sc-ic.sc-im{width:24px;height:24px}
-.sc-ct td.best{background:var(--sel);font-weight:700}
+.sc-ct td.best{background:var(--sel-soft);font-weight:700}   /* bester Wert: nur hell, kräftiges Grün heißt „ausgewählt“ */
 .sc-ct tr.cur td:first-child{font-weight:800}
 .cmp-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff}
 
@@ -252,7 +253,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .sc-rk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 2px}
 .sc-rk>*{color:var(--text);font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 12px 9px;border:1px solid var(--line);border-left-width:4px;border-radius:12px;background:#fff}
 .sc-rk>:first-child{border-left-color:var(--deep)}
-.sc-rk>:last-child{border-left-color:#c9a447}
+.sc-rk>:last-child{border-left-color:var(--gold-bar)}
 .sc-rk span{font:800 10.5px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
 .sc-rk b{font:700 14px/1.25 var(--sans);overflow-wrap:anywhere}
 .sc-rk small{font-size:11px;line-height:1.3;opacity:.85}
@@ -267,8 +268,6 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .sc-grid{grid-template-areas:"s" "t" "d" "c" "p" "h" "m"}
 @media (min-width:900px){.sc-grid{grid-template-areas:"s t" "s c" "d d" "p h" "m m";grid-template-rows:auto 1fr auto auto auto}}
 .sc-pev{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.ev-ps:focus-within{outline:0}
-.ev-ps:has(:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
 .sc-fold{margin:6px 0 0}
 .sc-fold>summary{display:flex;align-items:center;gap:8px;min-height:40px;margin:0;cursor:pointer;list-style:none}
 .sc-fold>summary::-webkit-details-marker{display:none}
@@ -287,9 +286,9 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 }
 .sc-crow .r{display:block;line-height:1.5}
 .sc-crow .r .pw-medal{margin-right:4px}
-/* Zahlen auf dem goldenen Auswahlhintergrund: dunkleres Grün/Rot (Kontrast) */
-.gw-row.on .sc-dl.up,.sc-hr.on .sc-dl.up,.sc-hc.on .sc-dl.up,.sc-pe.on .sc-dl.up{color:#064e36}
-.gw-row.on .sc-dl.dn,.sc-hr.on .sc-dl.dn,.sc-hc.on .sc-dl.dn,.sc-pe.on .sc-dl.dn{color:#8c1b15}
+/* Zahlen auf dem grünen Auswahlhintergrund: dunkleres Grün/Rot (Kontrast) */
+.gw-row.on .sc-dl.up,.sc-hc.on .sc-dl.up,.sc-pe.on .sc-dl.up{color:#064e36}
+.gw-row.on .sc-dl.dn,.sc-hc.on .sc-dl.dn,.sc-pe.on .sc-dl.dn{color:#8c1b15}
 
 /* Hauptansicht: Allianz | Spieler */
 .vt{display:flex;gap:4px;width:max-content;max-width:100%;margin:18px 0 0;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--side)}
@@ -298,14 +297,14 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .vt-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:6px 24px;border:1px solid transparent;border-radius:10px;background:transparent;font:800 14px/1.2 var(--disp);letter-spacing:.02em;color:var(--text);cursor:pointer}
 .vt-b svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .vt-b:hover{border-color:var(--gold-bar)}
-.vt-b.on{background:var(--gold);border-color:#a3843f;color:var(--deep)}
+.vt-b.on{background:var(--gold);border-color:var(--sel-line);color:var(--deep)}
 .vt + .bar{margin-top:16px}
 .sc-grid[data-tab=all] #sCard{display:none}
 .sc-grid[data-tab=pl] > :not(#sCard){display:none}
-.sc-grid[data-tab=all]{grid-template-areas:"d" "t" "c" "p" "h" "m"}
+.sc-grid[data-tab=all]{grid-template-areas:"d" "t" "c" "p"}
 .sc-grid[data-tab=pl]{grid-template-areas:"s"}
 @media (min-width:900px){
-  .sc-grid[data-tab=all]{grid-template-areas:"d d" "t c" "p h" "m m";grid-template-rows:none}
+  .sc-grid[data-tab=all]{grid-template-areas:"d d" "t c" "p p";grid-template-rows:none}
   .sc-grid[data-tab=pl]{grid-template-areas:"s s";grid-template-rows:none}
 }
 @media (forced-colors:active){.vt-b.on{outline:2px solid CanvasText;outline-offset:-2px}}
@@ -325,7 +324,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
    Darunter stehen die Karten in einer Spalte in der Reihenfolge der Bereiche (display:contents). */
 .sc-cols,.sc-col{display:contents}
 @media (min-width:900px){
-  .sc-grid[data-tab=all]{grid-template-columns:minmax(0,1fr);grid-template-areas:"d" "x" "m";grid-template-rows:none}
+  .sc-grid[data-tab=all]{grid-template-columns:minmax(0,1fr);grid-template-areas:"d" "x";grid-template-rows:none}
   .sc-grid[data-tab=all] .sc-cols{display:grid;grid-area:x;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
   .sc-grid[data-tab=all] .sc-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 }
@@ -345,10 +344,10 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .sc-nm .nw{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;max-width:100%}
 .sc-nm .nw .sc-gone{margin-left:0;padding:0 7px}
 
-/* Bewegung der Schalter: Die goldene Pille gleitet zum gewählten Schalter (Allianz | Spieler, Sprache) und wird dabei kurz gestreckt und gestaucht;
+/* Bewegung der Schalter: Die grüne Pille gleitet zum gewählten Schalter (Allianz | Spieler, Sprache) und wird dabei kurz gestreckt und gestaucht;
    jeder Schalter wird beim Drücken zusammengedrückt und federt zurück. Mit „Bewegung reduzieren“ springt alles ohne Übergang. */
 .has-glide{position:relative;isolation:isolate}
-.glide{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;width:var(--gw,0);height:var(--gh,0);translate:var(--gx,0) var(--gy,0);border-radius:10px;background:var(--gold);box-shadow:inset 0 0 0 1px #a3843f;
+.glide{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;width:var(--gw,0);height:var(--gh,0);translate:var(--gx,0) var(--gy,0);border-radius:10px;background:var(--gold);box-shadow:inset 0 0 0 1px var(--sel-line);
   transition:translate .4s cubic-bezier(.3,1.3,.45,1),width .4s cubic-bezier(.3,1.3,.45,1),height .25s ease,opacity .2s}
 .glide.nt{transition:none}
 .glide.go{animation:glidesq .42s cubic-bezier(.3,.9,.4,1)}
@@ -361,7 +360,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .vt-b,.es-pill,.lang button{transition:scale .34s cubic-bezier(.3,1.7,.5,1),border-color .15s,background-color .15s}
 .vt-b:active,.es-pill:active,.lang button:active{scale:.93 .88;transition-duration:.08s,.15s,.15s}
 @media (prefers-reduced-motion:reduce){.glide,.glide.go{transition:none;animation:none}.vt-b,.es-pill,.lang button{transition:none}.vt-b:active,.es-pill:active,.lang button:active{scale:1}}
-@media print{.glide{display:none}.has-glide>.es-pill.on,.has-glide>.sc-hc.on,.has-glide>.pw-d.on{background:var(--sel);border-color:#a3843f;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.glide{display:none}.has-glide>.es-pill.on,.has-glide>.sc-hc.on,.has-glide>.pw-d.on{background:var(--sel);border-color:var(--sel-line);-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .sc-rk.one{grid-template-columns:minmax(0,1fr)}
 
 /* Name und Marke „ausgetreten“ in Listen: nur der Name kürzt sich */
@@ -369,7 +368,6 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .gw-rn .nm1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gw-rn .sc-gone{flex:none}
 .sc-cc .sc-gone,.sc-crow .who .sc-gone{flex:none}
-#dHdS{white-space:pre-line}
 
 /* ---- Audit 24.12.: Lesbarkeit und Ausrichtung ---- */
 /* Wirbel hinter den Karten: weicher und ohne sichtbare Bildkante (das Bild hat bis zum Rand einen Grauschleier) */
@@ -377,7 +375,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--swirl) no-repeat 85% 15%/var(--sw) var(--sw);opacity:.6;
   -webkit-mask:radial-gradient(closest-side,#000 78%,transparent 98%) no-repeat 85% 15%/var(--sw) var(--sw);mask:radial-gradient(closest-side,#000 78%,transparent 98%) no-repeat 85% 15%/var(--sw) var(--sw)}
 .sc-ct td:not(:first-child),.sc-ct th:not(:first-child){background:transparent}
-.sc-ct td.best{background:var(--sel)}
+.sc-ct td.best{background:var(--sel-soft)}
 .sc-ct td.na{vertical-align:middle}
 .sc-ct thead th .dn{text-transform:none;letter-spacing:0;font:700 12.5px/1.2 var(--sans)}
 /* Zweitzeilen auf Gold: volle Deckkraft (Kontrast) */
@@ -415,7 +413,6 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 @media print{.card::before{display:none}}
 .adm{background:#fff}
 /* Event-Karte: nur das Icon des Events, ohne Wirbel davor */
-#dHd::before{content:none}
 
 /* ---- Alles antippbar (24.12.) ---- */
 .sc-rk>button{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
