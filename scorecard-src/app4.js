@@ -26,7 +26,7 @@
     renderStatic();
     if (!D) return;
     $('boot').hidden = true; $('fatal').hidden = true; $('content').hidden = false;
-    renderBar(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); renderHist(); renderStatus(); renderAdmin(); balanceCols();
+    renderBar(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); renderHist(); renderStatus(); renderAdmin(); balanceCols(); glideIn();
   }
   function fatal(msg) { $('boot').hidden = true; $('content').hidden = true; const f = $('fatal'); f.hidden = false; f.textContent = msg; }
   function show(all, mode) { ALL = all; S.data = all; S.mode = mode; fillFromNext(ALL.SE); markGone(ALL.SE); selectSeason(); calc(); try { renderAll(); } catch (e) { fatal(t('fatalBoot')); if (window.console) console.error(e); } }
@@ -331,7 +331,7 @@
     if (!S.base && ALL && S.mode !== 'preview') S.base = { data: ALL, mode: S.mode };
     let res; try { res = csvToData(text, n, ms); } catch (e) { aMsg(e.message, true); return; }
     const all = withSeason(ALL, res.s);
-    S.warn = res.warn; S.mode = 'preview'; S.err = ''; S.sea = n; S.topAll = false; S.tAll = false;
+    S.warn = res.warn; S.mode = 'preview'; S.err = ''; S.sea = n; resetSel();
     show(all, 'preview');
     aMsg('Vorschau steht oben (Season ' + n + '). Passt alles, „scorecard.json herunterladen“ tippen und die Datei hochladen. ' + res.s.P.length + ' Spieler eingelesen, die Datei hat jetzt ' + all.SE.length + ' Season(s).', false);
   }
@@ -341,7 +341,7 @@
     if (!ALL) { aMsg('Es sind noch keine Scorecard-Daten geladen.', true); return; }
     if (!S.base && S.mode !== 'preview') S.base = { data: ALL, mode: S.mode };
     let res; try { res = eventsToData(text, ALL); } catch (e) { aMsg(e.message, true); return; }
-    S.warn = res.warn; S.mode = 'preview'; S.err = ''; S.sea = res.sea; S.metric = res.metric; S.sort = res.metric; S.dir = -1; S.topAll = false; S.tAll = false;
+    S.warn = res.warn; S.mode = 'preview'; S.err = ''; S.sea = res.sea; S.metric = res.metric; S.sort = res.metric; S.dir = -1; resetSel();
     show(res.all, 'preview');
     aMsg('Vorschau steht oben (Season ' + res.sea + '). Passt alles, „scorecard.json herunterladen“ tippen und die Datei hochladen.', false);
   }
@@ -355,55 +355,70 @@
   async function copyText(txt) { try { await navigator.clipboard.writeText(txt); return true; } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) { ok = false; } ta.remove(); return ok; } }
 
   /* ---------- Ereignisse ---------- */
-  function setMetric(k) { S.metric = k; S.dSel = -1; S.kKey = ''; S.sort = k; S.dir = -1; S.topAll = false; renderEv(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); renderHist(); balanceCols(); }
+  function setMetric(k) { S.metric = k; resetSel(); S.sort = k; S.dir = -1; renderEv(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); renderHist(); balanceCols(); glideIn(); }
   /* Tag oder Ausgabe wählen (-1 = Summe): Säulen und die Liste darunter zeigen dasselbe */
   function setDay(n) {
     const c = C[S.metric];
     if (c.hasK) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; } else { S.dKey = dayKey(); S.dSel = n; S.topAll = false; }
-    keepFocus($('dBody'), renderDetail); if (c.hasK) renderKc(); else renderTop();
+    S.hl = ''; keepFocus($('dBody'), renderDetail); if (c.hasK) renderKc(); else renderTop(); glideIn();
   }
-  function setSeason(n) { if (!ALL || n === S.sea || !(n === ALLSEA ? ALL.SE.length > 1 : ALL.SE.some((x) => x.n === n))) return; S.sea = n; S.dSel = -1; S.kKey = ''; S.topAll = false; S.tAll = false; selectSeason(); calc(); renderAll(); }
+  /* zu einer Karte oder Stelle springen, der Fokus geht mit */
+  function go(el, block) { if (!el) return; if (!el.matches('button,summary')) el.tabIndex = -1; el.scrollIntoView({ block: block || 'start', behavior: calm() ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); }
+  /* neues Event oder neue Season: nach oben zur Auswahl, dort steht das Ergebnis */
+  function goTop() { $('bar').scrollIntoView({ block: 'start' }); $('dCard').tabIndex = -1; $('dCard').focus({ preventScroll: true }); }
+  /* Gruppe auf- oder zuklappen; die angetippte Zeile bleibt, wo sie ist, auch wenn darüber eine andere zugeht */
+  function openGroup(i) {
+    const dB = $('dBody'), at = () => { const b = dB.querySelector('[data-g="' + i + '"]'); return b ? b.getBoundingClientRect().top : 0; }, was = at();
+    S.grp = i === S.grp ? -1 : i; S.mark = ''; S.hl = ''; keepFocus(dB, renderDetail); glideIn(true); window.scrollBy(0, at() - was);
+  }
+  /* Tipp auf eine Kachel */
+  function statGo(k) {
+    const c = C[S.metric], list = () => $(c.hasK ? 'kCard' : 'tCard2');
+    if (k === 'sum') go(ALL.SE.length > 1 ? $('hCard') : list());
+    else if (k === 'n') { const f = $('pBody').querySelector('.sc-fold'); if (f) { f.open = true; S.nonOpen = true; go(f.querySelector('summary')); } else go($('pCard2')); }
+    else if (k === 'med' || k === 'avg') { S.mark = k; S.hl = ''; S.grp = groupAt(c, c[k]); renderDetail(); glideIn(true); go($('dBody').querySelector('.sc-mark'), 'center'); }
+    else if (k === 'top') { if (c.hasK) { S.grp = 0; S.mark = ''; renderDetail(); glideIn(true); go($('grH')); } else { S.topAll = false; setDay(-1); go($('tCard2')); } }
+    else if (k === 'best') selectPlayer(c.best.p.key);
+  }
+  function setSeason(n) { if (!ALL || n === S.sea || !(n === ALLSEA ? ALL.SE.length > 1 : ALL.SE.some((x) => x.n === n))) return; S.sea = n; resetSel(); selectSeason(); calc(); renderAll(); }
   const openFrom = (ev, sel) => { const b = ev.target.closest(sel); if (b && b.dataset.k) selectPlayer(b.dataset.k); return !!b; };
-  function plotAt(ev) {
-    const sv = ev.target.closest && ev.target.closest('.sc-sv'); if (!sv || !PL) return null;
-    const r = sv.getBoundingClientRect(), x = (ev.clientX - r.left) * (PL.W / r.width), i = Math.floor((x - PL.L) / PL.step);
-    return i >= 0 && i < PL.rows.length ? { i: i, sv: sv, r: r } : null;
-  }
-  function plotTip(ev) {
-    const tip = $('plotTip'), hi = $('plotHi'), a = plotAt(ev);
-    if (!tip || !hi) return;
-    if (!a) { tip.hidden = true; hi.setAttribute('visibility', 'hidden'); return; }
-    const x = PL.rows[a.i], c = C[S.metric];
-    hi.setAttribute('x', (PL.L + a.i * PL.step).toFixed(1)); hi.setAttribute('visibility', 'visible');
-    tip.innerHTML = '<p>' + esc(x.p.name) + '</p><div><span>' + esc(t('tipRank')) + '</span><b class="mono">' + x.r + '/' + c.n + '</b></div><div><span>' + esc(t(D.all ? 'tipSum' : 'tipCur')) + '</span><b class="mono">' + fmtC(x.v) + '</b></div>' +
-      (x.l ? '<div><span>' + esc(t('tipPrev')) + '</span><b class="mono">' + fmtC(x.l) + '</b></div><div><span></span>' + dl(x.v, x.l) + '</div>' : '');
-    tip.hidden = false;
-    const wrap = $('plotW'), wr = wrap.getBoundingClientRect(), px = (PL.X(a.i) / PL.W) * a.r.width + (a.r.left - wr.left), w = tip.offsetWidth;
-    tip.style.left = Math.max(0, Math.min(wr.width - w, px > wr.width / 2 ? px - w - 12 : px + 12)) + 'px';
-    tip.style.top = '0px';
-  }
   function bind() {
     $('seaSel').addEventListener('change', (ev) => setSeason(ev.target.value === 'all' ? ALLSEA : +ev.target.value));
     $('pBody').addEventListener('toggle', (ev) => { if (ev.target.classList && ev.target.classList.contains('sc-fold')) S.nonOpen = ev.target.open; }, true);
-    $('hBody').addEventListener('click', (ev) => { const b = ev.target.closest('.sc-hr'); if (!b) return; const n = +b.dataset.n; if (n !== S.sea) { setSeason(n); $('bar').scrollIntoView({ block: 'start' }); } });
+    $('hBody').addEventListener('click', (ev) => { const b = ev.target.closest('.sc-hr'); if (!b) return; const n = +b.dataset.n; setSeason(n === S.sea ? ALLSEA : n); goTop(); });
     $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('[data-dx]')) { setDay(-1); const b = $('tBody').querySelector('button'); if (b) b.focus({ preventScroll: true }); return; } if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; renderTop(); return; } openFrom(ev, '.gw-row'); });
-    $('cBody').addEventListener('click', (ev) => openFrom(ev, '.sc-ch'));
+    $('cBody').addEventListener('click', (ev) => {
+      const g = ev.target.closest('[data-cg],[data-mx]'); if (g) { const k = g.dataset.cg || g.dataset.mx; S.cg = S.cg === k ? '' : k; keepFocus($('cBody'), renderChange); glideIn(); return; }
+      openFrom(ev, '.sc-ch,.sc-chip');
+    });
     $('kBody').addEventListener('click', (ev) => {
       const e = ev.target.closest('button[data-e]'); if (e) { setDay(+e.dataset.e); const b = $('kBody').querySelector('[data-e="' + e.dataset.e + '"]'); if (b) b.focus({ preventScroll: true }); return; }
+      const st = ev.target.closest('[data-st]');
+      if (st) {
+        const k = st.dataset.st, c = C[S.metric];
+        if (k === 'km') { S.kInf = !S.kInf; keepFocus($('kBody'), renderKc); glideIn(true); }
+        else if (k === 'kn') { S.kAll = !S.kAll; keepFocus($('kBody'), renderKc); glideIn(true); }
+        else { const e2 = kcEds(c), r = e2[S.kEd >= 0 && S.kEd < e2.length ? S.kEd : kcLast(e2)]; if (r && r[0]) selectPlayer(r[0].x.p.key); }
+        return;
+      }
       if (ev.target.closest('#kMore')) { S.kAll = !S.kAll; renderKc(); const m = $('kMore'); if (m) m.focus(); return; }
       openFrom(ev, '.gw-row');
     });
-    $('pBody').addEventListener('click', (ev) => openFrom(ev, '.sc-chips button'));
-    const dB = $('dBody'); dB.addEventListener('pointermove', plotTip); dB.addEventListener('pointerleave', () => { const tip = $('plotTip'), hi = $('plotHi'); if (tip) tip.hidden = true; if (hi) hi.setAttribute('visibility', 'hidden'); });
-    dB.addEventListener('click', (ev) => {
-      const d = ev.target.closest('button[data-d]'); if (d) { const n = +d.dataset.d; setDay(n === daySel(C[S.metric]) ? -1 : n); return; }
-      if (ev.target.closest('[data-go]')) { const k = $(C[S.metric].hasK ? 'kCard' : 'tCard2'); k.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); k.tabIndex = -1; k.focus({ preventScroll: true }); return; }
-      const a = plotAt(ev); if (a) selectPlayer(PL.rows[a.i].p.key); });
+    $('pBody').addEventListener('click', (ev) => { const m = ev.target.closest('.sc-pr[data-m]'); if (m) { if (m.dataset.m !== S.metric) setMetric(m.dataset.m); goTop(); return; } openFrom(ev, '.sc-chip'); });
+    $('dBody').addEventListener('click', (ev) => {
+      const at = (q) => ev.target.closest(q);
+      const d = at('button[data-d]'); if (d) { const n = +d.dataset.d; setDay(n === daySel(C[S.metric]) ? -1 : n); return; }
+      const st = at('[data-st]'); if (st) { statGo(st.dataset.st); return; }
+      const g = at('[data-g]'); if (g) { openGroup(+g.dataset.g); return; }
+      const se = at('[data-sea]'); if (se) { setSeason(+se.dataset.sea); goTop(); return; }
+      if (at('[data-go]')) { go($(C[S.metric].hasK ? 'kCard' : 'tCard2')); return; }
+      openFrom(ev, '.sc-chip');
+    });
     bindBar();
     $('langG').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-lang]'); if (!b || !I18N[b.dataset.lang]) return; LANG = b.dataset.lang; lsSet('crowth:lang', LANG); if (ALL) { renderAll(); } else renderStatic(); });
     $('howBtn').addEventListener('click', () => { const open = $('how').hidden; $('how').hidden = !open; $('howBtn').setAttribute('aria-expanded', String(open)); renderStatic(); });
     let rt = 0, rw = innerWidth; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth === rw) return; rw = innerWidth;   /* nur bei neuer Breite: am Handy ändert die Adressleiste ständig die Höhe */
-      if (D && PL && !$('content').hidden && plotW() !== PL.W) renderDetail(); if (D && !$('content').hidden) balanceCols(); glideAll(true); }, 150); });
+      if (D && !$('content').hidden) balanceCols(); glideAll(true); }, 150); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => glideAll(true));
     $('retry').addEventListener('click', () => load(true));
     $('aFile').addEventListener('change', () => { const f = $('aFile').files && $('aFile').files[0]; if (!f) return; metaFromName(f.name); const rd = new FileReader(); rd.onload = () => { $('aIn').value = String(rd.result || ''); aMsg('Datei „' + f.name + '“ gelesen. Season und Stand bitte prüfen, dann „Übernehmen (Vorschau)“.', false); }; rd.onerror = () => aMsg('Die Datei konnte nicht gelesen werden.', true); rd.readAsText(f); });
