@@ -204,8 +204,9 @@
     const non = ROSTER.filter((p) => !(p.m[S.metric] && p.m[S.metric].t > 0)).sort(byName);
     if (c.zero) { $('pBody').innerHTML = h + noneMsg(c); return; }
     const hd = esc(t(isRk(c.M) ? 'paNoneT' : 'paNone', { m: c.M.n })) + '<small>' + non.length + '</small>';
-    h += non.length > 12 ? '<details class="sc-fold"' + (S.nonOpen ? ' open' : '') + '><summary class="sc-h3">' + hd + '</summary><ul class="sc-chips">' + non.map((p) => '<li><button type="button" data-k="' + esc(p.key) + '">' + av(p, 24) + '<span>' + esc(p.name) + '</span>' + (p.gone ? '<span class="sc-gone">' + esc(t('gone')) + '</span>' : '') + '</button></li>').join('') + '</ul></details>'
-      : '<h3 class="sc-h3">' + hd + '</h3>' + (non.length ? '<ul class="sc-chips">' + non.map((p) => '<li><button type="button" data-k="' + esc(p.key) + '">' + av(p, 24) + '<span>' + esc(p.name) + '</span>' + (p.gone ? '<span class="sc-gone">' + esc(t('gone')) + '</span>' : '') + '</button></li>').join('') + '</ul>' : '<p class="gw-msg">' + esc(t('paAll')) + '</p>');
+    /* Liste immer eingeklappt; einmal geöffnet, bleibt sie beim Wechsel des Events offen */
+    h += non.length ? '<details class="sc-fold"' + (S.nonOpen ? ' open' : '') + '><summary class="sc-h3">' + hd + '</summary><ul class="sc-chips">' + non.map((p) => '<li><button type="button" data-k="' + esc(p.key) + '">' + av(p, 24) + '<span>' + esc(p.name) + '</span>' + (p.gone ? '<span class="sc-gone">' + esc(t('gone')) + '</span>' : '') + '</button></li>').join('') + '</ul></details>'
+      : '<h3 class="sc-h3">' + hd + '</h3><p class="gw-msg">' + esc(t('paAll')) + '</p>';
     $('pBody').innerHTML = h;
   }
 
