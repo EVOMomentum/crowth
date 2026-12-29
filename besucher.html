@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e1gTbZItWPJIXBMO8rBDHKglHzRl2f2w6epTqTG/r4Q='; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com/EVOMomentum/faceoff-data/ https://abacus.jasoncameron.dev/get/fo-sosikdb1dt/; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Face-off Besucher</title>
+<style>
+:root{--navy:#2b4c6f;--ink:#1c2b3a;--ink2:#5b6b7c;--line:#dfe6ee;--soft:#f2f5f9;--bar:#2b4c6f;--bar2:#9db0c6;--bg:#fff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--soft);color:var(--ink);font:500 15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:22px;line-height:1.2;margin:0 0 2px;color:var(--navy)}
+.sub{margin:0 0 16px;color:var(--ink2);font-size:13px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+h2{font-size:15px;margin:0 0 10px;color:var(--navy)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 12px}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.tile span{display:block;color:var(--ink2);font-size:12.5px}
+.tile b{display:block;font-size:30px;line-height:1.15;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.tile i{font-style:normal;color:var(--ink2);font-size:12.5px}
+.chart{position:relative}
+.bars{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line);padding-top:18px}
+.bars button{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bars button u{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:0;text-decoration:none}
+.bars button.now u{background:var(--bar2)}
+.bars button:hover u,.bars button:focus-visible u,.bars button.on u{outline:2px solid #3DF5A6;outline-offset:0}
+.bars button:focus{outline:none}
+.axis{display:flex;justify-content:space-between;color:var(--ink2);font-size:12px;margin-top:4px}
+.max{position:absolute;left:0;top:0;color:var(--ink2);font-size:12px}
+.tip{min-height:22px;margin:8px 0 0;font-size:13.5px;color:var(--ink)}
+.tip b{color:var(--navy)}
+.use{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:14px}
+.use div.t{height:12px;background:var(--soft);border-radius:6px;overflow:hidden}
+.use div.t u{display:block;height:100%;background:var(--bar);border-radius:0 4px 4px 0;text-decoration:none}
+.use b{font-variant-numeric:tabular-nums;text-align:right}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{color:var(--ink2);font-weight:600;font-size:12.5px}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+td.z{color:#a9b5c2}
+.note{color:var(--ink2);font-size:13px;margin:0}
+.note+.note{margin-top:8px}
+.warn{background:#fff7e0;border:1px solid #f0d58a;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Face-off Besucher</h1>
+<p class="sub" id="sub">Zahlen werden geladen …</p>
+<p class="warn" id="warn" hidden></p>
+<div class="tiles" id="tiles"></div>
+<section class="card"><h2>Besucher pro Tag (letzte 30 Tage)</h2>
+<div class="chart"><span class="max" id="max"></span><div class="bars" id="bars" role="group" aria-label="Besucher pro Tag"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div></div>
+<p class="tip" id="tip" aria-live="polite"></p></section>
+<section class="card"><h2>Was genutzt wird (letzte 30 Tage)</h2><div class="use" id="use"></div></section>
+<section class="card"><h2>Alle Tage</h2><div class="scroll"><table id="tab"></table></div></section>
+<section class="card">
+<p class="note"><b>Besucher</b> sind Geräte, die Face-off an dem Tag mindestens einmal geöffnet haben. <b>Aufrufe</b> zählen jedes Öffnen. Die Tage laufen nach UTC, also von Reset zu Reset.</p>
+<p class="note">Gezählt wird anonym: keine Namen, keine Cookies, keine Spieler- oder Königreichsdaten. Deine eigenen Besuche zählen nicht mit, wenn du Face-off auf deinem Gerät einmal mit <b>#nocount</b> am Ende der Adresse öffnest.</p>
+<p class="note">Heute und gestern kommen direkt vom Zähler. Ältere Tage stammen aus dem Archiv, das der Roboter mehrmals am Tag sichert.</p>
+</section>
+</main>
+<script>
+(function(){'use strict';
+var NS='fo-sosikdb1dt',ARCH='https://raw.githubusercontent.com/EVOMomentum/faceoff-data/main/log/visits.json',API='https://abacus.jasoncameron.dev/get/';
+var KINDS=['v','u','ov','kvk','hu','det','img','lnk'],NAME={u:'Besucher',v:'Aufrufe',ov:'Überblick',kvk:'Vergleich',hu:'Heads-Up',det:'Duelle',img:'Bilder',lnk:'Links'};
+var $=function(i){return document.getElementById(i)},days={},today=new Date().toISOString().slice(0,10);
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function shift(d,n){var x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
+function nice(d,long){return new Date(d+'T00:00:00Z').toLocaleDateString('de-DE',long?{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}:{day:'numeric',month:'numeric',timeZone:'UTC'})}
+function num(v){return (v||0).toLocaleString('de-DE')}
+function val(d,k){return (days[d]&&days[d][k])||0}
+function sum(k,n){var s=0;for(var i=0;i<n;i++)s+=val(shift(today,-i),k);return s}
+function put(d,k,v){if(typeof v!=='number'||!(v>=0))return;if(!days[d])days[d]={};if(v>(days[d][k]||0))days[d][k]=Math.floor(v)}
+function draw(state){
+ $('sub').textContent=state;
+ var T=$('tiles');T.replaceChildren();[['Heute',1,0],['Gestern',1,1],['Letzte 7 Tage',7,0],['Letzte 30 Tage',30,0]].forEach(function(c){var u=0,v=0;for(var i=0;i<c[1];i++){u+=val(shift(today,-i-c[2]),'u');v+=val(shift(today,-i-c[2]),'v')}var t=el('div','tile');t.appendChild(el('span','',c[0]));t.appendChild(el('b','',num(u)));t.appendChild(el('i','',num(v)+' Aufrufe'));T.appendChild(t)});
+ var B=$('bars'),list=[],hi=1;for(var i=29;i>=0;i--){var d=shift(today,-i);list.push(d);hi=Math.max(hi,val(d,'u'))}
+ B.replaceChildren();$('max').textContent=num(hi);$('ax0').textContent=nice(list[0]);$('ax1').textContent='heute';
+ var tip=function(d){$('tip').replaceChildren(el('b','',nice(d,true)+(d===today?' (läuft noch)':'')),document.createTextNode(': '+num(val(d,'u'))+' Besucher, '+num(val(d,'v'))+' Aufrufe'));Array.prototype.forEach.call(B.children,function(b){b.classList.toggle('on',b.dataset.d===d)})};
+ list.forEach(function(d){var b=el('button',d===today?'now':''),u=el('u');b.type='button';b.dataset.d=d;b.setAttribute('aria-label',nice(d,true)+': '+num(val(d,'u'))+' Besucher');u.style.height=(val(d,'u')/hi*100)+'%';b.appendChild(u);b.onclick=b.onmouseenter=b.onfocus=function(){tip(d)};B.appendChild(b)});
+ tip(today);
+ var U=$('use'),tot=['ov','kvk','hu','det','img','lnk'].map(function(k){return[k,sum(k,30)]}),mx=Math.max.apply(null,tot.map(function(x){return x[1]}).concat([1]));U.replaceChildren();
+ tot.forEach(function(x){U.appendChild(el('span','',NAME[x[0]]));var t=el('div','t'),u=el('u');u.style.width=(x[1]/mx*100)+'%';t.appendChild(u);U.appendChild(t);U.appendChild(el('b','',num(x[1])))});
+ var tab=$('tab'),cols=['u','v','ov','kvk','hu','det','img','lnk'],all=Object.keys(days).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)});if(all.indexOf(today)<0)all.push(today);all.sort().reverse();
+ tab.replaceChildren();var hr=el('tr');hr.appendChild(el('th','','Tag'));cols.forEach(function(k){hr.appendChild(el('th','',NAME[k]))});tab.appendChild(hr);
+ all.slice(0,400).forEach(function(d){var r=el('tr');r.appendChild(el('td','',nice(d,true)+(d===today?' · heute':'')));cols.forEach(function(k){var v=val(d,k);r.appendChild(el('td',v?'':'z',num(v)))});tab.appendChild(r)});
+}
+function get(u){return fetch(u,{cache:'no-store',referrerPolicy:'no-referrer'}).then(function(r){if(r.status===404)return{value:0,nf:1};if(!r.ok)throw new Error('http');return r.json()})}
+draw('Zahlen werden geladen …');
+var arch=get(ARCH+'?t='+Date.now()).then(function(j){if(j&&j.days&&typeof j.days==='object')Object.keys(j.days).forEach(function(d){var row=j.days[d];if(row&&typeof row==='object')KINDS.forEach(function(k){put(d,k,row[k])})});return j&&j.updated||''}).catch(function(){return null});
+var live=(function(){var jobs=[],ok=0,bad=0;[today,shift(today,-1)].forEach(function(d){KINDS.forEach(function(k){jobs.push(function(){return get(API+NS+'/'+k+'.'+d.replace(/-/g,'')).then(function(j){ok++;put(d,k,j.value)}).catch(function(){bad++})})})});
+ var run=function(i){return i>=jobs.length?Promise.resolve():jobs[i]().then(function(){return run(i+1)})};return run(0).then(function(){return[ok,bad]})})();
+Promise.all([arch,live]).then(function(r){var a=r[0],l=r[1],now=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+ var w=[];if(a===null)w.push('Das Archiv konnte nicht geladen werden. Ältere Tage fehlen gerade.');else if(a==='')w.push('Das Archiv ist noch leer. Der Roboter füllt es bei seinem nächsten Start.');
+ if(!l[0])w.push('Der Zähler ist gerade nicht erreichbar. Heute und gestern zeigen nur den letzten Archivstand.');
+ if(w.length){$('warn').hidden=false;$('warn').textContent=w.join(' ')}
+ draw('Stand '+now+' Uhr'+(a?' · Archiv vom '+new Date(a.replace('Z',':00Z')).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' Uhr':''))});
+})();
+</script></body></html>
