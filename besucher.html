@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e1gTbZItWPJIXBMO8rBDHKglHzRl2f2w6epTqTG/r4Q='; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com/EVOMomentum/faceoff-data/ https://abacus.jasoncameron.dev/get/fo-sosikdb1dt/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lBj15/ZIypGEXDN21txlGytuwzjUjpGuP8HNYCqkxbQ='; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com/EVOMomentum/faceoff-data/ https://abacus.jasoncameron.dev/get/fo-sosikdb1dt/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <title>Face-off Besucher</title>
@@ -55,7 +55,7 @@ td.z{color:#a9b5c2}
 <section class="card"><h2>Was genutzt wird (letzte 30 Tage)</h2><div class="use" id="use"></div></section>
 <section class="card"><h2>Alle Tage</h2><div class="scroll"><table id="tab"></table></div></section>
 <section class="card">
-<p class="note"><b>Besucher</b> sind Geräte, die Face-off an dem Tag mindestens einmal geöffnet haben. <b>Aufrufe</b> zählen jedes Öffnen. Die Tage laufen nach UTC, also von Reset zu Reset.</p>
+<p class="note"><b>Besucher</b> sind Geräte, die Face-off an dem Tag mindestens einmal geöffnet haben. <b>Aufrufe</b> zählen jedes Öffnen. Die Tage laufen nach UTC, also von Reset zu Reset. Bei 7 und 30 Tagen sind die Tage zusammengezählt: Wer an mehreren Tagen kommt, zählt an jedem dieser Tage.</p>
 <p class="note">Gezählt wird anonym: keine Namen, keine Cookies, keine Spieler- oder Königreichsdaten. Deine eigenen Besuche zählen nicht mit, wenn du Face-off auf deinem Gerät einmal mit <b>#nocount</b> am Ende der Adresse öffnest.</p>
 <p class="note">Heute und gestern kommen direkt vom Zähler. Ältere Tage stammen aus dem Archiv, das der Roboter mehrmals am Tag sichert.</p>
 </section>
@@ -74,10 +74,10 @@ function sum(k,n){var s=0;for(var i=0;i<n;i++)s+=val(shift(today,-i),k);return s
 function put(d,k,v){if(typeof v!=='number'||!(v>=0))return;if(!days[d])days[d]={};if(v>(days[d][k]||0))days[d][k]=Math.floor(v)}
 function draw(state){
  $('sub').textContent=state;
- var T=$('tiles');T.replaceChildren();[['Heute',1,0],['Gestern',1,1],['Letzte 7 Tage',7,0],['Letzte 30 Tage',30,0]].forEach(function(c){var u=0,v=0;for(var i=0;i<c[1];i++){u+=val(shift(today,-i-c[2]),'u');v+=val(shift(today,-i-c[2]),'v')}var t=el('div','tile');t.appendChild(el('span','',c[0]));t.appendChild(el('b','',num(u)));t.appendChild(el('i','',num(v)+' Aufrufe'));T.appendChild(t)});
+ var T=$('tiles');T.replaceChildren();[['Heute',1,0],['Gestern',1,1],['Letzte 7 Tage',7,0],['Letzte 30 Tage',30,0]].forEach(function(c){var u=0,v=0;for(var i=0;i<c[1];i++){u+=val(shift(today,-i-c[2]),'u');v+=val(shift(today,-i-c[2]),'v')}var t=el('div','tile');t.appendChild(el('span','',c[0]));t.appendChild(el('b','',num(u)));t.appendChild(el('i','',num(v)+(v===1?' Aufruf':' Aufrufe')));T.appendChild(t)});
  var B=$('bars'),list=[],hi=1;for(var i=29;i>=0;i--){var d=shift(today,-i);list.push(d);hi=Math.max(hi,val(d,'u'))}
  B.replaceChildren();$('max').textContent=num(hi);$('ax0').textContent=nice(list[0]);$('ax1').textContent='heute';
- var tip=function(d){$('tip').replaceChildren(el('b','',nice(d,true)+(d===today?' (läuft noch)':'')),document.createTextNode(': '+num(val(d,'u'))+' Besucher, '+num(val(d,'v'))+' Aufrufe'));Array.prototype.forEach.call(B.children,function(b){b.classList.toggle('on',b.dataset.d===d)})};
+ var tip=function(d){$('tip').replaceChildren(el('b','',nice(d,true)+(d===today?' (läuft noch)':'')),document.createTextNode(': '+num(val(d,'u'))+' Besucher, '+num(val(d,'v'))+(val(d,'v')===1?' Aufruf':' Aufrufe')));Array.prototype.forEach.call(B.children,function(b){b.classList.toggle('on',b.dataset.d===d)})};
  list.forEach(function(d){var b=el('button',d===today?'now':''),u=el('u');b.type='button';b.dataset.d=d;b.setAttribute('aria-label',nice(d,true)+': '+num(val(d,'u'))+' Besucher');u.style.height=(val(d,'u')/hi*100)+'%';b.appendChild(u);b.onclick=b.onmouseenter=b.onfocus=function(){tip(d)};B.appendChild(b)});
  tip(today);
  var U=$('use'),tot=['ov','kvk','hu','det','img','lnk'].map(function(k){return[k,sum(k,30)]}),mx=Math.max.apply(null,tot.map(function(x){return x[1]}).concat([1]));U.replaceChildren();
@@ -93,7 +93,7 @@ var live=(function(){var jobs=[],ok=0,bad=0;[today,shift(today,-1)].forEach(func
  var run=function(i){return i>=jobs.length?Promise.resolve():jobs[i]().then(function(){return run(i+1)})};return run(0).then(function(){return[ok,bad]})})();
 Promise.all([arch,live]).then(function(r){var a=r[0],l=r[1],now=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
  var w=[];if(a===null)w.push('Das Archiv konnte nicht geladen werden. Ältere Tage fehlen gerade.');else if(a==='')w.push('Das Archiv ist noch leer. Der Roboter füllt es bei seinem nächsten Start.');
- if(!l[0])w.push('Der Zähler ist gerade nicht erreichbar. Heute und gestern zeigen nur den letzten Archivstand.');
+ if(!l[0])w.push('Der Zähler ist gerade nicht erreichbar. Heute und gestern zeigen nur den letzten Archivstand.');else if(l[1])w.push(l[1]+' von '+(l[0]+l[1])+' Zählern waren gerade nicht lesbar, die Zahlen für heute und gestern können zu niedrig sein. Bitte gleich noch einmal laden.');
  if(w.length){$('warn').hidden=false;$('warn').textContent=w.join(' ')}
  draw('Stand '+now+' Uhr'+(a?' · Archiv vom '+new Date(a.replace('Z',':00Z')).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' Uhr':''))});
 })();
