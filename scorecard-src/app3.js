@@ -79,7 +79,7 @@
       }).join('') + '</div><p class="sc-cap">' + esc(t('daysCap' + E, { l: ln })) + '</p>' + (sel >= 0 ? '<button type="button" class="es-pill sc-go" data-go="1">' + esc(t('daysGo', { l: ln, d: lb(sel) })) + ' ↓</button>' : '');
   }
 
-  /* Reihe der Seasons direkt unter der Überschrift des Events: S22 … Alle, darunter die Summe der Allianz oder (mit p) die Punkte und der Platz des Mitglieds.
+  /* Reihe der Seasons direkt unter der Überschrift des Events: S23 … Alle, darunter die Summe der Allianz oder (mit p) die Punkte und der Platz des Mitglieds.
      Ohne Punkte in der Season (oder Mitglied nicht dabei): blass und kein Schalter. val = false: nur die Namen (Vergleich). Höchstens die letzten fünf Seasons */
   function seaRow(M, p, val) {
     const SE = ALL.SE.slice(-5); if (ALL.SE.length < 2) return '';

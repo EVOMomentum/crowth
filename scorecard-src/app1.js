@@ -31,7 +31,7 @@ var SC_CFG = (function () {
     { k: 'gov', span: [7, 13], nd: 0, c: { t: 'strongestgovernor', l: 'strongestgovernorlastcycle' }, rk: true, n: 'Strongest Governor' },
     /* Kingdom of Power: Vorbereitung (5 Tage) und Kampf; Castle Battle: alle zwei Wochen, im Export je Ausgabe zwei Spalten mit Datum im Kopf („Castle Battle 2026-12-19: points“ und „…: place in the kingdom's top 100“); nur die Top 100 des Königreichs sind erfasst, es gibt keinen Zyklus davor (dated = Anfang der Spaltennamen) */
     /* kd = Platz im Königreich je Tag aus der KvK-Rangliste (Top 200 beider Königreiche, Stand zwei Stunden vor Tagesende: kr = Platz, kv = Punkte zu diesem Stand) */
-    /* span = fester Platz in der Season: Vorbereitung Montag bis Freitag der vierten Woche, Kampf am Samstag (in S22 bis S25 so gespielt); Championship und Weekly Contribution laufen die ganze Season */
+    /* span = fester Platz in der Season: Vorbereitung Montag bis Freitag der vierten Woche, Kampf am Samstag (in S23 bis S25 so gespielt); Championship und Weekly Contribution laufen die ganze Season */
     { k: 'kopp', span: [21, 25], nd: 5, kd: true, c: { d: (k) => 'preparationday' + k, t: 'preparationtotal', l: 'preparationtotallastcycle' }, n: 'Kingdom of Power: Preparation' },
     { k: 'kopb', span: [26, 26], nd: 0, c: { t: 'battle', l: 'battlelastcycle' }, n: 'Kingdom of Power: Battle' },
     { k: 'castle', nd: 2, ed: true, eds: 2, top: true, dated: 'castlebattle', c: {}, n: 'Castle Battle' },
