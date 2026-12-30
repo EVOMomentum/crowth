@@ -112,11 +112,16 @@
   /* Name mit Bild und Wert, öffnet das Mitglied. Wer in der gezeigten Season nicht dabei ist, lässt sich nicht öffnen */
   const chip = (p, v) => { const B = byKey(p.key) ? 'button type="button" data-k="' + esc(p.key) + '"' : 'span'; return '<li><' + B + ' class="sc-chip' + (S.hl === p.key ? ' on' : '') + '">' + av(p, 24) + '<span class="cn">' + esc(p.name) + '</span>' + (p.gone ? '<span class="sc-gone">' + esc(t('gone')) + '</span>' : '') + (v ? '<span class="cv">' + v + '</span>' : '') + '</' + B.split(' ')[0] + '></li>'; };
 
+  /* Karte ganz oben, für beide Ansichten: Event (Überschrift), Seasons und in der Allianz-Ansicht die Legionen. Einzelnes Mitglied: seine Punkte je Season */
+  function renderPick() {
+    const M = metricOf(S.metric);
+    $('eBody').innerHTML = S.tab !== 'pl' ? seaRow(M) + legRow(M) : S.pm === 'compare' || !ROSTER.length ? seaRow(M, null, false) : seaRow(M, plOf(curPk()));
+  }
   function renderDetail() {
-    const c = viewC();
-    if (!c.n) { $('dBody').innerHTML = seaRow(c.M) + legRow(c.M) + noneMsg(c); return; }
+    renderPick(); const c = viewC();
+    if (!c.n) { $('dBody').innerHTML = noneMsg(c); return; }
     const prev = (v) => (v != null && c.lastN ? t('stPrev', { v: fmtC(v) }) : '');
-    $('dBody').innerHTML = seaRow(c.M) + legRow(c.M) + '<div class="sc-stats">' + tile('sum', t('stSum'), fmtC(c.sum), prev(c.lastN ? c.lastSum : null)) + tile('n', t('stN'), String(c.n), c.L ? t('lgOf', { n: c.of }) : t('stOf', { n: ROSTER.length })) + tile('med', t('stMed'), fmtC(c.med), prev(c.lmed)) + tile('best', t('stBest'), fmtC(c.best.v), c.best.p.name) + '</div>' +
+    $('dBody').innerHTML = '<div class="sc-stats">' + tile('sum', t('stSum'), fmtC(c.sum), prev(c.lastN ? c.lastSum : null)) + tile('n', t('stN'), String(c.n), c.L ? t('lgOf', { n: c.of }) : t('stOf', { n: ROSTER.length })) + tile('med', t('stMed'), fmtC(c.med), prev(c.lmed)) + tile('best', t('stBest'), fmtC(c.best.v), c.best.p.name) + '</div>' +
       (c.hasK ? partNote(c) : topNote(c)) + runNote(c) + (D.all ? seasonBars(c) : c.days ? '<h3 class="sc-h3">' + esc(t('daysT' + (c.M.ed ? 'E' : ''))) + '</h3>' + daysHtml(c) : '');
   }
 
@@ -228,7 +233,7 @@
       (kr ? '<span>' + esc(t('rkK') + ': ' + t('rkKv', { r: kr })) + '</span>' : '') + (c.days[i].med ? '<span>' + esc(t('dlgMed', { v: fmtC(c.days[i].med) })) + '</span>' : '') + '</p>';
   }
   function metricBlock(p, M) {
-    const c = C[M.k], x = c.map.get(p.key), m = p.m[M.k], h = seaRow(M, p) + '<section class="sc-pm">';
+    const c = C[M.k], x = c.map.get(p.key), m = p.m[M.k], h = '<section class="sc-pm">';
     if (!x) return h + '<p class="gw-msg">' + (p.stub ? esc(t('dlgNotIn', { n: D.season })) : c.zero ? esc(t('dlgNoYet')) : esc(t(isRk(M) ? 'dlgNoT' : 'dlgNo')) + (m && m.l > 0 ? ' ' + esc(t('dlgWas', { v: fmtC(m.l) })) : '')) + '</p></section>';
     const pos = (v) => (c.p95 > c.p5 ? Math.max(0, Math.min(100, (v - c.p5) / (c.p95 - c.p5) * 100)) : 50);
     const q1 = pos(c.q1), q3 = pos(c.q3);

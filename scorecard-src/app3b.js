@@ -74,7 +74,7 @@
     Object.assign(g.dataset, now); if (key) GL[key] = now;
   }
   /* Pillen und Säulen in den Karten; der Schlüssel enthält Season und Event, damit nichts zwischen zwei verschiedenen Events hin und her gleitet */
-  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#dBody .sc-hs', '.sc-hc.on', 'sd'], ['#dBody .sc-lg', '.sc-hc.on', 'lg'], ['#sBody .sc-hs', '.sc-hc.on', 'sp'], ['#sBody .sc-pev', '.sc-pe.on', 'ev']].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
+  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#eBody .sc-hs', '.sc-hc.on', 'sd'], ['#eBody .sc-lg', '.sc-hc.on', 'lg'], ['#sBody .sc-pev', '.sc-pe.on', 'ev']].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
   const glideAll = (instant) => { glideSync($('vt'), '.vt-b.on', instant); glideSync($('langG'), 'button[aria-pressed=true]', instant); glideIn(instant); };
   function renderTab() {
     const vt = $('vt'); vt.setAttribute('aria-label', t('tabAria'));
@@ -83,7 +83,6 @@
     else keepFocus(vt, () => { vt.innerHTML = VT.map((a) => '<button type="button" class="vt-b' + (S.tab === a[0] ? ' on' : '') + '" data-t="' + a[0] + '" aria-pressed="' + (S.tab === a[0]) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + a[2] + '</svg><span>' + esc(t(a[1])) + '</span></button>').join(''); });
     glideSync(vt, '.vt-b.on');
     $('bar').hidden = S.tab !== 'pl';
-    const card = $(S.tab === 'pl' ? 'sCard' : 'dCard'), hd = $('evHd'); if (hd.parentElement !== card) card.insertBefore(hd, card.firstChild);   // die Überschrift mit dem Event-Menü steht in der sichtbaren Karte
     const g = document.querySelector('.sc-grid'); if (g) g.setAttribute('data-tab', S.tab);
   }
   function setTab(v) {
@@ -146,7 +145,7 @@
     const chips = keys.map((k, i) => { const p = plOf(k);
       return '<span class="sc-cc"><i class="cmp-dot" style="background:' + CMPC[i] + '"></i>' + av(p, 24) + '<b>' + esc(p.name) + '</b>' + goneB(p) + '<button type="button" class="sc-cx" data-k="' + esc(k) + '" aria-label="' + esc(t('cmpRm', { n: p.name })) + '">✕</button></span>'; }).join('');
     const add = keys.length < 5 ? '<button type="button" class="sc-add" id="cAdd">+ ' + esc(t('cmpAdd')) + '</button>' : '';
-    let h = '<div class="sc-cchips">' + chips + add + '</div>' + seaRow(M, null, false);
+    let h = '<div class="sc-cchips">' + chips + add + '</div>';
     if (keys.length < 2) return h + '<p class="gw-msg">' + esc(t('cmpHint')) + '</p>';
     const ps = keys.map((k, i) => ({ p: plOf(k), x: c.map.get(k), col: CMPC[i] }));
     const mx = Math.max.apply(null, [1].concat(ps.map((o) => (o.x ? o.x.v : 0))));
@@ -170,7 +169,7 @@
   }
   function renderPlayer() {
     if (!D || !C) return;
-    const cmp = S.pm === 'compare';
+    renderPick(); const cmp = S.pm === 'compare';
     $('sBody').innerHTML = (cmp && S.full && S.tab === 'pl' ? '<p class="sc-note" role="status">' + esc(t('cmpMax')) + '</p>' : '') + (!ROSTER.length ? '<p class="gw-msg">' + esc(t('tbNone')) + '</p>' : cmp ? compareHtml() : singleHtml());
     S.full = false;
   }
@@ -186,7 +185,7 @@
     if (row) go(row, 'center'); else go($(kc ? 'kCard' : 'dCard'));
   }
   function toCard() {
-    const el = $('sCard'), r = el.getBoundingClientRect();
+    const el = $('eCard'), r = el.getBoundingClientRect();
     if (r.top < 0 || r.top > window.innerHeight * 0.55) el.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function toggleCmp(k) {
@@ -255,7 +254,6 @@
       const x = ev.target.closest('.sc-cx'); if (x) { toggleCmp(x.dataset.k); return; }
       const sB = $('sBody'), rk = ev.target.closest('[data-rk]'); if (rk) { rankGo(rk.dataset.rk, +rk.dataset.lg); return; }
       const pd = ev.target.closest('[data-pd]'); if (pd) { S.pd = S.pd === +pd.dataset.pd ? -1 : +pd.dataset.pd; keepFocus(sB, renderPlayer); glideIn(); return; }
-      const se = ev.target.closest('[data-sea]'); if (se) { S.pk = curPk(); keepFocus(sB, () => setSeason(+se.dataset.sea)); return; }
       const ck = ev.target.closest('[data-ck]'); if (ck) { S.pk = ck.dataset.ck; setMode('single'); toCard(); return; }
       const e = ev.target.closest('button[data-m]'); if (e) { if (e.dataset.m !== S.metric) keepFocus(sB, () => setMetric(e.dataset.m)); toCard(); }
     });

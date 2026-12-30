@@ -141,7 +141,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand hinaus */
 .sc-pe:active{scale:.98 .94}
 /* das offene Menü liegt über den Karten darunter */
-#dCard,#sCard{z-index:2}
+#eCard{z-index:3}#dCard,#sCard{z-index:2}
 .vt + .bar[hidden] + .sc-grid{margin-top:16px}
 .ev-menu{position:absolute;z-index:40;top:calc(100% + 4px);left:0;width:max-content;max-width:min(340px,calc(100vw - 32px));margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(43,76,111,.5)}
 .ev-menu[hidden]{display:none}
@@ -281,12 +281,12 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
 .vt-b.on{background:var(--gold);border-color:var(--sel-line);color:var(--deep)}
 .vt + .bar{margin-top:16px}
 .sc-grid[data-tab=all] #sCard{display:none}
-.sc-grid[data-tab=pl] > :not(#sCard){display:none}
-.sc-grid[data-tab=all]{grid-template-areas:"d"}
-.sc-grid[data-tab=pl]{grid-template-areas:"s"}
+.sc-grid[data-tab=pl] > :not(#sCard,#eCard){display:none}
+.sc-grid[data-tab=all]{grid-template-areas:"e" "d"}
+.sc-grid[data-tab=pl]{grid-template-areas:"e" "s"}
 @media (min-width:900px){
-  .sc-grid[data-tab=all]{grid-template-areas:"d d" "t c" "p p";grid-template-rows:none}
-  .sc-grid[data-tab=pl]{grid-template-areas:"s s";grid-template-rows:none}
+  .sc-grid[data-tab=all]{grid-template-areas:"e e" "d d" "t c" "p p";grid-template-rows:none}
+  .sc-grid[data-tab=pl]{grid-template-areas:"e e" "s s";grid-template-rows:none}
 }
 @media (forced-colors:active){.vt-b.on{outline:2px solid CanvasText;outline-offset:-2px}}
 @media (min-width:1100px){.sc-grid[data-tab=pl]{max-width:1000px}}
@@ -306,7 +306,7 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
    Darunter stehen die Karten in einer Spalte in der Reihenfolge der Bereiche (display:contents). */
 .sc-cols,.sc-col{display:contents}
 @media (min-width:900px){
-  .sc-grid[data-tab=all]{grid-template-columns:minmax(0,1fr);grid-template-areas:"d" "x";grid-template-rows:none}
+  .sc-grid[data-tab=all]{grid-template-columns:minmax(0,1fr);grid-template-areas:"e" "d" "x";grid-template-rows:none}
   .sc-grid[data-tab=all] .sc-cols{display:grid;grid-area:x;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
   .sc-grid[data-tab=all] .sc-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 }
@@ -436,3 +436,7 @@ main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: ü
 .sc-cf>summary:focus-visible{outline:2px solid var(--deep);outline-offset:2px;border-radius:8px}
 .sc-pno .sc-pe.on{background:var(--sel);border-color:var(--sel-line)}
 @media (prefers-reduced-motion:reduce){.sc-cf>summary::after{transition:none}}
+/* Karte mit der Auswahl (Event, Season, Legion): am Handy untereinander, ab 900 px das Event links und die Seasons rechts daneben */
+#eCard{grid-area:e;scroll-margin-top:10px}
+#eBody>:last-child{margin-bottom:0}
+@media (min-width:900px){#eCard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px;align-items:center}#eCard .ev-ps{margin-bottom:0}}

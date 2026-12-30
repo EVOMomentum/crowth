@@ -450,13 +450,13 @@
   /* Legion wählen (0 = alle, noch einmal antippen hebt die Auswahl auf): Kennzahlen, Top 10 und Veränderung zeigen nur diese Legion */
   function setLegion(n) {
     S.lg = S.lg === n ? 0 : n; S.mark = ''; S.topAll = false; S.hl = '';
-    keepFocus($('dBody'), renderDetail); renderTop(); renderChange(); balanceCols(); glideIn();
+    keepFocus($('eBody'), renderDetail); renderTop(); renderChange(); balanceCols(); glideIn();
     $('srLive').textContent = (S.lg ? t('lgN', { n: S.lg }) : t('seaAllS')) + ': ' + fmtC(viewC().sum);
   }
   /* zu einer Karte oder Stelle springen, der Fokus geht mit */
   function go(el, block) { if (!el) return; if (!el.matches('button,summary')) el.tabIndex = -1; el.scrollIntoView({ block: block || 'start', behavior: calm() ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); }
   /* neues Event oder neue Season: nach oben zur Überschrift mit der Auswahl, dort steht das Ergebnis */
-  function goTop() { $('dCard').scrollIntoView({ block: 'start' }); $('dCard').tabIndex = -1; $('dCard').focus({ preventScroll: true }); }
+  function goTop() { $('eCard').scrollIntoView({ block: 'start' }); $('eCard').tabIndex = -1; $('eCard').focus({ preventScroll: true }); }
   /* Tipp auf eine Kachel */
   function statGo(k) {
     const c = viewC(), list = () => $(c.hasK ? 'kCard' : 'tCard2');
@@ -490,12 +490,15 @@
       openFrom(ev, '.gw-row');
     });
     $('pBody').addEventListener('click', (ev) => { const m = ev.target.closest('.sc-pr[data-m]'); if (m) { if (m.dataset.m !== S.metric) setMetric(m.dataset.m); goTop(); return; } openFrom(ev, '.sc-chip'); });
+    $('eBody').addEventListener('click', (ev) => {
+      const lg = ev.target.closest('[data-lg]'); if (lg) { setLegion(+lg.dataset.lg); return; }
+      const se = ev.target.closest('[data-sea]'); if (se) { if (S.tab === 'pl') S.pk = curPk(); keepFocus($('eBody'), () => setSeason(+se.dataset.sea)); }   // das gezeigte Mitglied bleibt
+    });
     $('dBody').addEventListener('click', (ev) => {
       const at = (q) => ev.target.closest(q);
       const d = at('button[data-d]'); if (d) { const n = +d.dataset.d; setDay(n === daySel(C[S.metric]) ? -1 : n); return; }
       const st = at('[data-st]'); if (st) { statGo(st.dataset.st); return; }
-      const lg = at('[data-lg]'); if (lg) { setLegion(+lg.dataset.lg); return; }
-      const se = at('[data-sea]'); if (se) { const row = se.classList.contains('sc-hc'), n = +se.dataset.sea; keepFocus($('dBody'), () => setSeason(n)); if (!row) goTop(); return; }
+      const se = at('[data-sea]'); if (se) { setSeason(+se.dataset.sea); goTop(); return; }   // Säule einer Season („Alle Seasons“)
       if (at('[data-go]')) { go($(C[S.metric].hasK ? 'kCard' : 'tCard2')); return; }
       openFrom(ev, '.sc-chip');
     });
