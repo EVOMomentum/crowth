@@ -463,14 +463,14 @@
     if (k === 'best') selectPlayer(c.best.p.key);
     else if (k === 'sum') go(list());
     else if (k === 'n' && c.L) { S.topAll = true; renderTop(); go(list()); }   // eine Legion: ihre Mitglieder statt „ohne Punkte“
-    else if (k === 'n') { const f = $('pBody').querySelector('.sc-fold'); if (f) { f.open = true; S.nonOpen = true; go(f.querySelector('summary')); } else go($('pCard2')); }
-    else if (c.hasK) go(list());   // Median, Durchschnitt, Anteil der Top 10: die Rangliste des Königreichs
-    else if (k === 'med' || k === 'avg') { setDay(-1); S.topAll = true; S.mark = k; renderTop(); go($('tBody').querySelector('.sc-mark'), 'center'); }
-    else if (k === 'top') { setDay(-1); go(list()); }
+    else if (k === 'n') { $('pFold').open = true; const f = $('pBody').querySelector('.sc-fold'); if (f) { f.open = true; S.nonOpen = true; go(f.querySelector('summary')); } else go($('pCard2')); }
+    else if (c.hasK) go(list());   // Median: die Rangliste des Königreichs
+    else if (k === 'med') { setDay(-1); S.topAll = true; S.mark = k; renderTop(); go($('tBody').querySelector('.sc-mark'), 'center'); }
   }
   function setSeason(n) { if (!ALL || n === S.sea || !(n === ALLSEA ? ALL.SE.length > 1 : ALL.SE.some((x) => x.n === n))) return; S.sea = S.want = n; resetSel(); selectSeason(); calc(); renderAll(); }
   const openFrom = (ev, sel) => { const b = ev.target.closest(sel); if (b && b.dataset.k) selectPlayer(b.dataset.k); return !!b; };
   function bind() {
+    $('sBody').addEventListener('toggle', (ev) => { if (ev.target.classList && ev.target.classList.contains('sc-pno')) S.noOpen = ev.target.open; }, true);
     $('pBody').addEventListener('toggle', (ev) => { if (ev.target.classList && ev.target.classList.contains('sc-fold')) S.nonOpen = ev.target.open; }, true);
     $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('[data-dx]')) { setDay(-1); const b = $('tBody').querySelector('button'); if (b) b.focus({ preventScroll: true }); return; } if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; S.mark = ''; renderTop(); return; } openFrom(ev, '.gw-row'); });
     $('cBody').addEventListener('click', (ev) => {

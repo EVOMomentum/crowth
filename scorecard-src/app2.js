@@ -10,7 +10,6 @@
     return a >= 999.5e9 ? r(a / 1e12, 'T') : a >= 999.5e6 ? r(a / 1e9, 'B') : a >= 999.5e3 ? r(a / 1e6, 'M') : a >= 999.5 ? r(a / 1e3, 'K') : String(Math.round(a)); };
   // axis ticks: 1K, 2M, 500M (trailing zeros dropped)
   const fmtF = (n) => Math.round(n).toLocaleString(NLOC[LANG], { useGrouping: 'always' }).replace(/ /g, NB);
-  const fmtP = (p) => { const a = Math.abs(p); return dec(a >= 10 ? a.toFixed(1) : a.toFixed(2)) + (LANG === 'en' ? '%' : NB + '%'); };
   const DTF = {};
   const dtf = (k, o) => { const key = LANG + k; if (!DTF[key]) DTF[key] = new Intl.DateTimeFormat(DLOC[LANG], Object.assign({ timeZone: 'UTC' }, o)); return DTF[key]; };
   const fmtStamp = (ms) => (ms ? dtf('y', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(ms)) + ', ' + dtf('t', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)) + ' UTC' : '–');
@@ -160,7 +159,7 @@
   }
 
   /* ---------- Rechnen: alles je Season und für „Alle Seasons“ (immer mit den Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', sea: 0, want: 0, lg: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, mark: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
+  const S = { data: null, mode: 'loading', sea: 0, want: 0, lg: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, noOpen: false, dKey: '', dSel: -1, mark: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
   /* Auswahl innerhalb einer Ansicht zurücksetzen (neue Season, neues Event, neue Daten): Tag, Markierung, aufgeklappte Listen */
   const resetSel = () => { S.dSel = -1; S.kKey = ''; S.kAll = false; S.topAll = false; S.tAll = false; S.mark = ''; S.kInf = false; S.pd = -1; S.hl = ''; };
   let ALL = null, D = null, C = null, CS = {}, CL = {}, ROSTER = [];
@@ -193,8 +192,8 @@
       const km = kg && kg[M.k] && kg[M.k].some((v) => v > 0) ? kg[M.k] : null;   // Median der Top 100 des Königreichs je Ausgabe
       const c = { M: M, km: km, hasK: !M.kd && rows.some((x) => x.kb > 0), kd: !!M.kd && rows.some((x) => x.kb > 0), lgs: !!M.lg && rows.some((x) => x.g), part: !!part, got: ev && ev[M.k] ? ev[M.k].length : 0, rows: rows, n: n, sum: total, lastSum: lastSum, lastN: lastN, gone: gone, map: new Map(rows.map((x) => [x.p.key, x])),
         zero: !P.some((p) => p.m[M.k] && p.m[M.k].t > 0),   // in der ganzen Season hat niemand Punkte (noch nicht gespielt oder nicht im Export)
-        delta: lastSum > 0 && n ? (total - lastSum) / lastSum : null, lmed: lv.length ? pctl(lv, 0.5) : null, lavg: lastN ? lastSum / lastN : null };
-      if (n) { c.med = pctl(asc, 0.5); c.q1 = pctl(asc, 0.25); c.q3 = pctl(asc, 0.75); c.p5 = pctl(asc, 0.05); c.p95 = pctl(asc, 0.95); c.avg = total / n; c.top = sum(rows.slice(0, 10).map((x) => x.v)) / total; c.best = rows[0]; }
+        delta: lastSum > 0 && n ? (total - lastSum) / lastSum : null, lmed: lv.length ? pctl(lv, 0.5) : null };
+      if (n) { c.med = pctl(asc, 0.5); c.q1 = pctl(asc, 0.25); c.q3 = pctl(asc, 0.75); c.p5 = pctl(asc, 0.05); c.p95 = pctl(asc, 0.95); c.best = rows[0]; }
       if (M.nd) { c.days = []; for (let i = 0; i < M.nd; i++) { const a = rows.map((x) => (x.d ? x.d[i] : 0)).filter((v) => v > 0).sort((x, y) => x - y); c.days.push({ sum: sum(a), n: a.length, med: a.length ? pctl(a, 0.5) : 0 }); } }
       out[M.k] = c;
     });

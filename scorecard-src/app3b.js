@@ -133,8 +133,11 @@
   function singleHtml() {
     const p = plOf(curPk()), M = metricOf(S.metric);
     const ent = '<button type="button" class="gw-ent" id="sChg" aria-haspopup="dialog">' + av(p, 72, 'xl') + '<span class="sc-who"><span class="gw-nm"><b>' + esc(p.name) + '</b>' + goneB(p) + '</span><span class="sc-chg">' + esc(t('sChange')) + chevron + '</span></span></button>';
-    const evs = '<h3 class="sc-h3">' + esc(t('sEvents')) + '<small>' + esc(seaT()) + '</small></h3><div class="sc-pev" role="group" aria-label="' + esc(t('sEvents')) + '">' + MET.map((m) => { const c = C[m.k], x = c.map.get(p.key);
-      return '<button type="button" class="sc-pe' + (m.k === S.metric ? ' on' : '') + '" data-m="' + m.k + '" aria-pressed="' + (m.k === S.metric) + '">' + ic(m.k) + '<span class="n">' + esc(t('m_' + m.k)) + '</span><span class="v mono">' + (x ? fmtC(x.v) : '–') + '</span><small>' + (x ? esc(t('rkAs', { r: x.r })) + (kShort(m, c, x) ? ' · ' + esc(kShort(m, c, x)) : '') : NB) + '</small></button>'; }).join('') + '</div>';
+    const pe = (m) => { const c = C[m.k], x = c.map.get(p.key);
+      return '<button type="button" class="sc-pe' + (m.k === S.metric ? ' on' : '') + '" data-m="' + m.k + '" aria-pressed="' + (m.k === S.metric) + '">' + ic(m.k) + '<span class="n">' + esc(t('m_' + m.k)) + '</span><span class="v mono">' + (x ? fmtC(x.v) : '–') + '</span><small>' + (x ? esc(t('rkAs', { r: x.r })) + (kShort(m, c, x) ? ' · ' + esc(kShort(m, c, x)) : '') : NB) + '</small></button>'; };
+    const has = MET.filter((m) => C[m.k].map.has(p.key)), no = MET.filter((m) => !C[m.k].map.has(p.key));   // Events ohne Punkte stehen eingeklappt darunter
+    const evs = '<h3 class="sc-h3">' + esc(t('sEvents')) + '<small>' + esc(seaT()) + '</small></h3>' + (has.length ? '<div class="sc-pev" role="group" aria-label="' + esc(t('sEvents')) + '">' + has.map(pe).join('') + '</div>' : '') +
+      (no.length ? '<details class="sc-fold sc-pno"' + (S.noOpen ? ' open' : '') + '><summary class="sc-h3">' + esc(t('sNo', { n: no.length })) + '</summary><div class="sc-pev">' + no.map(pe).join('') + '</div></details>' : '');
     return '<div class="phero">' + ent + '</div>' + metricBlock(p, M) + evs;
   }
   function compareHtml() {
@@ -156,7 +159,7 @@
       h += '<h3 class="sc-h3">' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '</h3><div class="sc-cd" style="grid-template-columns:repeat(' + M.nd + ',minmax(0,1fr))" role="group" aria-label="' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '">' +
         Array.from({ length: M.nd }, (_, i) => { const dv = (o) => (o.x && o.x.d ? o.x.d[i] : 0), [B0, B1] = dayBtn(M, i, ps.map((o) => o.p.name + ' ' + (dv(o) ? fmtC(dv(o)) : '–')).join(', '));
           return B0 + '<span class="bs" aria-hidden="true">' + ps.map((o) => '<i style="height:' + (dv(o) > 0 ? Math.max(2, dv(o) / dm * 100).toFixed(1) : 0) + '%;background:' + o.col + '"></i>').join('') + '</span><span class="pw-dn">' + esc(edLabel(M, i)) + '</span>' + B1; }).join('') + '</div>' +
-        (S.pd >= 0 && S.pd < M.nd && !dayOpen(M, S.pd) ? '<p class="sc-pdl"><b>' + esc(edLabel(M, S.pd)) + '</b>' + ps.map((o) => ({ o: o, v: o.x && o.x.d ? o.x.d[S.pd] : 0 })).sort((a, b) => b.v - a.v).map((q) => '<span><i class="cmp-dot" style="background:' + q.o.col + '"></i> ' + esc(q.o.p.name) + ' ' + (q.v ? fmtC(q.v) : '–') + '</span>').join('') + '</p>' : '') + '<p class="sc-cap">' + esc(t('cdCap')) + '</p>';
+        (S.pd >= 0 && S.pd < M.nd && !dayOpen(M, S.pd) ? '<p class="sc-pdl"><b>' + esc(edLabel(M, S.pd)) + '</b>' + ps.map((o) => ({ o: o, v: o.x && o.x.d ? o.x.d[S.pd] : 0 })).sort((a, b) => b.v - a.v).map((q) => '<span><i class="cmp-dot" style="background:' + q.o.col + '"></i> ' + esc(q.o.p.name) + ' ' + (q.v ? fmtC(q.v) : '–') + '</span>').join('') + '</p>' : '');
     }
     h += '<h3 class="sc-h3">' + esc(t('sEvents')) + '<small>' + esc(seaT()) + '</small></h3><div class="sc-tw"><table class="sc-t sc-ct"><thead><tr><th scope="col">' + esc(t('cmpEvT')) + '</th>' +
       ps.map((o) => '<th scope="col"><span class="dn"><i class="cmp-dot" style="background:' + o.col + '"></i>' + esc(o.p.name) + goneB(o.p) + '</span></th>').join('') + '</tr></thead><tbody>' +

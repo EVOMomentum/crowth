@@ -12,7 +12,7 @@
 .sc-h3{margin:18px 0 4px;font:800 12px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
 .sc-h3 small{margin-left:6px;font:500 11.5px/1.3 var(--sans);letter-spacing:0;text-transform:none}
 .sc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 6px}
-@media (min-width:640px){.sc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:640px){.sc-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .sc-st{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;padding:10px 12px;border:1px solid transparent;border-radius:14px;background:var(--soft);color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .3s cubic-bezier(.3,1.6,.5,1),border-color .15s}
 .sc-st::after{content:"";position:absolute;top:13px;right:12px;width:6px;height:6px;border-right:1.8px solid currentColor;border-top:1.8px solid currentColor;transform:rotate(45deg);opacity:.5}
 .sc-st[aria-expanded]::after{transform:rotate(135deg);top:11px}
@@ -159,7 +159,6 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
 #sCard{grid-area:s}
 .sc-grid{grid-template-areas:"s" "d" "t" "c" "p" "h" "m"}
 @media (min-width:900px){.sc-grid{grid-template-areas:"s t" "d d" "p c" "h h" "m m"}}
-@media (min-width:1100px){.sc-stats{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .pw-km{position:absolute;left:3%;right:3%;display:block;height:3px;margin-bottom:-1px;border-radius:2px;background:repeating-linear-gradient(90deg,#9c4f8a 0 6px,#fff 6px 9px);box-shadow:0 0 0 1.5px #fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sc-kml{margin-top:2px}
 
@@ -423,3 +422,17 @@ main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: ü
 .wdlg.out::backdrop{animation:fadein .15s ease-in reverse forwards}
 @keyframes fadein{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ev-menu.in,.wdlg.in,.wdlg.in::backdrop,#how>.adm.in{animation:none}.sc-st,.sc-rk>button{transition:none}.sc-st:active,.sc-rk>button:active{scale:1}}
+/* Legende unter den Säulen eines Mitglieds */
+.sc-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 2px 0;font-size:12px;line-height:1.4}
+.sc-leg span{display:inline-flex;align-items:center;gap:6px}
+.sc-leg i{flex:none;width:18px;height:3px;border-radius:2px;background:var(--sel-line);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sc-leg i.k{background:repeating-linear-gradient(90deg,#9c4f8a 0 6px,transparent 6px 9px)}
+/* Karte, die eingeklappt beginnt (Teilnahme): die Überschrift ist der Schalter */
+.sc-cf>summary{display:flex;align-items:center;gap:8px;min-height:44px;margin:-8px 0;cursor:pointer;list-style:none}
+.sc-cf>summary::-webkit-details-marker{display:none}
+.sc-cf>summary .lbl{flex:1;margin:0}
+.sc-cf>summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 6px 0 4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.sc-cf[open]>summary{margin-bottom:6px}.sc-cf[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.sc-cf>summary:focus-visible{outline:2px solid var(--deep);outline-offset:2px;border-radius:8px}
+.sc-pno .sc-pe.on{background:var(--sel);border-color:var(--sel-line)}
+@media (prefers-reduced-motion:reduce){.sc-cf>summary::after{transition:none}}
