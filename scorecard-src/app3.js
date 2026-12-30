@@ -28,11 +28,14 @@
   /* Zeitraum einer Season: Die Events wiederholen sich alle 28 Tage, Montag bis Sonntag (UTC); Season 25 beginnt am 7.12.2026, die übrigen folgen daraus.
      Passt der Stand des Exports nicht dazu (Rhythmus im Spiel geändert), steht nur der Stand da. */
   const SEA_ANCHOR = { n: 25, ms: Date.UTC(2026, 11, 7) }, SEA_LEN = 28 * 864e5;
-  function seaSpan() {
+  function seaSpan(from, to) {
     if (D.all || !Number.isFinite(D.stamp)) return '';
-    const f = (ms) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(ms)).replace(/ /g, NB), a = SEA_ANCHOR.ms + (D.season - SEA_ANCHOR.n) * SEA_LEN;
-    return D.stamp >= a && D.stamp < a + SEA_LEN + 7 * 864e5 ? f(a) + ' – ' + f(a + SEA_LEN - 864e5) : t('seaStand', { d: f(D.stamp) });
+    const f = (ms) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(ms)).replace(/ /g, NB), a = SEA_ANCHOR.ms + (D.season - SEA_ANCHOR.n) * SEA_LEN, x = a + (from || 0) * 864e5, y = a + (to == null ? SEA_LEN / 864e5 - 1 : to) * 864e5;
+    return D.stamp >= a && D.stamp < a + SEA_LEN + 7 * 864e5 ? (x === y ? f(x) : f(x) + ' – ' + f(y)) : '';
   }
+  /* Tage eines Events, wenn keine einzelnen bekannt sind: span in MET = fester Platz in der Season (erster und letzter Tag, 0 = Montag der ersten Woche).
+     Ohne span bleibt das Datum weg: Der Zeitraum der ganzen Season wäre für ein kurzes Event falsch. */
+  const evSpan = (M) => (M.span ? seaSpan(M.span[0], M.span[1]) : '');
   const lgT = () => (lgSel() ? ' · ' + t('lgN', { n: lgSel() }) : '');   // „ · Legion 1“ für die Unterzeilen der Karten, wenn eine gewählt ist
   const seaT = () => (D.all ? t('seaAll') : D.season ? t('sea', { n: D.season }).replace(/ /g, NB) : '');   // „Season 25“ bzw. „Alle Seasons“ für die Unterzeilen der Karten
   /* the newest season is still running when a discipline has no points yet that the season before had (e.g. Mobilization not played yet) */

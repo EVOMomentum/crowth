@@ -19,7 +19,7 @@
     if (!C) return;
     const k = S.metric;
     $('evI').innerHTML = ic(k); $('evV').textContent = t('m_' + k);
-    $('evS').textContent = seaT() + (D.all ? '' : ' · ' + (evDays(metricOf(k)) || seaSpan()));
+    $('evS').textContent = seaT() + [evDays(metricOf(k)) || evSpan(metricOf(k))].filter(Boolean).map((x) => ' · ' + x).join('');
     /* Summe der Season, die sich beim Antippen öffnet; ist es eine andere als die gezeigte, steht sie dabei */
     $('evMenu').innerHTML = MET.map((M) => { const n = M.k === k ? S.sea : seaFor(M.k), c = n === ALLSEA ? { n: 1, sum: ALL.SE.reduce((a, s) => a + CS[s.n].C[M.k].sum, 0) } : CS[n].C[M.k];
       return '<li role="option" tabindex="' + (M.k === k ? 0 : -1) + '" data-m="' + M.k + '" aria-selected="' + (M.k === k) + '">' + ic(M.k) + '<span class="en">' + esc(t('m_' + M.k)) + '</span><span class="ev mono">' + (n !== S.sea ? '<i>S' + n + '</i> ' : '') + (c.n ? fmtC(c.sum) : '–') + '</span></li>'; }).join('');
