@@ -9,7 +9,6 @@
   const fmtC = (n) => { const a = Math.abs(n), r = (v, u) => dec(v >= 99.95 ? v.toFixed(0) : v >= 9.995 ? v.toFixed(1) : v.toFixed(2)) + u;
     return a >= 999.5e9 ? r(a / 1e12, 'T') : a >= 999.5e6 ? r(a / 1e9, 'B') : a >= 999.5e3 ? r(a / 1e6, 'M') : a >= 999.5 ? r(a / 1e3, 'K') : String(Math.round(a)); };
   // axis ticks: 1K, 2M, 500M (trailing zeros dropped)
-  const fmtA = (n) => { const a = Math.abs(n), f = (v, u) => String(+v.toFixed(1)) + u; return a >= 999.5e9 ? f(a / 1e12, 'T') : a >= 999.5e6 ? f(a / 1e9, 'B') : a >= 999.5e3 ? f(a / 1e6, 'M') : a >= 999.5 ? f(a / 1e3, 'K') : String(Math.round(a)); };
   const fmtF = (n) => Math.round(n).toLocaleString(NLOC[LANG], { useGrouping: 'always' }).replace(/ /g, NB);
   const fmtP = (p) => { const a = Math.abs(p); return dec(a >= 10 ? a.toFixed(1) : a.toFixed(2)) + (LANG === 'en' ? '%' : NB + '%'); };
   const DTF = {};
@@ -161,9 +160,9 @@
   }
 
   /* ---------- Rechnen: alles je Season und für „Alle Seasons“ (immer mit den Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', sea: 0, want: 0, lg: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, grp: -1, mark: '', cg: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
-  /* Auswahl innerhalb einer Ansicht zurücksetzen (neue Season, neues Event, neue Daten): Tag, Gruppe, Markierung, aufgeklappte Listen */
-  const resetSel = () => { S.dSel = -1; S.kKey = ''; S.kAll = false; S.topAll = false; S.tAll = false; S.grp = -1; S.mark = ''; S.cg = ''; S.kInf = false; S.pd = -1; S.hl = ''; };
+  const S = { data: null, mode: 'loading', sea: 0, want: 0, lg: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, mark: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
+  /* Auswahl innerhalb einer Ansicht zurücksetzen (neue Season, neues Event, neue Daten): Tag, Markierung, aufgeklappte Listen */
+  const resetSel = () => { S.dSel = -1; S.kKey = ''; S.kAll = false; S.topAll = false; S.tAll = false; S.mark = ''; S.kInf = false; S.pd = -1; S.hl = ''; };
   let ALL = null, D = null, C = null, CS = {}, CL = {}, ROSTER = [];
   const hasPts = (p) => MET.some((M) => p.m[M.k] && p.m[M.k].t > 0);
   const rosterOf = (P) => P.filter((p) => p.ps !== 'later' || hasPts(p));   // alle, auch die Ausgetretenen; „Joined later“ nur mit Punkten

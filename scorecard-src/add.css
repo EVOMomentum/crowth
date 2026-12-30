@@ -31,33 +31,12 @@
 .sc-days button.pw-d:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
 .sc-go{display:inline-flex;align-items:center;min-height:36px;margin:8px 0 2px;white-space:normal;text-align:left}
 .sc-dx{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin:0 0 6px}
-.card[tabindex="-1"]:focus,#grH:focus,.sc-mark:focus{outline:0}
-.sc-cols .card,#grH,.sc-fold>summary{scroll-margin-top:10px}
+.card[tabindex="-1"]:focus,.sc-mark:focus{outline:0}
+.sc-cols .card,.sc-fold>summary{scroll-margin-top:10px}
 .sc-dx .sc-ic.sc-im{width:22px;height:22px;margin-left:-4px}
 .sc-cap{margin:6px 2px 0;font-size:11.5px;line-height:1.4}
-/* So verteilen sich die Punkte: eine Zeile je Gruppe, darunter aufklappbar die Namen */
-.sc-grs{margin-top:4px}
-.sc-gr{display:grid;grid-template-columns:104px minmax(0,1fr) 28px 16px;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 8px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:600 13px/1.25 var(--sans);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.sc-gr:first-child{border-top:0}
-.sc-gr:hover{background:var(--soft)}
-.sc-gr.on{border-radius:12px;border-top-color:transparent;background:var(--sel)}
-.sc-gr .gb{display:block;height:18px}
-.sc-gr .gb i{display:block;height:100%;min-width:3px;border-radius:0 4px 4px 0;background:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sc-gr .gn{text-align:right;font-size:14px}
-.sc-gr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .2s}
-.sc-gr[aria-expanded=true] svg{rotate:180deg}
-.sc-gr:focus-visible{outline:2px solid var(--deep);outline-offset:-2px;border-radius:12px}
-.sc-chips.sc-gl{margin:8px 0 14px}
 .sc-mark{display:flex;align-items:center;gap:10px;flex:1 0 100%;margin:2px 0;font:700 12px/1.3 var(--sans);color:#0a5a3b}
 .sc-mark::before,.sc-mark::after{content:"";flex:1 1 0;height:0;border-top:2px dashed var(--sel-line)}
-/* Mehr oder weniger als im Zyklus davor */
-.sc-mix{display:flex;gap:2px;height:36px;margin:8px 0 10px}
-.sc-mix i{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:22px;font:700 13px/1 var(--mono);color:#fff;cursor:pointer;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sc-mix i:first-child{border-radius:8px 0 0 8px}.sc-mix i:last-child{border-radius:0 8px 8px 0}.sc-mix i:only-child{border-radius:8px}
-.sc-mix .dn,.sw.dn{background:var(--dn)}.sc-mix .up,.sw.up{background:var(--up)}.sc-mix .eq,.sw.eq{background:#8fa3b5}.sc-mix .eq{color:var(--deep)}
-.sc-cgs .es-pill{display:inline-flex;align-items:center;gap:6px;min-height:36px}
-.sw{flex:none;width:11px;height:11px;border-radius:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sw.neu{background:#fff;box-shadow:inset 0 0 0 2px var(--text)}.sw.gone{background:repeating-linear-gradient(45deg,var(--text) 0 2px,#fff 2px 4px)}
 .sc-top .gw-row{padding-right:10px}
 .sc-top .gw-rv{min-width:52px;text-align:right}
 .sc-top .sc-dl{flex:none;min-width:58px;justify-content:flex-end;font-size:11.5px}
@@ -137,7 +116,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .sc-hc.no b,.sc-hc.no .mono{opacity:.62}
 .sc-hc small{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
 @media (max-width:640px){.sc-t{font-size:12.5px}}
-@media (forced-colors:active){.sc-gr .gb i{background:CanvasText;forced-color-adjust:none}.sc-gr.on,.sc-chip.on{outline:2px solid CanvasText;outline-offset:-2px}}
+@media (forced-colors:active){.sc-chip.on{outline:2px solid CanvasText;outline-offset:-2px}}
 @media print{.sc-tw{overflow:visible}.sc-tools2,.sc-fold .sc-chip{display:none}}
 
 /* ---- Auswahlleiste: Event-Menü mit Icons, Spieler Einzeln/Vergleich ---- */
@@ -443,4 +422,4 @@ main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: ü
 .wdlg.in::backdrop{animation:fadein .22s ease-out}
 .wdlg.out::backdrop{animation:fadein .15s ease-in reverse forwards}
 @keyframes fadein{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.ev-menu.in,.wdlg.in,.wdlg.in::backdrop,#how>.adm.in{animation:none}.sc-st,.sc-rk>button,.sc-gr svg{transition:none}.sc-st:active,.sc-rk>button:active{scale:1}}
+@media (prefers-reduced-motion:reduce){.ev-menu.in,.wdlg.in,.wdlg.in::backdrop,#how>.adm.in{animation:none}.sc-st,.sc-rk>button{transition:none}.sc-st:active,.sc-rk>button:active{scale:1}}

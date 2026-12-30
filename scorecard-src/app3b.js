@@ -74,7 +74,7 @@
     Object.assign(g.dataset, now); if (key) GL[key] = now;
   }
   /* Pillen und Säulen in den Karten; der Schlüssel enthält Season und Event, damit nichts zwischen zwei verschiedenen Events hin und her gleitet */
-  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#cBody .sc-cgs', '.es-pill.on', 'c' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#dBody .sc-hs', '.sc-hc.on', 'sd'], ['#dBody .sc-lg', '.sc-hc.on', 'lg'], ['#sBody .sc-hs', '.sc-hc.on', 'sp'], ['#sBody .sc-pev', '.sc-pe.on', 'ev']].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
+  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#dBody .sc-hs', '.sc-hc.on', 'sd'], ['#dBody .sc-lg', '.sc-hc.on', 'lg'], ['#sBody .sc-hs', '.sc-hc.on', 'sp'], ['#sBody .sc-pev', '.sc-pe.on', 'ev']].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
   const glideAll = (instant) => { glideSync($('vt'), '.vt-b.on', instant); glideSync($('langG'), 'button[aria-pressed=true]', instant); glideIn(instant); };
   function renderTab() {
     const vt = $('vt'); vt.setAttribute('aria-label', t('tabAria'));
@@ -175,12 +175,12 @@
   function rankGo(w, L) {
     const k = curPk(), c = C[S.metric], x = c.map.get(k); if (!x) return;
     resetSel(); S.hl = k; S.lg = w === 'l' ? L : 0;
-    if (w === 'k') { S.kKey = dayKey(); S.kEd = (c.M.ed || c.kd) && x.kb ? x.ki : -1; S.kAll = true; }
-    else if (c.hasK) S.grp = groupAt(c, x.v);
+    const kc = w === 'k' || c.hasK;   // Events mit Rangliste des Königreichs haben nur diese Liste
+    if (kc) { S.kKey = dayKey(); S.kEd = (c.M.ed || c.kd) && x.kb ? x.ki : -1; S.kAll = true; }
     else S.topAll = viewC().rows.findIndex((y) => y.p.key === k) >= 10;
     setTab('all'); renderChange(); balanceCols();   // die Legion kann gewechselt haben
-    const host = $(w === 'k' ? 'kBody' : c.hasK ? 'dBody' : 'tBody'), row = host.querySelector('[data-k].on');
-    if (row) go(row, 'center'); else go($(w === 'k' ? 'kCard' : 'dCard'));
+    const host = $(kc ? 'kBody' : 'tBody'), row = host.querySelector('[data-k].on');
+    if (row) go(row, 'center'); else go($(kc ? 'kCard' : 'dCard'));
   }
   function toCard() {
     const el = $('sCard'), r = el.getBoundingClientRect();

@@ -443,13 +443,13 @@
   /* Tag oder Ausgabe wählen (-1 = Summe): Säulen und die Liste darunter zeigen dasselbe */
   function setDay(n) {
     const c = C[S.metric];
-    if (c.hasK) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; } else { S.dKey = dayKey(); S.dSel = n; S.topAll = false; }
+    if (c.hasK) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; } else { S.dKey = dayKey(); S.dSel = n; S.topAll = false; S.mark = ''; }
     if (c.kd) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; }   // Kingdom of Power: die Liste „im Königreich“ zeigt denselben Tag, soweit erfasst
     S.hl = ''; keepFocus($('dBody'), renderDetail); if (c.hasK || c.kd) renderKc(); if (!c.hasK) renderTop(); glideIn();
   }
-  /* Legion wählen (0 = alle, noch einmal antippen hebt die Auswahl auf): Kennzahlen, Verteilung, Top 10 und Veränderung zeigen nur diese Legion */
+  /* Legion wählen (0 = alle, noch einmal antippen hebt die Auswahl auf): Kennzahlen, Top 10 und Veränderung zeigen nur diese Legion */
   function setLegion(n) {
-    S.lg = S.lg === n ? 0 : n; S.grp = -1; S.mark = ''; S.cg = ''; S.topAll = false; S.hl = '';
+    S.lg = S.lg === n ? 0 : n; S.mark = ''; S.topAll = false; S.hl = '';
     keepFocus($('dBody'), renderDetail); renderTop(); renderChange(); balanceCols(); glideIn();
     $('srLive').textContent = (S.lg ? t('lgN', { n: S.lg }) : t('seaAllS')) + ': ' + fmtC(viewC().sum);
   }
@@ -457,29 +457,24 @@
   function go(el, block) { if (!el) return; if (!el.matches('button,summary')) el.tabIndex = -1; el.scrollIntoView({ block: block || 'start', behavior: calm() ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); }
   /* neues Event oder neue Season: nach oben zur Überschrift mit der Auswahl, dort steht das Ergebnis */
   function goTop() { $('dCard').scrollIntoView({ block: 'start' }); $('dCard').tabIndex = -1; $('dCard').focus({ preventScroll: true }); }
-  /* Gruppe auf- oder zuklappen; die angetippte Zeile bleibt, wo sie ist, auch wenn darüber eine andere zugeht */
-  function openGroup(i) {
-    const dB = $('dBody'), at = () => { const b = dB.querySelector('[data-g="' + i + '"]'); return b ? b.getBoundingClientRect().top : 0; }, was = at();
-    S.grp = i === S.grp ? -1 : i; S.mark = ''; S.hl = ''; keepFocus(dB, renderDetail); glideIn(true); window.scrollBy(0, at() - was);
-  }
   /* Tipp auf eine Kachel */
   function statGo(k) {
     const c = viewC(), list = () => $(c.hasK ? 'kCard' : 'tCard2');
-    if (k === 'sum') go(list());
+    if (k === 'best') selectPlayer(c.best.p.key);
+    else if (k === 'sum') go(list());
     else if (k === 'n' && c.L) { S.topAll = true; renderTop(); go(list()); }   // eine Legion: ihre Mitglieder statt „ohne Punkte“
     else if (k === 'n') { const f = $('pBody').querySelector('.sc-fold'); if (f) { f.open = true; S.nonOpen = true; go(f.querySelector('summary')); } else go($('pCard2')); }
-    else if (k === 'med' || k === 'avg') { S.mark = k; S.hl = ''; S.grp = groupAt(c, c[k]); renderDetail(); glideIn(true); go($('dBody').querySelector('.sc-mark'), 'center'); }
-    else if (k === 'top') { if (c.hasK) { S.grp = 0; S.mark = ''; renderDetail(); glideIn(true); go($('grH')); } else { S.topAll = false; setDay(-1); go($('tCard2')); } }
-    else if (k === 'best') selectPlayer(c.best.p.key);
+    else if (c.hasK) go(list());   // Median, Durchschnitt, Anteil der Top 10: die Rangliste des Königreichs
+    else if (k === 'med' || k === 'avg') { setDay(-1); S.topAll = true; S.mark = k; renderTop(); go($('tBody').querySelector('.sc-mark'), 'center'); }
+    else if (k === 'top') { setDay(-1); go(list()); }
   }
   function setSeason(n) { if (!ALL || n === S.sea || !(n === ALLSEA ? ALL.SE.length > 1 : ALL.SE.some((x) => x.n === n))) return; S.sea = S.want = n; resetSel(); selectSeason(); calc(); renderAll(); }
   const openFrom = (ev, sel) => { const b = ev.target.closest(sel); if (b && b.dataset.k) selectPlayer(b.dataset.k); return !!b; };
   function bind() {
     $('pBody').addEventListener('toggle', (ev) => { if (ev.target.classList && ev.target.classList.contains('sc-fold')) S.nonOpen = ev.target.open; }, true);
-    $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('[data-dx]')) { setDay(-1); const b = $('tBody').querySelector('button'); if (b) b.focus({ preventScroll: true }); return; } if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; renderTop(); return; } openFrom(ev, '.gw-row'); });
+    $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('[data-dx]')) { setDay(-1); const b = $('tBody').querySelector('button'); if (b) b.focus({ preventScroll: true }); return; } if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; S.mark = ''; renderTop(); return; } openFrom(ev, '.gw-row'); });
     $('cBody').addEventListener('click', (ev) => {
-      const g = ev.target.closest('[data-cg],[data-mx]'); if (g) { const k = g.dataset.cg || g.dataset.mx; S.cg = S.cg === k ? '' : k; keepFocus($('cBody'), renderChange); glideIn(); return; }
-      openFrom(ev, '.sc-ch,.sc-chip');
+      openFrom(ev, '.sc-ch');
     });
     $('kBody').addEventListener('click', (ev) => {
       const e = ev.target.closest('button[data-e]'); if (e) { if (C[S.metric].kd) { S.kKey = dayKey(); S.kEd = +e.dataset.e; S.kAll = false; renderKc(); glideIn(); } else setDay(+e.dataset.e); const b = $('kBody').querySelector('[data-e="' + e.dataset.e + '"]'); if (b) b.focus({ preventScroll: true }); return; }
@@ -500,7 +495,6 @@
       const d = at('button[data-d]'); if (d) { const n = +d.dataset.d; setDay(n === daySel(C[S.metric]) ? -1 : n); return; }
       const st = at('[data-st]'); if (st) { statGo(st.dataset.st); return; }
       const lg = at('[data-lg]'); if (lg) { setLegion(+lg.dataset.lg); return; }
-      const g = at('[data-g]'); if (g) { openGroup(+g.dataset.g); return; }
       const se = at('[data-sea]'); if (se) { const row = se.classList.contains('sc-hc'), n = +se.dataset.sea; keepFocus($('dBody'), () => setSeason(n)); if (!row) goTop(); return; }
       if (at('[data-go]')) { go($(C[S.metric].hasK ? 'kCard' : 'tCard2')); return; }
       openFrom(ev, '.sc-chip');
