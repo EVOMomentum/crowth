@@ -29,3 +29,9 @@ Grundgestaltung, Logo und Profilbilder übernimmt `build.py` aus `prepweek.html`
 - Die Überschrift `#evHd` ist die Auswahl des Events. Es gibt sie einmal; `renderTab()` setzt sie in die sichtbare Karte (Allianz oder Spieler).
 - Hat das gewählte Event in der Season keine Punkte, nimmt `seaFor()` (app2.js) die jüngste Season mit Punkten. `S.want` merkt sich die selbst gewählte Season.
 - Die gleitende grüne Pille kommt aus `glideSync()`/`glideIn()`, Event-Menü, Spielerauswahl und Anleitung wachsen über `popFrom()`/`popOut()` aus dem Schalter, der sie öffnet (beides app3b.js). Bei „Bewegung reduzieren“ entfällt die Animation.
+
+## Legionen und KvK-Plätze
+
+- `lg: true` in `MET`: Das Event kennt Legion 1 und 2 (Tri-Alliance Clash, Swordland Showdown). In `scorecard.json` steht je Spieler `g: [Punkte Legion 1, Punkte Legion 2]`, je Season `lg: {event: [Tage mit bekannter Legion]}`. `legRow()` zeigt „Alle | Legion 1 | Legion 2“, `S.lg` ist die Auswahl, `viewC()` liefert die Zahlen, die die Allianz-Ansicht gerade zeigt (gesamt oder aus `legionC()`).
+- `kd: true`: Platz im Königreich je Tag (Kingdom of Power, Vorbereitung), `kr` = Platz, `kv` = Punkte zum Stand der Rangliste.
+- Beides kommt über dasselbe Admin-Feld wie der Scorecard-Export: `battlesToData()` liest die Kampfliste, `kvkToData()` die KvK-Rangliste, erkannt an den Spaltenköpfen.

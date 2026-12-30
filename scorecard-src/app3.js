@@ -33,6 +33,7 @@
     const f = (ms) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(ms)).replace(/ /g, NB), a = SEA_ANCHOR.ms + (D.season - SEA_ANCHOR.n) * SEA_LEN;
     return D.stamp >= a && D.stamp < a + SEA_LEN + 7 * 864e5 ? f(a) + ' – ' + f(a + SEA_LEN - 864e5) : t('seaStand', { d: f(D.stamp) });
   }
+  const lgT = () => (lgSel() ? ' · ' + t('lgN', { n: lgSel() }) : '');   // „ · Legion 1“ für die Unterzeilen der Karten, wenn eine gewählt ist
   const seaT = () => (D.all ? t('seaAll') : D.season ? t('sea', { n: D.season }).replace(/ /g, NB) : '');   // „Season 25“ bzw. „Alle Seasons“ für die Unterzeilen der Karten
   /* the newest season is still running when a discipline has no points yet that the season before had (e.g. Mobilization not played yet) */
   function interim() {
@@ -46,12 +47,13 @@
   const partNote = (c) => { const M = c.M; if (!M.eds || D.all) return ''; const got = D.ev && D.ev[M.k] ? D.ev[M.k].length : 0; return got && got < M.eds ? '<p class="sc-note">' + esc(t('edPart', { n: got, m: M.eds })) + '</p>' : ''; };
   /* Tage, an denen die Werte entstanden sind (nur Events, deren Datum bekannt ist: Ausgaben aus Ranglisten, Kampfberichten und Export; Strongest Governor von–bis) */
   const evDays = (M) => {
-    const a = !D.all && D.ev && D.ev[M.k]; if (!a || !a.length) return '';
+    const a = M.only || (!D.all && D.ev && D.ev[M.k]); if (!a || !a.length) return '';
     const f = (d) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(d + 'T00:00:00Z')).replace(/ /g, NB);   // ein Datum bricht nicht um
     return M.k === 'gov' && a.length === 2 ? f(a[0]) + ' – ' + f(a[1]) : a.map(f).join(', ');
   };
   /* Events, die über die ganze Season laufen: solange sie läuft, ist der Wert ein Zwischenstand */
-  const runNote = (c) => (c.M.run && c.n && !D.all && interim() ? '<p class="sc-note">' + esc(t('runNote')) + '</p>' : '');
+  const running = (c) => c.M.run || (c.M.kd && c.days && !c.days[c.M.nd - 1].sum);   // Kingdom of Power: solange der letzte Vorbereitungstag fehlt
+  const runNote = (c) => (running(c) && c.n && !D.all && interim() ? '<p class="sc-note">' + esc(t('runNote')) + '</p>' : '');
   const isRk = (M) => !!(M.top || M.rk);   // Werte aus einer Rangliste des Königreichs: wer fehlt, war nicht in den Top 100 (nicht „ohne Teilnahme“)
   const topNote = (c) => { const M = c.M; if (!M.top) return ''; const got = D.ev && D.ev[M.k] ? D.ev[M.k].length : 0; return '<p class="sc-note">' + esc(t(M.k === 'castle' || M.k === 'vikings' ? 'top100c' : 'top100') + (M.eds && !D.all && got < M.eds ? ' ' + t('edPart', { n: got, m: M.eds }) : '')) + '</p>'; };
   /* Median der Top 100 im Königreich: eine Zahl oder die Spanne über die Ausgaben (je Ausgabe nicht mit der Summe der Allianz-Mitglieder vergleichbar) */
@@ -85,9 +87,18 @@
       return cell(s.n, t('sea', { n: s.n }), 'S' + s.n, p ? (x ? x.v : 0) : c.sum, x ? t('rkS', { r: x.r }) : '', x && x.kb ? t('rkKs', { r: x.kb }) : '', c.n > 0 && (!p || CS[s.n].R.some((q) => q.key === p.key))); }).join('') + cell(ALLSEA, t('seaAll'), t('seaAllS'), all, '', '', true) + '</div>';
   }
 
+  /* Legionen: Alle | Legion 1 | Legion 2, nur wenn das Event in der gezeigten Season die Legion kennt. Alles darunter zeigt dann nur diese Legion */
+  function legRow(M) {
+    const c = C[M.k]; if (!c.lgs) return '';
+    const sel = lgSel(), gap = lgGap(c), days = (D.lg[M.k] || []).map((d) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(d + 'T00:00:00Z')).replace(/ /g, NB)).join(', ');
+    const cell = (L) => { const x = L ? legionC(M.k, L, D.season) : c, nm = L ? t('lgN', { n: L }) : t('seaAllS'), n = t('lgC', { n: x.n });
+      return '<button type="button" class="sc-hc' + (sel === L ? ' on' : '') + '" data-lg="' + L + '" aria-pressed="' + (sel === L) + '" aria-label="' + esc(nm + ': ' + fmtC(x.sum) + ', ' + n) + '"><b>' + esc(nm) + '</b><span class="mono">' + fmtC(x.sum) + '</span><small>' + esc(n) + '</small></button>'; };
+    return '<div class="sc-lg" role="group" aria-label="' + esc(t('lgG')) + '">' + [0, 1, 2].map(cell).join('') + '</div>' + (gap > 0 ? '<p class="sc-cap sc-lgn">' + esc(t('lgGap', { d: days, v: fmtC(gap) })) + '</p>' : '');
+  }
+
   /* Alle Seasons: Summe der Allianz je Season (statt je Tag / Ausgabe) */
   function seasonBars(c) {
-    const ss = ALL.SE.map((s) => { const k = CS[s.n].C[c.M.k]; return { n: s.n, sum: k.sum, cnt: k.n }; });
+    const ss = ALL.SE.map((s) => { const k = c.L ? legionC(c.M.k, c.L, s.n) : CS[s.n].C[c.M.k]; return { n: s.n, sum: k.sum, cnt: k.n }; });
     const mx = Math.max.apply(null, ss.map((x) => x.sum)); if (!(mx > 0)) return '';
     return '<h3 class="sc-h3">' + esc(t('daysTS')) + '</h3><div class="pw-days all sc-days" style="grid-template-columns:repeat(' + ss.length + ',minmax(0,1fr))" role="group" aria-label="' + esc(t('daysTS')) + '">' +
       ss.map((x) => '<button type="button" class="pw-d" data-sea="' + x.n + '" aria-label="' + esc(t('sea', { n: x.n }) + ', ' + (x.cnt ? fmtC(x.sum) + ', ' + t('active', { n: x.cnt }) : t('kNone'))) + '"><span class="pw-dv">' + (x.sum > 0 ? fmtC(x.sum) : '–') + '</span><span class="pw-col"><i class="pw-bar" style="height:' + (x.sum > 0 ? Math.max(2, x.sum / mx * 100) : 0).toFixed(1) + '%"></i></span><span class="pw-dn">' + esc('S' + x.n) + '</span><span class="pw-dd">' + esc(t('active', { n: x.cnt })) + '</span></button>').join('') + '</div><p class="sc-cap">' + esc(t('daysCapS')) + '</p>';
@@ -134,17 +145,17 @@
   }
 
   function renderDetail() {
-    const c = C[S.metric];
-    if (!c.n) { $('dBody').innerHTML = seaRow(c.M) + noneMsg(c); return; }
+    const c = viewC();
+    if (!c.n) { $('dBody').innerHTML = seaRow(c.M) + legRow(c.M) + noneMsg(c); return; }
     const prev = (v) => (v != null && c.lastN ? t('stPrev', { v: fmtC(v) }) : '');
-    $('dBody').innerHTML = seaRow(c.M) + '<div class="sc-stats">' + tile('sum', t('stSum'), fmtC(c.sum), prev(c.lastN ? c.lastSum : null)) + tile('n', t('stN'), String(c.n), t('stOf', { n: ROSTER.length })) + tile('med', t('stMed'), fmtC(c.med), prev(c.lmed)) +
+    $('dBody').innerHTML = seaRow(c.M) + legRow(c.M) + '<div class="sc-stats">' + tile('sum', t('stSum'), fmtC(c.sum), prev(c.lastN ? c.lastSum : null)) + tile('n', t('stN'), String(c.n), c.L ? t('lgOf', { n: c.of }) : t('stOf', { n: ROSTER.length })) + tile('med', t('stMed'), fmtC(c.med), prev(c.lmed)) +
       tile('avg', t('stAvg'), fmtC(c.avg), prev(c.lavg)) + tile('top', t('stTop'), fmtP(c.top * 100), t('stTopS')) + tile('best', t('stBest'), fmtC(c.best.v), c.best.p.name) + '</div>' +
       (c.hasK ? partNote(c) : topNote(c)) + runNote(c) + (D.all ? seasonBars(c) : c.days ? '<h3 class="sc-h3">' + esc(t('daysT' + (c.M.ed ? 'E' : ''))) + '</h3>' + daysHtml(c) : '') +
       groupsHtml(c);
   }
 
   function renderTop() {
-    const c = C[S.metric], day = c.hasK ? -1 : daySel(c); $('tHdS').textContent = c.M.n + ' · ' + seaT() + (day >= 0 ? ' · ' + edLabel(c.M, day) : '');
+    const c = viewC(), day = c.hasK ? -1 : daySel(c); $('tHdS').textContent = c.M.n + ' · ' + seaT() + lgT() + (day >= 0 ? ' · ' + edLabel(c.M, day) : '');
     $('tCard2').hidden = c.hasK;   // Events mit Königreich-Platz: „EVO im Königreich“ steht an dieser Stelle (sonst zweimal fast dieselbe Liste)
     if (!c.n || c.hasK) { $('tBody').innerHTML = ''; return; }
     let rows = c.rows;
@@ -160,40 +171,41 @@
   /* EVO im Königreich: Platz der Mitglieder in der Rangliste des Königreichs (nur Events mit Königreich-Platz), je Ausgabe */
   function kcEds(c) {
     const M = c.M; let n = 1;
+    if (M.kd) c.rows.forEach((x) => { if (x.kr) x.kr.forEach((r, i) => { if (r > 0 && i >= n) n = i + 1; }); });   /* Tage bis zum letzten mit Rangliste */
     if (M.ed) { n = ((D.ev && D.ev[M.k]) || []).length; if (!n) c.rows.forEach((x) => { if (x.kr && x.kr.length > n) n = x.kr.length; }); }   /* so viele Ausgaben wie Termine bekannt sind */
     const out = [];
-    for (let i = 0; i < n; i++) out.push(c.rows.filter((x) => x.kr && x.kr[i] > 0).map((x) => ({ x: x, r: x.kr[i], v: M.ed ? (x.d && x.d[i]) || 0 : x.v })).sort((a, b) => a.r - b.r || cmpS(a.x.p.name, b.x.p.name)));
+    for (let i = 0; i < n; i++) out.push(c.rows.filter((x) => x.kr && x.kr[i] > 0).map((x) => ({ x: x, r: x.kr[i], v: M.kd ? (x.kv && x.kv[i]) || (x.d && x.d[i]) || 0 : M.ed ? (x.d && x.d[i]) || 0 : x.v })).sort((a, b) => a.r - b.r || cmpS(a.x.p.name, b.x.p.name)));
     return out;
   }
   const kcLast = (eds) => { for (let i = eds.length - 1; i >= 0; i--) if (eds[i].length) return i; return eds.length - 1; };   // ohne Auswahl: die jüngste Ausgabe mit Mitgliedern
   function renderKc() {
-    const c = C[S.metric], card = $('kCard'); card.hidden = !c.hasK;
-    if (!c.hasK) return;
+    const c = C[S.metric], card = $('kCard'), kd = c.kd; card.hidden = !(c.hasK || kd);
+    if (card.hidden) return;
     const key = dayKey(); if (S.kKey !== key) { S.kKey = key; S.kEd = -1; S.kAll = false; }
     $('kHdT').textContent = t('kcT', { a: D.alliance }); $('kHdS').textContent = c.M.n + ' · ' + seaT();
     const eds = kcEds(c); let ed = S.kEd;
     if (ed < 0 || ed >= eds.length) ed = kcLast(eds);
     const rows = eds[ed] || [], best = rows[0];
-    let h = c.M.ed && eds.length > 1 ? '<div class="gw-seg sc-keds" role="group" aria-label="' + esc(t('kcEd')) + '">' + eds.map((r, i) => '<button type="button" class="es-pill' + (i === ed ? ' on' : '') + '" data-e="' + i + '" aria-pressed="' + (i === ed) + '">' + esc(edLabel(c.M, i)) + '</button>').join('') + '</div>' : '';
+    let h = (c.M.ed || kd) && eds.length > 1 ? '<div class="gw-seg sc-keds" role="group" aria-label="' + esc(t(kd ? 'kcEdD' : 'kcEd')) + '">' + eds.map((r, i) => '<button type="button" class="es-pill' + (i === ed ? ' on' : '') + '" data-e="' + i + '" aria-pressed="' + (i === ed) + '">' + esc(edLabel(c.M, i)) + '</button>').join('') + '</div>' : '';
     const km = c.km && c.km[ed] > 0 ? c.km[ed] : 0;
-    h += '<div class="sc-stats sc-kst' + (km ? ' n3' : '') + '">' + tile('kn', t('kcN', { a: D.alliance }), String(rows.length), t('kcNs')) + (best ? tile('kb', t('kcBest'), String(best.r), best.x.p.name) : '') +
+    h += '<div class="sc-stats sc-kst' + (km ? ' n3' : '') + '">' + tile('kn', t(kd ? 'kcN2' : 'kcN', { a: D.alliance }), String(rows.length), t('kcNs')) + (best ? tile('kb', t('kcBest'), String(best.r), best.x.p.name) : '') +
       (km ? tile('km', t('stKMed'), fmtC(km), t('stKMedS'), ' aria-expanded="' + S.kInf + '"') : '') + '</div>';
     if (km && S.kInf) h += '<p class="sc-note sc-kmx">' + esc(t('kMedX', { n: rows.filter((y) => y.v > km).length, m: rows.length, a: D.alliance })) + '</p>';
-    if (!rows.length) h += '<p class="gw-msg">' + esc(t('kcNone', { a: D.alliance })) + '</p>';
+    if (!rows.length) h += '<p class="gw-msg">' + esc(t(kd ? 'kcNone2' : 'kcNone', { a: D.alliance })) + '</p>';
     else {
       const list = S.kAll ? rows : rows.slice(0, 10), mx = Math.max.apply(null, rows.map((y) => y.v)) || 1;
       h += '<div class="sc-top">' + list.map((y) => '<button type="button" class="gw-row' + (S.hl === y.x.p.key ? ' on' : '') + '" data-k="' + esc(y.x.p.key) + '"><span class="gw-rk mono">' + (y.r <= 3 ? '<i class="pw-medal">' + MEDAL[y.r - 1] + '</i>' : y.r) + '</span>' + av(y.x.p, 28) +
         '<span class="gw-rn">' + nmB(y.x.p) + '</span><span class="gw-rv mono">' + fmtC(y.v) + '</span><i class="gw-bar" style="width:calc((100% - 92px)*' + (y.v / mx).toFixed(4) + ')"></i></button>').join('') +
         (rows.length > 10 ? '<button type="button" class="gw-more" id="kMore" aria-expanded="' + S.kAll + '"><span>' + esc(S.kAll ? t('topLess') : t('topAll', { n: rows.length })) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '') + '</div>';
     }
-    $('kBody').innerHTML = h + '<p class="sc-note">' + esc(t(c.M.k === 'castle' || c.M.k === 'vikings' ? 'kcCap2' : 'kcCap', { tag: tag() })) + '</p>';
+    $('kBody').innerHTML = h + '<p class="sc-note">' + esc(t(kd ? 'kcCap3' : c.M.k === 'castle' || c.M.k === 'vikings' ? 'kcCap2' : 'kcCap', { tag: tag() })) + '</p>';
   }
   function renderChange() {
-    const c = C[S.metric]; $('cCard2').hidden = !!D.all; if (D.all) return;   // Alle Seasons: kein Zyklus davor, die Karte entfällt
-    $('cHdS').textContent = c.M.n + ' · ' + seaT();
+    const c = viewC(); $('cCard2').hidden = !!D.all; if (D.all) return;   // Alle Seasons: kein Zyklus davor, die Karte entfällt
+    $('cHdS').textContent = c.M.n + ' · ' + seaT() + lgT();
     const both = c.rows.filter((x) => x.l);
     if (!c.n) { $('cBody').innerHTML = noneMsg(c); return; }
-    if (!c.lastN) { $('cBody').innerHTML = '<p class="gw-msg">' + esc(t('chNone', { m: c.M.n })) + '</p>'; return; }
+    if (!c.lastN) { $('cBody').innerHTML = '<p class="gw-msg">' + esc(c.L && c.fullL ? t('lgNoCmp') : t('chNone', { m: c.M.n })) + '</p>'; return; }
     if (both.length < 2) { $('cBody').innerHTML = '<p class="gw-msg">' + esc(t('chFew')) + '</p>'; return; }
     const diff = both.map((x) => ({ x: x, d: x.v - x.l })).sort((a, b) => b.d - a.d || cmpS(a.x.p.name, b.x.p.name));
     const ups = diff.filter((y) => y.d > 0).slice(0, 5), dns = diff.filter((y) => y.d < 0).slice(-5).reverse();
@@ -206,7 +218,7 @@
     const mix = '<h3 class="sc-h3">' + esc(t('chMix')) + '</h3><div class="sc-mix" aria-hidden="true">' + ['dn', 'eq', 'up'].filter((k) => G[k].length).map((k) => '<i class="' + k + (S.cg === k ? ' on' : '') + '" data-mx="' + k + '" style="flex-grow:' + G[k].length + '">' + G[k].length + '</i>').join('') + '</div>' +
       '<div class="gw-seg sc-cgs" role="group" aria-label="' + esc(t('chMix')) + '">' + ['dn', 'eq', 'up', 'neu', 'gone'].filter((k) => G[k].length).map((k) => '<button type="button" class="es-pill' + (S.cg === k ? ' on' : '') + '" data-cg="' + k + '" aria-pressed="' + (S.cg === k) + '"><i class="sw ' + k + '" aria-hidden="true"></i>' + esc(nm[k]) + ' <b>' + G[k].length + '</b></button>').join('') + '</div>' +
       (S.cg && G[S.cg].length ? '<ul class="sc-chips sc-gl">' + G[S.cg].map((o) => chip(o.p, o.v)).join('') + '</ul>' : '') + '<p class="sc-cap">' + esc(t('chMixCap')) + '</p>';
-    $('cBody').innerHTML = mix + runNote(c) + '<div class="sc-two">' + col('chUp', ups) + col('chDn', dns) + '</div><p class="sc-note">' + esc(t('chNote')) + '</p>';
+    $('cBody').innerHTML = mix + runNote(c) + '<div class="sc-two">' + col('chUp', ups) + col('chDn', dns) + '</div><p class="sc-note">' + esc(t('chNote') + (c.L ? ' ' + t('lgChNote') : '')) + '</p>';
   }
 
   function renderPart() {
@@ -228,17 +240,20 @@
   /* Platz im Königreich (Rangliste des ganzen Königreichs, auch gegen andere Allianzen) – getrennt vom Platz in der Allianz.
      null = für dieses Event gibt es keine Königreich-Rangliste; { na } = noch nicht erfasst; { out } = nicht in den Top 100; sonst { r, i } = bester Platz und Ausgabe */
   function kInfo(M, c, x) {
-    if (!c.hasK) return M.top ? { na: true } : null;
+    if (!c.hasK && !c.kd) return M.top ? { na: true } : null;
     if (!x || !x.kb) return { out: true };
     return { r: x.kb, i: x.ki };
   }
-  const kShort = (M, c, x) => { const k = kInfo(M, c, x); return !k || k.na ? '' : k.out ? t('rkKo') : t('rkKs', { r: k.r }); };
+  const kShort = (M, c, x) => { const k = kInfo(M, c, x); return !k || k.na ? '' : k.out ? (M.kd ? '' : t('rkKo')) : t('rkKs', { r: k.r }); };
   function rankTiles(M, c, x) {
     const k = kInfo(M, c, x);
     const kv = !k || k.na ? '<b>–</b><small>' + esc(t('rkNaS')) + '</small>'
-      : k.out ? '<b>' + esc(t('rkOut')) + '</b> <small>' + esc(t('rkOutS')) + '</small>'
-      : '<b>' + esc(t('rkKv', { r: k.r })) + '</b> <small>' + esc(M.ed && x.d ? t('rkBest', { e: edLabel(M, k.i) }) : t('rkTop')) + '</small>';
+      : k.out ? '<b>' + esc(t(M.kd ? 'rkOut2' : 'rkOut')) + '</b> <small>' + esc(t(M.kd ? 'rkOut2S' : 'rkOutS')) + '</small>'
+      : '<b>' + esc(t('rkKv', { r: k.r })) + '</b> <small>' + esc((M.ed || M.kd) && x.d ? t(M.kd ? 'rkBestD' : 'rkBest', { e: edLabel(M, k.i) }) : t('rkTop')) + '</small>';
     const al = '<button type="button" data-rk="a"><span>' + esc(t('rkA')) + '</span> <b>' + (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i> ' : '') + esc(t('rank', { r: x.r, n: c.n })) + '</b> <small>' + esc(t('rkAsub')) + '</small></button>';
+    /* Platz in der eigenen Legion (nur wo sie bekannt ist): führt in die Allianz-Ansicht zu dieser Legion */
+    if (!D.all && x.g) { const L = x.g[0] >= x.g[1] ? 1 : 2, lc = legionC(M.k, L, D.season), y = lc.map.get(x.p.key);
+      return '<div class="sc-rk">' + al + '<button type="button" data-rk="l" data-lg="' + L + '"><span>' + esc(t('lgN', { n: L })) + '</span> <b>' + (y.r <= 3 ? '<i class="pw-medal">' + MEDAL[y.r - 1] + '</i> ' : '') + esc(t('rank', { r: y.r, n: lc.n })) + '</b> <small>' + esc(lgGap(c) > 0 ? t('lgInD', { d: evDays({ k: M.k, only: D.lg[M.k] }) }) : t('lgIn')) + '</small></button></div>'; }
     if (D.all || !k) return '<div class="sc-rk one">' + al + '</div>';
     const tg = k.na ? 'div' : 'button';   /* noch nicht erfasst: dorthin führt kein Tipp */
     return '<div class="sc-rk">' + al + '<' + tg + (k.na ? '' : ' type="button" data-rk="k"') + (k.r ? ' class="is-k"' : '') + '><span>' + esc(t('rkK')) + '</span> ' + kv + '</' + tg + '></div>';
@@ -266,7 +281,7 @@
     if (M.nd && x.d) {
       const mx = Math.max.apply(null, x.d.concat(c.days.map((d) => d.med), c.km || [])) || 1;
       o += '<h3 class="sc-h3">' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '</h3><div class="pw-days all sc-days" role="group" aria-label="' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '" style="grid-template-columns:repeat(' + M.nd + ',minmax(0,1fr))">' +
-        x.d.map((v, i) => { const [B0, B1] = dayBtn(M, i, fmtC(v)); return B0 + '<span class="pw-dv">' + (v ? fmtC(v) : '–') + '</span><span class="pw-col"><i class="pw-bar" style="height:' + (v / mx * 100).toFixed(1) + '%"></i>' + (c.days[i].med ? '<i class="pw-md" style="bottom:' + (c.days[i].med / mx * 100).toFixed(1) + '%"></i>' : '') + (c.km && c.km[i] > 0 ? '<i class="pw-km" style="bottom:' + (c.km[i] / mx * 100).toFixed(1) + '%"></i>' : '') + '</span><span class="pw-dn">' + esc(edLabel(M, i)) + '</span>' + (M.ed && x.kr ? '<span class="pw-dk" title="' + esc(x.kr[i] ? t('rkKs', { r: x.kr[i] }) : t('rkOut')) + '">' + (x.kr[i] ? '#' + x.kr[i] : '') + '</span>' : '') + B1; }).join('') + '</div>' + (S.pd >= 0 && S.pd < M.nd ? dayLine(M, c, x, S.pd) : '') + '<p class="sc-cap">' + esc(t('pdCap')) + ' ' + esc(t(M.ed ? 'dlgMedDayE' : 'dlgMedDay')) + (kmVals(c).length ? ' · ' + esc(t('dlgKMedCap')) : '') + (M.ed && x.kr ? ' · ' + esc(t('rkCap')) : '') + '</p>';
+        x.d.map((v, i) => { const [B0, B1] = dayBtn(M, i, fmtC(v)); return B0 + '<span class="pw-dv">' + (v ? fmtC(v) : '–') + '</span><span class="pw-col"><i class="pw-bar" style="height:' + (v / mx * 100).toFixed(1) + '%"></i>' + (c.days[i].med ? '<i class="pw-md" style="bottom:' + (c.days[i].med / mx * 100).toFixed(1) + '%"></i>' : '') + (c.km && c.km[i] > 0 ? '<i class="pw-km" style="bottom:' + (c.km[i] / mx * 100).toFixed(1) + '%"></i>' : '') + '</span><span class="pw-dn">' + esc(edLabel(M, i)) + '</span>' + ((M.ed || M.kd) && x.kr ? '<span class="pw-dk" title="' + esc(x.kr[i] ? t('rkKs', { r: x.kr[i] }) : M.kd ? '' : t('rkOut')) + '">' + (x.kr[i] ? '#' + x.kr[i] : '') + '</span>' : '') + B1; }).join('') + '</div>' + (S.pd >= 0 && S.pd < M.nd ? dayLine(M, c, x, S.pd) : '') + '<p class="sc-cap">' + esc(t('pdCap')) + ' ' + esc(t(M.ed ? 'dlgMedDayE' : 'dlgMedDay')) + (kmVals(c).length ? ' · ' + esc(t('dlgKMedCap')) : '') + ((M.ed || M.kd) && x.kr ? ' · ' + esc(t(M.kd ? 'rkCapD' : 'rkCap')) : '') + '</p>';
     }
     return o + '</section>';
   }

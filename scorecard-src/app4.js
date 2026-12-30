@@ -90,7 +90,8 @@
       schwertlandshowdownpunkte: 'swordlandshowdownpoints', schwertlandshowdownpunkteletzterzyklus: 'swordlandshowdownpointslastcycle',
       wochenbeitrag: 'weeklycontribution', wochenbeitragletzterzyklus: 'weeklycontributionlastcycle', woechentlicherbeitrag: 'weeklycontribution', woechentlicherbeitragletzterzyklus: 'weeklycontributionlastcycle',
       vorbereitunggesamt: 'preparationtotal', vorbereitunggesamtletzterzyklus: 'preparationtotallastcycle', kampf: 'battle', kampfletzterzyklus: 'battlelastcycle',
-      burgkampfpunkte: 'castlebattlepoints', burgkampfplatzindentop100deskoenigreichs: 'castlebattleplaceinthekingdomstop100', burgschlachtpunkte: 'castlebattlepoints', burgschlachtplatzindentop100deskoenigreichs: 'castlebattleplaceinthekingdomstop100',   /* Castle Battle: deutsche Namen noch nicht gesehen, geraten */
+      burgkampfpunkte: 'castlebattlepoints', burgkampfplatzindentop100deskoenigreichs: 'castlebattleplaceinthekingdomstop100', burgschlachtpunkte: 'castlebattlepoints', burgschlachtplatzindentop100deskoenigreichs: 'castlebattleplaceinthekingdomstop100',
+      schlachtumdasschlosspunkte: 'castlebattlepoints', schlachtumdasschlossplatzindentop100deskoenigreichs: 'castlebattleplaceinthekingdomstop100',   /* deutscher Export: „Schlacht um das Schloss 2026-12-19: Punkte“ */
       swordlandshowdownscore: 'swordlandshowdownpoints', swordlandshowdownscorelastcycle: 'swordlandshowdownpointslastcycle',   /* englischer Export: „score“ statt „points“ */
       allianzmeisterschaftsiege: 'alliancechampionshipwins', allianzmeisterschaftsiegeletzterzyklus: 'alliancechampionshipwinslastcycle' };
     for (let i = 1; i <= 6; i++) o['gemengetag' + i] = 'brawlday' + i;
@@ -131,7 +132,7 @@
       if (miss === need) warn.push(M.n + ': keine Spalten gefunden, die Disziplin bleibt leer.');
       else if (miss) warn.push(M.n + ': ' + miss + ' Spalte(n) fehlen (Tage, Gesamt, Zyklus davor oder Platz im Königreich).');
     });
-    const out = [], seen = new Set(), dup = [], bad = [], mism = [], nodata = []; let nLeft = 0;
+    const out = [], seen = new Set(), dup = [], bad = [], mism = [], fresh = [], nodata = []; let nLeft = 0;
     rows.slice(1).forEach((r) => {
       const name = cleanName(r[iN]); if (!name) return;
       const key = flat(name); if (seen.has(key)) { dup.push(name); return; } seen.add(key);
@@ -148,6 +149,7 @@
         let d = null; if (M.nd) { const cells = cc.d.map(cell); if (cells.some((c) => c !== '')) d = cc.d.map((i) => val(i) || 0); }
         let tt = val(cc.t); const ll = val(cc.l), kk = M.c.kr ? val(cc.kr) : null;
         if (tt == null && d) tt = sum(d);
+        else if (M.kd && d && sum(d) > tt) { tt = sum(d); fresh.push(name); }   // läuft die Vorbereitung noch, hinkt „gesamt“ im Export den Tagen hinterher: Die Summe der Tage ist der neuere Stand
         else if (tt != null && d && tt !== sum(d)) mism.push('„' + name + '“ (' + M.n + ': Tage ' + sum(d).toLocaleString('de-DE') + ', Gesamt ' + tt.toLocaleString('de-DE') + ')');
         if (tt == null && ll == null && !d) return;
         const o = {}; if (d) o.d = d; if (tt != null) o.t = tt; if (ll != null) o.l = ll; if (kk > 0) o.kr = [kk]; m[M.k] = o;
@@ -158,15 +160,17 @@
       out.push(p);
     });
     if (!out.length) throw new Error('In der Datei stehen keine Spieler.');
-    /* Die Ranglisten des Königreichs (Officer Project, Armament Competition, All Out) stehen nicht im Scorecard-Export: Ihre Punkte bleiben erhalten, wenn dieselbe Season erneut eingespielt wird. */
+    /* Die Legion je Mitglied (Kampfliste) und die Plätze der Kingdom-of-Power-Vorbereitung (KvK-Rangliste) stehen auch nicht im Export und bleiben ebenso erhalten.
+       Die Ranglisten des Königreichs (Officer Project, Armament Competition, All Out) stehen nicht im Scorecard-Export: Ihre Punkte bleiben erhalten, wenn dieselbe Season erneut eingespielt wird. */
     const oldS = ALL ? ALL.SE.find((x) => x.n === season) : null, kept = [];
     if (oldS) {
       const oldBy = new Map(oldS.P.map((p) => [p.key, p])), now = new Set(out.map((p) => p.key));
-      out.forEach((p) => { const o = oldBy.get(p.key); if (o) MET.forEach((M) => { if (M.ext && o.m[M.k]) p.m[M.k] = Object.assign({}, o.m[M.k]); else if (!M.ext && o.m[M.k] && o.m[M.k].kr && p.m[M.k] && !p.m[M.k].kr && p.m[M.k].t === o.m[M.k].t) p.m[M.k].kr = o.m[M.k].kr; }); });
+      out.forEach((p) => { const o = oldBy.get(p.key); if (o) MET.forEach((M) => { const om = o.m[M.k], pm = p.m[M.k]; if (om && pm) { if (M.lg && om.g) pm.g = om.g; if (M.kd && om.kr) { pm.kr = om.kr; pm.kv = om.kv; } }
+        if (M.ext && o.m[M.k]) p.m[M.k] = Object.assign({}, o.m[M.k]); else if (!M.ext && o.m[M.k] && o.m[M.k].kr && p.m[M.k] && !p.m[M.k].kr && p.m[M.k].t === o.m[M.k].t) p.m[M.k].kr = o.m[M.k].kr; }); });
       oldS.P.forEach((o) => { if (!now.has(o.key) && MET.some((M) => M.ext && o.m[M.k])) { const q = { name: o.name, key: o.key, left: false, ps: '', m: {}, gone: false }; MET.forEach((M) => { if (M.ext && o.m[M.k]) q.m[M.k] = Object.assign({}, o.m[M.k]); }); out.push(q); kept.push(o.name); } });
     }
     out.forEach((p) => { if (!Object.keys(p.m).length && p.ps !== 'later') nodata.push(p.name); });   // „Joined later“ = noch nicht in der Allianz: kein Hinweis nötig
-    const sNew = { n: season, stamp: stamp, ev: oldS && oldS.ev ? Object.assign({}, oldS.ev) : {}, kg: oldS && oldS.kg ? Object.assign({}, oldS.kg) : {}, P: out };
+    const sNew = { n: season, stamp: stamp, ev: oldS && oldS.ev ? Object.assign({}, oldS.ev) : {}, kg: oldS && oldS.kg ? Object.assign({}, oldS.kg) : {}, lg: oldS && oldS.lg ? Object.assign({}, oldS.lg) : {}, P: out };
     MET_CSV.forEach((M) => { if (M.dated) { const ds = cols[M.k].dated.map((c) => c.date); if (ds.length) sNew.ev[M.k] = ds; else delete sNew.ev[M.k]; } });
     MET_CSV.forEach((M) => { const n = out.filter((p) => p.m[M.k] && p.m[M.k].t > 0).length, nl = out.filter((p) => p.m[M.k] && p.m[M.k].l > 0).length; if (!n) warn.push(M.n + ': Keine Punkte in der Datei.'); else if (M.c.l && !nl) warn.push(M.n + ': Keine Werte für den Zyklus davor, es gibt dort keinen Vergleich.'); });
     const others = ALL ? ALL.SE.filter((x) => x.n !== season).map((x) => x.n) : [], had = ALL && ALL.SE.some((x) => x.n === season);
@@ -182,13 +186,14 @@
     if (nLeft) warn.push(nLeft + ' Spieler haben den Status „Left“ (ausgetreten); sie zählen trotzdem mit und stehen als „ausgetreten“ in den Listen.');
     if (nodata.length) warn.push(nodata.length + ' Spieler ohne Punkte in allen Disziplinen: ' + nameList(nodata) + '.');
     if (mism.length) warn.push('Die Summe der Tage passt nicht zum Gesamtwert bei ' + mism.slice(0, 10).join(', ') + (mism.length > 10 ? ' und ' + (mism.length - 10) + ' weiteren' : '') + '. Es gilt der Gesamtwert aus dem Export.');
+    if (fresh.length) warn.push('Kingdom of Power, Vorbereitung: Bei ' + fresh.length + ' Spieler(n) ist die Summe der Tage höher als „gesamt“ im Export (der Gesamtwert ist dort älter). Es gilt die Summe der Tage: ' + nameList(fresh) + '.');
     if (dup.length) warn.push('Doppelte Namen, der zweite Eintrag wurde übersprungen: ' + nameList(dup) + '.');
     if (bad.length) warn.push('Werte, die keine ganzen Zahlen sind, wurden ignoriert: ' + nameList(bad) + '.');
     return { s: sNew, warn: warn };
   }
   const aMsg = (m, err) => { const e = $('aMsg'); e.textContent = m; e.className = 'msg' + (err ? ' err' : ''); };
   function metaFromName(name) {
-    const m = /season[-_ ]?(\d{1,3})/i.exec(name), u = /updated-(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})-utc/i.exec(name);
+    const m = /season[-_ ]?(\d{1,3})/i.exec(name) || /(?:^|[-_ ])s(\d{1,3})(?=[-_ .])/i.exec(name), u = /updated-(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})-utc/i.exec(name);
     $('aSea').value = m ? String(+m[1]) : '';
     $('aStamp').value = u ? u[1] + '-' + u[2] + '-' + u[3] + 'T' + u[4] + ':' + u[5] : '';   // not in the file name: please fill in (never keep the value of the previous file)
   }
@@ -232,7 +237,7 @@
     const list = Array.isArray(raw) ? raw : raw && raw.vikings && Array.isArray(raw.events) ? raw.events.map(fromVikings) : raw && Array.isArray(raw.events) ? raw.events : raw && typeof raw === 'object' && raw.slug ? [raw] : null;
     if (!list || !list.length) throw new Error('Das ist keine Datei mit Event-Scores. Bitte die Antwort der API (eine, mehrere als Liste oder {"events":[…]}) als JSON nehmen.');
     const abbr = flat(all.alliance), warn = [], cp = (p) => { const m = {}; Object.keys(p.m).forEach((k) => { m[k] = Object.assign({}, p.m[k]); }); return Object.assign({}, p, { m: m }); };
-    const SE = all.SE.map((s) => ({ n: s.n, stamp: s.stamp, ev: Object.assign({}, s.ev), kg: Object.assign({}, s.kg), P: s.P.map(cp) })), bySe = new Map(SE.map((s) => [s.n, s]));
+    const SE = all.SE.map((s) => ({ n: s.n, stamp: s.stamp, ev: Object.assign({}, s.ev), kg: Object.assign({}, s.kg), lg: s.lg, P: s.P.map(cp) })), bySe = new Map(SE.map((s) => [s.n, s]));
     const look = new Map();
     const lk = (s) => { let o = look.get(s.n); if (!o) { o = { ex: new Map(s.P.map((p) => [p.key, p])), tol: new Map() }; s.P.forEach((p) => { const a = asciiKey(p.name); if (a) o.tol.set(a, (o.tol.get(a) || []).concat(p)); }); look.set(s.n, o); } return o; };
     const hasAny = (p) => MET.some((M) => p.m[M.k] && p.m[M.k].t > 0);
@@ -325,10 +330,81 @@
     MET.filter((M) => M.ed).forEach((M) => SE.forEach((s) => { if (touched.has(M.k + '|' + s.n) && plan.has(M.k + '|' + s.n)) { const got = ((s.ev && s.ev[M.k]) || []).length; if (M.eds && got < M.eds) warn.push(M.n + ', Season ' + s.n + ': erst ' + got + ' von ' + M.eds + ' Ausgaben erfasst, daher kein Vergleich mit dem Zyklus davor.'); } }));
     return { all: mkAll(SE, all.W, all.alliance, all.source, all.note), warn: warn, sea: sea, metric: first };
   }
+  /* ---------- Admin: Kampfliste (…-battles.csv) und KvK-Rangliste (kvk-prep-….csv) ----------
+     Beide ergänzen eine Season, die schon in der Datei steht; sie werden an ihren Spaltenköpfen erkannt. Spieler-IDs werden nicht gelesen. */
+  const csvHead = (text) => { try { return (parseCSV(text.slice(0, 4000))[0] || []).map(fold); } catch (e) { return []; } };
+  const hasH = (H, names) => H.findIndex((h) => names.indexOf(h) >= 0);
+  const isBattles = (H) => hasH(H, ['ereignis', 'event']) >= 0 && hasH(H, ['legion']) >= 0;
+  const isKvk = (H) => hasH(H, ['tag', 'day']) >= 0 && hasH(H, ['rang', 'rank']) >= 0 && hasH(H, ['koenigreich', 'kingdom']) >= 0;
+  const copySea = (all, n) => { const s = all && all.SE.find((x) => x.n === n); if (!s) throw new Error('Season ' + n + ' steht noch nicht in der Datei. Bitte zuerst den Scorecard-Export dieser Season einspielen.');
+    return Object.assign({}, s, { ev: Object.assign({}, s.ev), lg: Object.assign({}, s.lg), P: s.P.map((p) => { const m = {}; Object.keys(p.m).forEach((k) => { m[k] = Object.assign({}, p.m[k]); }); return Object.assign({}, p, { m: m }); }) }); };
+  const LG_EV = { dreiallianzwettkampf: 'clash', triallianceclash: 'clash', schwertlandshowdown: 'sword', swordlandshowdown: 'sword' };
+  /* Kampfliste: eine Zeile je Mitglied und Kampf. Daraus kommen die Legion (Punkte je Legion) und die Kampftage; die Punkte selbst bleiben die aus dem Export. */
+  function battlesToData(text, n) {
+    const rows = parseCSV(text), H = rows[0].map(fold), s = copySea(ALL, n), warn = [], by = new Map(s.P.map((p) => [p.key, p]));
+    const iE = hasH(H, ['ereignis', 'event']), iL = hasH(H, ['legion']), iD = H.findIndex((h) => /^(datum|date|battledate)/.test(h)), iP = hasH(H, ['punkte', 'points', 'score']), iN = hasH(H, ['spielername', 'name', 'playername', 'spieler', 'player', 'governor', 'gouverneur']);
+    if (iD < 0 || iP < 0 || iN < 0) throw new Error('In der Kampfliste fehlt eine Spalte (Name, Datum oder Punkte).');
+    const acc = {}, unm = new Set();
+    rows.slice(1).forEach((r) => {
+      const k = LG_EV[fold(r[iE])]; if (!k) return;
+      const day = (/\d{4}-\d{2}-\d{2}/.exec(r[iD]) || [''])[0], v = numOf(r[iP]) || 0, L = parseInt(r[iL], 10), a = acc[k] || (acc[k] = { days: new Set(), lg: new Set(), P: new Map() });
+      if (!day) return; a.days.add(day); if (L === 1 || L === 2) a.lg.add(day);
+      if (!(v > 0)) return;
+      const name = cleanName(r[iN]), p = by.get(flat(name)); if (!p) { unm.add(name); return; }
+      const o = a.P.get(p) || { t: 0, g: [0, 0] }; o.t += v; if (L === 1 || L === 2) o.g[L - 1] += v; a.P.set(p, o);
+    });
+    const ks = Object.keys(acc).filter((k) => acc[k].P.size); if (!ks.length) throw new Error('In der Kampfliste stehen keine Punkte aus Tri-Alliance Clash oder Swordland Showdown.');
+    ks.forEach((k) => {
+      const M = MET.find((x) => x.k === k), a = acc[k], days = Array.from(a.days).sort(), lg = Array.from(a.lg).sort(), diff = [];
+      s.ev[k] = days; if (lg.length) s.lg[k] = lg; else delete s.lg[k];
+      s.P.forEach((p) => { const m = p.m[k], o = a.P.get(p); if (m) delete m.g; if (!o) { if (m && m.t > 0) diff.push(p.name); return; } if (!m || m.t !== o.t) diff.push(p.name); if (m && o.g[0] + o.g[1] > 0) m.g = o.g; });
+      warn.push(M.n + ': Kämpfe am ' + days.map(dMY).join(', ') + '; Legion bekannt ' + (lg.length === days.length ? 'für alle' : lg.length ? 'nur für ' + lg.map(dMY).join(', ') : 'für keinen') + '.' + (diff.length ? ' Die Summe der Kämpfe passt nicht zum Export bei ' + nameList(diff) + '.' : ''));
+    });
+    if (unm.size) warn.push(unm.size + ' Name(n) aus der Kampfliste stehen nicht in Season ' + n + ': ' + nameList(Array.from(unm)) + '.');
+    return { s: s, warn: warn, metric: ks[0], what: 'Legionen für ' + ks.map((k) => MET.find((x) => x.k === k).n).join(' und ') };
+  }
+  /* KvK-Rangliste der Kingdom-of-Power-Vorbereitung: je Tag die Top 200 beider Königreiche (Stand etwa zwei Stunden vor Tagesende). Gespeichert werden je Mitglied der Platz im
+     eigenen Königreich (aus der Reihenfolge der Zeilen dieses Königreichs) und die Punkte zu diesem Stand; von anderen Spielern nichts. Die Zeilen „Gesamt“ werden nicht gelesen. */
+  function kvkToData(text, n) {
+    const rows = parseCSV(text), H = rows[0].map(fold), s = copySea(ALL, n), warn = [], M = MET.find((x) => x.kd), abbr = flat(ALL.alliance);
+    const iT = hasH(H, ['tag', 'day']), iR = hasH(H, ['rang', 'rank']), iK = hasH(H, ['koenigreich', 'kingdom']), iP = hasH(H, ['punkte', 'points', 'score']), iN = hasH(H, ['gouverneur', 'governor', 'spielername', 'name', 'player']), iA = H.findIndex((h) => /^(allianz|alliance)/.test(h));
+    if (iP < 0 || iN < 0 || iA < 0) throw new Error('In der KvK-Rangliste fehlt eine Spalte (Gouverneur, Allianzkürzel oder Punkte).');
+    const all = rows.slice(1).map((r) => ({ d: +(/^(?:tag|day)(\d)$/.exec(fold(r[iT])) || [0, 0])[1], r: numOf(r[iR]) || 0, k: str(r[iK]), v: numOf(r[iP]) || 0, name: cleanName(r[iN]), own: flat(r[iA]) === abbr })).filter((x) => x.d >= 1 && x.d <= M.nd && x.r > 0 && x.v > 0);
+    const cnt = new Map(); all.forEach((x) => { if (x.own) cnt.set(x.k, (cnt.get(x.k) || 0) + 1); });
+    const home = Array.from(cnt).sort((a, b) => b[1] - a[1])[0]; if (!home) throw new Error('In der KvK-Rangliste steht niemand aus ' + ALL.alliance + '.');
+    const ex = new Map(s.P.map((p) => [p.key, p])), tol = new Map(); s.P.forEach((p) => { const a = asciiKey(p.name); if (a) tol.set(a, (tol.get(a) || []).concat(p)); });
+    const unm = new Set(), hits = []; let days = 0;
+    for (let d = 1; d <= M.nd; d++) {
+      const L = all.filter((x) => x.d === d && x.k === home[0]).sort((a, b) => a.r - b.r); if (!L.length) continue; days++;
+      s.P.forEach((p) => { const m = p.m[M.k]; if (m && m.kr) { m.kr = m.kr.slice(); m.kr[d - 1] = 0; m.kv = (m.kv || []).slice(); m.kv[d - 1] = 0; } });
+      let c = 0;
+      L.forEach((x, i) => {
+        if (!x.own) return; let p = ex.get(flat(x.name)); if (!p) { const a = tol.get(asciiKey(x.name)) || []; if (a.length === 1) p = a[0]; }
+        const m = p && p.m[M.k]; if (!m || !(m.t > 0)) { unm.add(x.name); return; }
+        const z = () => Array.from({ length: M.nd }, () => 0); m.kr = m.kr || z(); m.kv = m.kv || z(); m.kr[d - 1] = i + 1; m.kv[d - 1] = x.v; c++;
+      });
+      hits.push('Tag ' + d + ': ' + c);
+    }
+    if (!days) throw new Error('In der KvK-Rangliste stehen keine einzelnen Tage.');
+    s.P.forEach((p) => { const m = p.m[M.k]; if (m && m.kr && !m.kr.some((v) => v > 0)) { m.kr = null; delete m.kv; } });
+    warn.push(M.n + ': Platz im Königreich für Mitglieder aus den Top 200 beider Königreiche (' + hits.join(', ') + '). Die Punkte im Export sind höher, wenn nach dem Stand der Rangliste noch welche dazukamen.');
+    if (unm.size) warn.push('Nicht in Season ' + n + ' gefunden: ' + nameList(Array.from(unm)) + '.');
+    return { s: s, warn: warn, metric: M.k, what: 'Plätze im Königreich für ' + M.n };
+  }
+  /* Kampfliste oder KvK-Rangliste übernehmen (gleiches Feld wie der Scorecard-Export) */
+  function applyExtra(text, n, fn) {
+    if (!ALL) { aMsg('Es sind noch keine Scorecard-Daten geladen.', true); return; }
+    let res; try { res = fn(text, n); } catch (e) { aMsg(e.message, true); return; }
+    if (!S.base && S.mode !== 'preview') S.base = { data: ALL, mode: S.mode };
+    S.warn = res.warn; S.mode = 'preview'; S.err = ''; S.sea = S.want = n; S.metric = res.metric; S.sort = res.metric; S.dir = -1; S.lg = 0; resetSel();
+    show(withSeason(ALL, res.s), 'preview');
+    aMsg('Vorschau steht oben (Season ' + n + '): ' + res.what + '. Passt alles, „scorecard.json herunterladen“ tippen und die Datei hochladen.', false);
+  }
   function applyAdmin() {
     const text = $('aIn').value, n = parseInt($('aSea').value, 10), st = $('aStamp').value;
     if (!text.trim()) { aMsg('Bitte zuerst eine Datei wählen oder den Inhalt einfügen.', true); return; }
     if (!(n >= 1 && n <= 999)) { aMsg('Bitte die Season-Nummer eintragen (z. B. 25).', true); return; }
+    const hd = csvHead(text); if (isBattles(hd)) { applyExtra(text, n, battlesToData); return; } if (isKvk(hd)) { applyExtra(text, n, kvkToData); return; }
     const ms = parseIso(st + (st.length === 16 ? ':00Z' : 'Z'));
     if (!Number.isFinite(ms)) { aMsg('Bitte den Stand der Scorecard eintragen (Datum und Uhrzeit in UTC, steht im Dateinamen).', true); return; }
     if (!S.base && ALL && S.mode !== 'preview') S.base = { data: ALL, mode: S.mode };
@@ -360,7 +436,7 @@
   /* ---------- Ereignisse ---------- */
   function setMetric(k) {
     if (S.tab === 'pl') S.pk = curPk();   // das gezeigte Mitglied bleibt, auch wenn es nicht selbst gewählt war (sonst käme der Beste des neuen Events)
-    S.metric = k; resetSel(); S.sort = k; S.dir = -1;
+    S.metric = k; S.lg = 0; resetSel(); S.sort = k; S.dir = -1;
     const n = seaFor(k); if (n !== S.sea) { S.sea = n; selectSeason(); calc(); renderAll(); $('srLive').textContent = t('m_' + k) + ', ' + seaT(); return; }   // das Event hat in der gezeigten Season keine Punkte
     renderEv(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); balanceCols(); glideIn();
   }
@@ -368,7 +444,14 @@
   function setDay(n) {
     const c = C[S.metric];
     if (c.hasK) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; } else { S.dKey = dayKey(); S.dSel = n; S.topAll = false; }
-    S.hl = ''; keepFocus($('dBody'), renderDetail); if (c.hasK) renderKc(); else renderTop(); glideIn();
+    if (c.kd) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; }   // Kingdom of Power: die Liste „im Königreich“ zeigt denselben Tag, soweit erfasst
+    S.hl = ''; keepFocus($('dBody'), renderDetail); if (c.hasK || c.kd) renderKc(); if (!c.hasK) renderTop(); glideIn();
+  }
+  /* Legion wählen (0 = alle, noch einmal antippen hebt die Auswahl auf): Kennzahlen, Verteilung, Top 10 und Veränderung zeigen nur diese Legion */
+  function setLegion(n) {
+    S.lg = S.lg === n ? 0 : n; S.grp = -1; S.mark = ''; S.cg = ''; S.topAll = false; S.hl = '';
+    keepFocus($('dBody'), renderDetail); renderTop(); renderChange(); balanceCols(); glideIn();
+    $('srLive').textContent = (S.lg ? t('lgN', { n: S.lg }) : t('seaAllS')) + ': ' + fmtC(viewC().sum);
   }
   /* zu einer Karte oder Stelle springen, der Fokus geht mit */
   function go(el, block) { if (!el) return; if (!el.matches('button,summary')) el.tabIndex = -1; el.scrollIntoView({ block: block || 'start', behavior: calm() ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); }
@@ -381,8 +464,9 @@
   }
   /* Tipp auf eine Kachel */
   function statGo(k) {
-    const c = C[S.metric], list = () => $(c.hasK ? 'kCard' : 'tCard2');
+    const c = viewC(), list = () => $(c.hasK ? 'kCard' : 'tCard2');
     if (k === 'sum') go(list());
+    else if (k === 'n' && c.L) { S.topAll = true; renderTop(); go(list()); }   // eine Legion: ihre Mitglieder statt „ohne Punkte“
     else if (k === 'n') { const f = $('pBody').querySelector('.sc-fold'); if (f) { f.open = true; S.nonOpen = true; go(f.querySelector('summary')); } else go($('pCard2')); }
     else if (k === 'med' || k === 'avg') { S.mark = k; S.hl = ''; S.grp = groupAt(c, c[k]); renderDetail(); glideIn(true); go($('dBody').querySelector('.sc-mark'), 'center'); }
     else if (k === 'top') { if (c.hasK) { S.grp = 0; S.mark = ''; renderDetail(); glideIn(true); go($('grH')); } else { S.topAll = false; setDay(-1); go($('tCard2')); } }
@@ -398,7 +482,7 @@
       openFrom(ev, '.sc-ch,.sc-chip');
     });
     $('kBody').addEventListener('click', (ev) => {
-      const e = ev.target.closest('button[data-e]'); if (e) { setDay(+e.dataset.e); const b = $('kBody').querySelector('[data-e="' + e.dataset.e + '"]'); if (b) b.focus({ preventScroll: true }); return; }
+      const e = ev.target.closest('button[data-e]'); if (e) { if (C[S.metric].kd) { S.kKey = dayKey(); S.kEd = +e.dataset.e; S.kAll = false; renderKc(); glideIn(); } else setDay(+e.dataset.e); const b = $('kBody').querySelector('[data-e="' + e.dataset.e + '"]'); if (b) b.focus({ preventScroll: true }); return; }
       const st = ev.target.closest('[data-st]');
       if (st) {
         const k = st.dataset.st, c = C[S.metric];
@@ -415,6 +499,7 @@
       const at = (q) => ev.target.closest(q);
       const d = at('button[data-d]'); if (d) { const n = +d.dataset.d; setDay(n === daySel(C[S.metric]) ? -1 : n); return; }
       const st = at('[data-st]'); if (st) { statGo(st.dataset.st); return; }
+      const lg = at('[data-lg]'); if (lg) { setLegion(+lg.dataset.lg); return; }
       const g = at('[data-g]'); if (g) { openGroup(+g.dataset.g); return; }
       const se = at('[data-sea]'); if (se) { const row = se.classList.contains('sc-hc'), n = +se.dataset.sea; keepFocus($('dBody'), () => setSeason(n)); if (!row) goTop(); return; }
       if (at('[data-go]')) { go($(C[S.metric].hasK ? 'kCard' : 'tCard2')); return; }

@@ -125,6 +125,8 @@ dialog.sc-dlg{width:min(580px,calc(100vw - 28px));max-height:min(760px,calc(100v
 .sc-pm .pw-days{margin-top:10px}
 /* Seasons im Vergleich (card) and the same member across seasons (player card) */
 .sc-hs{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px;margin:0 0 14px}
+.sc-lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:-6px 0 14px}   /* Alle | Legion 1 | Legion 2, gleiche Kästchen wie die Seasons darüber */
+.sc-lgn{margin:-8px 0 14px}
 .sc-hc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:48px;padding:7px 2px 6px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:center}
 .sc-hc.on{border-color:var(--sel-line);background:var(--sel)}
 button.sc-hc{color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -302,7 +304,7 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
 .vt + .bar{margin-top:16px}
 .sc-grid[data-tab=all] #sCard{display:none}
 .sc-grid[data-tab=pl] > :not(#sCard){display:none}
-.sc-grid[data-tab=all]{grid-template-areas:"d" "t" "c" "p"}
+.sc-grid[data-tab=all]{grid-template-areas:"d"}
 .sc-grid[data-tab=pl]{grid-template-areas:"s"}
 @media (min-width:900px){
   .sc-grid[data-tab=all]{grid-template-areas:"d d" "t c" "p p";grid-template-rows:none}
@@ -313,7 +315,8 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
 @media print{.vt{display:none}}
 
 /* EVO im Königreich */
-#kCard{grid-area:t}   /* gleicher Platz wie die Top 10: es ist immer nur eine der beiden Karten sichtbar */
+/* Bei Kingdom of Power stehen Top 10 und „im Königreich“ beide da: eine Spalte, Reihenfolge wie im Dokument, kein fester Platz je Karte */
+.sc-grid[data-tab=all] :is(#tCard2,#kCard,#cCard2,#pCard2){grid-area:auto}
 .sc-keds{margin:0 0 10px}
 .sc-kst{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 

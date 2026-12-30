@@ -46,7 +46,7 @@
     try { const bin = atob(b), a = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) a[k] = bin.charCodeAt(k); u = URL.createObjectURL(new Blob([a], { type: ty })); } catch (e) { /* bleibt data: */ }
     return (AVU[i] = u);
   }
-  const AV_ALIAS = { blanta: 'mogit', jinglebelle: 'lady nana' };   // umbenannt: das Bild liegt noch unter dem früheren Namen
+  const AV_ALIAS = { gotmo: 'mogit' };   // umbenannt: das Bild liegt noch unter dem früheren Namen
   const avSrc = (p) => { const d = avData(); let k = flat(p.name); if (!Object.prototype.hasOwnProperty.call(d.n, k) && AV_ALIAS[k]) k = AV_ALIAS[k]; return Object.prototype.hasOwnProperty.call(d.n, k) ? avUrl(d.n[k]) : ''; };
   function av(p, px, cls) {
     const u = avSrc(p), st = 'width:' + px + 'px;height:' + px + 'px';
@@ -87,6 +87,8 @@
         const kr = Array.isArray(o.kr) ? Array.from({ length: M.nd || 1 }, (_, i) => Math.max(0, Math.round(num(o.kr[i]) || 0))) : null;   // Platz im Königreich je Ausgabe (0 = nicht in den Top 100)
         if (tt == null && ll == null && !d) return;
         m[M.k] = { t: tt, l: ll, d: d, kr: kr && kr.some((v) => v > 0) ? kr : null };
+        if (M.lg && Array.isArray(o.g)) { const g = [0, 1].map((i) => Math.max(0, num(o.g[i]) || 0)); if (g[0] + g[1] > 0) m[M.k].g = g; }   // Punkte je Legion [Legion 1, Legion 2]
+        if (M.kd && m[M.k].kr && Array.isArray(o.kv)) m[M.k].kv = Array.from({ length: M.nd }, (_, i) => Math.max(0, num(o.kv[i]) || 0));   // Punkte je Tag beim Stand der Rangliste
       });
       P.push({ name: name, key: key, left: p.left === true || p.left === 1, ps: p.ps === 'later' || p.ps === 'none' ? p.ps : '', m: m, gone: false });
     });
@@ -132,47 +134,49 @@
       if (!P.length) { W.push('Season ' + n + ' enthält keine Spieler und wurde übersprungen.'); return; }
       const stamp = parseIso(s.updated);
       if (s.updated && !Number.isFinite(stamp)) W.push('Season ' + n + ': Der Stand „' + str(s.updated) + '“ ist keine Zeitangabe.');
-      const ev = {}; MET.forEach((M) => { const cap = M.k === 'gov' ? 2 : M.ed ? M.nd : 0; if (!cap || !s.ev || !Array.isArray(s.ev[M.k])) return; const u = Array.from(new Set(s.ev[M.k].map(str).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)))).sort().slice(0, cap); if (u.length) ev[M.k] = u; });   // Strongest Governor: erster und letzter Tag
+      const ev = {}; MET.forEach((M) => { const cap = M.k === 'gov' ? 2 : M.ed ? M.nd : M.lg ? 4 : 0; if (!cap || !s.ev || !Array.isArray(s.ev[M.k])) return; const u = Array.from(new Set(s.ev[M.k].map(str).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)))).sort().slice(0, cap); if (u.length) ev[M.k] = u; });   // Strongest Governor: erster und letzter Tag
       /* kg = Median der Top 100 des Königreichs je Ausgabe (gleiche Reihenfolge wie ev; Strongest Governor: ein Wert); 0 = nicht erfasst */
       const kg = {}; MET.forEach((M) => { if (!(M.top || M.k === 'gov') || !s.kg || !Array.isArray(s.kg[M.k])) return; const len = M.k === 'gov' ? 1 : (ev[M.k] || []).length; if (!len) return; const a = Array.from({ length: len }, (_, i) => num(s.kg[M.k][i]) || 0); if (a.some((v) => v > 0)) kg[M.k] = a; });
-      SE.push({ n: n, stamp: Number.isFinite(stamp) ? stamp : NaN, ev: ev, kg: kg, P: P });
+      /* lg = Tage, für die je Mitglied die Legion bekannt ist (Tri-Alliance Clash, Swordland Showdown); die Punkte je Legion stehen beim Spieler in „g“ */
+      const lg = {}; MET.forEach((M) => { if (!M.lg || !s.lg || !Array.isArray(s.lg[M.k])) return; const u = s.lg[M.k].map(str).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort(); if (u.length) lg[M.k] = u; });
+      SE.push({ n: n, stamp: Number.isFinite(stamp) ? stamp : NaN, ev: ev, kg: kg, lg: lg, P: P });
     });
     if (!SE.length) throw new Error('Die Datei enthält keine Spieler.');
     SE.sort((a, b) => a.n - b.n);
     return mkAll(SE, W, str(raw.alliance) || 'EVO', str(raw.source) || 'Scorecard export', str(raw.note).slice(0, 300));
   }
   /* „ev“ immer in der Reihenfolge der Events, damit dieselben Daten immer dieselbe Datei ergeben */
-  const evStr = (ev) => { const o = {}; MET.forEach((M) => { if ((M.ed || M.k === 'gov') && ev && ev[M.k] && ev[M.k].length) o[M.k] = ev[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
+  const evStr = (ev) => { const o = {}; MET.forEach((M) => { if ((M.ed || M.lg || M.k === 'gov') && ev && ev[M.k] && ev[M.k].length) o[M.k] = ev[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
   const kgStr = (kg) => { const o = {}; MET.forEach((M) => { if (kg && kg[M.k] && kg[M.k].some((v) => v > 0)) o[M.k] = kg[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
   function serialize(d) {
     const ser = (s) => {
       const pl = s.P.slice().sort((a, b) => cmpS(flat(a.name), flat(b.name)) || cmpS(a.name, b.name)).map((p) => {
         const o = { name: p.name }; if (p.left) o.left = true; if (p.ps) o.ps = p.ps;
-        MET.forEach((M) => { const m = p.m[M.k]; if (!m) return; const q = {}; if (m.d) q.d = m.d; if (m.kr) q.kr = m.kr; if (m.t != null) q.t = m.t; if (m.l != null) q.l = m.l; o[M.k] = q; });
+        MET.forEach((M) => { const m = p.m[M.k]; if (!m) return; const q = {}; if (m.d) q.d = m.d; if (m.kr) q.kr = m.kr; if (M.kd && m.kr && m.kv) q.kv = m.kv; if (M.lg && m.g) q.g = m.g; if (m.t != null) q.t = m.t; if (m.l != null) q.l = m.l; o[M.k] = q; });
         return '      ' + JSON.stringify(o);
       });
-      return '    {"season": ' + s.n + ', "updated": ' + JSON.stringify(isoT(s.stamp)) + (evStr(s.ev) ? ', "ev": ' + evStr(s.ev) : '') + (kgStr(s.kg) ? ', "kg": ' + kgStr(s.kg) : '') + ', "players": [\n' + pl.join(',\n') + '\n    ]}';
+      return '    {"season": ' + s.n + ', "updated": ' + JSON.stringify(isoT(s.stamp)) + (evStr(s.ev) ? ', "ev": ' + evStr(s.ev) : '') + (kgStr(s.kg) ? ', "kg": ' + kgStr(s.kg) : '') + (s.lg && Object.keys(s.lg).length ? ', "lg": ' + JSON.stringify(s.lg) : '') + ', "players": [\n' + pl.join(',\n') + '\n    ]}';
     };
     return '{\n  "scorecard": 2,\n  "lastUpdated": ' + JSON.stringify(isoT(d.stamp)) + ',\n  "alliance": ' + JSON.stringify(d.alliance) + ',\n  "source": ' + JSON.stringify(d.source) + ',\n  "note": ' + JSON.stringify(d.note) + ',\n  "seasons": [\n' + d.SE.map(ser).join(',\n') + '\n  ]\n}\n';
   }
 
   /* ---------- Rechnen: alles je Season und für „Alle Seasons“ (immer mit den Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', sea: 0, want: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, grp: -1, mark: '', cg: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
+  const S = { data: null, mode: 'loading', sea: 0, want: 0, lg: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, grp: -1, mark: '', cg: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
   /* Auswahl innerhalb einer Ansicht zurücksetzen (neue Season, neues Event, neue Daten): Tag, Gruppe, Markierung, aufgeklappte Listen */
   const resetSel = () => { S.dSel = -1; S.kKey = ''; S.kAll = false; S.topAll = false; S.tAll = false; S.grp = -1; S.mark = ''; S.cg = ''; S.kInf = false; S.pd = -1; S.hl = ''; };
-  let ALL = null, D = null, C = null, CS = {}, ROSTER = [];
+  let ALL = null, D = null, C = null, CS = {}, CL = {}, ROSTER = [];
   const hasPts = (p) => MET.some((M) => p.m[M.k] && p.m[M.k].t > 0);
   const rosterOf = (P) => P.filter((p) => p.ps !== 'later' || hasPts(p));   // alle, auch die Ausgetretenen; „Joined later“ nur mit Punkten
-  function metricsOf(P, ev, kg, prev) {
+  function metricsOf(P, ev, kg, prev, only) {
     const R = rosterOf(P), out = {}, PR = prev ? rosterOf(prev.P) : [];
-    MET.forEach((M) => {
+    (only || MET).forEach((M) => {
       const rows = [], lv = [], part = M.eds && ((ev && ev[M.k]) || []).length < M.eds;   // Season mit weniger Ausgaben als eine volle: kein Vergleich mit dem Zyklus davor (Äpfel mit Birnen)
       let lastSum = 0, lastN = 0, gone = [];   // gone = im Zyklus davor mit Punkten, jetzt ohne
       R.forEach((p) => {
         const m = p.m[M.k]; if (!m) return;
         const tt = m.t > 0 ? m.t : 0, ll = !part && m.l > 0 ? m.l : 0;
         if (ll) { lastSum += ll; lastN++; lv.push(ll); }
-        if (tt) { rows.push({ p: p, v: tt, l: ll || null, d: m.d, kr: m.kr || null }); } else if (ll) gone.push({ p: p, l: ll });
+        if (tt) { rows.push({ p: p, v: tt, l: ll || null, d: m.d, kr: m.kr || null, kv: m.kv || null, g: m.g || null }); } else if (ll) gone.push({ p: p, l: ll });
       });
       // Summe, Median und Schnitt „davor“ aus der Vorseason in der Datei (wenn sie Werte hat und vollständig ist), sonst aus den Zyklus-davor-Werten der Spieler
       const full = !M.eds || ((prev && prev.ev && prev.ev[M.k]) || []).length >= M.eds;
@@ -188,7 +192,7 @@
       const asc = rows.map((x) => x.v).reverse(), total = sum(asc), n = asc.length;
       lv.sort((a, b) => a - b);
       const km = kg && kg[M.k] && kg[M.k].some((v) => v > 0) ? kg[M.k] : null;   // Median der Top 100 des Königreichs je Ausgabe
-      const c = { M: M, km: km, hasK: rows.some((x) => x.kb > 0), part: !!part, got: ev && ev[M.k] ? ev[M.k].length : 0, rows: rows, n: n, sum: total, lastSum: lastSum, lastN: lastN, gone: gone, map: new Map(rows.map((x) => [x.p.key, x])),
+      const c = { M: M, km: km, hasK: !M.kd && rows.some((x) => x.kb > 0), kd: !!M.kd && rows.some((x) => x.kb > 0), lgs: !!M.lg && rows.some((x) => x.g), part: !!part, got: ev && ev[M.k] ? ev[M.k].length : 0, rows: rows, n: n, sum: total, lastSum: lastSum, lastN: lastN, gone: gone, map: new Map(rows.map((x) => [x.p.key, x])),
         zero: !P.some((p) => p.m[M.k] && p.m[M.k].t > 0),   // in der ganzen Season hat niemand Punkte (noch nicht gespielt oder nicht im Export)
         delta: lastSum > 0 && n ? (total - lastSum) / lastSum : null, lmed: lv.length ? pctl(lv, 0.5) : null, lavg: lastN ? lastSum / lastN : null };
       if (n) { c.med = pctl(asc, 0.5); c.q1 = pctl(asc, 0.25); c.q3 = pctl(asc, 0.75); c.p5 = pctl(asc, 0.05); c.p95 = pctl(asc, 0.95); c.avg = total / n; c.top = sum(rows.slice(0, 10).map((x) => x.v)) / total; c.best = rows[0]; }
@@ -206,7 +210,7 @@
       let q = by.get(p.key);
       if (!q) { q = { name: p.name, key: p.key, left: false, ps: '', m: {}, gone: false }; by.set(p.key, q); P.push(q); }
       q.name = p.name; q.left = p.left; q.ps = p.ps; q.gone = p.gone;
-      MET.forEach((M) => { const m = p.m[M.k]; if (!m || !(m.t > 0)) return; const o = q.m[M.k] || (q.m[M.k] = { t: 0, l: null, d: null, kr: null }); o.t += m.t; });
+      MET.forEach((M) => { const m = p.m[M.k]; if (!m || !(m.t > 0)) return; const o = q.m[M.k] || (q.m[M.k] = { t: 0, l: null, d: null, kr: null }); o.t += m.t; if (m.g) o.g = [0, 1].map((i) => (o.g ? o.g[i] : 0) + m.g[i]); });
     }));
     return P;
   }
@@ -221,15 +225,32 @@
   function selectSeason() {
     const last = ALL.SE[ALL.SE.length - 1];
     if (S.sea === ALLSEA && ALL.SE.length > 1) {
-      D = { P: mergeAll(ALL.SE), ev: {}, stamp: last.stamp, season: 0, all: true, alliance: ALL.alliance, source: ALL.source, note: ALL.note, W: ALL.W };
+      D = { P: mergeAll(ALL.SE), ev: {}, lg: {}, stamp: last.stamp, season: 0, all: true, alliance: ALL.alliance, source: ALL.source, note: ALL.note, W: ALL.W };
       return;
     }
     if (!ALL.SE.some((s) => s.n === S.sea)) S.sea = last.n;
     const s = ALL.SE.find((x) => x.n === S.sea);
-    D = { P: s.P, ev: s.ev || {}, stamp: s.stamp, season: s.n, all: false, alliance: ALL.alliance, source: ALL.source, note: ALL.note, W: ALL.W };
+    D = { P: s.P, ev: s.ev || {}, lg: s.lg || {}, stamp: s.stamp, season: s.n, all: false, alliance: ALL.alliance, source: ALL.source, note: ALL.note, W: ALL.W };
   }
   function calc() {
     CS = {}; ALL.SE.forEach((s) => { CS[s.n] = metricsOf(s.P, s.ev, s.kg, ALL.SE.find((x) => x.n === s.n - 1)); });
-    if (D.all) CS[0] = metricsOf(D.P, {}, {});
-    ROSTER = CS[D.season].R; C = CS[D.season].C;
+    if (D.all) { CS[0] = metricsOf(D.P, {}, {}); MET.forEach((M) => { const c = CS[0].C[M.k]; if (c.lgs) c.lgs = ALL.SE.every((s) => { const x = CS[s.n].C[M.k]; return !x.n || x.lgs; }); }); }   // Alle Seasons: nur wenn jede Season die Legion kennt
+    CL = {}; ROSTER = CS[D.season].R; C = CS[D.season].C;
   }
+  /* ---------- Legion 1 und 2 (Tri-Alliance Clash, Swordland Showdown): dieselben Kennzahlen, aber nur mit den Punkten dieser Legion ----------
+     n = Season (0 = alle). „Davor“ ist dieselbe Legion in der Season davor; das gibt es nur, wenn in beiden Seasons alle Punkte einer Legion zugeordnet sind.
+     Je Mitglied zählt für die Veränderung sein eigener Wert im Zyklus davor, auch wenn es damals in der anderen Legion war. */
+  const lgGap = (c) => c.sum - sum(c.rows.map((x) => (x.g ? x.g[0] + x.g[1] : 0)));   // Punkte aus Kämpfen ohne Angabe der Legion
+  function legionC(k, L, n) {
+    const id = n + '|' + k + '|' + L; if (CL[id]) return CL[id];
+    const M = MET.find((x) => x.k === k), s = n ? ALL.SE.find((x) => x.n === n) : null, pv = s && ALL.SE.find((x) => x.n === n - 1), full = CS[n].C[k], fp = pv && CS[pv.n].C[k];
+    const cmp = !!(fp && fp.lgs && !lgGap(full) && !lgGap(fp));
+    const pick = (P, l) => P.map((p) => { const m = p.m[k], v = m && m.g ? m.g[L - 1] : 0; return Object.assign({}, p, { m: v > 0 ? { [k]: { t: v, l: l && cmp ? m.l : null, d: null, kr: null } } : {} }); });
+    const c = metricsOf(pick(s ? s.P : D.P, true), {}, {}, cmp ? { P: pick(pv.P, false), ev: {} } : null, [M]).C[k];
+    c.gone = c.gone.filter((x) => !full.map.has(x.p.key));   // wer jetzt in der anderen Legion Punkte hat, fehlt nicht
+    c.zero = full.zero; c.L = L; c.of = full.n; c.fullL = full.lastN > 0;
+    return (CL[id] = c);
+  }
+  /* gewählte Legion (0 = alle) und die Zahlen, die die Allianz-Ansicht gerade zeigt */
+  const lgSel = () => (C[S.metric].lgs ? S.lg : 0);
+  const viewC = () => { const L = lgSel(); return L ? legionC(S.metric, L, D.season) : C[S.metric]; };

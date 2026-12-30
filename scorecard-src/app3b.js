@@ -74,7 +74,7 @@
     Object.assign(g.dataset, now); if (key) GL[key] = now;
   }
   /* Pillen und Säulen in den Karten; der Schlüssel enthält Season und Event, damit nichts zwischen zwei verschiedenen Events hin und her gleitet */
-  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#cBody .sc-cgs', '.es-pill.on', 'c' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#dBody .sc-hs', '.sc-hc.on', 'sd'], ['#sBody .sc-hs', '.sc-hc.on', 'sp'], ['#sBody .sc-pev', '.sc-pe.on', 'ev']].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
+  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#cBody .sc-cgs', '.es-pill.on', 'c' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#dBody .sc-hs', '.sc-hc.on', 'sd'], ['#dBody .sc-lg', '.sc-hc.on', 'lg'], ['#sBody .sc-hs', '.sc-hc.on', 'sp'], ['#sBody .sc-pev', '.sc-pe.on', 'ev']].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
   const glideAll = (instant) => { glideSync($('vt'), '.vt-b.on', instant); glideSync($('langG'), 'button[aria-pressed=true]', instant); glideIn(instant); };
   function renderTab() {
     const vt = $('vt'); vt.setAttribute('aria-label', t('tabAria'));
@@ -171,14 +171,14 @@
     $('sBody').innerHTML = (cmp && S.full && S.tab === 'pl' ? '<p class="sc-note" role="status">' + esc(t('cmpMax')) + '</p>' : '') + (!ROSTER.length ? '<p class="gw-msg">' + esc(t('tbNone')) + '</p>' : cmp ? compareHtml() : singleHtml());
     S.full = false;
   }
-  /* Tipp auf den Platz: in die Allianz-Ansicht, zur Liste mit diesem Mitglied (grün). a = Platz in der Allianz, k = Platz im Königreich */
-  function rankGo(w) {
+  /* Tipp auf den Platz: in die Allianz-Ansicht, zur Liste mit diesem Mitglied (grün). a = Platz in der Allianz, k = Platz im Königreich, l = Platz in der Legion L */
+  function rankGo(w, L) {
     const k = curPk(), c = C[S.metric], x = c.map.get(k); if (!x) return;
-    resetSel(); S.hl = k;
-    if (w === 'k') { S.kKey = dayKey(); S.kEd = c.M.ed && x.kb ? x.ki : -1; S.kAll = true; }
+    resetSel(); S.hl = k; S.lg = w === 'l' ? L : 0;
+    if (w === 'k') { S.kKey = dayKey(); S.kEd = (c.M.ed || c.kd) && x.kb ? x.ki : -1; S.kAll = true; }
     else if (c.hasK) S.grp = groupAt(c, x.v);
-    else S.topAll = c.rows.indexOf(x) >= 10;
-    setTab('all');
+    else S.topAll = viewC().rows.findIndex((y) => y.p.key === k) >= 10;
+    setTab('all'); renderChange(); balanceCols();   // die Legion kann gewechselt haben
     const host = $(w === 'k' ? 'kBody' : c.hasK ? 'dBody' : 'tBody'), row = host.querySelector('[data-k].on');
     if (row) go(row, 'center'); else go($(w === 'k' ? 'kCard' : 'dCard'));
   }
@@ -250,7 +250,7 @@
     $('sBody').addEventListener('click', (ev) => {
       const op = ev.target.closest('#sChg,#cAdd'); if (op) { openPicker(op); return; }
       const x = ev.target.closest('.sc-cx'); if (x) { toggleCmp(x.dataset.k); return; }
-      const sB = $('sBody'), rk = ev.target.closest('[data-rk]'); if (rk) { rankGo(rk.dataset.rk); return; }
+      const sB = $('sBody'), rk = ev.target.closest('[data-rk]'); if (rk) { rankGo(rk.dataset.rk, +rk.dataset.lg); return; }
       const pd = ev.target.closest('[data-pd]'); if (pd) { S.pd = S.pd === +pd.dataset.pd ? -1 : +pd.dataset.pd; keepFocus(sB, renderPlayer); glideIn(); return; }
       const se = ev.target.closest('[data-sea]'); if (se) { S.pk = curPk(); keepFocus(sB, () => setSeason(+se.dataset.sea)); return; }
       const ck = ev.target.closest('[data-ck]'); if (ck) { S.pk = ck.dataset.ck; setMode('single'); toCard(); return; }
