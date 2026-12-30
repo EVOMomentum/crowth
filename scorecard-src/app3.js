@@ -52,7 +52,7 @@
   const evDays = (M) => {
     const a = M.only || (!D.all && D.ev && D.ev[M.k]); if (!a || !a.length) return '';
     const f = (d) => dtf('dm', { day: 'numeric', month: 'short' }).format(new Date(d + 'T00:00:00Z')).replace(/ /g, NB);   // ein Datum bricht nicht um
-    return M.k === 'gov' && a.length === 2 ? f(a[0]) + ' – ' + f(a[1]) : a.map(f).join(', ');
+    return isRg(M) && a.length === 2 ? f(a[0]) + ' – ' + f(a[1]) : a.map(f).join(', ');
   };
   /* Events, die über die ganze Season laufen: solange sie läuft, ist der Wert ein Zwischenstand */
   const running = (c) => c.M.run || (c.M.kd && c.days && !c.days[c.M.nd - 1].sum);   // Kingdom of Power: solange der letzte Vorbereitungstag fehlt

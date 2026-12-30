@@ -134,7 +134,7 @@
       if (!P.length) { W.push('Season ' + n + ' enthält keine Spieler und wurde übersprungen.'); return; }
       const stamp = parseIso(s.updated);
       if (s.updated && !Number.isFinite(stamp)) W.push('Season ' + n + ': Der Stand „' + str(s.updated) + '“ ist keine Zeitangabe.');
-      const ev = {}; MET.forEach((M) => { const cap = M.k === 'gov' ? 2 : M.ed ? M.nd : M.lg ? 4 : 0; if (!cap || !s.ev || !Array.isArray(s.ev[M.k])) return; const u = Array.from(new Set(s.ev[M.k].map(str).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)))).sort().slice(0, cap); if (u.length) ev[M.k] = u; });   // Strongest Governor: erster und letzter Tag
+      const ev = {}; MET.forEach((M) => { const cap = isRg(M) ? 2 : M.ed ? M.nd : M.lg ? 4 : 0; if (!cap || !s.ev || !Array.isArray(s.ev[M.k])) return; const u = Array.from(new Set(s.ev[M.k].map(str).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)))).sort().slice(0, cap); if (u.length) ev[M.k] = u; });   // Strongest Governor und die Events über die ganze Season: erster und letzter Tag
       /* kg = Median der Top 100 des Königreichs je Ausgabe (gleiche Reihenfolge wie ev; Strongest Governor: ein Wert); 0 = nicht erfasst */
       const kg = {}; MET.forEach((M) => { if (!(M.top || M.k === 'gov') || !s.kg || !Array.isArray(s.kg[M.k])) return; const len = M.k === 'gov' ? 1 : (ev[M.k] || []).length; if (!len) return; const a = Array.from({ length: len }, (_, i) => num(s.kg[M.k][i]) || 0); if (a.some((v) => v > 0)) kg[M.k] = a; });
       /* lg = Tage, für die je Mitglied die Legion bekannt ist (Tri-Alliance Clash, Swordland Showdown); die Punkte je Legion stehen beim Spieler in „g“ */
@@ -146,7 +146,7 @@
     return mkAll(SE, W, str(raw.alliance) || 'EVO', str(raw.source) || 'Scorecard export', str(raw.note).slice(0, 300));
   }
   /* „ev“ immer in der Reihenfolge der Events, damit dieselben Daten immer dieselbe Datei ergeben */
-  const evStr = (ev) => { const o = {}; MET.forEach((M) => { if ((M.ed || M.lg || M.k === 'gov') && ev && ev[M.k] && ev[M.k].length) o[M.k] = ev[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
+  const evStr = (ev) => { const o = {}; MET.forEach((M) => { if ((M.ed || M.lg || isRg(M)) && ev && ev[M.k] && ev[M.k].length) o[M.k] = ev[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
   const kgStr = (kg) => { const o = {}; MET.forEach((M) => { if (kg && kg[M.k] && kg[M.k].some((v) => v > 0)) o[M.k] = kg[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
   function serialize(d) {
     const ser = (s) => {
