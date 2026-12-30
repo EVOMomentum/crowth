@@ -1573,9 +1573,10 @@ var SC_CFG = (function () {
 
   /* Die vierzehn Auswahlpunkte (dreizehn Events, Kingdom of Power zählt als Vorbereitung und Kampf, plus Weekly Contribution). ext = kommt nicht aus dem Scorecard-Export, sondern aus einer eigenen Datei (Ranglisten des Königreichs). nd = Zahl der Tage (0: nur Gesamtwert). Spalten der CSV: d(k) = Tag k, t = Gesamt, l = Zyklus davor. */
   const MET = [
-    { k: 'brawl', nd: 6, c: { d: (k) => 'brawlday' + k, t: 'brawltotal', l: 'brawltotallastcycle' }, n: 'Alliance Brawl' },
-    { k: 'mob', nd: 0, run: true, c: { t: 'alliancemobilization', l: 'alliancemobilizationlastcycle' }, n: 'Alliance Mobilization' },
-    { k: 'gov', nd: 0, c: { t: 'strongestgovernor', l: 'strongestgovernorlastcycle' }, rk: true, n: 'Strongest Governor' },
+    /* span bei Brawl (Woche 1), Strongest Governor (Woche 2) und Mobilization (Woche 3, bis Samstag): Event-Kalender des Spiels, 28-Tage-Rhythmus */
+    { k: 'brawl', span: [0, 6], nd: 6, c: { d: (k) => 'brawlday' + k, t: 'brawltotal', l: 'brawltotallastcycle' }, n: 'Alliance Brawl' },
+    { k: 'mob', span: [14, 19], nd: 0, run: true, c: { t: 'alliancemobilization', l: 'alliancemobilizationlastcycle' }, n: 'Alliance Mobilization' },
+    { k: 'gov', span: [7, 13], nd: 0, c: { t: 'strongestgovernor', l: 'strongestgovernorlastcycle' }, rk: true, n: 'Strongest Governor' },
     /* Kingdom of Power: Vorbereitung (5 Tage) und Kampf; Castle Battle: alle zwei Wochen, im Export je Ausgabe zwei Spalten mit Datum im Kopf („Castle Battle 2026-12-19: points“ und „…: place in the kingdom's top 100“); nur die Top 100 des Königreichs sind erfasst, es gibt keinen Zyklus davor (dated = Anfang der Spaltennamen) */
     /* kd = Platz im Königreich je Tag aus der KvK-Rangliste (Top 200 beider Königreiche, Stand zwei Stunden vor Tagesende: kr = Platz, kv = Punkte zu diesem Stand) */
     /* span = fester Platz in der Season: Vorbereitung Montag bis Freitag der vierten Woche, Kampf am Samstag (in S22 bis S25 so gespielt); Bear Hunt, Championship und Weekly Contribution laufen die ganze Season */
