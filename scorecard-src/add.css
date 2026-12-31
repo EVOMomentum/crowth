@@ -475,7 +475,6 @@ main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: ü
 /* Profilbilder: Quadrat mit abgerundeten Ecken (statt rund) */
 .gw-av{border-radius:10px}
 .sc-chip .gw-av,.sc-cc .gw-av,.sc-crow .gw-av{border-radius:8px}
-.gw-av.xl{border-radius:18px}
 /* Das Bild füllt die Höhe der Zeile (54 px) */
 .gw-row{padding-top:3px;padding-bottom:3px}
 .sc-mr{padding-top:3px;padding-bottom:3px;min-height:55px}

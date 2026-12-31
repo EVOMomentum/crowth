@@ -132,7 +132,7 @@
   /* ---------- Spieler: Einzelkarte und Vergleich ---------- */
   function singleHtml() {
     const p = plOf(curPk()), M = metricOf(S.metric);
-    const ent = '<button type="button" class="gw-ent" id="sChg" aria-haspopup="dialog">' + av(p, 84, 'xl') + '<span class="sc-who"><span class="gw-nm"><b>' + esc(p.name) + '</b>' + goneB(p) + '</span><span class="sc-chg">' + esc(t('sChange')) + chevron + '</span></span></button>';
+    const ent = '<button type="button" class="gw-ent" id="sChg" aria-haspopup="dialog">' + av(p, 48) + '<span class="sc-who"><span class="gw-nm"><b>' + esc(p.name) + '</b>' + goneB(p) + '</span><span class="sc-chg">' + esc(t('sChange')) + chevron + '</span></span></button>';
     const pe = (m) => { const c = C[m.k], x = c.map.get(p.key);
       return '<button type="button" class="sc-pe' + (m.k === S.metric ? ' on' : '') + '" data-m="' + m.k + '" aria-pressed="' + (m.k === S.metric) + '">' + ic(m.k) + '<span class="n">' + esc(t('m_' + m.k)) + '</span><span class="v mono">' + (x ? fmtC(x.v) : '–') + '</span><small>' + (x ? esc(t('rkAs', { r: x.r })) + (kShort(m, c, x) ? ' · ' + esc(kShort(m, c, x)) : '') : NB) + '</small></button>'; };
     const has = MET.filter((m) => C[m.k].map.has(p.key)), no = MET.filter((m) => !C[m.k].map.has(p.key));   // Events ohne Punkte stehen eingeklappt darunter
