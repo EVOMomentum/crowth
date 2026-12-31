@@ -16,7 +16,7 @@
       const sm = new Map(), rec = new Map();
       ALL.SE.forEach((s) => { const c = CS[s.n].C[M.k], done = hofDone(s, M);
         c.rows.forEach((x) => { const k = x.p.key, b = rec.get(k); sm.set(k, (sm.get(k) || 0) + x.v); if (!b || x.v > b.v) rec.set(k, { v: x.v, n: s.n });
-          if (done && x.r <= 3) { const o = med.get(k) || { p: who.get(k), m: [0, 0, 0], t: 0 }; o.m[x.r - 1]++; o.t++; med.set(k, o); } }); });
+          if (done && x.r <= 3) { const o = med.get(k) || { p: who.get(k), m: [0, 0, 0] }; o.m[x.r - 1]++; med.set(k, o); } }); });
       if (!sm.size) return;
       const list = (m, f) => ranked(Array.from(m).map(([k, v]) => Object.assign({ p: who.get(k) }, f(v))).sort((a, b) => b.v - a.v || cmpS(a.p.name, b.p.name)), (a, b) => a.v === b.v);
       ev.push({ M: M, sum: list(sm, (v) => ({ v: v, n: 0 })), rec: list(rec, (v) => v) });
@@ -31,9 +31,9 @@
     $('hmT').textContent = t('hofM'); $('hmS').textContent = sp; $('heT').textContent = t('hofE'); $('heS').textContent = sp;
     const list = S.hAll ? H.med : H.med.slice(0, 10);
     $('hmB').innerHTML = !H.med.length ? '<p class="gw-msg">' + esc(t('hofNo')) + '</p>' :
-      '<div class="sc-mh" aria-hidden="true"><span></span>' + MEDAL.map((m) => '<i class="pw-medal">' + m + '</i>').join('') + '<b>' + esc(t('hofTot')) + '</b></div>' +
-      list.map((x) => '<button type="button" class="gw-row sc-mr" data-k="' + esc(x.p.key) + '" aria-label="' + esc(t('rkS', { r: x.r }) + ', ' + x.p.name + (x.p.gone ? ' (' + t('gone') + ')' : '') + ': ' + t('hofAr', { g: x.m[0], s: x.m[1], b: x.m[2], n: x.t })) + '"><span class="gw-rk mono">' + x.r + '</span>' + av(x.p, 28) + '<span class="gw-rn">' + nmB(x.p) + '</span>' +
-        x.m.map((v) => '<span class="mc mono' + (v ? '' : ' z') + '">' + (v || '–') + '</span>').join('') + '<b class="mc mono">' + x.t + '</b></button>').join('') +
+      '<div class="sc-mh" aria-hidden="true"><span></span>' + MEDAL.map((m) => '<i class="pw-medal">' + m + '</i>').join('') + '</div>' +
+      list.map((x) => '<button type="button" class="gw-row sc-mr" data-k="' + esc(x.p.key) + '" aria-label="' + esc(t('rkS', { r: x.r }) + ', ' + x.p.name + (x.p.gone ? ' (' + t('gone') + ')' : '') + ': ' + t('hofAr', { g: x.m[0], s: x.m[1], b: x.m[2] })) + '"><span class="gw-rk mono">' + x.r + '</span>' + av(x.p, 28) + '<span class="gw-rn">' + nmB(x.p) + '</span>' +
+        x.m.map((v) => '<span class="mc mono' + (v ? '' : ' z') + '">' + (v || '–') + '</span>').join('') + '</button>').join('') +
       (H.med.length > 10 ? '<button type="button" class="gw-more" id="hmMore" aria-expanded="' + S.hAll + '"><span>' + esc(S.hAll ? t('topLess') : t('topAll', { n: H.med.length })) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '') +
       '<p class="sc-note">' + esc(t('hofMn')) + '</p>';
     $('heB').innerHTML = (one ? '' : '<div class="gw-seg sc-hseg" role="group" aria-label="' + esc(t('hofE')) + '">' + [['sum', 'hofSum'], ['rec', 'hofRec']].map((a) => '<button type="button" class="es-pill' + (S.hMode === a[0] ? ' on' : '') + '" data-h="' + a[0] + '" aria-pressed="' + (S.hMode === a[0]) + '">' + esc(t(a[1])) + '</button>').join('') + '</div><p class="sc-cap">' + esc(t(rec ? 'hofRecS' : 'hofSumS')) + '</p>') +

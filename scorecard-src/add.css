@@ -447,12 +447,10 @@ main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: ü
 @media (min-width:900px){.sc-hof{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .sc-mh{display:flex;align-items:center;gap:6px;padding:0 10px 2px 8px;font-size:15px}
 .sc-mh>span{flex:1}
-.sc-mh>i,.sc-mh>b,.sc-mr .mc{flex:none;width:26px;text-align:center;font-style:normal}
-.sc-mh>b,.sc-mr b.mc{width:44px}
-.sc-mh>b{font:800 11px/1.2 var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.sc-mh>i,.sc-mr .mc{flex:none;width:32px;text-align:center;font-style:normal}
 .sc-mr{gap:6px;padding:6px 10px 6px 8px;border-radius:0;border-bottom:1px solid var(--line)}
 .sc-mr .gw-rk{margin-right:4px}.sc-mr .gw-rn{margin-left:4px}
-.sc-mr .mc{font-size:13px}.sc-mr b.mc{font-weight:800}
+.sc-mr .mc{font-size:13px}
 .sc-hseg{margin:0 0 2px}
 .sc-hev{border-top:1px solid var(--line)}
 .sc-hseg~.sc-hev:first-of-type{margin-top:10px}
@@ -473,5 +471,5 @@ main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: ü
 @media (max-width:350px){.vt-b[data-t] svg{display:none}}
 @media (prefers-reduced-motion:reduce){.sc-hev>summary::after{transition:none}}
 #hmS,#heS{white-space:nowrap}
-@media (max-width:640px){.sc-mh,.sc-mr{gap:3px;padding-left:2px;padding-right:2px}.sc-mh>i,.sc-mr .mc{width:22px}.sc-mh>b,.sc-mr b.mc{width:42px}}
-@media (max-width:350px){.sc-mr .gw-av{display:none}.sc-mr .gw-rn{font-size:12.5px}}
+@media (max-width:640px){.sc-mh,.sc-mr{gap:3px;padding-left:2px;padding-right:2px}.sc-mh>i,.sc-mr .mc{width:30px}}
+@media (max-width:350px){.sc-mh>i,.sc-mr .mc{width:22px}.sc-mr .gw-av{display:none}.sc-mr .gw-rn{font-size:12.5px}}
