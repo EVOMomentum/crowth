@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lBj15/ZIypGEXDN21txlGytuwzjUjpGuP8HNYCqkxbQ='; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com/EVOMomentum/faceoff-data/ https://abacus.jasoncameron.dev/get/fo-sosikdb1dt/; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E1yFlCv0XfX04oKLXmqNBY+nDvTST9rvPI5oVenLd2Q='; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com/EVOMomentum/faceoff-data/ https://abacus.jasoncameron.dev/get/fo-sosikdb1dt/; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <title>Face-off Besucher</title>
@@ -53,6 +53,7 @@ td.z{color:#a9b5c2}
 <div class="chart"><span class="max" id="max"></span><div class="bars" id="bars" role="group" aria-label="Besucher pro Tag"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div></div>
 <p class="tip" id="tip" aria-live="polite"></p></section>
 <section class="card"><h2>Was genutzt wird (letzte 30 Tage)</h2><div class="use" id="use"></div></section>
+<section class="card"><h2>Wie lange Besucher bleiben (letzte 30 Tage)</h2><div class="use" id="stay"></div><p class="note" style="margin-top:10px">Gezählt seit dem 31. Dezember 2026, nur solange die Seite wirklich zu sehen ist. Jedes Gerät zählt je Stufe einmal am Tag. Am ersten Tag sind die Zeiten zu niedrig, weil die Zählung erst im Lauf des Tages begann.</p></section>
 <section class="card"><h2>Alle Tage</h2><div class="scroll"><table id="tab"></table></div></section>
 <section class="card">
 <p class="note"><b>Besucher</b> sind Geräte, die Face-off an dem Tag mindestens einmal geöffnet haben. <b>Aufrufe</b> zählen jedes Öffnen. Die Tage laufen nach UTC, also von Reset zu Reset. Bei 7 und 30 Tagen sind die Tage zusammengezählt: Wer an mehreren Tagen kommt, zählt an jedem dieser Tage.</p>
@@ -63,7 +64,7 @@ td.z{color:#a9b5c2}
 <script>
 (function(){'use strict';
 var NS='fo-sosikdb1dt',ARCH='https://raw.githubusercontent.com/EVOMomentum/faceoff-data/main/log/visits.json',API='https://abacus.jasoncameron.dev/get/';
-var KINDS=['v','u','ov','kvk','hu','det','img','lnk'],NAME={u:'Besucher',v:'Aufrufe',ov:'Überblick',kvk:'Vergleich',hu:'Heads-Up',det:'Duelle',img:'Bilder',lnk:'Links'};
+var KINDS=['v','u','ov','kvk','hu','det','img','lnk','ta','tb','tc'],START='2026-12-31',NAME={ta:'ab 30 Sek.',tb:'ab 2 Min.',tc:'ab 5 Min.',u:'Besucher',v:'Aufrufe',ov:'Überblick',kvk:'Vergleich',hu:'Heads-Up',det:'Duelle',img:'Bilder',lnk:'Links'};
 var $=function(i){return document.getElementById(i)},days={},today=new Date().toISOString().slice(0,10);
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function shift(d,n){var x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)}
@@ -82,7 +83,9 @@ function draw(state){
  tip(today);
  var U=$('use'),tot=['ov','kvk','hu','det','img','lnk'].map(function(k){return[k,sum(k,30)]}),mx=Math.max.apply(null,tot.map(function(x){return x[1]}).concat([1]));U.replaceChildren();
  tot.forEach(function(x){U.appendChild(el('span','',NAME[x[0]]));var t=el('div','t'),u=el('u');u.style.width=(x[1]/mx*100)+'%';t.appendChild(u);U.appendChild(t);U.appendChild(el('b','',num(x[1])))});
- var tab=$('tab'),cols=['u','v','ov','kvk','hu','det','img','lnk'],all=Object.keys(days).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)});if(all.indexOf(today)<0)all.push(today);all.sort().reverse();
+ var L=$('stay'),sm=function(k){var s=0;for(var i=0;i<30;i++){var d=shift(today,-i);if(d>=START)s+=val(d,k)}return s},all0=sm('u');L.replaceChildren();
+ [['u','Alle Besucher'],['ta','Mindestens 30 Sekunden'],['tb','Mindestens 2 Minuten'],['tc','Mindestens 5 Minuten']].forEach(function(x){var n=sm(x[0]);L.appendChild(el('span','',x[1]));var t=el('div','t'),u=el('u');u.style.width=Math.min(100,all0?n/all0*100:0)+'%';t.appendChild(u);L.appendChild(t);L.appendChild(el('b','',num(n)))});
+ var tab=$('tab'),cols=['u','v','ta','tb','tc','ov','kvk','hu','det','img','lnk'],all=Object.keys(days).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)});if(all.indexOf(today)<0)all.push(today);all.sort().reverse();
  tab.replaceChildren();var hr=el('tr');hr.appendChild(el('th','','Tag'));cols.forEach(function(k){hr.appendChild(el('th','',NAME[k]))});tab.appendChild(hr);
  all.slice(0,400).forEach(function(d){var r=el('tr');r.appendChild(el('td','',nice(d,true)+(d===today?' · heute':'')));cols.forEach(function(k){var v=val(d,k);r.appendChild(el('td',v?'':'z',num(v)))});tab.appendChild(r)});
 }
