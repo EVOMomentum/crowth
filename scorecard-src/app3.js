@@ -172,7 +172,7 @@
         '<span class="gw-rn">' + nmB(y.x.p) + '</span><span class="gw-rv mono">' + fmtC(y.v) + '</span><i class="gw-bar" style="width:calc((100% - var(--bl) - var(--br))*' + (y.v / mx).toFixed(4) + ')"></i></button>').join('') +
         (rows.length > 10 ? '<button type="button" class="gw-more" id="kMore" aria-expanded="' + S.kAll + '"><span>' + esc(S.kAll ? t('topLess') : t('topAll', { n: rows.length })) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '') + '</div>';
     }
-    $('kBody').innerHTML = h + '<p class="sc-note">' + esc(t(kd ? (c.M.nd ? 'kcCap3' : 'kcCap4') : c.M.k === 'castle' || c.M.k === 'vikings' ? 'kcCap2' : 'kcCap', { tag: tag() })) + '</p>';
+    $('kBody').innerHTML = h + '<p class="sc-note">' + esc(t(kd ? (!c.M.nd ? 'kcCap4' : rows.length && rows.every((y) => y.x.d && y.v === y.x.d[ed]) ? 'kcCap5' : 'kcCap3') : c.M.k === 'castle' || c.M.k === 'vikings' ? 'kcCap2' : 'kcCap', { tag: tag() })) + '</p>';
   }
   function renderChange() {
     const c = viewC(), both = c.rows.filter((x) => x.l), no = !!D.all || !c.n || !c.lastN || both.length < 2;
