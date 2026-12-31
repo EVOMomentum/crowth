@@ -32,14 +32,14 @@
     const list = S.hAll ? H.med : H.med.slice(0, 10);
     $('hmB').innerHTML = !H.med.length ? '<p class="gw-msg">' + esc(t('hofNo')) + '</p>' :
       '<div class="sc-mh" aria-hidden="true"><span></span>' + MEDAL.map((m) => '<i class="pw-medal">' + m + '</i>').join('') + '</div>' +
-      list.map((x) => '<button type="button" class="gw-row sc-mr" data-k="' + esc(x.p.key) + '" aria-label="' + esc(t('rkS', { r: x.r }) + ', ' + x.p.name + (x.p.gone ? ' (' + t('gone') + ')' : '') + ': ' + t('hofAr', { g: x.m[0], s: x.m[1], b: x.m[2] })) + '"><span class="gw-rk mono">' + x.r + '</span>' + av(x.p, 28) + '<span class="gw-rn">' + nmB(x.p) + '</span>' +
+      list.map((x) => '<button type="button" class="gw-row sc-mr" data-k="' + esc(x.p.key) + '" aria-label="' + esc(t('rkS', { r: x.r }) + ', ' + x.p.name + (x.p.gone ? ' (' + t('gone') + ')' : '') + ': ' + t('hofAr', { g: x.m[0], s: x.m[1], b: x.m[2] })) + '"><span class="gw-rk mono">' + x.r + '</span>' + av(x.p, 44) + '<span class="gw-rn">' + nmB(x.p) + '</span>' +
         x.m.map((v) => '<span class="mc mono' + (v ? '' : ' z') + '">' + (v || '–') + '</span>').join('') + '</button>').join('') +
       (H.med.length > 10 ? '<button type="button" class="gw-more" id="hmMore" aria-expanded="' + S.hAll + '"><span>' + esc(S.hAll ? t('topLess') : t('topAll', { n: H.med.length })) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '') +
       '<p class="sc-note">' + esc(t('hofMn')) + '</p>';
     $('heB').innerHTML = (one ? '' : '<p class="sc-cap">' + esc(t('hofSumS')) + '</p>') +
       H.ev.map((e) => { const a = e.rows, mx = a[0].v, k = e.M.k;
         return '<details class="sc-hev" data-ev="' + k + '"' + (S.hOpen[k] ? ' open' : '') + '><summary>' + ic(k) + '<span class="hn"><b>' + esc(t('m_' + k)) + '</b><small>' + MEDAL[0] + ' ' + esc(a[0].p.name) + '</small></span><span class="hv mono">' + fmtC(mx) + '</span></summary><div class="sc-hl">' +
-          a.slice(0, 10).map((x) => '<button type="button" class="gw-row" data-k="' + esc(x.p.key) + '" data-m="' + k + '">' + hofRk(x.r) + av(x.p, 28) + '<span class="gw-rn">' + nmB(x.p) + '</span>' + '<span class="gw-rv mono">' + fmtC(x.v) + '</span><i class="gw-bar" style="width:calc((100% - 92px)*' + (x.v / mx).toFixed(4) + ')"></i></button>').join('') + '</div></details>'; }).join('');
+          a.slice(0, 10).map((x) => '<button type="button" class="gw-row" data-k="' + esc(x.p.key) + '" data-m="' + k + '">' + hofRk(x.r) + av(x.p, 44) + '<span class="gw-rn">' + nmB(x.p) + '</span>' + '<span class="gw-rv mono">' + fmtC(x.v) + '</span><i class="gw-bar" style="width:calc((100% - var(--bl) - var(--br))*' + (x.v / mx).toFixed(4) + ')"></i></button>').join('') + '</div></details>'; }).join('');
   }
   /* aus der Hall of Fame zum Mitglied: Event der angetippten Zeile, alle Seasons */
   function hofGo(b) {
