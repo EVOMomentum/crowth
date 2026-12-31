@@ -9,9 +9,9 @@
     pt.textContent = S.mode === 'loading' ? t('loading') : S.mode === 'preview' ? t('preview') + ' · ' + stand : (S.mode === 'live' ? t('live') : S.mode === 'embedded' ? t('embedded') : t('offline')) + ' · ' + a;
     nt.hidden = S.mode !== 'offline';
     if (S.mode === 'offline') { $('noticeT').textContent = t('offNotice', { d: stand }); $('noticeR').textContent = [t('offReason'), S.errE ? errText(S.errE) : S.errT, S.lastTry ? t('lastTry', { t: new Date(S.lastTry).toISOString().slice(11, 16) }) : ''].filter(Boolean).join(' '); }
-    const f = D ? t(D.all ? 'footAll' : 'foot', { tag: tag(), s: D.season || '–' }) : '';
+    const al = D && (D.all || S.tab === 'hof'), f = D ? t(al ? 'footAll' : 'foot', { tag: tag(), s: D.season || '–' }) : '';
     $('fText').textContent = f; $('fStamp').textContent = D && Number.isFinite(D.stamp) ? t('footStamp', { d: fmtStamp(D.stamp) }) + (C && CS && interim() ? ' · ' + t('interim') : '') : '';
-    document.title = t('title') + (D ? ' · ' + D.alliance + (D.all ? ' · ' + t('seaAll') : D.season ? ' · Season ' + D.season : '') : '');
+    document.title = t('title') + (D ? ' · ' + D.alliance + (al ? ' · ' + t('seaAll') : D.season ? ' · Season ' + D.season : '') : '');
   }
   function renderAdmin() {
     const w = (D ? D.W : []).concat(CFG_W, S.warn || []);
@@ -26,7 +26,7 @@
     renderStatic();
     if (!D) return;
     $('boot').hidden = true; $('fatal').hidden = true; $('content').hidden = false;
-    renderBar(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); renderStatus(); renderAdmin(); balanceCols(); glideIn();
+    renderBar(); renderDetail(); renderPlayer(); renderTop(); renderChange(); renderPart(); renderKc(); renderHof(); renderStatus(); renderAdmin(); balanceCols(); glideIn();
   }
   function fatal(msg) { $('boot').hidden = true; $('content').hidden = true; const f = $('fatal'); f.hidden = false; f.textContent = msg; }
   function show(all, mode) { ALL = all; S.data = all; S.mode = mode; fillFromNext(ALL.SE); markGone(ALL.SE); selectSeason(); calc();
@@ -514,7 +514,7 @@
       if (at('[data-go]')) { go($(C[S.metric].hasK ? 'kCard' : 'tCard2')); return; }
       openFrom(ev, '.sc-chip');
     });
-    bindBar();
+    bindBar(); bindHof();
     $('langG').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-lang]'); if (!b || !I18N[b.dataset.lang]) return; LANG = b.dataset.lang; lsSet('crowth:lang', LANG); if (ALL) { renderAll(); } else renderStatic(); });
     $('howBtn').addEventListener('click', () => { const h = $('how'), open = $('howBtn').getAttribute('aria-expanded') !== 'true'; $('howBtn').setAttribute('aria-expanded', String(open));
       if (!open) { popOut(h.firstElementChild, () => { h.hidden = true; }); return; }
