@@ -58,6 +58,8 @@
   const running = (c) => c.M.run || (c.M.kd && c.days && !c.days[c.M.nd - 1].sum);   // Kingdom of Power: solange der letzte Vorbereitungstag fehlt
   const runNote = (c) => (running(c) && c.n && !D.all && interim() ? '<p class="sc-note">' + esc(t('runNote')) + '</p>' : '');
   const isRk = (M) => !!(M.top || M.rk);   // Werte aus einer Rangliste des Königreichs: wer fehlt, war nicht in den Top 100 (nicht „ohne Teilnahme“)
+  const isRkC = (c) => isRk(c.M) && !c.mix;   // gibt es Ausgaben ohne Platz im Königreich, heißt „fehlt“ nicht „nicht in den Top 100“
+  const mixNote = (c) => (c.mix && !D.all ? '<p class="sc-note">' + esc(t('edMix', { e: c.nk.map((v, i) => (v ? edLabel(c.M, i) : '')).filter(Boolean).join(', ') })) + '</p>' : '');
   const topNote = (c) => { const M = c.M; if (!M.top) return ''; const got = D.ev && D.ev[M.k] ? D.ev[M.k].length : 0; return '<p class="sc-note">' + esc(t(M.k === 'castle' || M.k === 'vikings' ? 'top100c' : 'top100') + (M.eds && !D.all && got < M.eds ? ' ' + t('edPart', { n: got, m: M.eds }) : '')) + '</p>'; };
   /* Median der Top 100 im Königreich: eine Zahl oder die Spanne über die Ausgaben (je Ausgabe nicht mit der Summe der Allianz-Mitglieder vergleichbar) */
   const kmVals = (c) => (c.km ? c.km.filter((v) => v > 0) : []);
@@ -122,7 +124,7 @@
     if (!c.n) { $('dBody').innerHTML = noneMsg(c); return; }
     const prev = (v) => (v != null && c.lastN ? t('stPrev', { v: fmtC(v) }) : '');
     $('dBody').innerHTML = '<div class="sc-stats">' + tile('sum', t('stSum'), fmtC(c.sum), prev(c.lastN ? c.lastSum : null)) + tile('n', t('stN'), String(c.n), c.L ? t('lgOf', { n: c.of }) : t('stOf', { n: ROSTER.length })) + tile('med', t('stMed'), fmtC(c.med), prev(c.lmed)) + tile('best', t('stBest'), fmtC(c.best.v), c.best.p.name) + '</div>' +
-      (c.hasK ? partNote(c) : topNote(c)) + runNote(c) + (D.all ? seasonBars(c) : c.days ? '<h3 class="sc-h3">' + esc(t('daysT' + (c.M.ed ? 'E' : ''))) + '</h3>' + daysHtml(c) : '');
+      (c.hasK ? partNote(c) : topNote(c)) + mixNote(c) + runNote(c) + (D.all ? seasonBars(c) : c.days ? '<h3 class="sc-h3">' + esc(t('daysT' + (c.M.ed ? 'E' : ''))) + '</h3>' + daysHtml(c) : '');
   }
 
   function renderTop() {
@@ -148,7 +150,10 @@
     if (M.kd) c.rows.forEach((x) => { if (x.kr) x.kr.forEach((r, i) => { if (r > 0 && i >= n) n = i + 1; }); });   /* Tage bis zum letzten mit Rangliste */
     if (M.ed) { n = ((D.ev && D.ev[M.k]) || []).length; if (!n) c.rows.forEach((x) => { if (x.kr && x.kr.length > n) n = x.kr.length; }); }   /* so viele Ausgaben wie Termine bekannt sind */
     const out = [];
-    for (let i = 0; i < n; i++) out.push(c.rows.filter((x) => x.kr && x.kr[i] > 0).map((x) => ({ x: x, r: x.kr[i], v: M.kd ? (x.kv && x.kv[i]) || (x.d ? x.d[i] : x.v) || 0 : M.ed ? (x.d && x.d[i]) || 0 : x.v })).sort((a, b) => a.r - b.r || cmpS(a.x.p.name, b.x.p.name)));
+    for (let i = 0; i < n; i++) if (c.nk && c.nk[i]) {   // Ausgabe ohne Platz im Königreich: Reihenfolge in der Allianz
+      const a = c.rows.filter((x) => x.d && x.d[i] > 0).map((x) => ({ x: x, v: x.d[i] })).sort((a, b) => b.v - a.v || cmpS(a.x.p.name, b.x.p.name));
+      a.forEach((y, j) => { y.r = j && a[j - 1].v === y.v ? a[j - 1].r : j + 1; }); out.push(a);
+    } else out.push(c.rows.filter((x) => x.kr && x.kr[i] > 0).map((x) => ({ x: x, r: x.kr[i], v: M.kd ? (x.kv && x.kv[i]) || (x.d ? x.d[i] : x.v) || 0 : M.ed ? (x.d && x.d[i]) || 0 : x.v })).sort((a, b) => a.r - b.r || cmpS(a.x.p.name, b.x.p.name)));
     return out;
   }
   const kcLast = (eds) => { for (let i = eds.length - 1; i >= 0; i--) if (eds[i].length) return i; return eds.length - 1; };   // ohne Auswahl: die jüngste Ausgabe mit Mitgliedern
@@ -156,13 +161,13 @@
     const c = C[S.metric], card = $('kCard'), kd = c.kd; card.hidden = !(c.hasK || kd);
     if (card.hidden) return;
     const key = dayKey(); if (S.kKey !== key) { S.kKey = key; S.kEd = -1; S.kAll = false; }
-    $('kHdT').textContent = t('kcT', { a: D.alliance });
     const eds = kcEds(c); let ed = S.kEd;
     if (ed < 0 || ed >= eds.length || (kd && !eds[ed].length)) ed = kcLast(eds);   // Kingdom of Power: für Tage ohne Rangliste (z. B. S23, Tag 1 und 2) gibt es nichts zu zeigen
-    const rows = eds[ed] || [], best = rows[0];
+    const rows = eds[ed] || [], best = rows[0], unk = !!(c.nk && c.nk[ed]);
+    $('kHdT').textContent = unk ? t('topT') : t('kcT', { a: D.alliance });
     let h = (c.M.ed || kd) && eds.length > 1 ? '<div class="gw-seg sc-keds" role="group" aria-label="' + esc(t(kd ? 'kcEdD' : 'kcEd')) + '">' + eds.map((r, i) => kd && !r.length ? '' : '<button type="button" class="es-pill' + (i === ed ? ' on' : '') + '" data-e="' + i + '" aria-pressed="' + (i === ed) + '">' + esc(edLabel(c.M, i)) + '</button>').join('') + '</div>' : '';
     const km = c.km && c.km[ed] > 0 ? c.km[ed] : 0;
-    h += '<div class="sc-stats sc-kst' + (km ? ' n3' : '') + '">' + tile('kn', t(kd ? 'kcN2' : 'kcN', { a: D.alliance }), String(rows.length), t('kcNs')) + (best ? tile('kb', t('kcBest'), String(best.r), best.x.p.name) : '') +
+    if (!unk) h += '<div class="sc-stats sc-kst' + (km ? ' n3' : '') + '">' + tile('kn', t(kd ? 'kcN2' : 'kcN', { a: D.alliance }), String(rows.length), t('kcNs')) + (best ? tile('kb', t('kcBest'), String(best.r), best.x.p.name) : '') +
       (km ? tile('km', t('stKMed'), fmtC(km), t('stKMedS'), ' aria-expanded="' + S.kInf + '"') : '') + '</div>';
     if (km && S.kInf) h += '<p class="sc-note sc-kmx">' + esc(t('kMedX', { n: rows.filter((y) => y.v > km).length, m: rows.length, a: D.alliance })) + '</p>';
     if (!rows.length) h += '<p class="gw-msg">' + esc(t(kd ? 'kcNone2' : 'kcNone', { a: D.alliance })) + '</p>';
@@ -172,7 +177,7 @@
         '<span class="gw-rn">' + nmB(y.x.p) + '</span><span class="gw-rv mono">' + fmtC(y.v) + '</span><i class="gw-bar" style="width:calc((100% - var(--bl) - var(--br))*' + (y.v / mx).toFixed(4) + ')"></i></button>').join('') +
         (rows.length > 10 ? '<button type="button" class="gw-more" id="kMore" aria-expanded="' + S.kAll + '"><span>' + esc(S.kAll ? t('topLess') : t('topAll', { n: rows.length })) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' : '') + '</div>';
     }
-    $('kBody').innerHTML = h + '<p class="sc-note">' + esc(t(kd ? (!c.M.nd ? 'kcCap4' : rows.length && rows.every((y) => y.x.d && y.v === y.x.d[ed]) ? 'kcCap5' : 'kcCap3') : c.M.k === 'castle' || c.M.k === 'vikings' ? 'kcCap2' : 'kcCap', { tag: tag() })) + '</p>';
+    $('kBody').innerHTML = h + '<p class="sc-note">' + esc(t(unk ? 'kcNoRk' : kd ? (!c.M.nd ? 'kcCap4' : rows.length && rows.every((y) => y.x.d && y.v === y.x.d[ed]) ? 'kcCap5' : 'kcCap3') : c.M.k === 'castle' || c.M.k === 'vikings' ? 'kcCap2' : 'kcCap', { tag: tag() })) + '</p>';
   }
   function renderChange() {
     const c = viewC(), both = c.rows.filter((x) => x.l), no = !!D.all || !c.n || !c.lastN || both.length < 2;
@@ -190,10 +195,10 @@
     $('pHdS').textContent = N + NB + t('view');
     const row = (M) => { const k = C[M.k]; return '<button type="button" class="sc-pr" data-m="' + M.k + '" data-on="' + (M.k === S.metric ? 1 : 0) + '" aria-pressed="' + (M.k === S.metric) + '"><span class="sc-prh"><span class="sc-pn1">' + ic(M.k) + '<span>' + esc(t('m_' + M.k)) + '</span></span>' +
       (k.zero ? '<b class="z">' + esc(t('kNone')) + '</b>' : '<b class="mono"><span>' + (N === 100 ? '' : k.n) + '</span><span>' + pct0(N ? k.n / N : 0) + '</span></b>') + '</span><span class="sc-prb" aria-hidden="true"><i style="width:' + (N ? (k.n / N * 100).toFixed(1) : 0) + '%"></i></span></button>'; };
-    let h = '<div class="sc-prs">' + MET.filter((M) => !isRk(M)).map(row).join('') + '</div><h3 class="sc-h3">' + esc(t('paR')) + '</h3><div class="sc-prs">' + MET.filter(isRk).map(row).join('') + '</div><p class="sc-cap">' + esc(t('paRs')) + '</p>';
+    let h = '<div class="sc-prs">' + MET.filter((M) => !isRkC(C[M.k])).map(row).join('') + '</div><h3 class="sc-h3">' + esc(t('paR')) + '</h3><div class="sc-prs">' + MET.filter((M) => isRkC(C[M.k])).map(row).join('') + '</div><p class="sc-cap">' + esc(t('paRs')) + '</p>';
     const non = ROSTER.filter((p) => !(p.m[S.metric] && p.m[S.metric].t > 0)).sort(byName);
     if (c.zero) { $('pBody').innerHTML = h + noneMsg(c); return; }
-    const hd = esc(t(isRk(c.M) ? 'paNoneT' : 'paNone', { m: c.M.n })) + '<small>' + non.length + '</small>';
+    const hd = esc(t(isRkC(c) ? 'paNoneT' : 'paNone', { m: c.M.n })) + '<small>' + non.length + '</small>';
     /* Liste immer eingeklappt; einmal geöffnet, bleibt sie beim Wechsel des Events offen */
     h += non.length ? '<details class="sc-fold"' + (S.nonOpen ? ' open' : '') + '><summary class="sc-h3">' + hd + '</summary><ul class="sc-chips">' + non.map((p) => chip(p)).join('') + '</ul></details>'
       : '<h3 class="sc-h3">' + hd + '</h3><p class="gw-msg">' + esc(t('paAll')) + '</p>';
@@ -205,13 +210,13 @@
      null = für dieses Event gibt es keine Königreich-Rangliste; { na } = noch nicht erfasst; { out } = nicht in den Top 100; sonst { r, i } = bester Platz und Ausgabe */
   function kInfo(M, c, x) {
     if (!c.hasK && !c.kd) return M.top ? { na: true } : null;
-    if (!x || !x.kb) return { out: true };
+    if (!x || !x.kb) return x && c.nk && x.d && x.d.some((v, i) => v > 0 && c.nk[i]) ? { na: true, ed: true } : { out: true };
     return { r: x.kb, i: x.ki };
   }
   const kShort = (M, c, x) => { const k = kInfo(M, c, x); return !k || k.na ? '' : k.out ? (M.kd ? '' : t('rkKo')) : t('rkKs', { r: k.r }); };
   function rankTiles(M, c, x) {
     const k = kInfo(M, c, x);
-    const kv = !k || k.na ? '<b>–</b><small>' + esc(t('rkNaS')) + '</small>'
+    const kv = !k || k.na ? '<b>–</b><small>' + esc(t(k && k.ed ? 'rkNaE' : 'rkNaS')) + '</small>'
       : k.out ? '<b>' + esc(t(M.kd ? 'rkOut2' : 'rkOut')) + '</b> <small>' + esc(t(M.kd ? 'rkOut2S' : 'rkOutS')) + '</small>'
       : '<b>' + esc(t('rkKv', { r: k.r })) + '</b> <small>' + esc((M.ed || M.kd) && x.d ? t(M.kd ? 'rkBestD' : 'rkBest', { e: edLabel(M, k.i) }) : t(M.kd ? 'rkTop2' : 'rkTop')) + '</small>';
     const al = '<button type="button" data-rk="a"><span>' + esc(t('rkA')) + '</span> <b>' + (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i> ' : '') + esc(t('rank', { r: x.r, n: c.n })) + '</b> <small>' + esc(t('rkAsub')) + '</small></button>';
@@ -234,7 +239,7 @@
   }
   function metricBlock(p, M) {
     const c = C[M.k], x = c.map.get(p.key), m = p.m[M.k], h = '<section class="sc-pm">';
-    if (!x) return h + '<p class="gw-msg">' + (p.stub ? esc(t('dlgNotIn', { n: D.season })) : c.zero ? esc(t('dlgNoYet')) : esc(t(isRk(M) ? 'dlgNoT' : 'dlgNo')) + (m && m.l > 0 ? ' ' + esc(t('dlgWas', { v: fmtC(m.l) })) : '')) + '</p></section>';
+    if (!x) return h + '<p class="gw-msg">' + (p.stub ? esc(t('dlgNotIn', { n: D.season })) : c.zero ? esc(t('dlgNoYet')) : esc(t(isRkC(c) ? 'dlgNoT' : 'dlgNo')) + (m && m.l > 0 ? ' ' + esc(t('dlgWas', { v: fmtC(m.l) })) : '')) + '</p></section>';
     const pos = (v) => (c.p95 > c.p5 ? Math.max(0, Math.min(100, (v - c.p5) / (c.p95 - c.p5) * 100)) : 50);
     const q1 = pos(c.q1), q3 = pos(c.q3);
     let o = h + '<div class="gw-big"><b class="mono" title="' + fmtF(x.v) + '">' + fmtC(x.v) + '</b></div>' + rankTiles(M, c, x);

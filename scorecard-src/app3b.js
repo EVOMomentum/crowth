@@ -152,7 +152,7 @@
     const mx = Math.max.apply(null, [1].concat(ps.map((o) => (o.x ? o.x.v : 0))));
     h += '<div class="sc-cr">' + ps.map((o) =>
       '<button type="button" class="sc-crow" data-ck="' + esc(o.p.key) + '"><i class="cmp-dot" style="background:' + o.col + '"></i><span class="who">' + av(o.p, 30) + '<b>' + esc(o.p.name) + '</b>' + goneB(o.p) + '</span><span class="v mono">' + (o.x ? fmtC(o.x.v) : '–') + '</span>' +
-      '<span class="r">' + (o.x ? (o.x.r <= 3 ? '<i class="pw-medal">' + MEDAL[o.x.r - 1] + '</i> ' : '') + esc(t('rkA') + ': ' + t('rank', { r: o.x.r, n: c.n })) + (kShort(M, c, o.x) ? ' · <b class="sc-kb">' + esc(t('rkK') + ': ' + (kInfo(M, c, o.x).out ? t('rkOut') : t('rkKv', { r: kInfo(M, c, o.x).r }))) + '</b>' : '') + (o.x.l ? ' · ' + dl(o.x.v, o.x.l) : '') : esc(o.p.stub ? t('dlgNotIn', { n: D.season }) : t(c.zero ? 'dlgNoYet' : (isRk(M) ? 'dlgNoT' : 'dlgNo')))) + '</span>' +
+      '<span class="r">' + (o.x ? (o.x.r <= 3 ? '<i class="pw-medal">' + MEDAL[o.x.r - 1] + '</i> ' : '') + esc(t('rkA') + ': ' + t('rank', { r: o.x.r, n: c.n })) + (kShort(M, c, o.x) ? ' · <b class="sc-kb">' + esc(t('rkK') + ': ' + (kInfo(M, c, o.x).out ? t('rkOut') : t('rkKv', { r: kInfo(M, c, o.x).r }))) + '</b>' : '') + (o.x.l ? ' · ' + dl(o.x.v, o.x.l) : '') : esc(o.p.stub ? t('dlgNotIn', { n: D.season }) : t(c.zero ? 'dlgNoYet' : (isRkC(c) ? 'dlgNoT' : 'dlgNo')))) + '</span>' +
       '<span class="b" aria-hidden="true"><i style="width:' + (o.x ? Math.max(1.5, o.x.v / mx * 100).toFixed(1) : 0) + '%;background:' + o.col + '"></i></span></button>').join('') + '</div>';
     if (M.nd && ps.some((o) => o.x && o.x.d)) {
       const dm = Math.max.apply(null, [1].concat(ps.map((o) => (o.x && o.x.d ? Math.max.apply(null, o.x.d) : 0))));
