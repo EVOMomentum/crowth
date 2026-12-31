@@ -1,0 +1,23 @@
+name: KvK-Roboter
+on:
+  schedule:
+    - cron: '13,43 * * * 1-6'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [kvk-robot.mjs, .github/workflows/kvk.yml]
+permissions:
+  contents: write
+# Es läuft immer nur einer, der nächste wartet und löst ab
+concurrency:
+  group: kvk-robot
+  cancel-in-progress: false
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: node kvk-robot.mjs
+        env:
+          KVK_API_KEY: ${{ secrets.KVK_API_KEY }}

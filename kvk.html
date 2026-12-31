@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>KvK Core</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f6fa;color:#0c1b33;font:16px/1.5 system-ui,sans-serif}form{width:min(340px,calc(100vw - 32px));padding:26px;border-radius:20px;background:#fff;border:1px solid #d9e2ec}h1{margin:0 0 16px;font-size:26px}label{display:block;font-weight:600;margin-bottom:6px}input,button{width:100%;min-height:48px;border-radius:12px;font:inherit}input{border:1px solid #9fb0c3;padding:0 14px}button{margin-top:12px;border:1px solid #0b8a5a;background:#3df5a6;color:#0c1b33;font-weight:700;cursor:pointer}button:disabled{opacity:.7}p{margin:12px 0 0;color:#b3261e;font-weight:600}[hidden]{display:none}</style></head>
+<body><form id="f" hidden><h1>KvK Core</h1><label for="p">Passwort</label><input id="p" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required><button id="b">Öffnen</button><p id="m" role="alert"></p></form>
+<script>
+{
+  const $ = (i) => document.getElementById(i), SALZ = Uint8Array.from(atob('sncR6fZF9oSZGKnPFavslQ=='), (c) => c.charCodeAt(0));
+  const db = (art, wert) => new Promise((ok) => { try { const o = indexedDB.open('kvk-core', 1); o.onupgradeneeded = () => o.result.createObjectStore('k'); o.onerror = () => ok(null);
+    o.onsuccess = () => { const s = o.result.transaction('k', art === 'get' ? 'readonly' : 'readwrite').objectStore('k'), r = art === 'put' ? s.put(wert, 'k') : s[art]('k'); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); }; } catch (e) { ok(null); } });
+  const lade = fetch('kvk.bin', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('netz'); return r.arrayBuffer(); });
+  lade.catch(() => {});
+  const auf = async (key) => {
+    const b = await lade, klar = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(b, 0, 12) }, key, new Uint8Array(b, 12));
+    const t = await new Response(new Blob([klar]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    await db('put', key); document.open(); document.write(t); document.close();
+  };
+  const frag = (m) => { $('m').textContent = m || ''; $('f').hidden = false; $('p').focus(); };
+  const was = (e) => e.name === 'OperationError' ? 'Das Passwort stimmt nicht.' : 'Die Seite konnte nicht geladen werden.';
+  $('f').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); $('b').disabled = true; $('m').textContent = '';
+    try { const r = await crypto.subtle.importKey('raw', new TextEncoder().encode($('p').value.toLowerCase().replace(/[^a-z0-9]/g, '')), 'PBKDF2', false, ['deriveKey']);
+      await auf(await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: SALZ, iterations: 600000 }, r, { name: 'AES-GCM', length: 256 }, false, ['decrypt'])); }
+    catch (e) { $('b').disabled = false; frag(was(e)); }
+  });
+  db('get').then((k) => k ? auf(k).catch((e) => frag(e.name === 'OperationError' ? '' : was(e))) : frag());
+}
+</script></body></html>
