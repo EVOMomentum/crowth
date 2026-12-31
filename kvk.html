@@ -1046,15 +1046,7 @@ button.kc-h:hover{background:var(--soft)}
 .kc-day .r.w{color:var(--up)}.kc-day .r.l{color:var(--dn)}
 .kc-res{margin:8px 0 0;font:800 26px/1.2 var(--disp);color:var(--deep)}
 .kc-res.w{color:var(--up)}.kc-res.l{color:var(--dn)}
-.kc-t2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 12px}
-.kc-tb{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--side)}
-.kc-tb.win{border-color:var(--sel-line);background:var(--sel-soft)}
-.kc-tb .k{display:block;font:700 13px/1.4 var(--disp)}
-.kc-tb .z{display:block;margin:2px 0;font:800 clamp(22px,7vw,34px)/1.2 var(--disp);font-variant-numeric:tabular-nums;color:var(--deep)}
-.kc-tb small{font:500 12.5px/1.4 var(--sans)}
-.kc-t2~.kc-p{font-size:16px}
 .kc-h3{margin:20px 0 4px;font:700 15px/1.3 var(--disp);color:var(--deep)}
-@media (max-width:350px){.kc-tb{padding:10px}.kc-tb .k{font-size:11.5px}}
 .kc-reg{margin:12px 0 0;padding:12px 14px 12px 30px;border-radius:12px;background:var(--side);font-size:14px;line-height:1.5;max-width:75ch}
 .kc-reg li+li{margin-top:6px}
 .kc-rk .kc-hx{margin:12px auto 0}.kc-rk .kc-sw{margin-top:18px}
@@ -1093,6 +1085,16 @@ button.kc-day.on{background:var(--sel-soft);box-shadow:inset 3px 0 0 var(--sel-l
 /* Das Logo ragt unten aus dem Kopf heraus; die erste Kachel beginnt darunter */
 .kc-list{margin-top:10px}
 @media (min-width:641px){.kc-list{margin-top:34px}}
+/* Schlosskampf: Sieger oben, danach Balken und die übrigen Allianzen */
+.kc-win{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--side)}
+.kc-win.us{border-color:var(--sel-line);background:var(--sel-soft)}
+.kc-win .n{flex:1;min-width:0;display:grid;gap:2px}
+.kc-win small{font:700 12px/1.3 var(--sans)}
+.kc-win .n b{font:800 16px/1.25 var(--disp);color:var(--deep);overflow-wrap:anywhere}
+.kc-win em{font:500 12.5px/1.3 var(--sans);font-style:normal}
+.kc-win .z{font:800 clamp(20px,6.4vw,30px)/1 var(--disp);font-variant-numeric:tabular-nums;color:var(--deep)}
+@media (max-width:360px){.kc-win{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}.kc-win .kc-tag{grid-row:1/3}.kc-win .z{grid-column:2;font-size:22px}}
+.kc-sides{display:flex;justify-content:space-between;margin:5px 0 6px;font:700 13px/1.2 var(--sans)}
 .kc-bil{margin:18px 0 0;text-align:center;text-wrap:balance;font:600 13.5px/1.5 var(--sans)}
 @media (min-width:900px){.kc-grid>.al>.kc-nt{height:52px;margin:0;display:flex;align-items:center}.kc-grid>.al>.kc-nt+.kc-l{margin-top:0}}
 </style>
@@ -1212,10 +1214,10 @@ const col = (i) => AF[i] || '#7d8fa3';
 /* Balken oben: links die Allianzen von 447, rechts die des Gegners, in denselben Farben wie die Liste */
 const tbar = (L) => '<span class="kc-tbar" aria-hidden="true">' + [1, 0].map((u) => '<span style="flex:' + L.filter((x) => x[1] === u).reduce((a, x) => a + x[2], 0) + '">' + L.map((x, i) => x[1] === u ? '<i style="flex:' + x[2] + ';background:' + col(i) + '"></i>' : '').join('') + '</span>').join('') + '</span>';
 function thron(s) {
-  const L = THRON[s.n].map((x) => [x[0], x[1], sec(x[2])]), sum = (u) => L.filter((x) => x[1] === u).reduce((a, x) => a + x[2], 0), us = sum(1), them = sum(0), mx = L[0][2];
-  const box = (u, v) => { const top = L.find((x) => x[1] === u), win = L[0][1] === u; return '<div class="kc-tb' + (win ? ' win' : '') + '"><span class="k">' + tr('Königreich') + ' ' + (u ? 447 : s.opp) + (win ? ' <span role="img" aria-label="' + tr('Sieger') + '">🏆</span>' : '') + '</span><span class="z">' + hms(v) + '</span><small>' + tr('Am längsten:') + '<br><b>' + esc(top[0]) + '</b> ' + hms(top[2]) + '</small></div>'; };
-  return '<div class="kc-t2">' + box(1, us) + box(0, them) + '</div>' + tbar(L) + shares({ us, them }) + '<h3 class="kc-h3">' + tr('Zeit im Schloss je Allianz') + '</h3><div class="sc-top kc-l">' +
-    L.map((x, i) => '<div class="gw-row' + (x[0] === 'EVO' && x[1] ? ' me' : '') + '"><span class="gw-rk mono">' + medal(i) + '</span>' + tag(x[1] ? 447 : s.opp, x[0], col(i)) + '<span class="gw-rn"><span class="nm1">' + esc(D.names[x[1] ? x[0] : s.opp + '/' + x[0]] || x[0]) + '</span><em>' + tr('Königreich') + ' ' + (x[1] ? 447 : s.opp) + '</em></span><span class="gw-rv mono">' + hms(x[2]) + '<small>' + Math.round(x[2] / (us + them) * 100) + PZ() + '</small></span><i class="gw-bar" style="' + 'background:' + col(i) + ';width:calc((100% - var(--bl) - var(--br))*' + (x[2] / mx).toFixed(4) + ')"></i></div>').join('') + '</div>';
+  const L = THRON[s.n].map((x) => [x[0], x[1], sec(x[2])]), mx = L[0][2], w = L[0], k = (x) => x[1] ? 447 : s.opp, name = (x) => esc(D.names[x[1] ? x[0] : s.opp + '/' + x[0]] || x[0]);
+  return '<div class="kc-win' + (w[1] ? ' us' : '') + '">' + tag(k(w), w[0], col(0)) + '<span class="n"><small><span aria-hidden="true">🏆 </span>' + tr('Sieger') + '</small><b>' + name(w) + '</b><em>' + tr('Königreich') + ' ' + k(w) + '</em></span><span class="z">' + hms(w[2]) + '</span></div>' +
+    '<h3 class="kc-h3">' + tr('Zeit im Schloss je Allianz') + '</h3>' + tbar(L) + '<span class="kc-sides"><b>447</b><b>' + s.opp + '</b></span><div class="sc-top kc-l">' +
+    L.slice(1).map((x, j) => { const i = j + 1; return '<div class="gw-row' + (x[0] === 'EVO' && x[1] ? ' me' : '') + '"><span class="gw-rk mono">' + medal(i) + '</span>' + tag(k(x), x[0], col(i)) + '<span class="gw-rn"><span class="nm1">' + name(x) + '</span><em>' + tr('Königreich') + ' ' + k(x) + '</em></span><span class="gw-rv mono">' + hms(x[2]) + '</span><i class="gw-bar" style="background:' + col(i) + ';width:calc((100% - var(--bl) - var(--br))*' + (x[2] / mx).toFixed(4) + ')"></i></div>'; }).join('') + '</div>';
 }
 const wl = (x) => '<b class="' + x + '">' + tr(x === 'w' ? 'gewonnen' : 'verloren') + '</b>';
 function inner(s) {
