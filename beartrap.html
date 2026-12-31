@@ -256,6 +256,8 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .bt-meanline { stroke: #f06a0f; stroke-width: 2; stroke-dasharray: 6 4; pointer-events: none; }
 .bt-meanval { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 .bt-meankey { width: 16px; height: 0; margin-left: 8px; border-top: 2px dashed #f06a0f; }
+.bt-meanset { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.bt-meanv { font-weight: 700; }
 .bt-hit { fill: transparent; cursor: pointer; }
 .bt-chart-s .bt-hit { cursor: default; }
 .bt-tip { position: absolute; z-index: 2; pointer-events: none; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 4px 14px rgba(43, 76, 111, .18); font: 500 12px/1.4 var(--sans); white-space: nowrap; }
@@ -587,7 +589,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
   <section class="bt-grid" id="bt-alliance" data-view-of="alliance">
     <article class="bt-card" id="bt-verlauf" data-embeddable>
       <div class="bt-lbl"><h2><span class="l-de" lang="de">Damage pro Hunt</span><span class="l-en" lang="en">Damage per hunt</span><span class="l-fr" lang="fr">Dégâts par Hunt</span><span class="l-es" lang="es">Daño por Hunt</span></h2><span class="bt-ctx" data-draw="ctx" data-source="auswahl">—</span></div>
-      <div class="bt-legend" aria-hidden="true"><span class="bt-key bt-key-1"></span>Trap 1<span class="bt-key bt-key-2"></span>Trap 2<span class="bt-meankey"></span><span class="l-de" lang="de">Durchschnitt</span><span class="l-en" lang="en">Average</span><span class="l-fr" lang="fr">Moyenne</span><span class="l-es" lang="es">Promedio</span><b class="bt-meanv"></b></div>
+      <div class="bt-legend" aria-hidden="true"><span class="bt-key bt-key-1"></span>Trap 1<span class="bt-key bt-key-2"></span>Trap 2<span class="bt-meanset"><span class="bt-meankey"></span><span class="l-de" lang="de">Durchschnitt</span><span class="l-en" lang="en">Average</span><span class="l-fr" lang="fr">Moyenne</span><span class="l-es" lang="es">Promedio</span><b class="bt-meanv"></b></span></div>
       <div class="bt-chart" data-draw="verlauf" data-source="verlauf"></div>
     </article>
     <article class="bt-card" id="bt-top-damage" data-embeddable>
@@ -647,7 +649,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     <div class="bt-p-part bt-grid" hidden>
     <article class="bt-card" id="bt-p-verlauf" data-embeddable>
       <div class="bt-lbl"><h2 data-draw="p-mode-title" data-source="spieler">—</h2><span class="bt-ctx" data-draw="ctx" data-source="auswahl">—</span></div>
-      <div class="bt-legend" aria-hidden="true"><span class="bt-key bt-key-1"></span>Trap 1<span class="bt-key bt-key-2"></span>Trap 2<span class="bt-avgkey"></span><span id="bt-p-avgkey-l"><span class="l-de" lang="de">Allianz Ø</span><span class="l-en" lang="en">Alliance Ø</span><span class="l-fr" lang="fr">Alliance Ø</span><span class="l-es" lang="es">Alianza Ø</span></span><span class="bt-meankey"></span><span class="l-de" lang="de">Eigener Ø</span><span class="l-en" lang="en">Own Ø</span><span class="l-fr" lang="fr">Ø propre</span><span class="l-es" lang="es">Ø propio</span><b class="bt-meanv"></b></div>
+      <div class="bt-legend" aria-hidden="true"><span class="bt-key bt-key-1"></span>Trap 1<span class="bt-key bt-key-2"></span>Trap 2<span class="bt-avgkey"></span><span id="bt-p-avgkey-l"><span class="l-de" lang="de">Allianz Ø</span><span class="l-en" lang="en">Alliance Ø</span><span class="l-fr" lang="fr">Alliance Ø</span><span class="l-es" lang="es">Alianza Ø</span></span><span class="bt-meanset"><span class="bt-meankey"></span><span class="l-de" lang="de">Eigener Ø</span><span class="l-en" lang="en">Own Ø</span><span class="l-fr" lang="fr">Ø propre</span><span class="l-es" lang="es">Ø propio</span><b class="bt-meanv"></b></span></div>
       <div class="bt-chart" data-draw="p-verlauf" data-source="spielerhunts"></div>
     </article>
     <article class="bt-card bt-off" id="bt-pl-strong" data-pm-of="perLead" data-embeddable>
