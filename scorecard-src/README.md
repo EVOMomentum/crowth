@@ -15,6 +15,7 @@ Zum Ausprobieren in eine andere Datei: `python3 scorecard-src/build.py /tmp/test
 | `app2.js` | Zahlenformate, Einlesen der Daten, Berechnungen |
 | `app3.js` | Karten der Allianz-Ansicht und Spielerkarte |
 | `app3b.js` | Spaltenaufteilung, Umschalter, Vergleich, Spielerauswahl |
+| `app3c.js` | Reiter „Hall of Fame“: Medaillen und Top 10 je Event über alle Seasons |
 | `app4.js` | Laden, Admin-Import (CSV und Event-Scores), Bedienung |
 | `add.css` | Gestaltung der Scorecard |
 | `icons.css` | Event-Icons (eingebettet, nicht von Hand ändern) |

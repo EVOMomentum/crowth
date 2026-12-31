@@ -21,7 +21,7 @@ add = open(f'{B}/add.css', encoding='utf-8').read() + open(f'{B}/icons.css', enc
 
 head = open(f'{B}/head.html', encoding='utf-8').read().replace('{{FAVICON}}', favicon)
 body = open(f'{B}/body.html', encoding='utf-8').read().replace('{{BRAND}}', brand)
-app = ''.join(open(f'{B}/{n}', encoding='utf-8').read() for n in ['app1.js', 'app2.js', 'app3.js', 'app3b.js', 'app4.js'])
+app = ''.join(open(f'{B}/{n}', encoding='utf-8').read() for n in ['app1.js', 'app2.js', 'app3.js', 'app3b.js', 'app3c.js', 'app4.js'])
 
 guard = """<script>
 /* Start-Wächter: Startet das Hauptscript nicht, erscheint eine Meldung statt einer leeren Seite. */

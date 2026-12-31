@@ -159,7 +159,7 @@
   }
 
   /* ---------- Rechnen: alles je Season und für „Alle Seasons“ (immer mit den Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', sea: 0, want: 0, lg: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, noOpen: false, dKey: '', dSel: -1, mark: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
+  const S = { data: null, mode: 'loading', sea: 0, want: 0, lg: 0, metric: 'brawl', tab: 'all', hMode: 'sum', hAll: false, hOpen: {}, pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, noOpen: false, dKey: '', dSel: -1, mark: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
   /* Auswahl innerhalb einer Ansicht zurücksetzen (neue Season, neues Event, neue Daten): Tag, Markierung, aufgeklappte Listen */
   const resetSel = () => { S.dSel = -1; S.kKey = ''; S.kAll = false; S.topAll = false; S.tAll = false; S.mark = ''; S.kInf = false; S.pd = -1; S.hl = ''; };
   let ALL = null, D = null, C = null, CS = {}, CL = {}, ROSTER = [];

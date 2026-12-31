@@ -29,7 +29,8 @@
       '<button type="button" class="es-pill' + (S.pm === a[0] ? ' on' : '') + '" data-p="' + a[0] + '" aria-pressed="' + (S.pm === a[0]) + '">' + esc(t(a[1])) + '</button>').join(''); });
   }
   /* Hauptansicht: Allianz | Spieler */
-  const VT = [['all', 'tabAll', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'], ['pl', 'tabPl', '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>']];
+  const VT = [['all', 'tabAll', '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'], ['pl', 'tabPl', '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'],
+    ['hof', 'tabHof', '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1a4 4 0 0 0 3.5 4M17 6h3v1a4 4 0 0 1-3.5 4"/>']];
   const calm = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches);   // Bewegung reduzieren
   /* Tastatur: Wird eine Schaltergruppe neu aufgebaut, bleibt der Fokus auf dem gleichen Schalter (sonst springt er an den Seitenanfang) */
   function keepFocus(el, fn) {
@@ -83,12 +84,12 @@
     else keepFocus(vt, () => { vt.innerHTML = VT.map((a) => '<button type="button" class="vt-b' + (S.tab === a[0] ? ' on' : '') + '" data-t="' + a[0] + '" aria-pressed="' + (S.tab === a[0]) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + a[2] + '</svg><span>' + esc(t(a[1])) + '</span></button>').join(''); });
     glideSync(vt, '.vt-b.on');
     $('bar').hidden = S.tab !== 'pl';
-    const g = document.querySelector('.sc-grid'); if (g) g.setAttribute('data-tab', S.tab);
+    const g = document.querySelector('.sc-grid'); if (g) { g.setAttribute('data-tab', S.tab); g.hidden = S.tab === 'hof'; }
   }
   function setTab(v) {
-    if (v !== 'all' && v !== 'pl') return;
+    if (!VT.some((a) => a[0] === v)) return;
     const was = S.tab; S.tab = v;
-    renderTab(); renderDetail(); renderPlayer(); renderTop(); renderKc(); balanceCols(); glideIn();
+    renderTab(); renderDetail(); renderPlayer(); renderTop(); renderKc(); renderHof(); renderStatus(); balanceCols(); glideIn();
     if (v !== was) { const el = $('vt'); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: 'auto' }); }
   }
   /* Menü, Spielerauswahl und Anleitung wachsen aus dem Schalter heraus, der sie öffnet, und ziehen sich beim Schließen dorthin zurück.
