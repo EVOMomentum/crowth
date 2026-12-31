@@ -1056,6 +1056,8 @@ button.kc-h:hover{background:var(--soft)}
 @media (max-width:350px){.kc-in .vt-b{font-size:11.5px;letter-spacing:0}.kc-x small{font-size:11px;letter-spacing:-.02em}.kc-x small b{font-size:10px}.kc-in .kc-hx{gap:1px}}
 .kc-in h2 small{white-space:nowrap}
 @media (max-width:350px){.kc-in h2 small{white-space:normal;text-align:right}}
+.tools{display:flex;justify-content:flex-end;max-width:var(--page);margin:0 auto;padding:16px 24px 0}@media (max-width:640px){.tools{padding:14px 16px 0}}
+.lang{display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:999px;background:#fff}.lang button{min-height:32px;min-width:40px;padding:2px 10px;border:0;border-radius:999px;background:transparent;font:700 11.5px/1 var(--sans);letter-spacing:.06em;color:var(--text);cursor:pointer}.lang button[aria-pressed=true]{background:var(--gold);box-shadow:inset 0 0 0 1px var(--sel-line)}
 </style>
 </head>
 <body>
@@ -1065,6 +1067,7 @@ button.kc-h:hover{background:var(--soft)}
     <div class="ttl"><h1 class="dt-m">KvK 447 Core</h1><p class="dt-s">By [EVO] Momentum</p></div>
   </div></div>
 </header>
+<div class="tools"><div class="lang" role="group" id="langG" aria-label="Sprache / Language"><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button><button type="button" data-lang="de" aria-pressed="false" lang="de">DE</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button><button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button></div></div>
 <main class="wrap">
   <div class="card kc-sum" id="sum"></div>
   <div class="kc-list" id="out"></div>
@@ -1083,10 +1086,15 @@ async function HOL() {
 <script>
 {
 const D = JSON.parse(document.getElementById('data').textContent), $ = (i) => document.getElementById(i);
+const TX = {"Platz {0}": ["Rank {0}", "Rang {0}", "Puesto {0}"], "Tag": ["Day", "Jour", "Día"], "Gesamt": ["Total", "Total", "Total"], "kommt noch": ["to come", "à venir", "por llegar"], "nicht erfasst": ["not recorded", "non relevé", "sin registro"], "läuft": ["live", "en cours", "en curso"], "Sieg": ["won", "victoire", "victoria"], "verloren": ["lost", "perdu", "perdido"], "Heldenentwicklung": ["Hero development", "Développement des héros", "Desarrollo de héroes"], "Start um 1 Uhr (deutsche Zeit)": ["Starts 01:00 German time", "Début à 1 h (heure allemande)", "Empieza a la 1:00 (hora alemana)"], "Ohne Allianz": ["No alliance", "Sans alliance", "Sin alianza"], "Weniger anzeigen": ["Show less", "Afficher moins", "Ver menos"], "Alle {0} anzeigen": ["Show all {0}", "Afficher les {0}", "Ver los {0}"], "Allianz": ["Alliance", "Alliance", "Alianza"], "Alle": ["All", "Toutes", "Todas"], "Niemand in den Top 200.": ["No one in the top 200.", "Personne dans le top 200.", "Nadie en el top 200."], "Königreich": ["Kingdom", "Royaume", "Reino"], "Sieger": ["Winner", "Vainqueur", "Ganador"], "Am längsten:": ["Longest:", "Le plus long :", "Más tiempo:"], "Zeit im Schloss je Allianz": ["Castle time by alliance", "Temps au château par alliance", "Tiempo en el castillo por alianza"], "gewonnen": ["won", "gagné", "ganado"], "Persönlich": ["Personal", "Personnel", "Personal"], "Rangliste": ["Ranking", "Classement", "Clasificación"], "Gesamtpunkte": ["Total points", "Points totaux", "Puntos totales"], "Vorbereitung": ["Preparation", "Préparation", "Preparación"], "Gewonnen": ["Won", "Gagné", "Ganado"], "Verloren": ["Lost", "Perdu", "Perdido"], "Ranglisten": ["Rankings", "Classements", "Clasificaciones"], "Tag wählen": ["Pick a day", "Choisir un jour", "Elige un día"], "Schlosskampf": ["Castle battle", "Bataille du château", "Batalla del castillo"], "2. Jan., 13 bis 18 Uhr": ["2 Jan, 13:00–18:00 German time", "2 janv., 13 h à 18 h (heure allemande)", "2 ene, 13:00–18:00 (hora alemana)"], "Kommt noch": ["Still to come", "À venir", "Por llegar"], "Gekämpft wird im Königreich mit weniger Punkten aus der Vorbereitung, nach jetzigem Stand in {0}.": ["The battle takes place in the kingdom with fewer preparation points, currently {0}.", "La bataille a lieu dans le royaume qui a le moins de points de préparation, actuellement le {0}.", "La batalla se libra en el reino con menos puntos de preparación, por ahora el {0}."], "Alle Zeiten in deutscher Zeit.": ["All times are German time.", "Heures allemandes.", "Horas de Alemania."], "Die Haltezeiten liegen für dieses KvK nicht vor.": ["Castle times are not available for this KvK.", "Les temps au château ne sont pas disponibles pour ce KvK.", "No hay tiempos del castillo para este KvK."], "Kampfpunkte": ["Battle points", "Points de bataille", "Puntos de batalla"], "nur Top 200": ["top 200 only", "top 200 uniquement", "solo top 200"], "Vorbereitungsphase": ["Preparation", "Préparation", "Preparación"], "Kampfphase": ["Battle", "Bataille", "Batalla"], "gegen": ["vs", "contre", "contra"], "Laufend": ["Live", "En cours", "En curso"], "Prep": ["Prep", "Prépa", "Prep."], "Kampf": ["Battle", "Bataille", "Batalla"], "Nach Punkten": ["On points", "Aux points", "Por puntos"], "vorn:": ["ahead:", "devant :", "delante:"], "zu": ["to", "à", "a"], "{0} KvK ohne Tagesdaten": ["{0} KvK without daily data", "{0} KvK sans détail par jour", "{0} KvK sin datos por día"], "Siegquote {0} Prozent": ["Win rate {0} percent", "Taux de victoire {0} pour cent", "Victorias {0} por ciento"], "von": ["of", "sur", "de"], "Stand": ["As of", "Relevé", "Datos"], "KvK gegen 393: Stand {0} (deutsche Zeit). Ranglisten früherer KvK: je Tag, kurz vor Tagesende erfasst. Vom Gegner erscheinen nur Summen und beim Schlosskampf die Allianzen, keine Spieler.": ["KvK vs 393: as of {0} (German time). Rankings of earlier KvK: per day, recorded shortly before the day ended. For the opponent only totals and, for the castle battle, alliances are shown, no players.", "KvK contre 393 : relevé du {0} (heure allemande). Classements des KvK précédents : par jour, relevés peu avant la fin de la journée. Pour l’adversaire, seuls les totaux et, pour la bataille du château, les alliances sont affichés, aucun joueur.", "KvK contra 393: datos del {0} (hora alemana). Clasificaciones de KvK anteriores: por día, registradas poco antes de acabar el día. Del rival solo se muestran totales y, en la batalla del castillo, las alianzas; ningún jugador."]};
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
-const N = (v) => { const f = (x, u) => (x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)).replace('.', ',') + '\u00a0' + u; return v >= 1e9 ? f(v / 1e9, 'Mrd.') : v >= 1e6 ? f(v / 1e6, 'Mio.') : v >= 1e3 ? f(v / 1e3, 'Tsd.') : String(v); };
-const pct = (a, b) => (b ? (a / b * 100).toFixed(1).replace('.', ',') : '0') + '\u00a0%';
-const F = (v) => v.toLocaleString('de-DE');
+const LOC = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES' }, U = { de: ['Mrd.', 'Mio.', 'Tsd.'], en: ['B', 'M', 'K'], fr: ['Md', 'M', 'k'], es: ['mil M', 'M', 'mil'] };
+let LANG = (() => { try { const s = localStorage.getItem('crowth:lang'); if (LOC[s]) return s; } catch (e) {} const m = /^(de|fr|es)\b/i.exec(navigator.language || ''); return m ? m[1].toLowerCase() : 'en'; })();
+const tr = (k, ...a) => (LANG === 'de' ? k : TX[k][['en', 'fr', 'es'].indexOf(LANG)]).replace(/\{(\d)\}/g, (m, i) => a[i]);
+const komma = (s) => (LANG === 'en' ? s : s.replace('.', ',')), PZ = () => (LANG === 'en' ? '%' : '\u00a0%');
+const N = (v) => { const f = (x, u) => komma(x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)) + '\u00a0' + U[LANG][u]; return v >= 1e9 ? f(v / 1e9, 0) : v >= 1e6 ? f(v / 1e6, 1) : v >= 1e3 ? f(v / 1e3, 2) : String(v); };
+const pct = (a, b) => komma(b ? (a / b * 100).toFixed(1) : '0') + PZ();
+const F = (v) => v.toLocaleString(LOC[LANG]);
 /* Gerundete Königreichspunkte früherer KvK (aus Screenshots): Gesamt und je Tag [447, Gegner, 447 gewonnen?] */
 const PREP = { 24: { us: 15.7e9, them: 15.5e9, r: 1, days: [[2.3e9, 891e6, 1], [2.5e9, 3.3e9, 0], [1.9e9, 2.1e9, 0], [5.0e9, 5.2e9, 0], [3.4e9, 3.4e9, 0]] },
   23: { us: 7.3e9, them: 3.6e9, r: 1, days: [[1.7e9, 862e6, 1], [1.0e9, 566.4e6, 1], [1.2e9, 514e6, 1], [1.7e9, 658.6e6, 1], [1.4e9, 872.6e6, 1]] },
@@ -1095,49 +1103,48 @@ const PREP = { 24: { us: 15.7e9, them: 15.5e9, r: 1, days: [[2.3e9, 891e6, 1], [
   18: { us: 6.5e9, them: 5.5e9, r: 1, note: '', days: [[1.7e9, 746.4e6, 1], [1.1e9, 962.7e6, 1], [880e6, 750.5e6, 1], [1.7e9, 1.6e9, 1], [1.1e9, 1.4e9, 0]] } };
 /* KvK nur mit Königreichspunkten, ohne Ranglisten (n ist hier nur eine interne Nummer) */
 D.seasons.push({ n: 19, opp: 393, start: '2026-07-13' }, { n: 18, opp: 455, start: '2026-06-15' });
-const R = (v) => (v >= 1e9 ? (v / 1e9).toFixed(1).replace('.', ',') + '\u00a0Mrd.' : (v / 1e6).toFixed(1).replace('.', ',') + '\u00a0Mio.');
+const R = (v) => komma((v >= 1e9 ? v / 1e9 : v / 1e6).toFixed(1)) + '\u00a0' + U[LANG][v >= 1e9 ? 0 : 1];
 const P1 = (b) => (b.r ? R : F);
 const p0 = (a, b) => Math.round(a / (a + b) * 100);
-const day = (s, i) => { const d = new Date(s.start + 'T00:00Z'); d.setUTCDate(d.getUTCDate() + i); return d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short', timeZone: 'UTC' }); };
-const stand = () => new Date(D.stand).toLocaleString('de-DE', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }) + ' Uhr';
+const day = (s, i) => { const d = new Date(s.start + 'T00:00Z'); d.setUTCDate(d.getUTCDate() + i); return d.toLocaleDateString(LOC[LANG], { day: 'numeric', month: 'short', timeZone: 'UTC' }); };
+const stand = () => new Date(D.stand).toLocaleString(LOC[LANG], { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }) + (LANG === 'de' ? ' Uhr' : '');
+const datum = (d) => new Date(d + 'T12:00Z').toLocaleDateString(LOC[LANG], { day: 'numeric', month: LANG === 'de' ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' });
 /* Kampftag ist immer samstags, alle 28 Tage. Ergebnisse laut Liste vom 31.12.2026: Vorbereitung und Kampf je Duell, w = gewonnen, l = verloren */
 const RES = [
-  { n: 25, opp: 393, date: '2. Jan. 2027' },
-  { n: 24, opp: 542, date: '5. Dez. 2026', p: 'w', k: 'l' },
-  { n: 23, opp: 530, date: '7. Nov. 2026', p: 'w', k: 'w' },
-  { n: 22, opp: 570, date: '10. Okt. 2026', p: 'w', k: 'l' },
-  { opp: 463, date: '12. Sept. 2026', p: 'w', k: 'l' },
-  { opp: 414, date: '15. Aug. 2026', p: 'w', k: 'w' },
-  { n: 19, opp: 393, date: '18. Juli 2026', p: 'l', k: 'l' },
-  { n: 18, opp: 455, date: '20. Juni 2026', p: 'w', k: 'w' },
-  { opp: 468, date: '23. Mai 2026', p: 'w', k: 'l' },
-  { opp: 542, date: '25. April 2026', p: 'w', k: 'l' },
-  { opp: 495, date: '28. März 2026', p: 'w', k: 'w' },
-  { opp: 384, date: '28. Feb. 2026', p: 'w', k: 'w' },
-  { opp: 491, date: '31. Jan. 2026', p: 'w', k: 'l' },
-  { opp: 505, date: '3. Jan. 2026', p: 'w', k: 'l' },
-  { opp: 449, date: '6. Dez. 2025', p: 'w', k: 'w' },
-  { opp: 430, date: '8. Nov. 2025', p: 'w', k: 'l' },
-  { opp: 451, date: '11. Okt. 2025', p: 'w', k: 'w' },
-  { opp: 418, date: '13. Sept. 2025', p: 'w', k: 'w' }
+  { n: 25, opp: 393, date: '2027-01-02' },
+  { n: 24, opp: 542, date: '2026-12-05', p: 'w', k: 'l' },
+  { n: 23, opp: 530, date: '2026-11-07', p: 'w', k: 'w' },
+  { n: 22, opp: 570, date: '2026-10-10', p: 'w', k: 'l' },
+  { opp: 463, date: '2026-09-12', p: 'w', k: 'l' },
+  { opp: 414, date: '2026-08-15', p: 'w', k: 'w' },
+  { n: 19, opp: 393, date: '2026-07-18', p: 'l', k: 'l' },
+  { n: 18, opp: 455, date: '2026-06-20', p: 'w', k: 'w' },
+  { opp: 468, date: '2026-05-23', p: 'w', k: 'l' },
+  { opp: 542, date: '2026-04-25', p: 'w', k: 'l' },
+  { opp: 495, date: '2026-03-28', p: 'w', k: 'w' },
+  { opp: 384, date: '2026-02-28', p: 'w', k: 'w' },
+  { opp: 491, date: '2026-01-31', p: 'w', k: 'l' },
+  { opp: 505, date: '2026-01-03', p: 'w', k: 'l' },
+  { opp: 449, date: '2025-12-06', p: 'w', k: 'w' },
+  { opp: 430, date: '2025-11-08', p: 'w', k: 'l' },
+  { opp: 451, date: '2025-10-11', p: 'w', k: 'w' },
+  { opp: 418, date: '2025-09-13', p: 'w', k: 'w' }
 ];
 const S = { t: 'prep', s: 0, d: -1, f: '', v: 'al', all: false, alAll: false, old: false };
 const res = (n) => RES.find((x) => x.n === n);
-const medal = (i) => i < 3 ? '<span class="pw-medal" role="img" aria-label="Platz ' + (i + 1) + '">' + ['🥇', '🥈', '🥉'][i] + '</span>' : i + 1;
+const medal = (i) => i < 3 ? '<span class="pw-medal" role="img" aria-label="' + tr('Platz {0}', i + 1) + '">' + ['🥇', '🥈', '🥉'][i] + '</span>' : i + 1;
 const bar = (a, b) => '<span class="kc-bar" aria-hidden="true"><i style="width:' + (a + b ? a / (a + b) * 100 : 50).toFixed(2) + '%"></i><i></i></span>';
-const shares = (b) => '<span class="kc-p"><b>' + p0(b.us, b.them) + '\u00a0%</b><b>' + (100 - p0(b.us, b.them)) + '\u00a0%</b></span>';
+const shares = (b) => '<span class="kc-p"><b>' + p0(b.us, b.them) + PZ() + '</b><b>' + (100 - p0(b.us, b.them)) + PZ() + '</b></span>';
 const vs = (s, b) => '<div class="kc-vs"><div><span class="k">447</span><span class="v">' + P1(b)(b.us) + '</span></div><div class="c">VS</div><div class="o"><span class="k">' + s.opp + '</span><span class="v">' + P1(b)(b.them) + '</span></div></div>' + bar(b.us, b.them) + shares(b);
-const lead = (b, s) => (b.us >= b.them ? '447 liegt ' + N(b.us - b.them) + ' vorn' : s.opp + ' liegt ' + N(b.them - b.us) + ' vorn');
-const card = (h, sm, body, w) => '<section class="' + (w ? 'w' : h[0] === 'A' ? 'al' : 'pl') + (sm === null ? '" aria-label="' + h + '">' : '"><h2 class="lbl"><span>' + h + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</h2>') + body + '</section>';
+const card = (h, sm, body, w) => '<section class="' + (w === 'al' || w === 'pl' ? w : w ? 'w' : 'pl') + (sm === null ? '" aria-label="' + h + '">' : '"><h2 class="lbl"><span>' + h + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</h2>') + body + '</section>';
 
-const MON = { Okt: 10, Nov: 11, Dez: 12, Jan: 1, Juni: 6, Juli: 7 };
-const dm = (s, i) => day(s, i).replace(/^(\d+)\. (\w+)\.?$/, (m, d, k) => d + '.' + MON[k] + '.');
+const dm = (s, i) => { const d = new Date(s.start + 'T00:00Z'); d.setUTCDate(d.getUTCDate() + i); return LANG === 'de' ? d.getUTCDate() + '.' + (d.getUTCMonth() + 1) + '.' : d.toLocaleDateString(LOC[LANG], { day: 'numeric', month: 'numeric', timeZone: 'UTC' }); };
 const ROM = ['I', 'II', 'III', 'IV', 'V'];
 /* Tagesleiste wie im Spiel: I bis V und Gesamt */
 function chain(s) {
-  return '<div class="kc-hx" role="group" aria-label="Tag">' + [0, 1, 2, 3, 4, -1].map((i) => {
-    const b = i < 0 ? s.total : s.days[i], on = S.d === i, n = i < 0 ? 'Gesamt' : 'Tag ' + (i + 1);
-    return '<button type="button" class="kc-x' + (on ? ' on' : '') + (i < 0 ? ' g' : '') + '" data-d="' + i + '" aria-pressed="' + on + '" aria-label="' + n + (b ? '' : s.full ? ', kommt noch' : ', nicht erfasst') + '"' + (b ? '' : ' disabled') + '><span class="hx">' + (i < 0 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>' : ROM[i]) + '</span><small>' + (i < 0 ? 'Gesamt' : dm(s, i)) + '</small></button>';
+  return '<div class="kc-hx" role="group" aria-label="' + tr('Tag') + '">' + [0, 1, 2, 3, 4, -1].map((i) => {
+    const b = i < 0 ? s.total : s.days[i], on = S.d === i, n = i < 0 ? tr('Gesamt') : tr('Tag') + ' ' + (i + 1);
+    return '<button type="button" class="kc-x' + (on ? ' on' : '') + (i < 0 ? ' g' : '') + '" data-d="' + i + '" aria-pressed="' + on + '" aria-label="' + n + (b ? '' : ', ' + tr(s.full ? 'kommt noch' : 'nicht erfasst')) + '"' + (b ? '' : ' disabled') + '><span class="hx">' + (i < 0 ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>' : ROM[i]) + '</span><small>' + (i < 0 ? tr('Gesamt') : dm(s, i)) + '</small></button>';
   }).join('') + '</div>';
 }
 /* Name der Tagesphase, soweit bekannt */
@@ -1146,23 +1153,23 @@ function days(s) {
   const pr = PREP[s.n], D5 = pr ? pr.days.map((x) => ({ us: x[0], them: x[1], r: 1, win: x[2], st: 'end' })) : s.days, full = s.full || !!pr;
   return '<div class="kc-days' + (full ? ' f' : '') + '">' + D5.map((b, i) => {
     const w = b && (b.r ? b.win : b.us >= b.them), th = (THEMA[s.n] || {})[i];
-    const st = !full ? '' : !b ? 'kommt noch' : b.st === 'live' ? 'läuft' : w ? 'Sieg' : 'verloren';
-    return '<div class="kc-day' + (b && b.st === 'live' ? ' live' : '') + '"><span class="hx' + (b ? '' : ' no') + '">' + ROM[i] + '</span><div class="m"><span class="d">' + dm(s, i) + (th ? ' · ' + th : '') + '</span>' + (b ? '<span class="a"><span>' + P1(b)(b.us) + '</span><span>' + P1(b)(b.them) + '</span></span>' + bar(b.us, b.them) + shares(b) : '<span class="x">' + (s.full ? 'Start um 1 Uhr (deutsche Zeit)' : 'nicht erfasst') + '</span>') + '</div>' + (full ? '<span class="r' + (st === 'Sieg' ? ' w' : st === 'verloren' ? ' l' : '') + '">' + st + '</span>' : '') + '</div>';
+    const st = !full ? '' : !b ? 'kommt noch' : b.st === 'live' ? 'läuft' : w ? 'Sieg' : 'verloren', zeig = st && tr(st);
+    return '<div class="kc-day' + (b && b.st === 'live' ? ' live' : '') + '"><span class="hx' + (b ? '' : ' no') + '">' + ROM[i] + '</span><div class="m"><span class="d">' + dm(s, i) + (th ? ' · ' + tr(th) : '') + '</span>' + (b ? '<span class="a"><span>' + P1(b)(b.us) + '</span><span>' + P1(b)(b.them) + '</span></span>' + bar(b.us, b.them) + shares(b) : '<span class="x">' + tr(s.full ? 'Start um 1 Uhr (deutsche Zeit)' : 'nicht erfasst') + '</span>') + '</div>' + (full ? '<span class="r' + (st === 'Sieg' ? ' w' : st === 'verloren' ? ' l' : '') + '">' + zeig + '</span>' : '') + '</div>';
   }).join('') + '</div>';
 }
 /* Allianzzeichen: Flagge mit Kürzel darunter; ohne bekannte Flagge nur das Kürzel */
 const tag = (k, a, c) => { const f = D.fl[k + '/' + a]; return '<span class="kc-tag' + (f ? ' fl' : '') + '"' + (c ? ' style="--ac:' + c + '"' : '') + '>' + (f ? '<img src="data:image/webp;base64,' + D.bimg[f] + '" alt="">' : '') + '<b>' + esc(a || '–') + '</b></span>'; };
 function alli(b, full, lab) {
   const sum = full ? b.us : b.al.reduce((a, x) => a + x[1], 0), L = S.alAll ? b.al : b.al.slice(0, 6), mx = b.al[0][1];
-  return card('Allianz-Punktrangliste', null, '<div class="sc-top kc-l">' + L.map((x, i) => '<div class="gw-row' + (x[0] === 'EVO' ? ' me' : '') + '"><span class="gw-rk mono">' + medal(i) + '</span>' + tag(447, x[0]) + '<span class="gw-rn"><span class="nm1">' + esc(D.names[x[0]] || x[0] || 'Ohne Allianz') + '</span></span><span class="gw-rv mono">' + N(x[1]) + '<small>' + pct(x[1], sum) + '</small></span><i class="gw-bar" style="width:calc((100% - var(--bl) - var(--br))*' + (x[1] / mx).toFixed(4) + ')"></i></div>').join('') + '</div>' +
-    (b.al.length > 6 ? '<button type="button" class="es-pill kc-more" data-m="al">' + (S.alAll ? 'Weniger anzeigen' : 'Alle ' + b.al.length + ' anzeigen') + '</button>' : ''));
+  return card(tr('Allianz'), null, '<div class="sc-top kc-l">' + L.map((x, i) => '<div class="gw-row' + (x[0] === 'EVO' ? ' me' : '') + '"><span class="gw-rk mono">' + medal(i) + '</span>' + tag(447, x[0]) + '<span class="gw-rn"><span class="nm1">' + esc(D.names[x[0]] || x[0] || tr('Ohne Allianz')) + '</span></span><span class="gw-rv mono">' + N(x[1]) + '<small>' + pct(x[1], sum) + '</small></span><i class="gw-bar" style="width:calc((100% - var(--bl) - var(--br))*' + (x[1] / mx).toFixed(4) + ')"></i></div>').join('') + '</div>' +
+    (b.al.length > 6 ? '<button type="button" class="es-pill kc-more" data-m="al">' + (S.alAll ? tr('Weniger anzeigen') : tr('Alle {0} anzeigen', b.al.length)) + '</button>' : ''), 'al');
 }
 function players(b, lab) {
   const key = (a) => a || '-', tags = b.al.map((x) => key(x[0])).filter((a) => b.pl.some((x) => key(x[1]) === a)); if (S.f && !tags.includes(S.f)) S.f = '';
   const P = S.f ? b.pl.filter((x) => key(x[1]) === S.f) : b.pl, L = S.all ? P : P.slice(0, 10), mx = P.length ? P[0][2] : 1;
-  return card('Persönliche Punktrangliste', null, '<label class="kc-f">Allianz <select id="flt"><option value="">Alle</option>' + tags.map((a) => '<option value="' + esc(a) + '"' + (a === S.f ? ' selected' : '') + '>' + esc(a !== '-' ? '[' + a + '] ' + (D.names[a] || a) : 'Ohne Allianz') + '</option>').join('') + '</select></label>' +
-    (P.length ? '<div class="sc-top kc-l">' + L.map((x, i) => { const im = D.ai[D.av[x[0]]]; return '<div class="gw-row' + (x[1] === 'EVO' && S.f !== 'EVO' ? ' me' : '') + '"><span class="gw-rk mono">' + medal(i) + '</span>' + (im ? '<img class="gw-av" src="data:image/webp;base64,' + im + '" alt="" width="44" height="44" style="width:44px;height:44px">' : tag(447, x[1])) + '<span class="gw-rn"><span class="nm1">' + esc(x[0]) + '</span><em>' + esc(x[1] ? '[' + x[1] + ']' : 'Ohne Allianz') + '</em></span><span class="gw-rv mono">' + N(x[2]) + '<small>Platz ' + x[3] + '</small></span><i class="gw-bar" style="width:calc((100% - var(--bl) - var(--br))*' + (x[2] / mx).toFixed(4) + ')"></i></div>'; }).join('') + '</div>' : '<p class="sc-note">Niemand in den Top 200.</p>') +
-    (P.length > 10 ? '<button type="button" class="es-pill kc-more" data-m="pl">' + (S.all ? 'Weniger anzeigen' : 'Alle ' + P.length + ' anzeigen') + '</button>' : ''));
+  return card(tr('Persönlich'), null, '<label class="kc-f">' + tr('Allianz') + ' <select id="flt"><option value="">' + tr('Alle') + '</option>' + tags.map((a) => '<option value="' + esc(a) + '"' + (a === S.f ? ' selected' : '') + '>' + esc(a !== '-' ? '[' + a + '] ' + (D.names[a] || a) : tr('Ohne Allianz')) + '</option>').join('') + '</select></label>' +
+    (P.length ? '<div class="sc-top kc-l">' + L.map((x, i) => { const im = D.ai[D.av[x[0]]]; return '<div class="gw-row' + (x[1] === 'EVO' && S.f !== 'EVO' ? ' me' : '') + '"><span class="gw-rk mono">' + medal(i) + '</span>' + (im ? '<img class="gw-av" src="data:image/webp;base64,' + im + '" alt="" width="44" height="44" style="width:44px;height:44px">' : tag(447, x[1])) + '<span class="gw-rn"><span class="nm1">' + esc(x[0]) + '</span><em>' + esc(x[1] ? '[' + x[1] + ']' : tr('Ohne Allianz')) + '</em></span><span class="gw-rv mono">' + N(x[2]) + '<small>' + tr('Platz {0}', x[3]) + '</small></span><i class="gw-bar" style="width:calc((100% - var(--bl) - var(--br))*' + (x[2] / mx).toFixed(4) + ')"></i></div>'; }).join('') + '</div>' : '<p class="sc-note">' + tr('Niemand in den Top 200.') + '</p>') +
+    (P.length > 10 ? '<button type="button" class="es-pill kc-more" data-m="pl">' + (S.all ? tr('Weniger anzeigen') : tr('Alle {0} anzeigen', P.length)) + '</button>' : ''), 'pl');
 }
 /* Haltezeiten im Schloss je Allianz: Kürzel, aus 447?, Zeit (aus Screenshots; S24 "447": 1:08:00 - 0:59:04) */
 const THRON = { 24: [['D2F', 0, '3:21:23'], ['NEX', 1, '0:59:04'], ['BDS', 0, '0:29:07'], ['447', 1, '0:08:56']] };
@@ -1175,53 +1182,55 @@ const col = (i) => AF[i] || '#7d8fa3';
 const tbar = (L) => '<span class="kc-tbar" aria-hidden="true">' + [1, 0].map((u) => '<span style="flex:' + L.filter((x) => x[1] === u).reduce((a, x) => a + x[2], 0) + '">' + L.map((x, i) => x[1] === u ? '<i style="flex:' + x[2] + ';background:' + col(i) + '"></i>' : '').join('') + '</span>').join('') + '</span>';
 function thron(s) {
   const L = THRON[s.n].map((x) => [x[0], x[1], sec(x[2])]), sum = (u) => L.filter((x) => x[1] === u).reduce((a, x) => a + x[2], 0), us = sum(1), them = sum(0), mx = L[0][2];
-  const box = (u, v) => { const top = L.find((x) => x[1] === u), win = L[0][1] === u; return '<div class="kc-tb' + (win ? ' win' : '') + '"><span class="k">Königreich ' + (u ? 447 : s.opp) + (win ? ' <span role="img" aria-label="Sieger">🏆</span>' : '') + '</span><span class="z">' + hms(v) + '</span><small>Am längsten: <b>' + esc(top[0]) + '</b> ' + hms(top[2]) + '</small></div>'; };
-  return '<div class="kc-t2">' + box(1, us) + box(0, them) + '</div>' + tbar(L) + shares({ us, them }) + '<h3 class="kc-h3">Zeit im Schloss je Allianz</h3><div class="sc-top kc-l">' +
-    L.map((x, i) => '<div class="gw-row' + (x[0] === 'EVO' && x[1] ? ' me' : '') + '"><span class="gw-rk mono">' + medal(i) + '</span>' + tag(x[1] ? 447 : s.opp, x[0], col(i)) + '<span class="gw-rn"><span class="nm1">' + esc(D.names[x[1] ? x[0] : s.opp + '/' + x[0]] || x[0]) + '</span><em>Königreich ' + (x[1] ? 447 : s.opp) + '</em></span><span class="gw-rv mono">' + hms(x[2]) + '<small>' + Math.round(x[2] / (us + them) * 100) + '\u00a0%</small></span><i class="gw-bar" style="' + 'background:' + col(i) + ';width:calc((100% - var(--bl) - var(--br))*' + (x[2] / mx).toFixed(4) + ')"></i></div>').join('') + '</div>';
+  const box = (u, v) => { const top = L.find((x) => x[1] === u), win = L[0][1] === u; return '<div class="kc-tb' + (win ? ' win' : '') + '"><span class="k">' + tr('Königreich') + ' ' + (u ? 447 : s.opp) + (win ? ' <span role="img" aria-label="' + tr('Sieger') + '">🏆</span>' : '') + '</span><span class="z">' + hms(v) + '</span><small>' + tr('Am längsten:') + ' <b>' + esc(top[0]) + '</b> ' + hms(top[2]) + '</small></div>'; };
+  return '<div class="kc-t2">' + box(1, us) + box(0, them) + '</div>' + tbar(L) + shares({ us, them }) + '<h3 class="kc-h3">' + tr('Zeit im Schloss je Allianz') + '</h3><div class="sc-top kc-l">' +
+    L.map((x, i) => '<div class="gw-row' + (x[0] === 'EVO' && x[1] ? ' me' : '') + '"><span class="gw-rk mono">' + medal(i) + '</span>' + tag(x[1] ? 447 : s.opp, x[0], col(i)) + '<span class="gw-rn"><span class="nm1">' + esc(D.names[x[1] ? x[0] : s.opp + '/' + x[0]] || x[0]) + '</span><em>' + tr('Königreich') + ' ' + (x[1] ? 447 : s.opp) + '</em></span><span class="gw-rv mono">' + hms(x[2]) + '<small>' + Math.round(x[2] / (us + them) * 100) + PZ() + '</small></span><i class="gw-bar" style="' + 'background:' + col(i) + ';width:calc((100% - var(--bl) - var(--br))*' + (x[2] / mx).toFixed(4) + ')"></i></div>').join('') + '</div>';
 }
-const wl = (x) => '<b class="' + x + '">' + (x === 'w' ? 'gewonnen' : 'verloren') + '</b>';
+const wl = (x) => '<b class="' + x + '">' + tr(x === 'w' ? 'gewonnen' : 'verloren') + '</b>';
 function inner(s) {
   const r = res(s.n); let h;
-  const sw = '<div class="gw-seg kc-sw w" role="group" aria-label="Rangliste">' + [['al', 'Allianz'], ['pl', 'Persönlich']].map((x) => '<button type="button" class="es-pill' + (S.v === x[0] ? ' on' : '') + '" data-v="' + x[0] + '" aria-pressed="' + (S.v === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
+  const sw = '<div class="gw-seg kc-sw w" role="group" aria-label="' + tr('Rangliste') + '">' + [['al', tr('Allianz')], ['pl', tr('Persönlich')]].map((x) => '<button type="button" class="es-pill' + (S.v === x[0] ? ' on' : '') + '" data-v="' + x[0] + '" aria-pressed="' + (S.v === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
   if (S.t === 'prep') {
-    const b = S.d < 0 || !s.total ? s.total : s.days[S.d], lab = S.d < 0 ? 'alle Tage' : 'Tag ' + (S.d + 1);
+    const b = S.d < 0 || !s.total ? s.total : s.days[S.d], lab = '';
     const W = s.full ? s.days.filter((x) => x && x.st === 'end') : [], w = W.filter((x) => x.us >= x.them).length;
     const T = s.total;
-    h = (s.full ? card('Gesamtpunkte', day(s, 0) + ' – ' + day(s, 5), vs(s, T) + days(s), 1)
-      : PREP[s.n] ? card('Gesamtpunkte', day(s, 0) + ' – ' + day(s, 5), vs(s, PREP[s.n]) + days(s), 1)
-      : card('Vorbereitung', day(s, 0) + ' – ' + day(s, 5), '<p class="kc-res ' + r.p + '">' + (r.p === 'w' ? 'Gewonnen' : 'Verloren') + '</p>', 1)) +
-      (!b ? '' : '<div class="w kc-rk"><h2 class="lbl"><span>Ranglisten</span><small>Tag wählen</small></h2>' + chain(s) + sw + '</div>' + alli(b, s.full, lab) + players(b, lab));
+    h = (s.full ? card(tr('Gesamtpunkte'), day(s, 0) + ' – ' + day(s, 5), vs(s, T) + days(s), 1)
+      : PREP[s.n] ? card(tr('Gesamtpunkte'), day(s, 0) + ' – ' + day(s, 5), vs(s, PREP[s.n]) + days(s), 1)
+      : card(tr('Vorbereitung'), day(s, 0) + ' – ' + day(s, 5), '<p class="kc-res ' + r.p + '">' + tr(r.p === 'w' ? 'Gewonnen' : 'Verloren') + '</p>', 1)) +
+      (!b ? '' : '<div class="w kc-rk"><h2 class="lbl"><span>' + tr('Ranglisten') + '</span><small>' + tr('Tag wählen') + '</small></h2>' + chain(s) + sw + '</div>' + alli(b, s.full, lab) + players(b, lab));
   } else {
     const b = s.battle, won = r.k === 'w', T = s.total;
-    h = card('Schlosskampf', s.full ? '2. Jan., 13 bis 18 Uhr' : '', '<p class="kc-res' + (s.full ? '' : won ? ' w' : ' l') + '">' + (s.full ? 'Kommt noch' : won ? 'Gewonnen' : 'Verloren') + '</p>' +
-      (s.full ? '<p class="kc-lead">Gekämpft wird im Königreich mit weniger Punkten aus der Vorbereitung, nach jetzigem Stand in ' + (T.us >= T.them ? s.opp : 447) + '.</p>' : '') + (THRON[s.n] ? thron(s) : '') +
-      (THRON[s.n] ? '' : '<p class="sc-note">' + (s.full ? 'Alle Zeiten in deutscher Zeit.' : 'Die Haltezeiten liegen für dieses KvK nicht vor.') + '</p>'), 1);
-    if (b) h += '<div class="w kc-rk"><h2 class="lbl"><span>Kampfpunkte</span><small>nur Top 200</small></h2>' + sw + '</div>' + alli(b, false, 'Kampf') + players(b, 'Kampf');
+    h = card(tr('Schlosskampf'), s.full ? tr('2. Jan., 13 bis 18 Uhr') : '', '<p class="kc-res' + (s.full ? '' : won ? ' w' : ' l') + '">' + tr(s.full ? 'Kommt noch' : won ? 'Gewonnen' : 'Verloren') + '</p>' +
+      (s.full ? '<p class="kc-lead">' + tr('Gekämpft wird im Königreich mit weniger Punkten aus der Vorbereitung, nach jetzigem Stand in {0}.', T.us >= T.them ? s.opp : 447) + '</p>' : '') + (THRON[s.n] ? thron(s) : '') +
+      (THRON[s.n] ? '' : '<p class="sc-note">' + tr(s.full ? 'Alle Zeiten in deutscher Zeit.' : 'Die Haltezeiten liegen für dieses KvK nicht vor.') + '</p>'), 1);
+    if (b) h += '<div class="w kc-rk"><h2 class="lbl"><span>' + tr('Kampfpunkte') + '</span><small>' + tr('nur Top 200') + '</small></h2>' + sw + '</div>' + alli(b, false, 'Kampf') + players(b, 'Kampf');
   }
   const tab = (k, l) => '<button type="button" class="vt-b' + (S.t === k ? ' on' : '') + '" data-t="' + k + '" aria-pressed="' + (S.t === k) + '">' + l + '</button>';
-  return '<div class="kc-in" id="in' + s.n + '"><div class="vt" role="group" aria-label="Phase">' + tab('prep', 'Vorbereitungsphase') + tab('kampf', 'Kampfphase') + '</div><div class="kc-grid" data-v="' + S.v + '">' + h + '</div></div>';
+  return '<div class="kc-in" id="in' + s.n + '"><div class="vt" role="group" aria-label="Phase">' + tab('prep', tr('Vorbereitungsphase')) + tab('kampf', tr('Kampfphase')) + '</div><div class="kc-grid" data-v="' + S.v + '">' + h + '</div></div>';
 }
 /* Banner eines Königreichs (heutiger Stand) */
 const flag = (k) => '<img class="kc-fl" src="data:image/webp;base64,' + D.bimg[D.ban[k]] + '" alt="" width="60" height="38">';
 function draw() {
   const row = (r) => {
     const s = D.seasons.find((x) => x.n === r.n), on = !!s && S.s === r.n;
-    const c = '<span class="kd">' + r.date + '</span><span class="n"><span class="kk">' + flag(447) + '447' + '</span> <span class="km"><em>gegen</em></span> <span class="kk o">' + r.opp + flag(r.opp) + '</span></span>' + (r.p ? '' : '<span class="kc-ks">' + kurz() + '</span><span class="kc-live"><i></i>Laufend</span>') +
-      '<span class="s">' + (r.p ? '<span>Prep ' + wl(r.p) + '</span><span>Kampf ' + wl(r.k) + '</span>' : '<span><i>Nach Punkten </i>vorn: ' + N(s.total.us) + ' zu ' + N(s.total.them) + '</span>') + '</span>';
+    const c = '<span class="kd">' + datum(r.date) + '</span><span class="n"><span class="kk">' + flag(447) + '447' + '</span> <span class="km"><em>' + tr('gegen') + '</em></span> <span class="kk o">' + r.opp + flag(r.opp) + '</span></span>' + (r.p ? '' : '<span class="kc-ks">' + kurz() + '</span><span class="kc-live"><i></i>' + tr('Laufend') + '</span>') +
+      '<span class="s">' + (r.p ? '<span>' + tr('Prep') + ' ' + wl(r.p) + '</span><span>' + tr('Kampf') + ' ' + wl(r.k) + '</span>' : '<span><i>' + tr('Nach Punkten') + ' </i>' + tr('vorn:') + ' ' + N(s.total.us) + ' ' + tr('zu') + ' ' + N(s.total.them) + '</span>') + '</span>';
     return '<section class="card kc-c' + (r.k ? ' k' + r.k : ' lv') + '">' + (s ? '<button type="button" class="kc-h" data-s="' + r.n + '" aria-expanded="' + on + '"' + (on ? ' aria-controls="in' + r.n + '"' : '') + '>' + c + '<svg class="c" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' + (on ? inner(s) : '') : '<div class="kc-h">' + c + '</div>') + '</section>';
   };
   /* KvK ohne Tagesdaten stehen gesammelt in einem eigenen Bereich, anfangs zugeklappt */
   const has = (r) => D.seasons.some((x) => x.n === r.n), rest = RES.filter((r) => !has(r));
-  $('out').innerHTML = RES.filter(has).map(row).join('') + (rest.length ? '<button type="button" class="kc-old" data-o="1" aria-expanded="' + S.old + '"' + (S.old ? ' aria-controls="old"' : '') + '><span>' + rest.length + ' KvK ohne Tagesdaten</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' + (S.old ? '<div class="kc-list" id="old">' + rest.map(row).join('') + '</div>' : '') : '');
+  $('out').innerHTML = RES.filter(has).map(row).join('') + (rest.length ? '<button type="button" class="kc-old" data-o="1" aria-expanded="' + S.old + '"' + (S.old ? ' aria-controls="old"' : '') + '><span>' + tr('{0} KvK ohne Tagesdaten', rest.length) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' + (S.old ? '<div class="kc-list" id="old">' + rest.map(row).join('') + '</div>' : '') : '');
 }
 /* Bilanz aller beendeten KvK: Ring = Siegquote, grün gewonnen, grau verloren, mit kleiner Lücke */
-const ring = (w, n) => { const C = 2 * Math.PI * 40, g = w && w < n ? 2.5 : 0, a = C * w / n, arc = (len, off, col) => len > 0 ? '<circle cx="50" cy="50" r="40" fill="none" stroke="' + col + '" stroke-width="12" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 50 50)"/>' : '', q = Math.round(w / n * 100); return '<svg class="kc-ring" viewBox="0 0 100 100" role="img" aria-label="Siegquote ' + q + ' Prozent">' + arc(a - g, g / 2, '#16c784') + arc(C - a - g, a + g / 2, '#9fb0c3') + '<text x="50" y="51" text-anchor="middle" dominant-baseline="central">' + q + '\u00a0%</text></svg>'; };
-$('sum').innerHTML = [['p', 'Vorbereitung'], ['k', 'Kampf']].map(([k, l]) => { const E = RES.filter((x) => x.p && x.k), w = E.filter((x) => x[k] === 'w').length; return '<div class="kc-s">' + ring(w, E.length) + '<div><span class="k">' + l + '</span><span class="z"><b>' + w + '</b> von ' + E.length + '<i> gewonnen</i></span></div></div>'; }).join('');
-const kurz = () => { const z = { timeZone: 'Europe/Berlin' }, a = new Date(D.stand), tag = (d) => d.toLocaleDateString('de-DE', { ...z, day: 'numeric', month: 'numeric' }); return 'Stand ' + (tag(a) === tag(new Date()) ? a.toLocaleTimeString('de-DE', { ...z, hour: '2-digit', minute: '2-digit' }) : tag(a)); };
-const foot = () => { $('stand').textContent = 'KvK gegen 393: Stand ' + stand() + ' (deutsche Zeit). Ranglisten früherer KvK: je Tag, kurz vor Tagesende erfasst. Vom Gegner erscheinen nur Summen und beim Schlosskampf die Allianzen, keine Spieler.'; };
-foot();
+const ring = (w, n) => { const C = 2 * Math.PI * 40, g = w && w < n ? 2.5 : 0, a = C * w / n, arc = (len, off, col) => len > 0 ? '<circle cx="50" cy="50" r="40" fill="none" stroke="' + col + '" stroke-width="12" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 50 50)"/>' : '', q = Math.round(w / n * 100); return '<svg class="kc-ring" viewBox="0 0 100 100" role="img" aria-label="' + tr('Siegquote {0} Prozent', q) + '">' + arc(a - g, g / 2, '#16c784') + arc(C - a - g, a + g / 2, '#9fb0c3') + '<text x="50" y="51" text-anchor="middle" dominant-baseline="central">' + q + PZ() + '</text></svg>'; };
+const bilanz = () => { $('sum').innerHTML = [['p', tr('Vorbereitung')], ['k', tr('Kampf')]].map(([k, l]) => { const E = RES.filter((x) => x.p && x.k), w = E.filter((x) => x[k] === 'w').length; return '<div class="kc-s">' + ring(w, E.length) + '<div><span class="k">' + l + '</span><span class="z"><b>' + w + '</b> ' + tr('von') + ' ' + E.length + '<i> ' + tr('gewonnen') + '</i></span></div></div>'; }).join(''); };
+const kurz = () => { const z = { timeZone: 'Europe/Berlin' }, a = new Date(D.stand), tag = (d) => d.toLocaleDateString(LOC[LANG], { ...z, day: 'numeric', month: 'numeric' }); return tr('Stand') + ' ' + (tag(a) === tag(new Date()) ? a.toLocaleTimeString(LOC[LANG], { ...z, hour: '2-digit', minute: '2-digit' }) : tag(a)); };
+const foot = () => { $('stand').textContent = tr('KvK gegen 393: Stand {0} (deutsche Zeit). Ranglisten früherer KvK: je Tag, kurz vor Tagesende erfasst. Vom Gegner erscheinen nur Summen und beim Schlosskampf die Allianzen, keine Spieler.', stand()); };
+const sprache = () => { document.documentElement.lang = LANG; document.querySelectorAll('#langG button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG))); bilanz(); foot(); };
+sprache();
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; let q;
+  if (d.lang) { LANG = d.lang; try { localStorage.setItem('crowth:lang', LANG); } catch (e) {} sprache(); draw(); return; }
   if (d.o) { S.old = !S.old; q = '[data-o]'; }
   else if (d.t) { S.t = d.t; S.all = S.alAll = false; q = '[data-t=' + d.t + ']'; }
   else if (d.s) { S.s = S.s === +d.s ? 0 : +d.s; S.t = 'prep'; S.f = ''; S.d = -1; S.all = S.alAll = false; q = '[data-s="' + d.s + '"]'; }
