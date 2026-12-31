@@ -47,7 +47,7 @@ let alt = '', fehler = 0;
 for (;;) {
   try {
     const sc = await api('/scores', true);
-    if (sc.updated_at !== alt) { ablegen(await zu(await alles(sc))); alt = sc.updated_at; sag('Neuer Stand abgelegt.'); }
+    if (sc.updated_at > alt) { ablegen(await zu(await alles(sc))); alt = sc.updated_at; sag('Neuer Stand abgelegt.'); }
     fehler = 0;
     if (sc.days.every((x) => st(x) === 'end')) { sag('Vorbereitung beendet, Endstand abgelegt.'); break; }
   } catch (e) {
@@ -56,5 +56,6 @@ for (;;) {
     if (fehler > 20) process.exit(1);
   }
   if (EINMAL || Date.now() + MIN > ENDE) break;
-  await warte(MIN * Math.min(1 + fehler, 5));
+  // Neue Punkte sind etwa 5 Minuten nach dem letzten Stand fällig: ab 4 Minuten alle 15 Sekunden nachsehen
+  await warte(fehler ? MIN * Math.min(1 + fehler, 5) : alt && Date.now() - Date.parse(alt) > 4 * MIN ? 15e3 : MIN);
 }
