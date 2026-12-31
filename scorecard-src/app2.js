@@ -9,9 +9,7 @@
   const fmtC = (n) => { const a = Math.abs(n), r = (v, u) => dec(v >= 99.95 ? v.toFixed(0) : v >= 9.995 ? v.toFixed(1) : v.toFixed(2)) + u;
     return a >= 999.5e9 ? r(a / 1e12, 'T') : a >= 999.5e6 ? r(a / 1e9, 'B') : a >= 999.5e3 ? r(a / 1e6, 'M') : a >= 999.5 ? r(a / 1e3, 'K') : String(Math.round(a)); };
   // axis ticks: 1K, 2M, 500M (trailing zeros dropped)
-  const fmtA = (n) => { const a = Math.abs(n), f = (v, u) => String(+v.toFixed(1)) + u; return a >= 999.5e9 ? f(a / 1e12, 'T') : a >= 999.5e6 ? f(a / 1e9, 'B') : a >= 999.5e3 ? f(a / 1e6, 'M') : a >= 999.5 ? f(a / 1e3, 'K') : String(Math.round(a)); };
   const fmtF = (n) => Math.round(n).toLocaleString(NLOC[LANG], { useGrouping: 'always' }).replace(/ /g, NB);
-  const fmtP = (p) => { const a = Math.abs(p); return dec(a >= 10 ? a.toFixed(1) : a.toFixed(2)) + (LANG === 'en' ? '%' : NB + '%'); };
   const DTF = {};
   const dtf = (k, o) => { const key = LANG + k; if (!DTF[key]) DTF[key] = new Intl.DateTimeFormat(DLOC[LANG], Object.assign({ timeZone: 'UTC' }, o)); return DTF[key]; };
   const fmtStamp = (ms) => (ms ? dtf('y', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(ms)) + ', ' + dtf('t', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)) + ' UTC' : '–');
@@ -134,7 +132,7 @@
       if (!P.length) { W.push('Season ' + n + ' enthält keine Spieler und wurde übersprungen.'); return; }
       const stamp = parseIso(s.updated);
       if (s.updated && !Number.isFinite(stamp)) W.push('Season ' + n + ': Der Stand „' + str(s.updated) + '“ ist keine Zeitangabe.');
-      const ev = {}; MET.forEach((M) => { const cap = M.k === 'gov' ? 2 : M.ed ? M.nd : M.lg ? 4 : 0; if (!cap || !s.ev || !Array.isArray(s.ev[M.k])) return; const u = Array.from(new Set(s.ev[M.k].map(str).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)))).sort().slice(0, cap); if (u.length) ev[M.k] = u; });   // Strongest Governor: erster und letzter Tag
+      const ev = {}; MET.forEach((M) => { const cap = isRg(M) ? 2 : M.ed ? M.nd : M.lg ? 4 : 0; if (!cap || !s.ev || !Array.isArray(s.ev[M.k])) return; const u = Array.from(new Set(s.ev[M.k].map(str).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)))).sort().slice(0, cap); if (u.length) ev[M.k] = u; });   // Strongest Governor und die Events über die ganze Season: erster und letzter Tag
       /* kg = Median der Top 100 des Königreichs je Ausgabe (gleiche Reihenfolge wie ev; Strongest Governor: ein Wert); 0 = nicht erfasst */
       const kg = {}; MET.forEach((M) => { if (!(M.top || M.k === 'gov') || !s.kg || !Array.isArray(s.kg[M.k])) return; const len = M.k === 'gov' ? 1 : (ev[M.k] || []).length; if (!len) return; const a = Array.from({ length: len }, (_, i) => num(s.kg[M.k][i]) || 0); if (a.some((v) => v > 0)) kg[M.k] = a; });
       /* lg = Tage, für die je Mitglied die Legion bekannt ist (Tri-Alliance Clash, Swordland Showdown); die Punkte je Legion stehen beim Spieler in „g“ */
@@ -146,7 +144,7 @@
     return mkAll(SE, W, str(raw.alliance) || 'EVO', str(raw.source) || 'Scorecard export', str(raw.note).slice(0, 300));
   }
   /* „ev“ immer in der Reihenfolge der Events, damit dieselben Daten immer dieselbe Datei ergeben */
-  const evStr = (ev) => { const o = {}; MET.forEach((M) => { if ((M.ed || M.lg || M.k === 'gov') && ev && ev[M.k] && ev[M.k].length) o[M.k] = ev[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
+  const evStr = (ev) => { const o = {}; MET.forEach((M) => { if ((M.ed || M.lg || isRg(M)) && ev && ev[M.k] && ev[M.k].length) o[M.k] = ev[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
   const kgStr = (kg) => { const o = {}; MET.forEach((M) => { if (kg && kg[M.k] && kg[M.k].some((v) => v > 0)) o[M.k] = kg[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
   function serialize(d) {
     const ser = (s) => {
@@ -161,9 +159,9 @@
   }
 
   /* ---------- Rechnen: alles je Season und für „Alle Seasons“ (immer mit den Ausgetretenen) ---------- */
-  const S = { data: null, mode: 'loading', sea: 0, want: 0, lg: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, dKey: '', dSel: -1, grp: -1, mark: '', cg: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
-  /* Auswahl innerhalb einer Ansicht zurücksetzen (neue Season, neues Event, neue Daten): Tag, Gruppe, Markierung, aufgeklappte Listen */
-  const resetSel = () => { S.dSel = -1; S.kKey = ''; S.kAll = false; S.topAll = false; S.tAll = false; S.grp = -1; S.mark = ''; S.cg = ''; S.kInf = false; S.pd = -1; S.hl = ''; };
+  const S = { data: null, mode: 'loading', sea: 0, want: 0, lg: 0, metric: 'brawl', tab: 'all', pm: 'single', pk: '', cmp: [], sort: 'brawl', dir: -1, q: '', topAll: false, tAll: false, noOpen: false, dKey: '', dSel: -1, mark: '', kInf: false, pd: -1, hl: '', err: '', warn: [], base: null, lastTry: 0 };
+  /* Auswahl innerhalb einer Ansicht zurücksetzen (neue Season, neues Event, neue Daten): Tag, Markierung, aufgeklappte Listen */
+  const resetSel = () => { S.dSel = -1; S.kKey = ''; S.kAll = false; S.topAll = false; S.tAll = false; S.mark = ''; S.kInf = false; S.pd = -1; S.hl = ''; };
   let ALL = null, D = null, C = null, CS = {}, CL = {}, ROSTER = [];
   const hasPts = (p) => MET.some((M) => p.m[M.k] && p.m[M.k].t > 0);
   const rosterOf = (P) => P.filter((p) => p.ps !== 'later' || hasPts(p));   // alle, auch die Ausgetretenen; „Joined later“ nur mit Punkten
@@ -194,8 +192,8 @@
       const km = kg && kg[M.k] && kg[M.k].some((v) => v > 0) ? kg[M.k] : null;   // Median der Top 100 des Königreichs je Ausgabe
       const c = { M: M, km: km, hasK: !M.kd && rows.some((x) => x.kb > 0), kd: !!M.kd && rows.some((x) => x.kb > 0), lgs: !!M.lg && rows.some((x) => x.g), part: !!part, got: ev && ev[M.k] ? ev[M.k].length : 0, rows: rows, n: n, sum: total, lastSum: lastSum, lastN: lastN, gone: gone, map: new Map(rows.map((x) => [x.p.key, x])),
         zero: !P.some((p) => p.m[M.k] && p.m[M.k].t > 0),   // in der ganzen Season hat niemand Punkte (noch nicht gespielt oder nicht im Export)
-        delta: lastSum > 0 && n ? (total - lastSum) / lastSum : null, lmed: lv.length ? pctl(lv, 0.5) : null, lavg: lastN ? lastSum / lastN : null };
-      if (n) { c.med = pctl(asc, 0.5); c.q1 = pctl(asc, 0.25); c.q3 = pctl(asc, 0.75); c.p5 = pctl(asc, 0.05); c.p95 = pctl(asc, 0.95); c.avg = total / n; c.top = sum(rows.slice(0, 10).map((x) => x.v)) / total; c.best = rows[0]; }
+        delta: lastSum > 0 && n ? (total - lastSum) / lastSum : null, lmed: lv.length ? pctl(lv, 0.5) : null };
+      if (n) { c.med = pctl(asc, 0.5); c.q1 = pctl(asc, 0.25); c.q3 = pctl(asc, 0.75); c.p5 = pctl(asc, 0.05); c.p95 = pctl(asc, 0.95); c.best = rows[0]; }
       if (M.nd) { c.days = []; for (let i = 0; i < M.nd; i++) { const a = rows.map((x) => (x.d ? x.d[i] : 0)).filter((v) => v > 0).sort((x, y) => x - y); c.days.push({ sum: sum(a), n: a.length, med: a.length ? pctl(a, 0.5) : 0 }); } }
       out[M.k] = c;
     });

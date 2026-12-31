@@ -364,29 +364,41 @@
     return { s: s, warn: warn, metric: ks[0], what: 'Legionen für ' + ks.map((k) => MET.find((x) => x.k === k).n).join(' und ') };
   }
   /* KvK-Rangliste der Kingdom-of-Power-Vorbereitung: je Tag die Top 200 beider Königreiche (Stand etwa zwei Stunden vor Tagesende). Gespeichert werden je Mitglied der Platz im
-     eigenen Königreich (aus der Reihenfolge der Zeilen dieses Königreichs) und die Punkte zu diesem Stand; von anderen Spielern nichts. Die Zeilen „Gesamt“ werden nicht gelesen. */
+     eigenen Königreich (aus der Reihenfolge der Zeilen dieses Königreichs) und die Punkte zu diesem Stand; von anderen Spielern nichts. Die Zeilen „Gesamt“ werden nicht gelesen.
+     „Kampfphase“ (Endstand) gibt den Platz beim Kampf; fehlen dort im Export die Punkte eines Mitglieds, kommen sie von hier. Wer erst später beitrat, zählt nicht.
+     Trug ein Mitglied an dem Tag ein anderes Kürzel, zählt der Platz, wenn die Punkte zum Export passen. */
   function kvkToData(text, n) {
     const rows = parseCSV(text), H = rows[0].map(fold), s = copySea(ALL, n), warn = [], M = MET.find((x) => x.kd), abbr = flat(ALL.alliance);
     const iT = hasH(H, ['tag', 'day']), iR = hasH(H, ['rang', 'rank']), iK = hasH(H, ['koenigreich', 'kingdom']), iP = hasH(H, ['punkte', 'points', 'score']), iN = hasH(H, ['gouverneur', 'governor', 'spielername', 'name', 'player']), iA = H.findIndex((h) => /^(allianz|alliance)/.test(h));
     if (iP < 0 || iN < 0 || iA < 0) throw new Error('In der KvK-Rangliste fehlt eine Spalte (Gouverneur, Allianzkürzel oder Punkte).');
-    const all = rows.slice(1).map((r) => ({ d: +(/^(?:tag|day)(\d)$/.exec(fold(r[iT])) || [0, 0])[1], r: numOf(r[iR]) || 0, k: str(r[iK]), v: numOf(r[iP]) || 0, name: cleanName(r[iN]), own: flat(r[iA]) === abbr })).filter((x) => x.d >= 1 && x.d <= M.nd && x.r > 0 && x.v > 0);
+    const all = rows.slice(1).map((r) => ({ d: +(/^(?:tag|day)(\d)$/.exec(fold(r[iT])) || [0, 0])[1] || (/^(kampfphase|battlephase|kampf|battle)$/.test(fold(r[iT])) ? M.nd + 1 : 0), r: numOf(r[iR]) || 0, k: str(r[iK]), v: numOf(r[iP]) || 0, name: cleanName(r[iN]), own: flat(r[iA]) === abbr })).filter((x) => x.d >= 1 && x.d <= M.nd + 1 && x.r > 0 && x.v > 0);
     const cnt = new Map(); all.forEach((x) => { if (x.own) cnt.set(x.k, (cnt.get(x.k) || 0) + 1); });
     const home = Array.from(cnt).sort((a, b) => b[1] - a[1])[0]; if (!home) throw new Error('In der KvK-Rangliste steht niemand aus ' + ALL.alliance + '.');
     const ex = new Map(s.P.map((p) => [p.key, p])), tol = new Map(); s.P.forEach((p) => { const a = asciiKey(p.name); if (a) tol.set(a, (tol.get(a) || []).concat(p)); });
     const unm = new Set(), hits = []; let days = 0;
-    for (let d = 1; d <= M.nd; d++) {
-      const L = all.filter((x) => x.d === d && x.k === home[0]).sort((a, b) => a.r - b.r); if (!L.length) continue; days++;
-      s.P.forEach((p) => { const m = p.m[M.k]; if (m && m.kr) { m.kr = m.kr.slice(); m.kr[d - 1] = 0; m.kv = (m.kv || []).slice(); m.kv[d - 1] = 0; } });
+    const B = MET.find((x) => x.kd && !x.nd), who = (x) => { const p = ex.get(flat(x.name)); if (p || !x.own) return p; const a = tol.get(asciiKey(x.name)) || []; return a.length === 1 ? a[0] : null; };
+    const fits = (v, ref) => ref > 0 && v <= ref && v >= ref * 0.7, late = [], add = [];
+    for (let d = 1; d <= M.nd + 1; d++) {
+      const E = d > M.nd ? B : M, i0 = E === B ? 0 : d - 1, L = all.filter((x) => x.d === d && x.k === home[0]).sort((a, b) => a.r - b.r); if (!L.length) continue; days++;
+      s.P.forEach((p) => { const m = p.m[E.k]; if (m && m.kr) { m.kr = m.kr.slice(); m.kr[i0] = 0; if (E === M) { m.kv = (m.kv || []).slice(); m.kv[i0] = 0; } } });
       let c = 0;
       L.forEach((x, i) => {
-        if (!x.own) return; let p = ex.get(flat(x.name)); if (!p) { const a = tol.get(asciiKey(x.name)) || []; if (a.length === 1) p = a[0]; }
-        const m = p && p.m[M.k]; if (!m || !(m.t > 0)) { unm.add(x.name); return; }
-        const z = () => Array.from({ length: M.nd }, () => 0); m.kr = m.kr || z(); m.kv = m.kv || z(); m.kr[d - 1] = i + 1; m.kv[d - 1] = x.v; c++;
+        const p = who(x); if (!p) { if (x.own) unm.add(x.name); return; }
+        let m = p.m[E.k];
+        if (!x.own && !(m && fits(x.v, E === M ? m.d && m.d[i0] : m.t))) return;
+        if (!m || !(m.t > 0)) {
+          if (p.ps === 'later') { if (late.indexOf(p.name) < 0) late.push(p.name); return; }
+          if (E === M) { unm.add(x.name); return; }
+          m = p.m[E.k] = Object.assign({ l: null, d: null, kr: null }, m, { t: x.v }); add.push(p.name);
+        }
+        const z = () => Array.from({ length: E.nd || 1 }, () => 0); m.kr = m.kr || z(); m.kr[i0] = i + 1; if (E === M) { m.kv = m.kv || z(); m.kv[i0] = x.v; } c++;
       });
-      hits.push('Tag ' + d + ': ' + c);
+      hits.push((E === B ? 'Kampf' : 'Tag ' + d) + ': ' + c);
     }
     if (!days) throw new Error('In der KvK-Rangliste stehen keine einzelnen Tage.');
-    s.P.forEach((p) => { const m = p.m[M.k]; if (m && m.kr && !m.kr.some((v) => v > 0)) { m.kr = null; delete m.kv; } });
+    s.P.forEach((p) => [M, B].forEach((E) => { const m = p.m[E.k]; if (m && m.kr && !m.kr.some((v) => v > 0)) { m.kr = null; delete m.kv; } }));
+    if (add.length) warn.push(B.n + ': Punkte aus der Rangliste ergänzt, weil sie im Export fehlen: ' + nameList(add) + '.');
+    if (late.length) warn.push('Erst später beigetreten, deshalb nicht gezählt: ' + nameList(late) + '.');
     warn.push(M.n + ': Platz im Königreich für Mitglieder aus den Top 200 beider Königreiche (' + hits.join(', ') + '). Die Punkte im Export sind höher, wenn nach dem Stand der Rangliste noch welche dazukamen.');
     if (unm.size) warn.push('Nicht in Season ' + n + ' gefunden: ' + nameList(Array.from(unm)) + '.');
     return { s: s, warn: warn, metric: M.k, what: 'Plätze im Königreich für ' + M.n };
@@ -443,43 +455,38 @@
   /* Tag oder Ausgabe wählen (-1 = Summe): Säulen und die Liste darunter zeigen dasselbe */
   function setDay(n) {
     const c = C[S.metric];
-    if (c.hasK) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; } else { S.dKey = dayKey(); S.dSel = n; S.topAll = false; }
+    if (c.hasK) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; } else { S.dKey = dayKey(); S.dSel = n; S.topAll = false; S.mark = ''; }
     if (c.kd) { S.kKey = dayKey(); S.kEd = n; S.kAll = false; }   // Kingdom of Power: die Liste „im Königreich“ zeigt denselben Tag, soweit erfasst
     S.hl = ''; keepFocus($('dBody'), renderDetail); if (c.hasK || c.kd) renderKc(); if (!c.hasK) renderTop(); glideIn();
   }
-  /* Legion wählen (0 = alle, noch einmal antippen hebt die Auswahl auf): Kennzahlen, Verteilung, Top 10 und Veränderung zeigen nur diese Legion */
+  /* Legion wählen (0 = alle, noch einmal antippen hebt die Auswahl auf): Kennzahlen, Top 10 und Veränderung zeigen nur diese Legion */
   function setLegion(n) {
-    S.lg = S.lg === n ? 0 : n; S.grp = -1; S.mark = ''; S.cg = ''; S.topAll = false; S.hl = '';
-    keepFocus($('dBody'), renderDetail); renderTop(); renderChange(); balanceCols(); glideIn();
+    S.lg = S.lg === n ? 0 : n; S.mark = ''; S.topAll = false; S.hl = '';
+    keepFocus($('eBody'), renderDetail); renderTop(); renderChange(); balanceCols(); glideIn();
     $('srLive').textContent = (S.lg ? t('lgN', { n: S.lg }) : t('seaAllS')) + ': ' + fmtC(viewC().sum);
   }
   /* zu einer Karte oder Stelle springen, der Fokus geht mit */
   function go(el, block) { if (!el) return; if (!el.matches('button,summary')) el.tabIndex = -1; el.scrollIntoView({ block: block || 'start', behavior: calm() ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); }
   /* neues Event oder neue Season: nach oben zur Überschrift mit der Auswahl, dort steht das Ergebnis */
-  function goTop() { $('dCard').scrollIntoView({ block: 'start' }); $('dCard').tabIndex = -1; $('dCard').focus({ preventScroll: true }); }
-  /* Gruppe auf- oder zuklappen; die angetippte Zeile bleibt, wo sie ist, auch wenn darüber eine andere zugeht */
-  function openGroup(i) {
-    const dB = $('dBody'), at = () => { const b = dB.querySelector('[data-g="' + i + '"]'); return b ? b.getBoundingClientRect().top : 0; }, was = at();
-    S.grp = i === S.grp ? -1 : i; S.mark = ''; S.hl = ''; keepFocus(dB, renderDetail); glideIn(true); window.scrollBy(0, at() - was);
-  }
+  function goTop() { $('eCard').scrollIntoView({ block: 'start' }); $('eCard').tabIndex = -1; $('eCard').focus({ preventScroll: true }); }
   /* Tipp auf eine Kachel */
   function statGo(k) {
     const c = viewC(), list = () => $(c.hasK ? 'kCard' : 'tCard2');
-    if (k === 'sum') go(list());
+    if (k === 'best') selectPlayer(c.best.p.key);
+    else if (k === 'sum') go(list());
     else if (k === 'n' && c.L) { S.topAll = true; renderTop(); go(list()); }   // eine Legion: ihre Mitglieder statt „ohne Punkte“
-    else if (k === 'n') { const f = $('pBody').querySelector('.sc-fold'); if (f) { f.open = true; S.nonOpen = true; go(f.querySelector('summary')); } else go($('pCard2')); }
-    else if (k === 'med' || k === 'avg') { S.mark = k; S.hl = ''; S.grp = groupAt(c, c[k]); renderDetail(); glideIn(true); go($('dBody').querySelector('.sc-mark'), 'center'); }
-    else if (k === 'top') { if (c.hasK) { S.grp = 0; S.mark = ''; renderDetail(); glideIn(true); go($('grH')); } else { S.topAll = false; setDay(-1); go($('tCard2')); } }
-    else if (k === 'best') selectPlayer(c.best.p.key);
+    else if (k === 'n') { $('pFold').open = true; const f = $('pBody').querySelector('.sc-fold'); if (f) { f.open = true; S.nonOpen = true; go(f.querySelector('summary')); } else go($('pCard2')); }
+    else if (c.hasK) go(list());   // Median: die Rangliste des Königreichs
+    else if (k === 'med') { setDay(-1); S.topAll = true; S.mark = k; renderTop(); go($('tBody').querySelector('.sc-mark'), 'center'); }
   }
   function setSeason(n) { if (!ALL || n === S.sea || !(n === ALLSEA ? ALL.SE.length > 1 : ALL.SE.some((x) => x.n === n))) return; S.sea = S.want = n; resetSel(); selectSeason(); calc(); renderAll(); }
   const openFrom = (ev, sel) => { const b = ev.target.closest(sel); if (b && b.dataset.k) selectPlayer(b.dataset.k); return !!b; };
   function bind() {
+    $('sBody').addEventListener('toggle', (ev) => { if (ev.target.classList && ev.target.classList.contains('sc-pno')) S.noOpen = ev.target.open; }, true);
     $('pBody').addEventListener('toggle', (ev) => { if (ev.target.classList && ev.target.classList.contains('sc-fold')) S.nonOpen = ev.target.open; }, true);
-    $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('[data-dx]')) { setDay(-1); const b = $('tBody').querySelector('button'); if (b) b.focus({ preventScroll: true }); return; } if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; renderTop(); return; } openFrom(ev, '.gw-row'); });
+    $('tBody').addEventListener('click', (ev) => { if (ev.target.closest('[data-dx]')) { setDay(-1); const b = $('tBody').querySelector('button'); if (b) b.focus({ preventScroll: true }); return; } if (ev.target.closest('#topMore')) { S.topAll = !S.topAll; S.mark = ''; renderTop(); return; } openFrom(ev, '.gw-row'); });
     $('cBody').addEventListener('click', (ev) => {
-      const g = ev.target.closest('[data-cg],[data-mx]'); if (g) { const k = g.dataset.cg || g.dataset.mx; S.cg = S.cg === k ? '' : k; keepFocus($('cBody'), renderChange); glideIn(); return; }
-      openFrom(ev, '.sc-ch,.sc-chip');
+      openFrom(ev, '.sc-ch');
     });
     $('kBody').addEventListener('click', (ev) => {
       const e = ev.target.closest('button[data-e]'); if (e) { if (C[S.metric].kd) { S.kKey = dayKey(); S.kEd = +e.dataset.e; S.kAll = false; renderKc(); glideIn(); } else setDay(+e.dataset.e); const b = $('kBody').querySelector('[data-e="' + e.dataset.e + '"]'); if (b) b.focus({ preventScroll: true }); return; }
@@ -495,13 +502,15 @@
       openFrom(ev, '.gw-row');
     });
     $('pBody').addEventListener('click', (ev) => { const m = ev.target.closest('.sc-pr[data-m]'); if (m) { if (m.dataset.m !== S.metric) setMetric(m.dataset.m); goTop(); return; } openFrom(ev, '.sc-chip'); });
+    $('eBody').addEventListener('click', (ev) => {
+      const lg = ev.target.closest('[data-lg]'); if (lg) { setLegion(+lg.dataset.lg); return; }
+      const se = ev.target.closest('[data-sea]'); if (se) { if (S.tab === 'pl') S.pk = curPk(); keepFocus($('eBody'), () => setSeason(+se.dataset.sea)); }   // das gezeigte Mitglied bleibt
+    });
     $('dBody').addEventListener('click', (ev) => {
       const at = (q) => ev.target.closest(q);
       const d = at('button[data-d]'); if (d) { const n = +d.dataset.d; setDay(n === daySel(C[S.metric]) ? -1 : n); return; }
       const st = at('[data-st]'); if (st) { statGo(st.dataset.st); return; }
-      const lg = at('[data-lg]'); if (lg) { setLegion(+lg.dataset.lg); return; }
-      const g = at('[data-g]'); if (g) { openGroup(+g.dataset.g); return; }
-      const se = at('[data-sea]'); if (se) { const row = se.classList.contains('sc-hc'), n = +se.dataset.sea; keepFocus($('dBody'), () => setSeason(n)); if (!row) goTop(); return; }
+      const se = at('[data-sea]'); if (se) { setSeason(+se.dataset.sea); goTop(); return; }   // Säule einer Season („Alle Seasons“)
       if (at('[data-go]')) { go($(C[S.metric].hasK ? 'kCard' : 'tCard2')); return; }
       openFrom(ev, '.sc-chip');
     });

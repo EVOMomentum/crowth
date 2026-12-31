@@ -19,7 +19,7 @@
     if (!C) return;
     const k = S.metric;
     $('evI').innerHTML = ic(k); $('evV').textContent = t('m_' + k);
-    $('evS').textContent = seaT() + (D.all ? '' : ' · ' + (evDays(metricOf(k)) || seaSpan()));
+    $('evS').textContent = seaT() + [evDays(metricOf(k)) || evSpan(metricOf(k))].filter(Boolean).map((x) => ' · ' + x).join('');
     /* Summe der Season, die sich beim Antippen öffnet; ist es eine andere als die gezeigte, steht sie dabei */
     $('evMenu').innerHTML = MET.map((M) => { const n = M.k === k ? S.sea : seaFor(M.k), c = n === ALLSEA ? { n: 1, sum: ALL.SE.reduce((a, s) => a + CS[s.n].C[M.k].sum, 0) } : CS[n].C[M.k];
       return '<li role="option" tabindex="' + (M.k === k ? 0 : -1) + '" data-m="' + M.k + '" aria-selected="' + (M.k === k) + '">' + ic(M.k) + '<span class="en">' + esc(t('m_' + M.k)) + '</span><span class="ev mono">' + (n !== S.sea ? '<i>S' + n + '</i> ' : '') + (c.n ? fmtC(c.sum) : '–') + '</span></li>'; }).join('');
@@ -74,7 +74,7 @@
     Object.assign(g.dataset, now); if (key) GL[key] = now;
   }
   /* Pillen und Säulen in den Karten; der Schlüssel enthält Season und Event, damit nichts zwischen zwei verschiedenen Events hin und her gleitet */
-  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#cBody .sc-cgs', '.es-pill.on', 'c' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#dBody .sc-hs', '.sc-hc.on', 'sd'], ['#dBody .sc-lg', '.sc-hc.on', 'lg'], ['#sBody .sc-hs', '.sc-hc.on', 'sp'], ['#sBody .sc-pev', '.sc-pe.on', 'ev']].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
+  const glideIn = (instant) => { if (!D) return; const k = dayKey(); [['#plSeg', '.es-pill.on', 'pl'], ['#dBody .sc-days', '.pw-d.on', 'd' + k], ['#kBody .sc-keds', '.es-pill.on', 'k' + k], ['#sBody .sc-days', '.pw-d.on', 'p' + k], ['#sBody .sc-cd', '.pw-d.on', 'v' + k], ['#eBody .sc-hs', '.sc-hc.on', 'sd'], ['#eBody .sc-lg', '.sc-hc.on', 'lg'], ['#sBody .sc-pev', '.sc-pe.on', 'ev']].forEach((a) => glideSync(document.querySelector(a[0]), a[1], instant, a[2])); };
   const glideAll = (instant) => { glideSync($('vt'), '.vt-b.on', instant); glideSync($('langG'), 'button[aria-pressed=true]', instant); glideIn(instant); };
   function renderTab() {
     const vt = $('vt'); vt.setAttribute('aria-label', t('tabAria'));
@@ -83,7 +83,6 @@
     else keepFocus(vt, () => { vt.innerHTML = VT.map((a) => '<button type="button" class="vt-b' + (S.tab === a[0] ? ' on' : '') + '" data-t="' + a[0] + '" aria-pressed="' + (S.tab === a[0]) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + a[2] + '</svg><span>' + esc(t(a[1])) + '</span></button>').join(''); });
     glideSync(vt, '.vt-b.on');
     $('bar').hidden = S.tab !== 'pl';
-    const card = $(S.tab === 'pl' ? 'sCard' : 'dCard'), hd = $('evHd'); if (hd.parentElement !== card) card.insertBefore(hd, card.firstChild);   // die Überschrift mit dem Event-Menü steht in der sichtbaren Karte
     const g = document.querySelector('.sc-grid'); if (g) g.setAttribute('data-tab', S.tab);
   }
   function setTab(v) {
@@ -133,8 +132,11 @@
   function singleHtml() {
     const p = plOf(curPk()), M = metricOf(S.metric);
     const ent = '<button type="button" class="gw-ent" id="sChg" aria-haspopup="dialog">' + av(p, 72, 'xl') + '<span class="sc-who"><span class="gw-nm"><b>' + esc(p.name) + '</b>' + goneB(p) + '</span><span class="sc-chg">' + esc(t('sChange')) + chevron + '</span></span></button>';
-    const evs = '<h3 class="sc-h3">' + esc(t('sEvents')) + '<small>' + esc(seaT()) + '</small></h3><div class="sc-pev" role="group" aria-label="' + esc(t('sEvents')) + '">' + MET.map((m) => { const c = C[m.k], x = c.map.get(p.key);
-      return '<button type="button" class="sc-pe' + (m.k === S.metric ? ' on' : '') + '" data-m="' + m.k + '" aria-pressed="' + (m.k === S.metric) + '">' + ic(m.k) + '<span class="n">' + esc(t('m_' + m.k)) + '</span><span class="v mono">' + (x ? fmtC(x.v) : '–') + '</span><small>' + (x ? esc(t('rkAs', { r: x.r })) + (kShort(m, c, x) ? ' · ' + esc(kShort(m, c, x)) : '') : NB) + '</small></button>'; }).join('') + '</div>';
+    const pe = (m) => { const c = C[m.k], x = c.map.get(p.key);
+      return '<button type="button" class="sc-pe' + (m.k === S.metric ? ' on' : '') + '" data-m="' + m.k + '" aria-pressed="' + (m.k === S.metric) + '">' + ic(m.k) + '<span class="n">' + esc(t('m_' + m.k)) + '</span><span class="v mono">' + (x ? fmtC(x.v) : '–') + '</span><small>' + (x ? esc(t('rkAs', { r: x.r })) + (kShort(m, c, x) ? ' · ' + esc(kShort(m, c, x)) : '') : NB) + '</small></button>'; };
+    const has = MET.filter((m) => C[m.k].map.has(p.key)), no = MET.filter((m) => !C[m.k].map.has(p.key));   // Events ohne Punkte stehen eingeklappt darunter
+    const evs = '<h3 class="sc-h3">' + esc(t('sEvents')) + '<small>' + esc(seaT()) + '</small></h3>' + (has.length ? '<div class="sc-pev" role="group" aria-label="' + esc(t('sEvents')) + '">' + has.map(pe).join('') + '</div>' : '') +
+      (no.length ? '<details class="sc-fold sc-pno"' + (S.noOpen ? ' open' : '') + '><summary class="sc-h3">' + esc(t('sNo', { n: no.length })) + '</summary><div class="sc-pev">' + no.map(pe).join('') + '</div></details>' : '');
     return '<div class="phero">' + ent + '</div>' + metricBlock(p, M) + evs;
   }
   function compareHtml() {
@@ -143,7 +145,7 @@
     const chips = keys.map((k, i) => { const p = plOf(k);
       return '<span class="sc-cc"><i class="cmp-dot" style="background:' + CMPC[i] + '"></i>' + av(p, 24) + '<b>' + esc(p.name) + '</b>' + goneB(p) + '<button type="button" class="sc-cx" data-k="' + esc(k) + '" aria-label="' + esc(t('cmpRm', { n: p.name })) + '">✕</button></span>'; }).join('');
     const add = keys.length < 5 ? '<button type="button" class="sc-add" id="cAdd">+ ' + esc(t('cmpAdd')) + '</button>' : '';
-    let h = '<div class="sc-cchips">' + chips + add + '</div>' + seaRow(M, null, false);
+    let h = '<div class="sc-cchips">' + chips + add + '</div>';
     if (keys.length < 2) return h + '<p class="gw-msg">' + esc(t('cmpHint')) + '</p>';
     const ps = keys.map((k, i) => ({ p: plOf(k), x: c.map.get(k), col: CMPC[i] }));
     const mx = Math.max.apply(null, [1].concat(ps.map((o) => (o.x ? o.x.v : 0))));
@@ -156,7 +158,7 @@
       h += '<h3 class="sc-h3">' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '</h3><div class="sc-cd" style="grid-template-columns:repeat(' + M.nd + ',minmax(0,1fr))" role="group" aria-label="' + esc(t(M.ed ? 'dlgDaysE' : 'dlgDays')) + '">' +
         Array.from({ length: M.nd }, (_, i) => { const dv = (o) => (o.x && o.x.d ? o.x.d[i] : 0), [B0, B1] = dayBtn(M, i, ps.map((o) => o.p.name + ' ' + (dv(o) ? fmtC(dv(o)) : '–')).join(', '));
           return B0 + '<span class="bs" aria-hidden="true">' + ps.map((o) => '<i style="height:' + (dv(o) > 0 ? Math.max(2, dv(o) / dm * 100).toFixed(1) : 0) + '%;background:' + o.col + '"></i>').join('') + '</span><span class="pw-dn">' + esc(edLabel(M, i)) + '</span>' + B1; }).join('') + '</div>' +
-        (S.pd >= 0 && S.pd < M.nd && !dayOpen(M, S.pd) ? '<p class="sc-pdl"><b>' + esc(edLabel(M, S.pd)) + '</b>' + ps.map((o) => ({ o: o, v: o.x && o.x.d ? o.x.d[S.pd] : 0 })).sort((a, b) => b.v - a.v).map((q) => '<span><i class="cmp-dot" style="background:' + q.o.col + '"></i> ' + esc(q.o.p.name) + ' ' + (q.v ? fmtC(q.v) : '–') + '</span>').join('') + '</p>' : '') + '<p class="sc-cap">' + esc(t('cdCap')) + '</p>';
+        (S.pd >= 0 && S.pd < M.nd && !dayOpen(M, S.pd) ? '<p class="sc-pdl"><b>' + esc(edLabel(M, S.pd)) + '</b>' + ps.map((o) => ({ o: o, v: o.x && o.x.d ? o.x.d[S.pd] : 0 })).sort((a, b) => b.v - a.v).map((q) => '<span><i class="cmp-dot" style="background:' + q.o.col + '"></i> ' + esc(q.o.p.name) + ' ' + (q.v ? fmtC(q.v) : '–') + '</span>').join('') + '</p>' : '');
     }
     h += '<h3 class="sc-h3">' + esc(t('sEvents')) + '<small>' + esc(seaT()) + '</small></h3><div class="sc-tw"><table class="sc-t sc-ct"><thead><tr><th scope="col">' + esc(t('cmpEvT')) + '</th>' +
       ps.map((o) => '<th scope="col"><span class="dn"><i class="cmp-dot" style="background:' + o.col + '"></i>' + esc(o.p.name) + goneB(o.p) + '</span></th>').join('') + '</tr></thead><tbody>' +
@@ -167,7 +169,7 @@
   }
   function renderPlayer() {
     if (!D || !C) return;
-    const cmp = S.pm === 'compare';
+    renderPick(); const cmp = S.pm === 'compare';
     $('sBody').innerHTML = (cmp && S.full && S.tab === 'pl' ? '<p class="sc-note" role="status">' + esc(t('cmpMax')) + '</p>' : '') + (!ROSTER.length ? '<p class="gw-msg">' + esc(t('tbNone')) + '</p>' : cmp ? compareHtml() : singleHtml());
     S.full = false;
   }
@@ -175,15 +177,15 @@
   function rankGo(w, L) {
     const k = curPk(), c = C[S.metric], x = c.map.get(k); if (!x) return;
     resetSel(); S.hl = k; S.lg = w === 'l' ? L : 0;
-    if (w === 'k') { S.kKey = dayKey(); S.kEd = (c.M.ed || c.kd) && x.kb ? x.ki : -1; S.kAll = true; }
-    else if (c.hasK) S.grp = groupAt(c, x.v);
+    const kc = w === 'k' || c.hasK;   // Events mit Rangliste des Königreichs haben nur diese Liste
+    if (kc) { S.kKey = dayKey(); S.kEd = (c.M.ed || c.kd) && x.kb ? x.ki : -1; S.kAll = true; }
     else S.topAll = viewC().rows.findIndex((y) => y.p.key === k) >= 10;
     setTab('all'); renderChange(); balanceCols();   // die Legion kann gewechselt haben
-    const host = $(w === 'k' ? 'kBody' : c.hasK ? 'dBody' : 'tBody'), row = host.querySelector('[data-k].on');
-    if (row) go(row, 'center'); else go($(w === 'k' ? 'kCard' : 'dCard'));
+    const host = $(kc ? 'kBody' : 'tBody'), row = host.querySelector('[data-k].on');
+    if (row) go(row, 'center'); else go($(kc ? 'kCard' : 'dCard'));
   }
   function toCard() {
-    const el = $('sCard'), r = el.getBoundingClientRect();
+    const el = $('eCard'), r = el.getBoundingClientRect();
     if (r.top < 0 || r.top > window.innerHeight * 0.55) el.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   function toggleCmp(k) {
@@ -252,7 +254,6 @@
       const x = ev.target.closest('.sc-cx'); if (x) { toggleCmp(x.dataset.k); return; }
       const sB = $('sBody'), rk = ev.target.closest('[data-rk]'); if (rk) { rankGo(rk.dataset.rk, +rk.dataset.lg); return; }
       const pd = ev.target.closest('[data-pd]'); if (pd) { S.pd = S.pd === +pd.dataset.pd ? -1 : +pd.dataset.pd; keepFocus(sB, renderPlayer); glideIn(); return; }
-      const se = ev.target.closest('[data-sea]'); if (se) { S.pk = curPk(); keepFocus(sB, () => setSeason(+se.dataset.sea)); return; }
       const ck = ev.target.closest('[data-ck]'); if (ck) { S.pk = ck.dataset.ck; setMode('single'); toCard(); return; }
       const e = ev.target.closest('button[data-m]'); if (e) { if (e.dataset.m !== S.metric) keepFocus(sB, () => setMetric(e.dataset.m)); toCard(); }
     });

@@ -12,7 +12,7 @@
 .sc-h3{margin:18px 0 4px;font:800 12px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase}
 .sc-h3 small{margin-left:6px;font:500 11.5px/1.3 var(--sans);letter-spacing:0;text-transform:none}
 .sc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 6px}
-@media (min-width:640px){.sc-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:640px){.sc-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .sc-st{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-width:0;padding:10px 12px;border:1px solid transparent;border-radius:14px;background:var(--soft);color:var(--text);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale .3s cubic-bezier(.3,1.6,.5,1),border-color .15s}
 .sc-st::after{content:"";position:absolute;top:13px;right:12px;width:6px;height:6px;border-right:1.8px solid currentColor;border-top:1.8px solid currentColor;transform:rotate(45deg);opacity:.5}
 .sc-st[aria-expanded]::after{transform:rotate(135deg);top:11px}
@@ -31,33 +31,12 @@
 .sc-days button.pw-d:focus-visible{outline:2px solid var(--deep);outline-offset:1px}
 .sc-go{display:inline-flex;align-items:center;min-height:36px;margin:8px 0 2px;white-space:normal;text-align:left}
 .sc-dx{display:inline-flex;align-items:center;gap:7px;min-height:36px;margin:0 0 6px}
-.card[tabindex="-1"]:focus,#grH:focus,.sc-mark:focus{outline:0}
-.sc-cols .card,#grH,.sc-fold>summary{scroll-margin-top:10px}
+.card[tabindex="-1"]:focus,.sc-mark:focus{outline:0}
+.sc-cols .card,.sc-fold>summary{scroll-margin-top:10px}
 .sc-dx .sc-ic.sc-im{width:22px;height:22px;margin-left:-4px}
 .sc-cap{margin:6px 2px 0;font-size:11.5px;line-height:1.4}
-/* So verteilen sich die Punkte: eine Zeile je Gruppe, darunter aufklappbar die Namen */
-.sc-grs{margin-top:4px}
-.sc-gr{display:grid;grid-template-columns:104px minmax(0,1fr) 28px 16px;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 8px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:600 13px/1.25 var(--sans);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.sc-gr:first-child{border-top:0}
-.sc-gr:hover{background:var(--soft)}
-.sc-gr.on{border-radius:12px;border-top-color:transparent;background:var(--sel)}
-.sc-gr .gb{display:block;height:18px}
-.sc-gr .gb i{display:block;height:100%;min-width:3px;border-radius:0 4px 4px 0;background:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sc-gr .gn{text-align:right;font-size:14px}
-.sc-gr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:rotate .2s}
-.sc-gr[aria-expanded=true] svg{rotate:180deg}
-.sc-gr:focus-visible{outline:2px solid var(--deep);outline-offset:-2px;border-radius:12px}
-.sc-chips.sc-gl{margin:8px 0 14px}
 .sc-mark{display:flex;align-items:center;gap:10px;flex:1 0 100%;margin:2px 0;font:700 12px/1.3 var(--sans);color:#0a5a3b}
 .sc-mark::before,.sc-mark::after{content:"";flex:1 1 0;height:0;border-top:2px dashed var(--sel-line)}
-/* Mehr oder weniger als im Zyklus davor */
-.sc-mix{display:flex;gap:2px;height:36px;margin:8px 0 10px}
-.sc-mix i{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:22px;font:700 13px/1 var(--mono);color:#fff;cursor:pointer;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sc-mix i:first-child{border-radius:8px 0 0 8px}.sc-mix i:last-child{border-radius:0 8px 8px 0}.sc-mix i:only-child{border-radius:8px}
-.sc-mix .dn,.sw.dn{background:var(--dn)}.sc-mix .up,.sw.up{background:var(--up)}.sc-mix .eq,.sw.eq{background:#8fa3b5}.sc-mix .eq{color:var(--deep)}
-.sc-cgs .es-pill{display:inline-flex;align-items:center;gap:6px;min-height:36px}
-.sw{flex:none;width:11px;height:11px;border-radius:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sw.neu{background:#fff;box-shadow:inset 0 0 0 2px var(--text)}.sw.gone{background:repeating-linear-gradient(45deg,var(--text) 0 2px,#fff 2px 4px)}
 .sc-top .gw-row{padding-right:10px}
 .sc-top .gw-rv{min-width:52px;text-align:right}
 .sc-top .sc-dl{flex:none;min-width:58px;justify-content:flex-end;font-size:11.5px}
@@ -137,7 +116,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 .sc-hc.no b,.sc-hc.no .mono{opacity:.62}
 .sc-hc small{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
 @media (max-width:640px){.sc-t{font-size:12.5px}}
-@media (forced-colors:active){.sc-gr .gb i{background:CanvasText;forced-color-adjust:none}.sc-gr.on,.sc-chip.on{outline:2px solid CanvasText;outline-offset:-2px}}
+@media (forced-colors:active){.sc-chip.on{outline:2px solid CanvasText;outline-offset:-2px}}
 @media print{.sc-tw{overflow:visible}.sc-tools2,.sc-fold .sc-chip{display:none}}
 
 /* ---- Auswahlleiste: Event-Menü mit Icons, Spieler Einzeln/Vergleich ---- */
@@ -162,7 +141,7 @@ button.sc-hc:hover{border-color:var(--gold-bar)}
 main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand hinaus */
 .sc-pe:active{scale:.98 .94}
 /* das offene Menü liegt über den Karten darunter */
-#dCard,#sCard{z-index:2}
+#eCard{z-index:3}#dCard,#sCard{z-index:2}
 .vt + .bar[hidden] + .sc-grid{margin-top:16px}
 .ev-menu{position:absolute;z-index:40;top:calc(100% + 4px);left:0;width:max-content;max-width:min(340px,calc(100vw - 32px));margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px -16px rgba(43,76,111,.5)}
 .ev-menu[hidden]{display:none}
@@ -180,7 +159,6 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
 #sCard{grid-area:s}
 .sc-grid{grid-template-areas:"s" "d" "t" "c" "p" "h" "m"}
 @media (min-width:900px){.sc-grid{grid-template-areas:"s t" "d d" "p c" "h h" "m m"}}
-@media (min-width:1100px){.sc-stats{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .pw-km{position:absolute;left:3%;right:3%;display:block;height:3px;margin-bottom:-1px;border-radius:2px;background:repeating-linear-gradient(90deg,#9c4f8a 0 6px,#fff 6px 9px);box-shadow:0 0 0 1.5px #fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sc-kml{margin-top:2px}
 
@@ -303,12 +281,12 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
 .vt-b.on{background:var(--gold);border-color:var(--sel-line);color:var(--deep)}
 .vt + .bar{margin-top:16px}
 .sc-grid[data-tab=all] #sCard{display:none}
-.sc-grid[data-tab=pl] > :not(#sCard){display:none}
-.sc-grid[data-tab=all]{grid-template-areas:"d"}
-.sc-grid[data-tab=pl]{grid-template-areas:"s"}
+.sc-grid[data-tab=pl] > :not(#sCard,#eCard){display:none}
+.sc-grid[data-tab=all]{grid-template-areas:"e" "d"}
+.sc-grid[data-tab=pl]{grid-template-areas:"e" "s"}
 @media (min-width:900px){
-  .sc-grid[data-tab=all]{grid-template-areas:"d d" "t c" "p p";grid-template-rows:none}
-  .sc-grid[data-tab=pl]{grid-template-areas:"s s";grid-template-rows:none}
+  .sc-grid[data-tab=all]{grid-template-areas:"e e" "d d" "t c" "p p";grid-template-rows:none}
+  .sc-grid[data-tab=pl]{grid-template-areas:"e e" "s s";grid-template-rows:none}
 }
 @media (forced-colors:active){.vt-b.on{outline:2px solid CanvasText;outline-offset:-2px}}
 @media (min-width:1100px){.sc-grid[data-tab=pl]{max-width:1000px}}
@@ -328,7 +306,7 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
    Darunter stehen die Karten in einer Spalte in der Reihenfolge der Bereiche (display:contents). */
 .sc-cols,.sc-col{display:contents}
 @media (min-width:900px){
-  .sc-grid[data-tab=all]{grid-template-columns:minmax(0,1fr);grid-template-areas:"d" "x";grid-template-rows:none}
+  .sc-grid[data-tab=all]{grid-template-columns:minmax(0,1fr);grid-template-areas:"e" "d" "x";grid-template-rows:none}
   .sc-grid[data-tab=all] .sc-cols{display:grid;grid-area:x;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
   .sc-grid[data-tab=all] .sc-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 }
@@ -443,4 +421,22 @@ main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: ü
 .wdlg.in::backdrop{animation:fadein .22s ease-out}
 .wdlg.out::backdrop{animation:fadein .15s ease-in reverse forwards}
 @keyframes fadein{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.ev-menu.in,.wdlg.in,.wdlg.in::backdrop,#how>.adm.in{animation:none}.sc-st,.sc-rk>button,.sc-gr svg{transition:none}.sc-st:active,.sc-rk>button:active{scale:1}}
+@media (prefers-reduced-motion:reduce){.ev-menu.in,.wdlg.in,.wdlg.in::backdrop,#how>.adm.in{animation:none}.sc-st,.sc-rk>button{transition:none}.sc-st:active,.sc-rk>button:active{scale:1}}
+/* Legende unter den Säulen eines Mitglieds */
+.sc-leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 2px 0;font-size:12px;line-height:1.4}
+.sc-leg span{display:inline-flex;align-items:center;gap:6px}
+.sc-leg i{flex:none;width:18px;height:3px;border-radius:2px;background:var(--sel-line);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sc-leg i.k{background:repeating-linear-gradient(90deg,#9c4f8a 0 6px,transparent 6px 9px)}
+/* Karte, die eingeklappt beginnt (Teilnahme): die Überschrift ist der Schalter */
+.sc-cf>summary{display:flex;align-items:center;gap:8px;min-height:44px;margin:-8px 0;cursor:pointer;list-style:none}
+.sc-cf>summary::-webkit-details-marker{display:none}
+.sc-cf>summary .lbl{flex:1;margin:0}
+.sc-cf>summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 6px 0 4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.sc-cf[open]>summary{margin-bottom:6px}.sc-cf[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.sc-cf>summary:focus-visible{outline:2px solid var(--deep);outline-offset:2px;border-radius:8px}
+.sc-pno .sc-pe.on{background:var(--sel);border-color:var(--sel-line)}
+@media (prefers-reduced-motion:reduce){.sc-cf>summary::after{transition:none}}
+/* Karte mit der Auswahl (Event, Season, Legion): am Handy untereinander, ab 900 px das Event links und die Seasons rechts daneben */
+#eCard{grid-area:e;scroll-margin-top:10px}
+#eBody>:last-child{margin-bottom:0}
+@media (min-width:900px){#eCard{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px;align-items:center}#eCard .ev-ps{margin-bottom:0}}
