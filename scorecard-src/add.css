@@ -40,7 +40,7 @@
 .sc-top .gw-row{padding-right:10px}
 .sc-top .gw-rv{min-width:52px;text-align:right}
 .sc-top .sc-dl{flex:none;min-width:58px;justify-content:flex-end;font-size:11.5px}
-.sc-top .gw-bar{left:96px}
+.sc-top .gw-bar{left:var(--bl)}
 .sc-gone{flex:none;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--track);font:600 10.5px/1.4 var(--sans);vertical-align:1px;white-space:nowrap}
 .sc-two{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 22px}
 @media (min-width:560px) and (max-width:899px){.sc-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -382,13 +382,13 @@ main{overflow-x:clip}   /* die gleitende Pille streckt sich kurz über den Rand 
 }
 /* Handy: Veränderung unter die Punkte bzw. unter den Namen, damit neben dem Bild Platz für den Namen bleibt */
 @media (max-width:559px){
-  .sc-top .gw-row{display:grid;grid-template-columns:22px 48px minmax(0,1fr) auto;column-gap:8px;row-gap:0}
+  .sc-top .gw-row{display:grid;grid-template-columns:22px 44px minmax(0,1fr) auto;column-gap:8px;row-gap:0}
   .sc-top .gw-row>.gw-rk,.sc-top .gw-row>.gw-av,.sc-top .gw-row>.gw-rn{grid-row:1/3}
   .sc-top .gw-row>.gw-rv{grid-column:4;grid-row:1/3}
   .sc-top .gw-row:has(> .sc-dl:not(:empty))>.gw-rv{grid-row:1;align-self:end}
   .sc-top .gw-row>.sc-dl{grid-column:4;grid-row:2;min-width:0;align-self:start}
   .sc-top .gw-row>.sc-dl:empty{display:none}
-  .sc-ch{display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:8px;row-gap:0}
+  .sc-ch{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:8px;row-gap:0}
   .sc-ch>.gw-av,.sc-ch>.vv{grid-row:1/3}
   .sc-ch>.vv{grid-column:3}
   .sc-ch>.nm{grid-column:2;grid-row:1}
@@ -463,7 +463,7 @@ main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: ü
 .sc-hev .hn small{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sc-hev .hv{flex:none;font-size:13px;font-weight:600}
 .sc-hl{padding:0 0 10px}
-.sc-hl .gw-row{padding-right:10px}.sc-hl .gw-bar{left:96px}.sc-hl .gw-rv{min-width:52px;text-align:right}
+.sc-hl .gw-row{padding-right:10px}.sc-hl .gw-bar{left:var(--bl)}.sc-hl .gw-rv{min-width:52px;text-align:right}
 @media (max-width:640px){.vt-b[data-t]{flex:1 1 auto;padding:6px 8px;gap:6px;white-space:nowrap}}
 @media (max-width:400px){.vt-b[data-t]{font-size:13px}.vt-b svg{width:16px;height:16px}}
 @media (max-width:350px){.vt-b[data-t] svg{display:none}}
@@ -475,8 +475,22 @@ main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: ü
 /* Profilbilder: Quadrat mit abgerundeten Ecken (statt rund) */
 .gw-av{border-radius:10px}
 .sc-chip .gw-av,.sc-cc .gw-av,.sc-crow .gw-av{border-radius:8px}
-/* Das Bild füllt die Höhe der Zeile (54 px) */
-.gw-row{padding-top:3px;padding-bottom:3px}
-.sc-mr{padding-top:3px;padding-bottom:3px;min-height:55px}
-.sc-ch{min-height:54px;padding-top:3px;padding-bottom:3px}
-@media (max-width:350px){.sc-top .gw-row,.sc-hl .gw-row{column-gap:6px;gap:6px}.gw-row>.gw-rk{width:18px}.sc-top .gw-row{grid-template-columns:18px 48px minmax(0,1fr) auto}.sc-top .gw-bar,.sc-hl .gw-bar{left:86px}}
+/* Listenzeilen: Bild 44 px, Balken direkt unter dem Namen, feine Linie zwischen den Zeilen.
+   --bl = Beginn des Balkens (Platz, Bild, Abstände), --br = Platz rechts für Wert und Veränderung */
+.gw-row{--bl:94px;--br:78px;min-height:62px;padding-top:6px;padding-bottom:6px;border-radius:0;border-bottom:1px solid var(--line)}
+.gw-row:not(:has(+ .gw-row,+ .sc-mark)),.sc-ch:not(:has(+ .sc-ch)){border-bottom-color:transparent}
+.gw-row.on{border-radius:10px;border-bottom-color:transparent}
+.gw-row:has(> .sc-dl){--br:150px}
+.gw-row:has(> .gw-bar)>.gw-rn{padding-bottom:9px}
+.gw-row>.gw-bar{bottom:12px;height:4px}
+.sc-mr{min-height:58px;padding-top:6px;padding-bottom:6px}
+.sc-ch{min-height:58px;padding-top:6px;padding-bottom:6px;border-radius:0;border-bottom:1px solid var(--line)}
+@media (max-width:559px){
+  .sc-top .gw-row{--bl:90px}.sc-top .gw-row,.sc-top .gw-row:has(> .sc-dl){--br:78px}
+  .gw-row:has(> .gw-bar)>.gw-rn:has(> .sc-gone){padding-bottom:7px}
+  .gw-row:has(.sc-gone)>.gw-bar{bottom:8px}
+}
+@media (max-width:350px){
+  .sc-top .gw-row,.sc-hl .gw-row{--bl:82px;gap:6px}.gw-row>.gw-rk{width:18px}
+  .sc-top .gw-row{column-gap:6px;row-gap:0;grid-template-columns:18px 44px minmax(0,1fr) auto}
+}

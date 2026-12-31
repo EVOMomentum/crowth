@@ -132,7 +132,7 @@
   /* ---------- Spieler: Einzelkarte und Vergleich ---------- */
   function singleHtml() {
     const p = plOf(curPk()), M = metricOf(S.metric);
-    const ent = '<button type="button" class="gw-ent" id="sChg" aria-haspopup="dialog">' + av(p, 48) + '<span class="sc-who"><span class="gw-nm"><b>' + esc(p.name) + '</b>' + goneB(p) + '</span><span class="sc-chg">' + esc(t('sChange')) + chevron + '</span></span></button>';
+    const ent = '<button type="button" class="gw-ent" id="sChg" aria-haspopup="dialog">' + av(p, 44) + '<span class="sc-who"><span class="gw-nm"><b>' + esc(p.name) + '</b>' + goneB(p) + '</span><span class="sc-chg">' + esc(t('sChange')) + chevron + '</span></span></button>';
     const pe = (m) => { const c = C[m.k], x = c.map.get(p.key);
       return '<button type="button" class="sc-pe' + (m.k === S.metric ? ' on' : '') + '" data-m="' + m.k + '" aria-pressed="' + (m.k === S.metric) + '">' + ic(m.k) + '<span class="n">' + esc(t('m_' + m.k)) + '</span><span class="v mono">' + (x ? fmtC(x.v) : '–') + '</span><small>' + (x ? esc(t('rkAs', { r: x.r })) + (kShort(m, c, x) ? ' · ' + esc(kShort(m, c, x)) : '') : NB) + '</small></button>'; };
     const has = MET.filter((m) => C[m.k].map.has(p.key)), no = MET.filter((m) => !C[m.k].map.has(p.key));   // Events ohne Punkte stehen eingeklappt darunter
@@ -218,7 +218,7 @@
     const q = flat($('gdQ').value), c = C[S.metric], sel = GM === 'compare' ? S.cmp : [curPk()], full = GM === 'compare' && S.cmp.length >= 5;
     const hit = (p) => !q || flat(p.name).indexOf(q) >= 0;
     const row = (p, x) => { const on = sel.indexOf(p.key) >= 0;
-      return '<button type="button" class="gw-row' + (on ? ' on' : '') + '" data-k="' + esc(p.key) + '" aria-pressed="' + on + '"' + (full && !on ? ' disabled' : '') + '><span class="gw-rk mono">' + (x ? (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i>' : x.r) : '') + '</span>' + av(p, 48) + '<span class="gw-rn">' + nmB(p) + '</span><span class="gw-rv mono' + (x ? '' : ' na') + '">' + (x ? fmtC(x.v) : '–') + '</span></button>'; };
+      return '<button type="button" class="gw-row' + (on ? ' on' : '') + '" data-k="' + esc(p.key) + '" aria-pressed="' + on + '"' + (full && !on ? ' disabled' : '') + '><span class="gw-rk mono">' + (x ? (x.r <= 3 ? '<i class="pw-medal">' + MEDAL[x.r - 1] + '</i>' : x.r) : '') + '</span>' + av(p, 44) + '<span class="gw-rn">' + nmB(p) + '</span><span class="gw-rv mono' + (x ? '' : ' na') + '">' + (x ? fmtC(x.v) : '–') + '</span></button>'; };
     const withV = c.rows.filter((x) => hit(x.p)), none = ROSTER.filter((p) => !c.map.has(p.key) && hit(p)).sort(byName);
     let h = withV.map((x) => row(x.p, x)).join('');
     if (none.length) h += '<h3 class="sc-h3 pk-sub">' + esc(t('pkNone')) + '<small>' + none.length + '</small></h3>' + none.map((p) => row(p, null)).join('');
