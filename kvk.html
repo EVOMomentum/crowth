@@ -1134,16 +1134,14 @@ const komma = (s) => (LANG === 'en' ? s : s.replace('.', ',')), PZ = () => (LANG
 const N = (v) => { const f = (x, u) => komma(x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)) + '\u00a0' + U[LANG][u]; return v >= 1e9 ? f(v / 1e9, 0) : v >= 1e6 ? f(v / 1e6, 1) : v >= 1e3 ? f(v / 1e3, 2) : String(v); };
 const pct = (a, b) => komma(b ? (a / b * 100).toFixed(1) : '0') + PZ();
 const F = (v) => v.toLocaleString(LOC[LANG]);
-/* Gerundete Königreichspunkte früherer KvK (aus Screenshots): Gesamt und je Tag [447, Gegner, 447 gewonnen?] */
-const PREP = { 24: { us: 15.7e9, them: 15.5e9, r: 1, days: [[2.3e9, 891e6, 1], [2.5e9, 3.3e9, 0], [1.9e9, 2.1e9, 0], [5.0e9, 5.2e9, 0], [3.4e9, 3.4e9, 0]] },
-  23: { us: 7.3e9, them: 3.6e9, r: 1, days: [[1.7e9, 862e6, 1], [1.0e9, 566.4e6, 1], [1.2e9, 514e6, 1], [1.7e9, 658.6e6, 1], [1.4e9, 872.6e6, 1]] },
-  22: { us: 9.0e9, them: 7.6e9, r: 1, days: [[1.8e9, 1.6e9, 1], [1.8e9, 1.6e9, 1], [1.3e9, 1.1e9, 1], [2.5e9, 1.8e9, 1], [1.4e9, 1.2e9, 1]] },
-  19: { us: 7.4e9, them: 7.4e9, r: 1, note: 'Gerundet lagen beide gleichauf, 393 war am Ende knapp vorn.', days: [[954.6e6, 1.2e9, 0], [1.4e9, 1.2e9, 1], [981.8e6, 982.7e6, 0], [1.7e9, 2.1e9, 0], [2.4e9, 1.9e9, 1]] },
-  18: { us: 6.5e9, them: 5.5e9, r: 1, note: '', days: [[1.7e9, 746.4e6, 1], [1.1e9, 962.7e6, 1], [880e6, 750.5e6, 1], [1.7e9, 1.6e9, 1], [1.1e9, 1.4e9, 0]] } };
+/* Königreichspunkte früherer KvK: Gesamt und je Tag [447, Gegner] */
+const PREP = { 24: { us: 15665203309, them: 15489352006, days: [[2275069039,891042159],[2511843350,3258855844],[1936113301,2059462575],[4976055338,5170271968],[3353955271,3411012337]] },
+  23: { us: 7269842141, them: 3552640817, days: [[1706777560,862043420],[1010407988,566408871],[1167591300,513977170],[1673977773,658636271],[1350153014,872595244]] },
+  22: { us: 9046257603, them: 7629990658, days: [[1803448070,1640293800],[1775247237,1593215167],[1267337070,1083948330],[2469104626,1795268250],[1446132492,1188207112]] },
+  19: { us: 7381226063, them: 7425672804, days: [[954643250,1169259810],[1395183949,1230132859],[981792100,982695720],[1694524022,2142598051],[2355082742,1900986364]] },
+  18: { us: 6458737459, them: 5498008645, days: [[1687844800,746373150],[1084797865,962687539],[880028100,750523520],[1698803000,1619689810],[1107263694,1418734626]] } };
 /* KvK nur mit Königreichspunkten, ohne Ranglisten (n ist hier nur eine interne Nummer) */
 D.seasons.push({ n: 19, opp: 393, start: '2026-07-13' }, { n: 18, opp: 455, start: '2026-06-15' });
-const R = (v) => komma((v >= 1e9 ? v / 1e9 : v / 1e6).toFixed(1)) + '\u00a0' + U[LANG][v >= 1e9 ? 0 : 1];
-const P1 = (b) => (b.r ? R : N);
 const p0 = (a, b) => Math.round(a / (a + b) * 100);
 const day = (s, i) => { const d = new Date(s.start + 'T00:00Z'); d.setUTCDate(d.getUTCDate() + i); return d.toLocaleDateString(LOC[LANG], { day: 'numeric', month: 'short', timeZone: 'UTC' }); };
 const stand = () => new Date(D.stand).toLocaleString(LOC[LANG], { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
@@ -1174,7 +1172,7 @@ const res = (n) => RES.find((x) => x.n === n);
 const medal = (i) => i < 3 ? '<span class="pw-medal" role="img" aria-label="' + tr('Platz {0}', i + 1) + '">' + ['🥇', '🥈', '🥉'][i] + '</span>' : i + 1;
 const bar = (a, b) => '<span class="kc-bar" aria-hidden="true"><i style="width:' + (a + b ? a / (a + b) * 100 : 50).toFixed(2) + '%"></i><i></i></span>';
 const shares = (b) => '<span class="kc-p"><b>' + p0(b.us, b.them) + PZ() + '</b><b>' + (100 - p0(b.us, b.them)) + PZ() + '</b></span>';
-const vs = (s, b) => '<div class="kc-vs"><div><span class="k">447</span><span class="v">' + P1(b)(b.us) + '</span></div><div class="c">VS</div><div class="o"><span class="k">' + s.opp + '</span><span class="v">' + P1(b)(b.them) + '</span></div></div>' + bar(b.us, b.them);
+const vs = (s, b) => '<div class="kc-vs"><div><span class="k">447</span><span class="v">' + N(b.us) + '</span></div><div class="c">VS</div><div class="o"><span class="k">' + s.opp + '</span><span class="v">' + N(b.them) + '</span></div></div>' + bar(b.us, b.them);
 const card = (h, sm, body, w) => '<section class="' + (w === 'al' || w === 'pl' ? w : w ? 'w' : 'pl') + (sm === null ? '" aria-label="' + h + '">' : '"><h2 class="lbl"><span>' + h + '</span>' + (sm ? '<small>' + sm + '</small>' : '') + '</h2>') + body + '</section>';
 
 const dm = (s, i) => { const d = new Date(s.start + 'T00:00Z'); d.setUTCDate(d.getUTCDate() + i); return LANG === 'de' ? d.getUTCDate() + '.' + (d.getUTCMonth() + 1) + '.' : d.toLocaleDateString(LOC[LANG], { day: 'numeric', month: 'numeric', timeZone: 'UTC' }); };
@@ -1182,12 +1180,12 @@ const ROM = ['I', 'II', 'III', 'IV', 'V'];
 /* Name der Tagesphase, soweit bekannt */
 const THEMA = { 25: { 3: 'Heldenentwicklung' } };
 function days(s) {
-  const pr = PREP[s.n], D5 = pr ? pr.days.map((x) => ({ us: x[0], them: x[1], r: 1, win: x[2], st: 'end' })) : s.days, full = s.full || !!pr;
+  const pr = PREP[s.n], D5 = pr ? pr.days.map((x) => ({ us: x[0], them: x[1], st: 'end' })) : s.days, full = s.full || !!pr;
   return '<div class="kc-days' + (full ? ' f' : '') + '">' + D5.map((b, i) => {
-    const w = b && (b.r ? b.win : b.us >= b.them), th = (THEMA[s.n] || {})[i];
+    const w = b && b.us >= b.them, th = (THEMA[s.n] || {})[i];
     const st = !full ? '' : !b ? 'kommt noch' : b.st === 'live' ? 'läuft' : w ? 'Sieg' : 'verloren', zeig = st && tr(st);
     const tap = !!(s.total && (s.days || [])[i]), on = tap && S.d === i;
-    return '<' + (tap ? 'button type="button" data-d="' + i + '" aria-pressed="' + on + '"' : 'div') + ' class="kc-day' + (b && b.st === 'live' ? ' live' : '') + (tap ? ' tap' : '') + (on ? ' on' : '') + '"><span class="hx' + (b ? '' : ' no') + '">' + ROM[i] + '</span><span class="m"><span class="d">' + dm(s, i) + (th ? ' · ' + tr(th) : '') + '</span>' + (b ? '<span class="a"><span>' + P1(b)(b.us) + '</span><span>' + P1(b)(b.them) + '</span></span>' + bar(b.us, b.them) : '<span class="x">' + tr(s.full ? 'Start um 0 Uhr UTC' : 'nicht erfasst') + '</span>') + '</span>' + (full ? '<span class="r' + (st === 'Sieg' ? ' w' : st === 'verloren' ? ' l' : '') + '">' + zeig + '</span>' : '') + '</' + (tap ? 'button' : 'div') + '>';
+    return '<' + (tap ? 'button type="button" data-d="' + i + '" aria-pressed="' + on + '"' : 'div') + ' class="kc-day' + (b && b.st === 'live' ? ' live' : '') + (tap ? ' tap' : '') + (on ? ' on' : '') + '"><span class="hx' + (b ? '' : ' no') + '">' + ROM[i] + '</span><span class="m"><span class="d">' + dm(s, i) + (th ? ' · ' + tr(th) : '') + '</span>' + (b ? '<span class="a"><span>' + N(b.us) + '</span><span>' + N(b.them) + '</span></span>' + bar(b.us, b.them) : '<span class="x">' + tr(s.full ? 'Start um 0 Uhr UTC' : 'nicht erfasst') + '</span>') + '</span>' + (full ? '<span class="r' + (st === 'Sieg' ? ' w' : st === 'verloren' ? ' l' : '') + '">' + zeig + '</span>' : '') + '</' + (tap ? 'button' : 'div') + '>';
   }).join('') + '</div>';
 }
 /* Allianzzeichen: Flagge mit Kürzel darunter; ohne bekannte Flagge nur das Kürzel */
