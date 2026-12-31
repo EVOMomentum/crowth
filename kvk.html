@@ -332,6 +332,7 @@ dialog:not([open]){display:none}
 button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
 .pw-d[aria-pressed=true],.pw-d.on{background:var(--sel);color:var(--sel-ink);border-color:var(--sel-line)}
 .pw-d[aria-disabled=true]{cursor:default}
+button.pw-d[aria-pressed=true]:hover{background:var(--sel);border-color:var(--sel-line)}
 .pw-d[aria-disabled=true]:hover{border-color:transparent;background:none}
 .pw-dv{order:1;font:600 12px/1.2 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pw-col{order:2;position:relative;display:block;width:100%;height:104px;border-bottom:1px solid var(--text)}
@@ -360,7 +361,7 @@ button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
 .pw-stats dd{margin:0;font:600 17px/1.25 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .pw-stats dd small{display:block;margin-top:1px;font:500 11.5px/1.3 var(--sans)}
 .pw-two{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 28px}
-@media (min-width:900px){.pw-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (min-width:900px){.pw-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pw-two.one{grid-template-columns:minmax(0,1fr)}}
 .grid>#aCard{grid-column:1/-1}
 @media (min-width:900px){.grid>#aCard{grid-row:2}}
 .cmp-sv text.dx{font-weight:600;text-anchor:middle}
@@ -377,42 +378,54 @@ button.pw-d:hover{border-color:var(--gold-bar);background:rgba(255,255,255,.7)}
 
 /* Königreich gegen Königreich */
 .grid>#kCard{grid-column:1/-1}
-.kv-in{display:grid;gap:22px;grid-template-columns:1fr}
-@media (min-width:860px){.kv-in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px;align-items:start}}
-.kv-sum{padding:16px 18px 18px;border-radius:14px;background:var(--soft)}
-.kv-top{display:flex;justify-content:space-between;gap:12px;font:800 15px/1.2 var(--disp);letter-spacing:.03em}
-.kv-top span:last-child,.kv-vals b:last-child,.kv-dv>span:last-child{text-align:right}
-.kv-bar{position:relative;height:10px;border-radius:6px;background:var(--track);margin:9px 0 8px;overflow:hidden}
-.kv-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--text)}
-.kv-bar.ev i{background:#7090b4}
-.kv-bar i b{position:absolute;left:0;top:0;bottom:0;min-width:3px;box-sizing:border-box;border-right:2px solid var(--card);background:var(--text)}
 .kv-leg{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:10px 0 0;padding:0;font:600 12px/1.3 var(--sans)}
 .kv-leg li{display:flex;align-items:center}
 .kv-sw{display:inline-block;flex:none;width:10px;height:10px;margin-right:6px;border-radius:3px}
-.kv-sw.e{background:var(--text)}.kv-sw.r{background:#7090b4}.kv-sw.o{background:var(--track);box-shadow:inset 0 0 0 1px #8aa3bb}
-.kv-ev{display:flex;align-items:center;margin:6px 0 0;font:600 12px/1.35 var(--sans)}
-.kv-leg+.kv-ev{margin-top:8px;font-size:13px}
-.kv-vals{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.kv-vals b{flex:none;font:700 21px/1.1 var(--mono)}
-.kv-lead{flex:1;min-width:0;text-align:center;font-size:12.5px;line-height:1.3}
-.kv-days{margin-top:4px}
-.kv-d{padding:11px 2px 12px;border-top:1px solid var(--line)}
-.kv-d:first-child{border-top:0}
-.kv-dh{display:flex;justify-content:space-between;gap:10px;font:700 13px/1.2 var(--sans)}
+.kv-sw.e{background:var(--text)}.kv-sw.r{background:#7090b4}.kv-sw.o{background:var(--track);box-shadow:inset 0 0 0 1px #7a93ad}
 .kv-win{font-weight:800}
-.kv-win.me{color:#0b6b4d}.kv-win.opp{color:#b3261e}
-.kv-win.kv-no{font-weight:600;color:#5b6677}
-.kv-dv{display:flex;align-items:center;gap:12px;margin-top:7px;font:600 13px/1 var(--mono)}
-.kv-dv>span{flex:none;min-width:58px}
-.kv-dv .kv-bar{flex:1;margin:0}
+.kv-win.me{color:#095f44}.kv-win.opp{color:#a02219}
+.kv-win.kv-no{font-weight:600;color:#4a5568}
+.kv-lead{font-size:15px;line-height:1.3}
+.kv-st.n3{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:639px){.kv-st.n3>div:last-child{grid-column:1/-1}}
+@media (min-width:640px){.kv-st.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kv-st dt,#kSub{overflow-wrap:anywhere}
+.kv-dd{padding-bottom:9px}
+.kv-pre{opacity:.6}
+.kv-dvs{order:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:34px}
+.kv-dl{display:flex;flex-wrap:wrap;align-items:center;font:600 12px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.kv-dl .kv-sw{width:8px;height:8px;margin-right:4px;border-radius:2px}
+.kv-col.pw-col{display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.kv-cb{position:relative;display:block;flex:none;width:min(30px,40%);overflow:hidden;border-radius:5px 5px 0 0}
+.kv-cb.e{background:var(--text)}.kv-cb.r{background:#7090b4}.kv-cb.o{background:var(--track);box-shadow:inset 0 0 0 1px #7a93ad}
+.kv-cb b{position:absolute;left:0;right:0;bottom:0;min-height:3px;box-sizing:border-box;border-top:2px solid var(--card);background:var(--text)}
+.kv-w{order:5;max-width:100%;text-align:center;font:800 11.5px/1.25 var(--sans);overflow-wrap:anywhere;hyphens:auto}
+.kv-w.kv-no{font-weight:600;color:#4a5568}
+.pw-d[aria-pressed=true] .kv-win,.pw-d[aria-pressed=true] .kv-w.kv-no{color:var(--sel-ink)}
+.kv-leg{justify-content:center}
+.kv-all{margin-top:14px}
+.kv-all .gw-inc{margin:0 10px 2px}
+.kv-sx{display:block;width:100%;margin:0 0 2px;padding:9px 10px 10px;border:0;border-radius:12px;background:none;font:500 13px/1.3 var(--sans);color:var(--text);text-align:left;cursor:pointer}
+.kv-sx:hover{box-shadow:inset 0 0 0 1px #7a93ad}
+.kv-sx[aria-current=true]{box-shadow:inset 0 0 0 2px var(--text)}
+.kv-gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font:700 13px/1.25 var(--sans)}
+.kv-r{display:grid;grid-template-columns:46px minmax(0,1fr) 56px;align-items:center;gap:10px;margin-top:7px}
+.kv-rl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 12.5px/1 var(--sans);letter-spacing:.02em}
+.kv-r>b{text-align:right;font:600 13px/1 var(--mono)}
+.kv-ab{position:relative;display:block;height:12px}
+.kv-ab i{position:absolute;left:0;top:0;bottom:0;min-width:2px;overflow:hidden;border-radius:6px;background:var(--text)}
+.kv-ab.ev i{background:#7090b4}
+.kv-ab.o i{background:var(--track);box-shadow:inset 0 0 0 1px #7a93ad}
+.kv-ab i b{position:absolute;left:0;top:0;bottom:0;min-width:3px;box-sizing:border-box;border-right:2px solid var(--card);background:var(--text)}
 .kv-form{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px 8px;align-items:center;margin:8px 0 10px}
 .kv-form input{width:100%;min-width:0}
 .adm .kv-chk{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}
 .kv-chk input{flex:none;width:20px;height:20px;margin:0}
 .kv-rl{font-weight:700}
-@media (forced-colors:active){.kv-bar i{background:CanvasText;forced-color-adjust:none}.kv-bar.ev i{background:GrayText}.kv-bar i b{background:CanvasText;border-color:Canvas;forced-color-adjust:none}.kv-sw{forced-color-adjust:none;border:1px solid CanvasText}.kv-sw.e{background:CanvasText}.kv-sw.r{background:GrayText}.kv-sw.o{background:Canvas}}
-@media (max-width:420px){.kv-vals b{font-size:18px}.kv-dv>span{min-width:50px}}
-@media print{.kv-bar{border:1px solid #000}.kv-bar i,.kv-bar i b,.kv-sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (forced-colors:active){.kv-ab i,.kv-cb.e{background:CanvasText;forced-color-adjust:none}.kv-ab.ev i,.kv-cb.r{background:GrayText;forced-color-adjust:none}.kv-ab.o i,.kv-cb.o{background:Canvas;box-shadow:none;border:1px solid CanvasText;forced-color-adjust:none}.kv-ab i b,.kv-cb b{background:CanvasText;border-color:Canvas;forced-color-adjust:none}.kv-sx[aria-current=true]{outline:2px solid CanvasText;outline-offset:-2px;box-shadow:none}.kv-sw{forced-color-adjust:none;border:1px solid CanvasText}.kv-sw.e{background:CanvasText}.kv-sw.r{background:GrayText}.kv-sw.o{background:Canvas}}
+@media (max-width:420px){.kv-r{grid-template-columns:42px minmax(0,1fr) 52px;gap:8px}.kv-dd .pw-dd{font-size:10.5px}.kv-w{font-size:10.5px}.kv-dl{font-size:11px}.kv-dl .kv-sw{margin-right:3px}}
+@media (max-width:340px){.kv-dl{font-size:10px}.kv-dl .kv-sw{width:6px;height:6px;margin-right:2px}.kv-w{font-size:9.5px}}
+@media print{.kv-ab i{border:1px solid #000}.kv-cb{border:1px solid #000}.kv-ab i,.kv-ab i b,.kv-cb,.kv-cb b,.kv-sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* ---- Scorecard: additions to the Momentum design (tiles, dot plot, change lists, table, player card) ---- */
 :root{--up:#085c42;--dn:#b3261e}
@@ -1091,7 +1104,7 @@ const D = JSON.parse(document.getElementById('data').textContent), $ = (i) => do
 const TX = {"Platz {0}": ["Rank {0}", "Rang {0}", "Puesto {0}"], "Tag": ["Day", "Jour", "Día"], "Gesamt": ["Total", "Total", "Total"], "kommt noch": ["to come", "à venir", "por llegar"], "nicht erfasst": ["not recorded", "non relevé", "sin registro"], "läuft": ["live", "en cours", "en curso"], "Sieg": ["won", "victoire", "victoria"], "verloren": ["lost", "perdu", "perdido"], "Heldenentwicklung": ["Hero development", "Développement des héros", "Desarrollo de héroes"], "Start um 1 Uhr (deutsche Zeit)": ["Starts 01:00 German time", "Début à 1 h (heure allemande)", "Empieza a la 1:00 (hora alemana)"], "Ohne Allianz": ["No alliance", "Sans alliance", "Sin alianza"], "Weniger anzeigen": ["Show less", "Afficher moins", "Ver menos"], "Alle {0} anzeigen": ["Show all {0}", "Afficher les {0}", "Ver los {0}"], "Allianz": ["Alliance", "Alliance", "Alianza"], "Alle": ["All", "Toutes", "Todas"], "Niemand in den Top 200.": ["No one in the top 200.", "Personne dans le top 200.", "Nadie en el top 200."], "Königreich": ["Kingdom", "Royaume", "Reino"], "Sieger": ["Winner", "Vainqueur", "Ganador"], "Am längsten:": ["Longest:", "Le plus long :", "Más tiempo:"], "Zeit im Schloss je Allianz": ["Castle time by alliance", "Temps au château par alliance", "Tiempo en el castillo por alianza"], "gewonnen": ["won", "gagné", "ganado"], "Persönlich": ["Personal", "Personnel", "Personal"], "Rangliste": ["Ranking", "Classement", "Clasificación"], "Gesamtpunkte": ["Total points", "Points totaux", "Puntos totales"], "Vorbereitung": ["Preparation", "Préparation", "Preparación"], "Gewonnen": ["Won", "Gagné", "Ganado"], "Verloren": ["Lost", "Perdu", "Perdido"], "Ranglisten": ["Rankings", "Classements", "Clasificaciones"], "Tag wählen": ["Pick a day", "Choisir un jour", "Elige un día"], "Schlosskampf": ["Castle battle", "Bataille du château", "Batalla del castillo"], "2. Jan., 13 bis 18 Uhr": ["2 Jan, 13:00–18:00 German time", "2 janv., 13 h à 18 h (heure allemande)", "2 ene, 13:00–18:00 (hora alemana)"], "Kommt noch": ["Still to come", "À venir", "Por llegar"], "Gekämpft wird im Königreich mit weniger Punkten aus der Vorbereitung, nach jetzigem Stand in {0}.": ["The battle takes place in the kingdom with fewer preparation points, currently {0}.", "La bataille a lieu dans le royaume qui a le moins de points de préparation, actuellement le {0}.", "La batalla se libra en el reino con menos puntos de preparación, por ahora el {0}."], "Alle Zeiten in deutscher Zeit.": ["All times are German time.", "Heures allemandes.", "Horas de Alemania."], "Die Haltezeiten liegen für dieses KvK nicht vor.": ["Castle times are not available for this KvK.", "Les temps au château ne sont pas disponibles pour ce KvK.", "No hay tiempos del castillo para este KvK."], "Kampfpunkte": ["Battle points", "Points de bataille", "Puntos de batalla"], "nur Top 200": ["top 200 only", "top 200 uniquement", "solo top 200"], "Vorbereitungsphase": ["Preparation", "Préparation", "Preparación"], "Kampfphase": ["Battle", "Bataille", "Batalla"], "gegen": ["vs", "contre", "contra"], "Laufend": ["Live", "En cours", "En curso"], "Prep": ["Prep", "Prépa", "Prep."], "Kampf": ["Battle", "Bataille", "Batalla"], "Nach Punkten": ["On points", "Aux points", "Por puntos"], "vorn:": ["ahead:", "devant :", "delante:"], "zu": ["to", "à", "a"], "{0} KvK ohne Tagesdaten": ["{0} KvK without daily data", "{0} KvK sans détail par jour", "{0} KvK sin datos por día"], "Siegquote {0} Prozent": ["Win rate {0} percent", "Taux de victoire {0} pour cent", "Victorias {0} por ciento"], "von": ["of", "sur", "de"], "Stand": ["As of", "Relevé", "Datos"], "KvK gegen 393: Stand {0}. Ranglisten früherer KvK: je Tag, kurz vor Tagesende erfasst. Vom Gegner erscheinen nur Summen und beim Schlosskampf die Allianzen, keine Spieler.": ["KvK vs 393: as of {0}. Rankings of earlier KvK: per day, recorded shortly before the day ended. For the opponent only totals and, for the castle battle, alliances are shown, no players.", "KvK contre 393 : relevé du {0}. Classements des KvK précédents : par jour, relevés peu avant la fin de la journée. Pour l’adversaire, seuls les totaux et, pour la bataille du château, les alliances sont affichés, aucun joueur.", "KvK contra 393: datos del {0}. Clasificaciones de KvK anteriores: por día, registradas poco antes de acabar el día. Del rival solo se muestran totales y, en la batalla del castillo, las alianzas; ningún jugador."]};
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const LOC = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES' }, U = { de: ['Mrd.', 'Mio.', 'Tsd.'], en: ['B', 'M', 'K'], fr: ['Md', 'M', 'k'], es: ['mil M', 'M', 'mil'] };
-let LANG = (() => { try { const s = localStorage.getItem('crowth:lang'); if (LOC[s]) return s; } catch (e) {} const m = /^(de|fr|es)\b/i.exec(navigator.language || ''); return m ? m[1].toLowerCase() : 'en'; })();
+let LANG = (() => { try { const s = localStorage.getItem('crowth:lang'); if (LOC[s]) return s; } catch (e) {} return 'en'; })();
 const tr = (k, ...a) => (LANG === 'de' ? k : TX[k][['en', 'fr', 'es'].indexOf(LANG)]).replace(/\{(\d)\}/g, (m, i) => a[i]);
 const komma = (s) => (LANG === 'en' ? s : s.replace('.', ',')), PZ = () => (LANG === 'en' ? '%' : '\u00a0%');
 const N = (v) => { const f = (x, u) => komma(x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2)) + '\u00a0' + U[LANG][u]; return v >= 1e9 ? f(v / 1e9, 0) : v >= 1e6 ? f(v / 1e6, 1) : v >= 1e3 ? f(v / 1e3, 2) : String(v); };
