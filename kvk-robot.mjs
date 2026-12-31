@@ -1,6 +1,7 @@
 /* KvK-Roboter: holt im laufenden KvK die Punkte und legt sie im Zweig kvk-live ab,
    wo die Seite kvk.html sie liest. Geheimnis im Repo: KVK_API_KEY. */
 import { execFileSync } from 'node:child_process';
+import { appendFileSync } from 'node:fs';
 const API = 'https://api.mightpulse.com/v1/kingdoms/447/kvk', KEY = (process.env.KVK_API_KEY || '').trim();
 const MIN = 60e3, ENDE = Date.now() + (+process.env.KVK_MINUTEN || 340) * MIN, EINMAL = !!process.env.KVK_EINMAL;
 const sag = (t) => console.log(new Date().toISOString().slice(11, 19), t), warte = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -48,7 +49,9 @@ for (;;) {
     if (e.status === 401 || e.status === 403) { console.log('::error::Der API-Schlüssel wird nicht angenommen.'); process.exit(1); }
     if (fehler > 20) process.exit(1);
   }
-  if (EINMAL || Date.now() + MIN > ENDE) break;
+  if (EINMAL) break;
+  // Laufzeit um, KvK läuft noch: die Ablösung anfordern, weil GitHubs Zeitplan nicht verlässlich auslöst
+  if (Date.now() + MIN > ENDE) { if (process.env.GITHUB_ENV) appendFileSync(process.env.GITHUB_ENV, 'WEITER=1\n'); break; }
   // Neue Punkte sind etwa 5 Minuten nach dem letzten Stand fällig: ab 4 Minuten alle 15 Sekunden nachsehen
   await warte(fehler ? MIN * Math.min(1 + fehler, 5) : alt && Date.now() - Date.parse(alt) > 4 * MIN ? 15e3 : MIN);
 }

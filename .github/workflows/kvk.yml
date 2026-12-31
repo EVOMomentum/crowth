@@ -8,6 +8,7 @@ on:
     paths: [kvk-robot.mjs, .github/workflows/kvk.yml]
 permissions:
   contents: write
+  actions: write
 # Es läuft immer nur einer, der nächste wartet und löst ab
 concurrency:
   group: kvk-robot
@@ -21,3 +22,8 @@ jobs:
       - run: node kvk-robot.mjs
         env:
           KVK_API_KEY: ${{ secrets.KVK_API_KEY }}
+      - name: Ablösung anfordern
+        if: env.WEITER == '1'
+        run: gh workflow run kvk.yml --ref main -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
