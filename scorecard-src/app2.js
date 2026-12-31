@@ -137,7 +137,9 @@
       const kg = {}; MET.forEach((M) => { if (!(M.top || M.k === 'gov') || !s.kg || !Array.isArray(s.kg[M.k])) return; const len = M.k === 'gov' ? 1 : (ev[M.k] || []).length; if (!len) return; const a = Array.from({ length: len }, (_, i) => num(s.kg[M.k][i]) || 0); if (a.some((v) => v > 0)) kg[M.k] = a; });
       /* lg = Tage, für die je Mitglied die Legion bekannt ist (Tri-Alliance Clash, Swordland Showdown); die Punkte je Legion stehen beim Spieler in „g“ */
       const lg = {}; MET.forEach((M) => { if (!M.lg || !s.lg || !Array.isArray(s.lg[M.k])) return; const u = s.lg[M.k].map(str).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort(); if (u.length) lg[M.k] = u; });
-      SE.push({ n: n, stamp: Number.isFinite(stamp) ? stamp : NaN, ev: ev, kg: kg, lg: lg, P: P });
+      /* tot = Punkte der ganzen Allianz laut Spiel je Ausgabe (gleiche Reihenfolge wie ev); 0 = nicht erfasst */
+      const tot = {}; MET.forEach((M) => { if (!M.ed || !s.tot || !Array.isArray(s.tot[M.k])) return; const a = Array.from({ length: (ev[M.k] || []).length }, (_, i) => num(s.tot[M.k][i]) || 0); if (a.some((v) => v > 0)) tot[M.k] = a; });
+      SE.push({ n: n, stamp: Number.isFinite(stamp) ? stamp : NaN, ev: ev, kg: kg, tot: tot, lg: lg, P: P });
     });
     if (!SE.length) throw new Error('Die Datei enthält keine Spieler.');
     SE.sort((a, b) => a.n - b.n);
@@ -146,6 +148,7 @@
   /* „ev“ immer in der Reihenfolge der Events, damit dieselben Daten immer dieselbe Datei ergeben */
   const evStr = (ev) => { const o = {}; MET.forEach((M) => { if ((M.ed || M.lg || isRg(M)) && ev && ev[M.k] && ev[M.k].length) o[M.k] = ev[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
   const kgStr = (kg) => { const o = {}; MET.forEach((M) => { if (kg && kg[M.k] && kg[M.k].some((v) => v > 0)) o[M.k] = kg[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
+  const totStr = (tot) => { const o = {}; MET.forEach((M) => { if (tot && tot[M.k] && tot[M.k].some((v) => v > 0)) o[M.k] = tot[M.k]; }); return Object.keys(o).length ? JSON.stringify(o) : ''; };
   function serialize(d) {
     const ser = (s) => {
       const pl = s.P.slice().sort((a, b) => cmpS(flat(a.name), flat(b.name)) || cmpS(a.name, b.name)).map((p) => {
@@ -153,7 +156,7 @@
         MET.forEach((M) => { const m = p.m[M.k]; if (!m) return; const q = {}; if (m.d) q.d = m.d; if (m.kr) q.kr = m.kr; if (M.kd && m.kr && m.kv) q.kv = m.kv; if (M.lg && m.g) q.g = m.g; if (m.t != null) q.t = m.t; if (m.l != null) q.l = m.l; o[M.k] = q; });
         return '      ' + JSON.stringify(o);
       });
-      return '    {"season": ' + s.n + ', "updated": ' + JSON.stringify(isoT(s.stamp)) + (evStr(s.ev) ? ', "ev": ' + evStr(s.ev) : '') + (kgStr(s.kg) ? ', "kg": ' + kgStr(s.kg) : '') + (s.lg && Object.keys(s.lg).length ? ', "lg": ' + JSON.stringify(s.lg) : '') + ', "players": [\n' + pl.join(',\n') + '\n    ]}';
+      return '    {"season": ' + s.n + ', "updated": ' + JSON.stringify(isoT(s.stamp)) + (evStr(s.ev) ? ', "ev": ' + evStr(s.ev) : '') + (kgStr(s.kg) ? ', "kg": ' + kgStr(s.kg) : '') + (totStr(s.tot) ? ', "tot": ' + totStr(s.tot) : '') + (s.lg && Object.keys(s.lg).length ? ', "lg": ' + JSON.stringify(s.lg) : '') + ', "players": [\n' + pl.join(',\n') + '\n    ]}';
     };
     return '{\n  "scorecard": 2,\n  "lastUpdated": ' + JSON.stringify(isoT(d.stamp)) + ',\n  "alliance": ' + JSON.stringify(d.alliance) + ',\n  "source": ' + JSON.stringify(d.source) + ',\n  "note": ' + JSON.stringify(d.note) + ',\n  "seasons": [\n' + d.SE.map(ser).join(',\n') + '\n  ]\n}\n';
   }
@@ -231,9 +234,13 @@
     const s = ALL.SE.find((x) => x.n === S.sea);
     D = { P: s.P, ev: s.ev || {}, lg: s.lg || {}, stamp: s.stamp, season: s.n, all: false, alliance: ALL.alliance, source: ALL.source, note: ALL.note, W: ALL.W };
   }
+  /* Nennt das Spiel die Punkte der ganzen Allianz, gelten sie als Summe; die Mitglieder-Werte (nur Top 100) sind dann nur ein Teil davon. Kein Vergleich mit dem Zyklus davor. */
+  function allyTotals(C, tot) {
+    MET.forEach((M) => { const c = C[M.k], a = tot && tot[M.k]; if (!a || !c || !c.days) return; c.days.forEach((d, i) => { if (a[i] > 0) d.sum = a[i]; }); c.sum = sum(c.days.map((d) => d.sum)); c.tot = true; c.delta = null; });
+  }
   function calc() {
-    CS = {}; ALL.SE.forEach((s) => { CS[s.n] = metricsOf(s.P, s.ev, s.kg, ALL.SE.find((x) => x.n === s.n - 1)); });
-    if (D.all) { CS[0] = metricsOf(D.P, {}, {}); MET.forEach((M) => { const c = CS[0].C[M.k]; if (c.lgs) c.lgs = ALL.SE.every((s) => { const x = CS[s.n].C[M.k]; return !x.n || x.lgs; }); }); MET.forEach((M) => { CS[0].C[M.k].mix = ALL.SE.some((s) => CS[s.n].C[M.k].mix); }); }   // Alle Seasons: nur wenn jede Season die Legion kennt
+    CS = {}; ALL.SE.forEach((s) => { CS[s.n] = metricsOf(s.P, s.ev, s.kg, ALL.SE.find((x) => x.n === s.n - 1)); allyTotals(CS[s.n].C, s.tot); });
+    if (D.all) { CS[0] = metricsOf(D.P, {}, {}); MET.forEach((M) => { const c = CS[0].C[M.k]; if (c.lgs) c.lgs = ALL.SE.every((s) => { const x = CS[s.n].C[M.k]; return !x.n || x.lgs; }); }); MET.forEach((M) => { const c = CS[0].C[M.k]; c.mix = ALL.SE.some((s) => CS[s.n].C[M.k].mix); if (ALL.SE.some((s) => CS[s.n].C[M.k].tot)) { c.tot = true; c.sum = sum(ALL.SE.map((s) => CS[s.n].C[M.k].sum)); c.delta = null; } }); }   // Alle Seasons: nur wenn jede Season die Legion kennt
     CL = {}; ROSTER = CS[D.season].R; C = CS[D.season].C;
   }
   /* ---------- Legion 1 und 2 (Tri-Alliance Clash, Swordland Showdown): dieselben Kennzahlen, aber nur mit den Punkten dieser Legion ----------
