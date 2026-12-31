@@ -364,29 +364,41 @@
     return { s: s, warn: warn, metric: ks[0], what: 'Legionen für ' + ks.map((k) => MET.find((x) => x.k === k).n).join(' und ') };
   }
   /* KvK-Rangliste der Kingdom-of-Power-Vorbereitung: je Tag die Top 200 beider Königreiche (Stand etwa zwei Stunden vor Tagesende). Gespeichert werden je Mitglied der Platz im
-     eigenen Königreich (aus der Reihenfolge der Zeilen dieses Königreichs) und die Punkte zu diesem Stand; von anderen Spielern nichts. Die Zeilen „Gesamt“ werden nicht gelesen. */
+     eigenen Königreich (aus der Reihenfolge der Zeilen dieses Königreichs) und die Punkte zu diesem Stand; von anderen Spielern nichts. Die Zeilen „Gesamt“ werden nicht gelesen.
+     „Kampfphase“ (Endstand) gibt den Platz beim Kampf; fehlen dort im Export die Punkte eines Mitglieds, kommen sie von hier. Wer erst später beitrat, zählt nicht.
+     Trug ein Mitglied an dem Tag ein anderes Kürzel, zählt der Platz, wenn die Punkte zum Export passen. */
   function kvkToData(text, n) {
     const rows = parseCSV(text), H = rows[0].map(fold), s = copySea(ALL, n), warn = [], M = MET.find((x) => x.kd), abbr = flat(ALL.alliance);
     const iT = hasH(H, ['tag', 'day']), iR = hasH(H, ['rang', 'rank']), iK = hasH(H, ['koenigreich', 'kingdom']), iP = hasH(H, ['punkte', 'points', 'score']), iN = hasH(H, ['gouverneur', 'governor', 'spielername', 'name', 'player']), iA = H.findIndex((h) => /^(allianz|alliance)/.test(h));
     if (iP < 0 || iN < 0 || iA < 0) throw new Error('In der KvK-Rangliste fehlt eine Spalte (Gouverneur, Allianzkürzel oder Punkte).');
-    const all = rows.slice(1).map((r) => ({ d: +(/^(?:tag|day)(\d)$/.exec(fold(r[iT])) || [0, 0])[1], r: numOf(r[iR]) || 0, k: str(r[iK]), v: numOf(r[iP]) || 0, name: cleanName(r[iN]), own: flat(r[iA]) === abbr })).filter((x) => x.d >= 1 && x.d <= M.nd && x.r > 0 && x.v > 0);
+    const all = rows.slice(1).map((r) => ({ d: +(/^(?:tag|day)(\d)$/.exec(fold(r[iT])) || [0, 0])[1] || (/^(kampfphase|battlephase|kampf|battle)$/.test(fold(r[iT])) ? M.nd + 1 : 0), r: numOf(r[iR]) || 0, k: str(r[iK]), v: numOf(r[iP]) || 0, name: cleanName(r[iN]), own: flat(r[iA]) === abbr })).filter((x) => x.d >= 1 && x.d <= M.nd + 1 && x.r > 0 && x.v > 0);
     const cnt = new Map(); all.forEach((x) => { if (x.own) cnt.set(x.k, (cnt.get(x.k) || 0) + 1); });
     const home = Array.from(cnt).sort((a, b) => b[1] - a[1])[0]; if (!home) throw new Error('In der KvK-Rangliste steht niemand aus ' + ALL.alliance + '.');
     const ex = new Map(s.P.map((p) => [p.key, p])), tol = new Map(); s.P.forEach((p) => { const a = asciiKey(p.name); if (a) tol.set(a, (tol.get(a) || []).concat(p)); });
     const unm = new Set(), hits = []; let days = 0;
-    for (let d = 1; d <= M.nd; d++) {
-      const L = all.filter((x) => x.d === d && x.k === home[0]).sort((a, b) => a.r - b.r); if (!L.length) continue; days++;
-      s.P.forEach((p) => { const m = p.m[M.k]; if (m && m.kr) { m.kr = m.kr.slice(); m.kr[d - 1] = 0; m.kv = (m.kv || []).slice(); m.kv[d - 1] = 0; } });
+    const B = MET.find((x) => x.kd && !x.nd), who = (x) => { const p = ex.get(flat(x.name)); if (p || !x.own) return p; const a = tol.get(asciiKey(x.name)) || []; return a.length === 1 ? a[0] : null; };
+    const fits = (v, ref) => ref > 0 && v <= ref && v >= ref * 0.7, late = [], add = [];
+    for (let d = 1; d <= M.nd + 1; d++) {
+      const E = d > M.nd ? B : M, i0 = E === B ? 0 : d - 1, L = all.filter((x) => x.d === d && x.k === home[0]).sort((a, b) => a.r - b.r); if (!L.length) continue; days++;
+      s.P.forEach((p) => { const m = p.m[E.k]; if (m && m.kr) { m.kr = m.kr.slice(); m.kr[i0] = 0; if (E === M) { m.kv = (m.kv || []).slice(); m.kv[i0] = 0; } } });
       let c = 0;
       L.forEach((x, i) => {
-        if (!x.own) return; let p = ex.get(flat(x.name)); if (!p) { const a = tol.get(asciiKey(x.name)) || []; if (a.length === 1) p = a[0]; }
-        const m = p && p.m[M.k]; if (!m || !(m.t > 0)) { unm.add(x.name); return; }
-        const z = () => Array.from({ length: M.nd }, () => 0); m.kr = m.kr || z(); m.kv = m.kv || z(); m.kr[d - 1] = i + 1; m.kv[d - 1] = x.v; c++;
+        const p = who(x); if (!p) { if (x.own) unm.add(x.name); return; }
+        let m = p.m[E.k];
+        if (!x.own && !(m && fits(x.v, E === M ? m.d && m.d[i0] : m.t))) return;
+        if (!m || !(m.t > 0)) {
+          if (p.ps === 'later') { if (late.indexOf(p.name) < 0) late.push(p.name); return; }
+          if (E === M) { unm.add(x.name); return; }
+          m = p.m[E.k] = Object.assign({ l: null, d: null, kr: null }, m, { t: x.v }); add.push(p.name);
+        }
+        const z = () => Array.from({ length: E.nd || 1 }, () => 0); m.kr = m.kr || z(); m.kr[i0] = i + 1; if (E === M) { m.kv = m.kv || z(); m.kv[i0] = x.v; } c++;
       });
-      hits.push('Tag ' + d + ': ' + c);
+      hits.push((E === B ? 'Kampf' : 'Tag ' + d) + ': ' + c);
     }
     if (!days) throw new Error('In der KvK-Rangliste stehen keine einzelnen Tage.');
-    s.P.forEach((p) => { const m = p.m[M.k]; if (m && m.kr && !m.kr.some((v) => v > 0)) { m.kr = null; delete m.kv; } });
+    s.P.forEach((p) => [M, B].forEach((E) => { const m = p.m[E.k]; if (m && m.kr && !m.kr.some((v) => v > 0)) { m.kr = null; delete m.kv; } }));
+    if (add.length) warn.push(B.n + ': Punkte aus der Rangliste ergänzt, weil sie im Export fehlen: ' + nameList(add) + '.');
+    if (late.length) warn.push('Erst später beigetreten, deshalb nicht gezählt: ' + nameList(late) + '.');
     warn.push(M.n + ': Platz im Königreich für Mitglieder aus den Top 200 beider Königreiche (' + hits.join(', ') + '). Die Punkte im Export sind höher, wenn nach dem Stand der Rangliste noch welche dazukamen.');
     if (unm.size) warn.push('Nicht in Season ' + n + ' gefunden: ' + nameList(Array.from(unm)) + '.');
     return { s: s, warn: warn, metric: M.k, what: 'Plätze im Königreich für ' + M.n };
