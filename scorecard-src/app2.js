@@ -195,6 +195,7 @@
         delta: lastSum > 0 && n ? (total - lastSum) / lastSum : null, lmed: lv.length ? pctl(lv, 0.5) : null };
       if (n) { c.med = pctl(asc, 0.5); c.q1 = pctl(asc, 0.25); c.q3 = pctl(asc, 0.75); c.p5 = pctl(asc, 0.05); c.p95 = pctl(asc, 0.95); c.best = rows[0]; }
       if (M.nd) { c.days = []; for (let i = 0; i < M.nd; i++) { const a = rows.map((x) => (x.d ? x.d[i] : 0)).filter((v) => v > 0).sort((x, y) => x - y); c.days.push({ sum: sum(a), n: a.length, med: a.length ? pctl(a, 0.5) : 0 }); } }
+      if (M.ed && M.top && c.days) { c.nk = c.days.map((d, i) => d.n > 0 && !rows.some((x) => x.kr && x.kr[i] > 0)); c.mix = c.nk.some(Boolean); }   // nk = Ausgaben mit Punkten, aber ohne Platz im Königreich
       out[M.k] = c;
     });
     return { R: R, C: out };
@@ -232,7 +233,7 @@
   }
   function calc() {
     CS = {}; ALL.SE.forEach((s) => { CS[s.n] = metricsOf(s.P, s.ev, s.kg, ALL.SE.find((x) => x.n === s.n - 1)); });
-    if (D.all) { CS[0] = metricsOf(D.P, {}, {}); MET.forEach((M) => { const c = CS[0].C[M.k]; if (c.lgs) c.lgs = ALL.SE.every((s) => { const x = CS[s.n].C[M.k]; return !x.n || x.lgs; }); }); }   // Alle Seasons: nur wenn jede Season die Legion kennt
+    if (D.all) { CS[0] = metricsOf(D.P, {}, {}); MET.forEach((M) => { const c = CS[0].C[M.k]; if (c.lgs) c.lgs = ALL.SE.every((s) => { const x = CS[s.n].C[M.k]; return !x.n || x.lgs; }); }); MET.forEach((M) => { CS[0].C[M.k].mix = ALL.SE.some((s) => CS[s.n].C[M.k].mix); }); }   // Alle Seasons: nur wenn jede Season die Legion kennt
     CL = {}; ROSTER = CS[D.season].R; C = CS[D.season].C;
   }
   /* ---------- Legion 1 und 2 (Tri-Alliance Clash, Swordland Showdown): dieselben Kennzahlen, aber nur mit den Punkten dieser Legion ----------
