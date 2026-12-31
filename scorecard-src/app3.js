@@ -195,10 +195,10 @@
     $('pHdS').textContent = N + NB + t('view');
     const row = (M) => { const k = C[M.k]; return '<button type="button" class="sc-pr" data-m="' + M.k + '" data-on="' + (M.k === S.metric ? 1 : 0) + '" aria-pressed="' + (M.k === S.metric) + '"><span class="sc-prh"><span class="sc-pn1">' + ic(M.k) + '<span>' + esc(t('m_' + M.k)) + '</span></span>' +
       (k.zero ? '<b class="z">' + esc(t('kNone')) + '</b>' : '<b class="mono"><span>' + (N === 100 ? '' : k.n) + '</span><span>' + pct0(N ? k.n / N : 0) + '</span></b>') + '</span><span class="sc-prb" aria-hidden="true"><i style="width:' + (N ? (k.n / N * 100).toFixed(1) : 0) + '%"></i></span></button>'; };
-    let h = '<div class="sc-prs">' + MET.filter((M) => !isRkC(C[M.k])).map(row).join('') + '</div><h3 class="sc-h3">' + esc(t('paR')) + '</h3><div class="sc-prs">' + MET.filter((M) => isRkC(C[M.k])).map(row).join('') + '</div><p class="sc-cap">' + esc(t('paRs')) + '</p>';
+    let h = '<div class="sc-prs">' + MET.filter((M) => !isRk(M)).map(row).join('') + '</div><h3 class="sc-h3">' + esc(t('paR')) + '</h3><div class="sc-prs">' + MET.filter((M) => isRk(M)).map(row).join('') + '</div><p class="sc-cap">' + esc(t('paRs')) + '</p>';
     const non = ROSTER.filter((p) => !(p.m[S.metric] && p.m[S.metric].t > 0)).sort(byName);
     if (c.zero) { $('pBody').innerHTML = h + noneMsg(c); return; }
-    const hd = esc(t(isRkC(c) ? 'paNoneT' : 'paNone', { m: c.M.n })) + '<small>' + non.length + '</small>';
+    const hd = esc(t(isRkC(c) ? 'paNoneT' : isRk(c.M) ? 'paNoneM' : 'paNone', { m: c.M.n })) + '<small>' + non.length + '</small>';
     /* Liste immer eingeklappt; einmal geöffnet, bleibt sie beim Wechsel des Events offen */
     h += non.length ? '<details class="sc-fold"' + (S.nonOpen ? ' open' : '') + '><summary class="sc-h3">' + hd + '</summary><ul class="sc-chips">' + non.map((p) => chip(p)).join('') + '</ul></details>'
       : '<h3 class="sc-h3">' + hd + '</h3><p class="gw-msg">' + esc(t('paAll')) + '</p>';
@@ -239,7 +239,7 @@
   }
   function metricBlock(p, M) {
     const c = C[M.k], x = c.map.get(p.key), m = p.m[M.k], h = '<section class="sc-pm">';
-    if (!x) return h + '<p class="gw-msg">' + (p.stub ? esc(t('dlgNotIn', { n: D.season })) : c.zero ? esc(t('dlgNoYet')) : esc(t(isRkC(c) ? 'dlgNoT' : 'dlgNo')) + (m && m.l > 0 ? ' ' + esc(t('dlgWas', { v: fmtC(m.l) })) : '')) + '</p></section>';
+    if (!x) return h + '<p class="gw-msg">' + (p.stub ? esc(t('dlgNotIn', { n: D.season })) : c.zero ? esc(t('dlgNoYet')) : esc(t(isRkC(c) ? 'dlgNoT' : isRk(c.M) ? 'dlgNoM' : 'dlgNo')) + (m && m.l > 0 ? ' ' + esc(t('dlgWas', { v: fmtC(m.l) })) : '')) + '</p></section>';
     const pos = (v) => (c.p95 > c.p5 ? Math.max(0, Math.min(100, (v - c.p5) / (c.p95 - c.p5) * 100)) : 50);
     const q1 = pos(c.q1), q3 = pos(c.q3);
     let o = h + '<div class="gw-big"><b class="mono" title="' + fmtF(x.v) + '">' + fmtC(x.v) + '</b></div>' + rankTiles(M, c, x);
