@@ -18,10 +18,11 @@ Zum Ausprobieren in eine andere Datei: `python3 scorecard-src/build.py /tmp/test
 | `app3c.js` | Reiter „Hall of Fame“: Medaillen und Top 10 je Event über alle Seasons |
 | `app4.js` | Laden, Admin-Import (CSV und Event-Scores), Bedienung |
 | `add.css` | Gestaltung der Scorecard |
+| `avatars.json` | Profilbilder: `n` = Name (klein geschrieben) → Nummer in `img` (WebP, 128 × 128, Originalgröße im Spiel) |
 | `icons.css` | Event-Icons (eingebettet, nicht von Hand ändern) |
 | `build.py` | setzt alles zusammen |
 
-Grundgestaltung, Logo und Profilbilder übernimmt `build.py` aus `prepweek.html`. Diese Datei muss deshalb im Hauptordner bleiben.
+Grundgestaltung und Logo übernimmt `build.py` aus `prepweek.html`. Diese Datei muss deshalb im Hauptordner bleiben.
 
 ## Bedienung
 

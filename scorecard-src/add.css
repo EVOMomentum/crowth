@@ -471,3 +471,8 @@ main:has(.ev-menu.up){position:relative;z-index:50}   /* nach oben geöffnet: ü
 #hmS,#heS{white-space:nowrap}
 @media (max-width:640px){.sc-mh,.sc-mr{gap:3px;padding-left:2px;padding-right:2px}.sc-mh>i,.sc-mr .mc{width:30px}}
 @media (max-width:350px){.sc-mh>i,.sc-mr .mc{width:22px}.sc-mr .gw-av{display:none}.sc-mr .gw-rn{font-size:12.5px}}
+
+/* Profilbilder: Quadrat mit abgerundeten Ecken (statt rund) */
+.gw-av{border-radius:8px}
+.sc-chip .gw-av{border-radius:7px}
+.gw-av.xl{border-radius:16px}

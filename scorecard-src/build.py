@@ -8,7 +8,8 @@ pw = open(f'{REPO}/prepweek.html', encoding='utf-8').read()
 css = re.search(r'<style[^>]*>(.*?)</style>', pw, re.S).group(1)
 brand = re.search(r'<div class="brand"><img src="(data:image/webp;base64,[^"]+)"', pw).group(1)
 favicon = re.search(r'<link rel="icon"[^>]*href="(data:[^"]+)"', pw).group(1)
-avatars = re.search(r'<script id="crowthAvatars" type="application/json">(.*?)</script>', pw, re.S).group(1)
+avatars = open(f'{B}/avatars.json', encoding='utf-8').read()   # Profilbilder der Mitglieder, 128 × 128 (größer gibt es sie im Spiel nicht)
+assert '</' not in avatars
 # header comment of the stylesheet describes Prep Week: replace by our own
 css = re.sub(r'^\s*/\* VOICE.*?\*/', '/* VOICE   the Growth page\'s quiet ledger, for the whole scorecard of a Season\n   IDEA    the same Momentum design as Crowth and Prep Week: band with the turning emblem, tiles per discipline, everything can be tapped\n   PICTURE ranked lists of the members, tap a name for the member; green always means: selected\n   COLOUR  Momentum: white ground, pale band (#f3f7fa), deep blue ink (#2b4c6f), aurora green (#3df5a6)\n   LAYOUT  laptop: discipline and top 10 side by side, table below; phone: one column */', css, count=1, flags=re.S)
 # Auswahlfarbe der Scorecard: Polarlicht-Grün statt Champagner-Gold (prepweek.html bleibt, wie es ist). Die Namen --gold und --gold-bar kommen von dort
