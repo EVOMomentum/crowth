@@ -55,7 +55,7 @@
     return isRg(M) && a.length === 2 ? f(a[0]) + ' – ' + f(a[1]) : a.map(f).join(', ');
   };
   /* Events, die über die ganze Season laufen: solange sie läuft, ist der Wert ein Zwischenstand */
-  const running = (c) => c.M.run || (c.M.kd && c.days && !c.days[c.M.nd - 1].sum);   // Kingdom of Power: solange der letzte Vorbereitungstag fehlt
+  const running = (c) => c.M.run || (c.M.kd && c.days && (c.live || !c.days[c.M.nd - 1].sum));   // Kingdom of Power: solange der letzte Vorbereitungstag fehlt oder noch läuft
   const runNote = (c) => (running(c) && c.n && !D.all && interim() ? '<p class="sc-note">' + esc(t('runNote')) + '</p>' : '');
   const isRk = (M) => !!(M.top || M.rk);   // Werte aus einer Rangliste des Königreichs: wer fehlt, war nicht in den Top 100 (nicht „ohne Teilnahme“)
   const isRkC = (c) => isRk(c.M) && !c.mix;   // gibt es Ausgaben ohne Platz im Königreich, heißt „fehlt“ nicht „nicht in den Top 100“

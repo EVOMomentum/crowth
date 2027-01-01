@@ -170,7 +170,7 @@
       oldS.P.forEach((o) => { if (!now.has(o.key) && MET.some((M) => M.ext && o.m[M.k])) { const q = { name: o.name, key: o.key, left: false, ps: '', m: {}, gone: false }; MET.forEach((M) => { if (M.ext && o.m[M.k]) q.m[M.k] = Object.assign({}, o.m[M.k]); }); out.push(q); kept.push(o.name); } });
     }
     out.forEach((p) => { if (!Object.keys(p.m).length && p.ps !== 'later') nodata.push(p.name); });   // „Joined later“ = noch nicht in der Allianz: kein Hinweis nötig
-    const sNew = { n: season, stamp: stamp, ev: oldS && oldS.ev ? Object.assign({}, oldS.ev) : {}, kg: oldS && oldS.kg ? Object.assign({}, oldS.kg) : {}, lg: oldS && oldS.lg ? Object.assign({}, oldS.lg) : {}, P: out };
+    const sNew = { n: season, stamp: stamp, ev: oldS && oldS.ev ? Object.assign({}, oldS.ev) : {}, kg: oldS && oldS.kg ? Object.assign({}, oldS.kg) : {}, lg: oldS && oldS.lg ? Object.assign({}, oldS.lg) : {}, tot: oldS && oldS.tot ? Object.assign({}, oldS.tot) : {}, P: out };
     MET_CSV.forEach((M) => { if (M.dated) { const ds = cols[M.k].dated.map((c) => c.date); if (ds.length) sNew.ev[M.k] = ds; else delete sNew.ev[M.k]; } });
     MET_CSV.forEach((M) => { const n = out.filter((p) => p.m[M.k] && p.m[M.k].t > 0).length, nl = out.filter((p) => p.m[M.k] && p.m[M.k].l > 0).length; if (!n) warn.push(M.n + ': Keine Punkte in der Datei.'); else if (M.c.l && !nl) warn.push(M.n + ': Keine Werte für den Zyklus davor, es gibt dort keinen Vergleich.'); });
     const others = ALL ? ALL.SE.filter((x) => x.n !== season).map((x) => x.n) : [], had = ALL && ALL.SE.some((x) => x.n === season);
@@ -237,7 +237,7 @@
     const list = Array.isArray(raw) ? raw : raw && raw.vikings && Array.isArray(raw.events) ? raw.events.map(fromVikings) : raw && Array.isArray(raw.events) ? raw.events : raw && typeof raw === 'object' && raw.slug ? [raw] : null;
     if (!list || !list.length) throw new Error('Das ist keine Datei mit Event-Scores. Bitte die Antwort der API (eine, mehrere als Liste oder {"events":[…]}) als JSON nehmen.');
     const abbr = flat(all.alliance), warn = [], cp = (p) => { const m = {}; Object.keys(p.m).forEach((k) => { m[k] = Object.assign({}, p.m[k]); }); return Object.assign({}, p, { m: m }); };
-    const SE = all.SE.map((s) => ({ n: s.n, stamp: s.stamp, ev: Object.assign({}, s.ev), kg: Object.assign({}, s.kg), lg: s.lg, P: s.P.map(cp) })), bySe = new Map(SE.map((s) => [s.n, s]));
+    const SE = all.SE.map((s) => ({ n: s.n, stamp: s.stamp, ev: Object.assign({}, s.ev), kg: Object.assign({}, s.kg), tot: s.tot, lg: s.lg, live: s.live, P: s.P.map(cp) })), bySe = new Map(SE.map((s) => [s.n, s]));
     const look = new Map();
     const lk = (s) => { let o = look.get(s.n); if (!o) { o = { ex: new Map(s.P.map((p) => [p.key, p])), tol: new Map() }; s.P.forEach((p) => { const a = asciiKey(p.name); if (a) o.tol.set(a, (o.tol.get(a) || []).concat(p)); }); look.set(s.n, o); } return o; };
     const hasAny = (p) => MET.some((M) => p.m[M.k] && p.m[M.k].t > 0);

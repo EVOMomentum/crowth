@@ -139,7 +139,9 @@
       const lg = {}; MET.forEach((M) => { if (!M.lg || !s.lg || !Array.isArray(s.lg[M.k])) return; const u = s.lg[M.k].map(str).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x)).sort(); if (u.length) lg[M.k] = u; });
       /* tot = Punkte der ganzen Allianz laut Spiel je Ausgabe (gleiche Reihenfolge wie ev); 0 = nicht erfasst */
       const tot = {}; MET.forEach((M) => { if (!M.ed || !s.tot || !Array.isArray(s.tot[M.k])) return; const a = Array.from({ length: (ev[M.k] || []).length }, (_, i) => num(s.tot[M.k][i]) || 0); if (a.some((v) => v > 0)) tot[M.k] = a; });
-      SE.push({ n: n, stamp: Number.isFinite(stamp) ? stamp : NaN, ev: ev, kg: kg, tot: tot, lg: lg, P: P });
+      /* live = Events mit Tagen, deren Werte in dieser Season noch laufen (Zwischenstand) */
+      const live = MET.filter((M) => M.kd && Array.isArray(s.live) && s.live.indexOf(M.k) >= 0).map((M) => M.k);
+      SE.push({ n: n, stamp: Number.isFinite(stamp) ? stamp : NaN, ev: ev, kg: kg, tot: tot, lg: lg, live: live, P: P });
     });
     if (!SE.length) throw new Error('Die Datei enthält keine Spieler.');
     SE.sort((a, b) => a.n - b.n);
@@ -156,7 +158,7 @@
         MET.forEach((M) => { const m = p.m[M.k]; if (!m) return; const q = {}; if (m.d) q.d = m.d; if (m.kr) q.kr = m.kr; if (M.kd && m.kr && m.kv) q.kv = m.kv; if (M.lg && m.g) q.g = m.g; if (m.t != null) q.t = m.t; if (m.l != null) q.l = m.l; o[M.k] = q; });
         return '      ' + JSON.stringify(o);
       });
-      return '    {"season": ' + s.n + ', "updated": ' + JSON.stringify(isoT(s.stamp)) + (evStr(s.ev) ? ', "ev": ' + evStr(s.ev) : '') + (kgStr(s.kg) ? ', "kg": ' + kgStr(s.kg) : '') + (totStr(s.tot) ? ', "tot": ' + totStr(s.tot) : '') + (s.lg && Object.keys(s.lg).length ? ', "lg": ' + JSON.stringify(s.lg) : '') + ', "players": [\n' + pl.join(',\n') + '\n    ]}';
+      return '    {"season": ' + s.n + ', "updated": ' + JSON.stringify(isoT(s.stamp)) + (evStr(s.ev) ? ', "ev": ' + evStr(s.ev) : '') + (kgStr(s.kg) ? ', "kg": ' + kgStr(s.kg) : '') + (totStr(s.tot) ? ', "tot": ' + totStr(s.tot) : '') + (s.lg && Object.keys(s.lg).length ? ', "lg": ' + JSON.stringify(s.lg) : '') + (s.live && s.live.length ? ', "live": ' + JSON.stringify(s.live) : '') + ', "players": [\n' + pl.join(',\n') + '\n    ]}';
     };
     return '{\n  "scorecard": 2,\n  "lastUpdated": ' + JSON.stringify(isoT(d.stamp)) + ',\n  "alliance": ' + JSON.stringify(d.alliance) + ',\n  "source": ' + JSON.stringify(d.source) + ',\n  "note": ' + JSON.stringify(d.note) + ',\n  "seasons": [\n' + d.SE.map(ser).join(',\n') + '\n  ]\n}\n';
   }
@@ -239,7 +241,7 @@
     MET.forEach((M) => { const c = C[M.k], a = tot && tot[M.k]; if (!a || !c || !c.days) return; c.days.forEach((d, i) => { if (a[i] > 0) d.sum = a[i]; }); c.sum = sum(c.days.map((d) => d.sum)); c.tot = true; c.delta = null; });
   }
   function calc() {
-    CS = {}; ALL.SE.forEach((s) => { CS[s.n] = metricsOf(s.P, s.ev, s.kg, ALL.SE.find((x) => x.n === s.n - 1)); allyTotals(CS[s.n].C, s.tot); });
+    CS = {}; ALL.SE.forEach((s) => { CS[s.n] = metricsOf(s.P, s.ev, s.kg, ALL.SE.find((x) => x.n === s.n - 1)); allyTotals(CS[s.n].C, s.tot); (s.live || []).forEach((k) => { if (CS[s.n].C[k]) CS[s.n].C[k].live = true; }); });
     if (D.all) { CS[0] = metricsOf(D.P, {}, {}); MET.forEach((M) => { const c = CS[0].C[M.k]; if (c.lgs) c.lgs = ALL.SE.every((s) => { const x = CS[s.n].C[M.k]; return !x.n || x.lgs; }); }); MET.forEach((M) => { const c = CS[0].C[M.k]; c.mix = ALL.SE.some((s) => CS[s.n].C[M.k].mix); if (ALL.SE.some((s) => CS[s.n].C[M.k].tot)) { c.tot = true; c.sum = sum(ALL.SE.map((s) => CS[s.n].C[M.k].sum)); c.delta = null; } }); }   // Alle Seasons: nur wenn jede Season die Legion kennt
     CL = {}; ROSTER = CS[D.season].R; C = CS[D.season].C;
   }
