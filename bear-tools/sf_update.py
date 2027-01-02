@@ -31,6 +31,9 @@ def hid_of(start, trap):
     return 'EVO-%s-T%d' % (start[:10].replace('-', ''), trap)
 
 
+EVO = '/alliances/45600388/'   # StratForge id of the alliance
+
+
 def walk(o):
     if isinstance(o, str):
         if o.startswith('{') and ('"hunt_id"' in o or '"rallies_on_record"' in o):
@@ -59,7 +62,9 @@ def sources(hours=3):
             except ValueError:
                 continue
             for a in walk(o):
-                if isinstance(a, dict) and a.get('answered_at') and when(a['answered_at']) >= limit:
+                # only answers about EVO: the account's main character can be in another alliance for a while
+                if isinstance(a, dict) and a.get('answered_at') and when(a['answered_at']) >= limit \
+                        and any(EVO in x for x in a.get('links') or []):
                     found.append(a)
     hist, ral = {}, {}
     for a in sorted(found, key=lambda x: x['answered_at']):
